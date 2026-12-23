@@ -1,0 +1,108 @@
+﻿Source or expansion,Rows,Unit,Basis,Collection,Coverage and overlap,Source URL
+Extropians + Extropy-Chat · combined,256412,messages,Reported,Mail,"99,943 indexed threads through March 2026. Contains both eras. Includes the topical subsets below.",https://extropians.boydkane.com/api/stats
+Extropians · early era,132067,messages,Index,Mail,Dated before October 2003 in the combined archive. A few bad timestamps. Overlaps the combined row.,https://extropians.boydkane.com/api/timeline
+Extropy-Chat · public archive,128201,messages,Index,Mail,"279 monthly index totals from October 2003 to 18 December 2026. Overlaps the combined archive. Includes 3,884 messages after March 2026.",https://lists.extropy.org/pipermail/extropy-chat/
+Everything List,102709,messages,Estimate,Mail,"Approximation from highest message ID + 1. Philosophy of mind, computation and substantial off-topic traffic.",https://www.mail-archive.com/everything-list@googlegroups.com/maillist.html
+Cypherpunks · 1992–1999,98085,author-post entries,Index,Mail,"Sum across author index entries. Screen narrowly for AI, prediction markets and early rationalist discussion.",https://mailing-list-archive.cryptoanarchy.wiki/authors/by-posts/
+LessWrong · fresh reply branches,92233,branches,Count,Local,"321,823 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.",
+Extropians · Transhumanism tag,44273,threads,Reported,Mail,"106,287 messages in the combined archive. Tags overlap. Includes single-message threads.",https://extropians.boydkane.com/api/stats?tag=transhumanism
+SL4 · Singularity mailing list,21302,messages,Index,Mail,"142 monthly folders. Grouping 21,260 parsed headers by normalized subject gives 3,720 groups, 2,190 with at least two messages. Subjects can split or merge actual threads.",http://sl4.org/archive/
+Stampy · Alignment Research Dataset,14271,documents,Reported,Discovery,"Dataset card count. Includes LW, EA Forum, Alignment Forum, Arbital and several other existing sources.",https://huggingface.co/datasets/StampyAI/alignment-research-dataset
+AGI · Topicbox,12103,messages,Estimate,Mail,Approximation from highest message ID + 1. The three archive endpoints can have gaps and overlap.,https://www.mail-archive.com/agi@agi.topicbox.com/maillist.html
+Long standalone top-level comments,11240,comments,Count,Local,"At least 1,500 characters on used records, outside previously used chains and the selected fresh paths. lesswrong 10,856, scott ssc 149, scott acx 130, overcoming bias 38, alignment forum 29, arbital 13, scott squid314 11, scott lesswrong 8, acx guest 3, paul christiano 2, unsong 1.",
+Extropians · Philosophy tag,10143,threads,Reported,Mail,"18,619 messages in the combined archive. Tags overlap. Includes single-message threads.",https://extropians.boydkane.com/api/stats?tag=philosophy
+Extropians · AI tag,9766,threads,Reported,Mail,"22,559 messages in the combined archive. Tags overlap. Includes single-message threads.",https://extropians.boydkane.com/api/stats?tag=ai
+AGI · Listbox relay,9133,messages,Estimate,Mail,Approximation from highest message ID + 1. The three archive endpoints can have gaps and overlap.,https://www.mail-archive.com/agi@listbox.com.email.enqueue.archive.listbox.com/maillist.html
+EA Forum · AI safety,7559,tagged posts,Reported,Forum,Overlapping tag counts. Full comment trees could add more inputs. Cross-check LW and Alignment Forum.,https://forum.effectivealtruism.org/topics/
+Extropians · Consciousness tag,6602,threads,Reported,Mail,"14,415 messages in the combined archive. Tags overlap. Includes single-message threads.",https://extropians.boydkane.com/api/stats?tag=consciousness
+Eliezer Yudkowsky · Extropians,3012,messages,Reported,Authors,"Author index count. Subset of mail, not additional.",https://selekoa.org/propositions/yudkowsky-arguments
+Jeff Kaufman,2661,entries,Index,Essays,"Post links. A broad personal archive, mostly outside AI.",https://www.jefftk.com/news
+Unused records with at least 500 characters,2449,records,Count,Local,"5,561 raw records have no production article. This subset also passes a basic length and deletion check. Other eligibility and quality checks are still needed. Breakdown by source — lesswrong 1,199, ai impacts 220, alignment forum 188, zvi ai 183, scott acx 69, arbital 66, anthropic 63, project lawful 56, openai 52, gwern 50, deepmind 40, scott ssc 33, overcoming bias 30, miri 29, metr 26, unsong 23, redwood research 21, acx guest 17, ai futures 16, scott lesswrong 13, apollo research 11, epoch ai 11, scott squid314 11, hpmor 7, paul christiano 4, radiance 4, alicorn 3, arc 2, luminosity 1, metropolitan man 1.",
+AI Safety Papers · QURI,2439,citations,Index,Discovery,"2,422 distinct normalized titles, 1,710 without a matching title locally. Bibliographic leads only.",https://raw.githubusercontent.com/quantified-uncertainty/ai-safety-papers/master/data/database.json
+Unseen endings of long documents,2386,records,Count,Local,"Used records with ≥1,000 characters beyond the furthest body span sent. One row per record. Some contain references, appendices or boilerplate. Breakdown by source — deepmind 1,157, lesswrong 330, anthropic 163, openai 154, alignment forum 122, zvi ai 86, gwern 81, hpmor 63, alicorn 38, epoch ai 37, luminosity 29, miri 27, redwood research 13, metr 12, scott acx 12, metropolitan man 10, scott ssc 9, acx guest 8, radiance 7, unsong 7, apollo research 5, ai futures 4, arbital 4, scott lesswrong 3, ai impacts 2, arc 1, flashes 1, paul christiano 1.",
+EA Forum · Forecasting,2116,tagged posts,Reported,Forum,Overlapping tag counts. Full comment trees could add more inputs. Cross-check LW and Alignment Forum.,https://forum.effectivealtruism.org/topics/
+Eliezer Yudkowsky · SL4,1876,messages,Reported,Authors,Author index count. Subset of SL4.,https://selekoa.org/propositions/yudkowsky-arguments
+EA Forum · AI governance,1824,tagged posts,Reported,Forum,Overlapping tag counts. Full comment trees could add more inputs. Cross-check LW and Alignment Forum.,https://forum.effectivealtruism.org/topics/
+Papers cited by LessWrong and Alignment Forum,1379,arXiv IDs,Count,Local,"Distinct modern arXiv references absent from source ID and URL fields. 608 are cited on the Alignment Forum, 210 by multiple post IDs. Check titles, other versions and relevance.",
+AGI · early Listbox,1351,messages,Estimate,Mail,Approximation from highest message ID + 1. The three archive endpoints can have gaps and overlap.,https://www.mail-archive.com/agi@listbox.com/maillist.html
+EA Forum · AI alignment,1265,tagged posts,Reported,Forum,Overlapping tag counts. Full comment trees could add more inputs. Cross-check LW and Alignment Forum.,https://forum.effectivealtruism.org/topics/
+Shtetl-Optimized · Scott Aaronson,1126,entries,Index,Essays,"Whole blog. Select AI, reasoning and philosophy.",https://scottaaronson.blog/?sitemap=posts&sitemap-subtype=post
+Eliezer Yudkowsky · LessWrong,1076,posts,Reported,Authors,"Author census dated 6 October 2026. Includes imported posts, co-authored dialogues and book reposts. Subset of forums.",https://selekoa.org/propositions/yudkowsky-arguments
+AI Safety Atlas,918,citations,Reported,Discovery,"Bibliography, including overlap with other papers and posts.",https://ai-safety-atlas.com/bibliography
+Berkeley CHAI,835,dated entries,Index,Research,Distinct dated list entries on the publications page. Includes general machine learning.,https://chai.berkeley.edu/research/
+Coefficient Giving / Open Philanthropy,789,research pages,Index,Research,All research topics. 31 URLs contain ai- or artificial-intelligence. Screen for worldview and AI work.,https://coefficientgiving.org/research-sitemap.xml
+Astral Codex Ten · possible additions,678,unmatched URLs,Screen,Expansion,"1,534 posts in sitemap. About 93 survive a rough housekeeping-title screen. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.",https://www.astralcodexten.com/sitemap.xml
+Slate Star Codex · possible additions,619,unmatched URLs,Screen,Expansion,"1,561 dated posts. About 209 survive a rough housekeeping-title screen. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.",https://slatestarcodex.com/archives/
+Meteuphoric · Katja Grace,492,entries,Index,Essays,"Dated posts, with possible AI Impacts overlap.",https://meteuphoric.com/sitemap.xml
+Import AI · WordPress,480,entries,Index,Essays,Dated URLs with import-ai in the slug. Overlap with Substack.,https://jack-clark.net/sitemap-1.xml
+Zvi · Substack · possible additions,342,unmatched URLs,Screen,Expansion,"1,317 posts. Includes off-topic writing and mirrors. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.",https://thezvi.substack.com/sitemap.xml
+"80,000 Hours",306,episode pages,Index,Interviews,Main podcast sitemap. Filter to AI and decision-making.,https://80000hours.org/podcast-sitemap.xml
+Future of Life Institute,283,episode pages,Index,Interviews,Podcast sitemap excluding the landing page.,https://futureoflife.org/podcast-sitemap.xml
+OpenReview · Mechanistic interpretability,274,title hits,Search,Research,Quoted title search. Candidate papers for public reviews and author rebuttals. Exact review-chain count unknown.,https://api2.openreview.net/notes/search?term=%22mechanistic%20interpretability%22&limit=1&content=title
+MATS,264,research pages,Index,Research,English research pages only. Cross-posting with forums and labs is common.,https://www.matsprogram.org/sitemap.xml
+EA Forum · AI risk skepticism,235,tagged posts,Reported,Forum,Overlapping tag counts. Full comment trees could add more inputs. Cross-check LW and Alignment Forum.,https://forum.effectivealtruism.org/topics/
+Paul Graham,233,entries,Index,Essays,Essay links after site navigation. Select analytical essays.,https://paulgraham.com/articles.html
+FAR.AI · recorded events,230,recording pages,Index,Interviews,Recordings may lack public transcripts.,https://www.far.ai/sitemap.xml
+Putanumonit · Jacob Falkovich,208,entries,Index,Essays,Dated entries on applied rationality and other subjects.,https://putanumonit.com/sitemap.xml
+OpenReview · AI safety,204,title hits,Search,Research,Quoted title search. Candidate papers for public reviews and author rebuttals. Exact review-chain count unknown.,https://api2.openreview.net/notes/search?term=%22AI%20safety%22&limit=1&content=title
+Dwarkesh Patel,196,posts,Index,Interviews,"Includes essays, interviews and non-AI material.",https://www.dwarkesh.com/sitemap.xml
+Alignment Forum · fresh reply branches,185,branches,Count,Local,570 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.,
+UK AI Security Institute,184,pages,Index,Research,72 research pages and 112 blog pages.,https://www.aisi.gov.uk/sitemap.xml
+Centre for the Governance of AI,176,papers,Index,Research,Distinct paper links across two publication pages.,https://www.governance.ai/research
+Alignment Newsletter · Rohin Shah,173,entries,Index,Essays,Numbered through 173. Some issues are bundled. Many have forum mirrors.,https://rohinshah.com/alignment-newsletter/
+Import AI · Substack,167,entries,Index,Essays,Mirror overlap with Jack Clark’s WordPress archive.,https://importai.substack.com/sitemap.xml
+Center on Long-Term Risk,146,research pages,Index,Research,"Includes decision theory, cooperation and suffering risks.",https://longtermrisk.org/sitemap-0.xml
+OpenReview · AI alignment,131,title hits,Search,Research,Quoted title search. Candidate papers for public reviews and author rebuttals. Exact review-chain count unknown.,https://api2.openreview.net/notes/search?term=%22AI%20alignment%22&limit=1&content=title
+Zvi · WordPress · possible additions,123,unmatched URLs,Screen,Expansion,"1,000 dated URLs. May overlap Substack. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.",https://thezvi.wordpress.com/sitemap.xml
+FAR.AI,117,pages,Index,Research,59 research and 58 blog pages. The 230 event recordings are separate.,https://www.far.ai/sitemap.xml
+AI Safety Camp,115,project headings,Index,Research,Nine public cohort pages. Counted H2 headings excluding dates. Some projects lack final reports or have organizational headings.,https://www.aisafety.camp/
+Nick Bostrom,104,entries,Index,Essays,"Publication cards on his site, including non-AI topics and short pieces.",https://nickbostrom.com/
+Cold Takes · Holden Karnofsky,103,entries,Index,Essays,Ghost post sitemap. Check overlap with EA Forum and Coefficient Giving.,https://www.cold-takes.com/sitemap-posts.xml
+Thinking Complete · Richard Ngo,101,entries,Index,Essays,Early blog. Check LW and Alignment Forum.,https://www.thinkingcomplete.com/sitemap.xml
+Hear This Idea,90,feed entries,Index,Interviews,"Published RSS entries, including non-AI topics.",https://pinecast.com/feed/hear-this-idea
+Bounded Regret · Jacob Steinhardt,88,entries,Index,Essays,Ghost post sitemap. Includes archived writing.,https://bounded-regret.ghost.io/sitemap-posts.xml
+Minding Our Way · Nate Soares,87,entries,Index,Essays,"Ghost post sitemap, including Replacing Guilt.",https://mindingourway.com/sitemap-posts.xml
+Neel Nanda,72,entries,Index,Essays,56 blog entries and 16 mechanistic interpretability entries.,https://www.neelnanda.io/sitemap.xml
+AXRP,63,episode pages,Index,Interviews,AI X-risk Research Podcast. Includes short interviews and numbered subepisodes.,https://axrp.net/
+EleutherAI,56,blog pages,Index,Research,"Sitemap excluding category, tag, archive and home pages. Filter for interpretability and AI safety.",https://blog.eleuther.ai/sitemap.xml
+Joe Carlsmith · personal site,56,entries,Index,Essays,Dated URLs. May overlap his Substack and Coefficient Giving.,https://joecarlsmith.com/
+Joe Carlsmith · Substack,54,entries,Index,Essays,May mirror his personal site.,https://joecarlsmith.substack.com/sitemap.xml
+Ryan Greenblatt · Redwood profile,54,blog links,Index,Authors,Links on profile. Many are already in Redwood. Full personal archive unknown.,https://www.redwoodresearch.org/team/ryan-greenblatt
+Reflective Disequilibrium · Carl Shulman,52,entries,Index,Essays,Dated blog entries.,https://reflectivedisequilibrium.blogspot.com/sitemap.xml
+Center for AI Safety,46,papers and posts,Index,Research,33 distinct arXiv IDs in the research index and 13 blog URLs in the sitemap. May overlap.,https://www.safe.ai/research
+Scott Alexander on LessWrong · fresh reply branches,40,branches,Count,Local,139 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.,
+Future of Humanity Institute,39,PDF links,Index,Research,Archived technical reports and other items. Partial coverage of FHI publications.,https://www.futureofhumanityinstitute.org/papers
+Overcoming Bias · fresh reply branches,36,branches,Count,Local,139 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.,
+Distill,32,articles,Index,Research,Dated article links. Some interactive figures will not survive text extraction.,https://distill.pub/
+Transluce,32,research links,Index,Research,"Research listing, excluding navigation and a fundraising post.",https://transluce.org/research
+Arbital · fresh reply branches,30,branches,Count,Local,60 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.,
+Forecasting Research Institute,30,reports,Index,Research,"Includes Roots of Disagreement on AI Risk, XPT reports and other topics.",https://forecastingresearch.org/research-sitemap.xml
+METR · blog · possible additions,29,unmatched URLs,Screen,Expansion,98 dated blog links. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.,https://metr.org/sitemap.xml
+Planned Obsolescence · Ajeya Cotra and collaborators,28,entries,Index,Essays,Includes guest authors.,https://www.planned-obsolescence.org/sitemap.xml
+Narrative Ark · Richard Ngo,27,entries,Index,Essays,Writing and fiction. Separate from Thinking Complete.,https://www.narrativeark.xyz/sitemap.xml
+ML Safety Newsletter,23,entries,Index,Essays,Newsletter issue pages. Follow links to primary work.,https://newsletter.mlsafety.org/sitemap.xml
+Yudkowsky.net,22,entries,Index,Essays,"Content links under Rationality, Singularity and Other. Includes fiction.",https://www.yudkowsky.net/sitemap
+Generative Ink,19,entries,Index,Essays,"English posts. Excludes artifacts, hypertext, tag and translated pages.",https://generative.ink/en/sitemap.xml
+Paul Christiano · fresh reply branches,19,branches,Count,Local,64 fresh comment IDs from records already used in production. Each path adds at least two comments and 500 characters. Shared comments go to LessWrong first.,
+Agent Models · Modeling Agents with Probabilistic Programs,16,chapters,Index,Essays,"Distinct chapter paths, including technical guides.",https://agentmodels.org/
+"80,000 Hours · After Hours",13,episode pages,Index,Interviews,Separate feed. Check for repeated excerpts.,https://80000hours.org/podcast_after_hours-sitemap.xml
+SSC · adversarial collaborations,12,entries,Reported,Forecasting,Four entries in 2018 and eight in 2019. Likely already in SSC.,https://slatestarcodex.com/2019/12/26/please-vote-for-acc-winner/
+AI Futures · blog · possible additions,4,unmatched URLs,Screen,Expansion,37 post links. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.,https://blog.aifutures.org/sitemap.xml
+Rohin Shah · personal blog,4,entries,Index,Essays,"WordPress posts, separate from newsletter.",https://rohinshah.com/wp-sitemap-posts-post-1.xml
+Epoch AI · newsletter · possible additions,1,unmatched URLs,Screen,Expansion,180 post links. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.,https://epochai.substack.com/sitemap.xml
+Redwood Research · blog · possible additions,1,unmatched URLs,Screen,Expansion,149 post links. Compared normalized paths and title or URL slug. Excluded items and renamed mirrors can remain.,https://blog.redwoodresearch.org/sitemap.xml
+Additional published debates and conflicting research proposals,,pairs,Unknown,Discovery,Requires pairing sources after deduplication. There is no single archive count.,https://www.aisafety.com/map
+Daniel Kokotajlo · forum archive,,posts,Unknown,Authors,"Check by author ID against LW, Alignment Forum and lab records. No reliable complete count.",https://www.lesswrong.com/users/daniel-kokotajlo
+Evan Hubinger · forum archive,,posts,Unknown,Authors,"Check by author ID against LW, Alignment Forum and lab records. No reliable complete count.",https://www.lesswrong.com/users/evhub
+Existential Risk Persuasion Tournament,,rationales,Unknown,Forecasting,"Published reports overlap FRI. Number of separable, available justifications is unverified.",https://forecastingresearch.org/research/existential-risk-persuasion-tournament
+John Wentworth · forum archive,,posts,Unknown,Authors,"Check by author ID against LW, Alignment Forum and lab records. No reliable complete count.",https://www.lesswrong.com/users/johnswentworth
+LessWrong · Shortform / Quick Takes,,threads,Unknown,Expansion,Count substantive roots after excluding shortform text already in comments.,https://www.greaterwrong.com/shortform
+LessWrong · dialogues and research debates,,dialogues,Unknown,Expansion,Some 2021 MIRI conversations already appear in the corpus. Match IDs and remove duplicates first.,https://www.lesswrong.com/sequences/n945eovrA3oDueqtq
+LessWrong · karma below 8,,posts,Unknown,Expansion,The current LW file excludes them. Could overlap the zero-comment pool.,https://www.lesswrong.com/allPosts
+LessWrong · zero-comment posts,,posts,Unknown,Expansion,"The 28,164 saved LW records all have comments. An unfiltered index is needed to count excluded posts.",https://www.lesswrong.com/allPosts
+Metaculus,,rationales,Unknown,Forecasting,Only usable human explanations and resolution commentary. A question or a numerical prediction is insufficient.,https://www.metaculus.com/
+Mind the Future · Richard Ngo,,posts,Unknown,Authors,Separate research blog. Check against forum mirrors and earlier blogs.,https://mindthefuture.info/
+OpenReview · peer review and rebuttal chains,,threads,Unknown,Research,Match public feedback by submission and forum ID. Some venues withhold reviews.,https://docs.openreview.net/how-to-guides/data-retrieval-and-modification/how-to-get-all-notes-for-submissions-reviews-rebuttals-etc
+Rob Bensinger · forum archive,,posts,Unknown,Authors,"Check by author ID against LW, Alignment Forum and lab records. No reliable complete count.",https://www.lesswrong.com/users/robbbb
+Ryan Greenblatt · forum archive,,posts,Unknown,Authors,"Check by author ID against LW, Alignment Forum and lab records. No reliable complete count.",https://www.lesswrong.com/users/ryan_greenblatt
+Scott Alexander · own comments,,comments,Unknown,Expansion,"SSC and ACX main files hold 11,161 comments without author fields. Need attribution from the original discussion pages.",https://slatestarcodex.com/archives/

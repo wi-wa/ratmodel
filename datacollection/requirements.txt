@@ -1,0 +1,16 @@
+requests
+trafilatura
+beautifulsoup4
+lxml
+orjson
+pymupdf
+numpy<2.4
+scipy
+scikit-learn
+xxhash
+regex
+fastembed
+usearch
+datasketch
+pyarrow
+pypdfium2

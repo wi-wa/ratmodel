@@ -1,0 +1,550 @@
+{
+  "raw_data/acx_guest.jsonl": {
+    "bytes": 4845578,
+    "sha256": "1072d3483a8ca794937971fc41204dbc209ff3cc5f63a02765fce73e850c197f",
+    "records": 102,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 114,
+    "comment_fields": [
+      "body",
+      "id",
+      "parent_id",
+      "parent_known"
+    ]
+  },
+  "raw_data/ai_futures.jsonl": {
+    "bytes": 2967906,
+    "sha256": "0f41a4b816f4e03953f7094d4f9f3ba6d8b584326269d4d6839b413fd8ba1936",
+    "records": 63,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/ai_impacts.jsonl": {
+    "bytes": 5708514,
+    "sha256": "e07b759983c3b214a69b3329b0e796d3a06862192b388b8c3765ceac1fa77676",
+    "records": 537,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/alicorn.jsonl": {
+    "bytes": 2841918,
+    "sha256": "04eb8e8abc2f0cc90326d05b7efea17e88646ec825cd3d1766189ae0f0d6d370",
+    "records": 99,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/alignment_forum.jsonl": {
+    "bytes": 156214488,
+    "sha256": "cd5a6271b9ac667507295b28d521617e979609ab0e60c67ea52de51678d1e43d",
+    "records": 4715,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 61180,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "retracted"
+    ]
+  },
+  "raw_data/anthropic.jsonl": {
+    "bytes": 39194841,
+    "sha256": "e627c2c1fce1402a1a9332dbf434c7748c03293c5c71dc2eac5cae792642c1e3",
+    "records": 538,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/apollo_research.jsonl": {
+    "bytes": 3091304,
+    "sha256": "ca6740de5ef42ccf484a038a16ea62a2bd0d438d8b2a132a1f951fbdcee3e819",
+    "records": 79,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/arbital.jsonl": {
+    "bytes": 8753400,
+    "sha256": "01cf549a36b812fc2b498687c79532a4aa0c8074992f8c8fee568071a93af539",
+    "records": 3455,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 1518,
+    "comment_fields": [
+      "author_ids",
+      "body",
+      "date",
+      "id",
+      "parent_id",
+      "parent_page_ids",
+      "title"
+    ]
+  },
+  "raw_data/arc.jsonl": {
+    "bytes": 1060041,
+    "sha256": "9fabe0e5cd6dd38f305b177e52979a534ff9315c409979dca14c2499aec4d908",
+    "records": 33,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/deepmind.jsonl": {
+    "bytes": 237530381,
+    "sha256": "c95374e2881f0b39db59c514a7b0668a08e44fcc0ddadd7a62348d64e9540c6c",
+    "records": 3255,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/epoch_ai.jsonl": {
+    "bytes": 12510177,
+    "sha256": "87c601117d35b63c1bce00bfbebcedb0f072b707c03830f6cb9f5e539ec8f48c",
+    "records": 402,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/flashes.jsonl": {
+    "bytes": 372463,
+    "sha256": "694ae5c023818704cd7035a899df21ab1c3c27c88cb826008e1b029ef5c154e9",
+    "records": 18,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/gwern.jsonl": {
+    "bytes": 27357482,
+    "sha256": "383c945297f80be7ab9a9cc33279ddfe10aa73a9c0e547a576befe78afa44099",
+    "records": 669,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/hpmor.jsonl": {
+    "bytes": 3884985,
+    "sha256": "218c5adb8429844d788e6f5786058f5dc4a2aad33f9017f0801870f50899f271",
+    "records": 127,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/lesswrong.jsonl": {
+    "bytes": 948624415,
+    "sha256": "d0b7af15f43bb00d56180a16b4f922599f9cda78edffdfa5bdcf33a82908fa72",
+    "records": 28164,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 725437,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "retracted"
+    ]
+  },
+  "raw_data/luminosity.jsonl": {
+    "bytes": 1204572,
+    "sha256": "4c229844df7434bfbc413d40b6b23fd2a184fd072eb4c9a174fb6f5cc7128726",
+    "records": 30,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/metr.jsonl": {
+    "bytes": 7802531,
+    "sha256": "2ae3762b97aba94b6c31e845df413f57916ccca3255c841745e929e00765cdf5",
+    "records": 208,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/metropolitan_man.jsonl": {
+    "bytes": 448715,
+    "sha256": "3ec92a0c173fb2cc7b7906cd6339bc978552df5408d119a96152481eb8c04c32",
+    "records": 13,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/miri.jsonl": {
+    "bytes": 14802598,
+    "sha256": "f35dcab68b6b453387f9e73f26bcbde25b25aede9ae361fd3767e46e3fc6c5b1",
+    "records": 659,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/openai.jsonl": {
+    "bytes": 39528418,
+    "sha256": "4d48c305d66dfc5801ba985efc213b1e07100ca3b2d928a502f07e03e430afa3",
+    "records": 817,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/overcoming_bias.jsonl": {
+    "bytes": 53038553,
+    "sha256": "6d1455210eda82174a31f63746c38d4078f71081b6cdbae3bff3c47df2344bc7",
+    "records": 4818,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 40180,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "retracted"
+    ]
+  },
+  "raw_data/paul_christiano.jsonl": {
+    "bytes": 6642724,
+    "sha256": "936caa000634df9e55ea63790892cfdfd57c7fd4a50bf9e7b333be6149a31078",
+    "records": 188,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 4289,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "retracted"
+    ]
+  },
+  "raw_data/project_lawful.jsonl": {
+    "bytes": 17711132,
+    "sha256": "15cb01870f60f80598e6955c031a7c82c58916984e24aa5746e4e11cae51ad99",
+    "records": 613,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/radiance.jsonl": {
+    "bytes": 1272536,
+    "sha256": "9c2210708b20f1ad88f68a33f0584ea115554715dad9e55ab69aaa22b2eb42a3",
+    "records": 54,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "raw_data/redwood_research.jsonl": {
+    "bytes": 6052873,
+    "sha256": "0b9b1021a02f905462eca9b89f72caf3032f703bf9d4a4e855baefe57f9bbfb0",
+    "records": 163,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 37,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "retracted"
+    ]
+  },
+  "raw_data/scott_acx.jsonl": {
+    "bytes": 18125383,
+    "sha256": "0d54adb8229f49c6db597233810aa2016220f8e061025772517651a03d1ef78b",
+    "records": 757,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 6185,
+    "comment_fields": [
+      "body",
+      "id",
+      "parent_id",
+      "parent_known"
+    ]
+  },
+  "raw_data/scott_lesswrong.jsonl": {
+    "bytes": 17676221,
+    "sha256": "9f96ed016ac346ab7cb7dcb9a47cbb7932872370452ae694bfe982caa3771ad3",
+    "records": 239,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 19770,
+    "comment_fields": [
+      "body",
+      "comment_idx",
+      "deleted",
+      "id",
+      "karma",
+      "parent_id",
+      "parent_known",
+      "retracted"
+    ]
+  },
+  "raw_data/scott_squid314.jsonl": {
+    "bytes": 3766492,
+    "sha256": "54d2a9c399a7a40b6d7aca5ac838e51f050739cb2f79d3a84166a12ba58fc9ea",
+    "records": 830,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 640,
+    "comment_fields": [
+      "body",
+      "id",
+      "parent_id",
+      "parent_known"
+    ]
+  },
+  "raw_data/scott_ssc.jsonl": {
+    "bytes": 17076081,
+    "sha256": "9010b87c30f798fff2b459d03a488888eede74de80c531ddead52885e29f8d9c",
+    "records": 938,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 4976,
+    "comment_fields": [
+      "body",
+      "id",
+      "parent_id",
+      "parent_known"
+    ]
+  },
+  "raw_data/unsong.jsonl": {
+    "bytes": 1565630,
+    "sha256": "79a6e3b52c854bc882bb5334d694fc74bd4db2ce9adcb9571221fd192568472a",
+    "records": 111,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 269,
+    "comment_fields": [
+      "body",
+      "id",
+      "parent_id",
+      "parent_known"
+    ]
+  },
+  "raw_data/zvi_ai.jsonl": {
+    "bytes": 34410712,
+    "sha256": "958b4ba36451de00528587da272cf1228c5deedd7ac36accca74b378d97203ed",
+    "records": 665,
+    "fields": [
+      "body",
+      "comments",
+      "id",
+      "metadata",
+      "title"
+    ],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "outputs/corpus/pretrain.jsonl": {
+    "bytes": 54943055590,
+    "sha256": "0db39dfd569d43898480226761f2d629f24e0860061c1c9292d1e74a9244ef61",
+    "records": 1299800,
+    "fields": [],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "outputs/corpus/sft.jsonl": {
+    "bytes": 791570149,
+    "sha256": "a1181d61f76d04526b5ff4e666052e54748ae8f9c95ae05cae0f7b92cc1e57b1",
+    "records": 22738,
+    "fields": [],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "outputs/openrouter_batches/batch.sqlite3": {
+    "bytes": 32767877120,
+    "sha256": "d3cd6bfe41f2df1619d56c5ce9b241f258aa0a91c073cb2f1c712aade707e2c6",
+    "records": 0,
+    "fields": [],
+    "comments": 0,
+    "comment_fields": []
+  },
+  "configs/config.json": {
+    "bytes": 2525,
+    "sha256": "4aa5a9a7abf042bb798afd3923480fc3418b00f82eb454f967dbef473aaed8d5",
+    "records": 0,
+    "fields": [],
+    "comments": 0,
+    "comment_fields": []
+  }
+}

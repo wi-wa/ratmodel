@@ -1,0 +1,6 @@
+downloads/
+corpus_v2/
+sites/
+__pycache__/
+reports/
+*.log
