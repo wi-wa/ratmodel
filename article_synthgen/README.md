@@ -1,6 +1,12 @@
-# ratsynth
+# Ratmodel synthetic articles
 
-The `synthgen_codex` agent generates articles on Birget with a local Qwen4-35B-A3B server. The current run fills the remaining 497,725 slots above the 947,620 saved articles. The combined target is 1,445,345. The dialogue target is zero. The 22,738 stored dialogues remain available in the corpus and viewer.
+## Birget layout · 18 December 2026
+
+The project lives at /data/students/wiwal2741/experiments/ratmodel/synthetic_articles. The previous synthgen path is a compatibility symlink. Raw data and acquisition are in ../data_collection. The local raw_data link reads the frozen V1 JSONL files there. The 1,299,800 saved articles and 22,738 dialogues in outputs/corpus are final. No production generation is running. The V2 expansion is staged separately and must use the history index to exclude prior inputs. The project move left the production ledger, configuration and exports byte-identical. All 46 tests passed.
+
+## Historical run notes
+
+The commands below document the old VPS launch environment. They are obsolete on Birget. See STATE.md for local paths.
 
 The FP8 replicas load their tokenizer and chat template from `tokenizer-compat` in the BF16 checkout at `/data/students/wiwal2741/models/Qwen/Qwen4-35B-A3B`. On 5 Dec 2026 the user approved permanent removal of unused model files. The two llama.cpp GGUF test files were deleted (162.94 GiB allocated). The BF16 checkout was kept for the live replicas.
 

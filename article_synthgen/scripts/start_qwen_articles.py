@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = '/data/students/wiwal2741/experiments/ratsynth/synthgen'
 ENGINE = ROOT+'/outputs/model-test-2026-12-local/engines'
-PYTHON = '/data/students/wiwal2741/venvs/ratsynth-qwen4-vllm/bin/python'
+PYTHON = '/data/students/wiwal2741/system/venvs/ratsynth-qwen4-vllm/bin/python'
 RUN = 'qwen4-articles-947620'
 
 

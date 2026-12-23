@@ -93,15 +93,20 @@ async def available_after_dependency():
         await asyncio.sleep(15)
 
 
-def worker(gpu, cfg):
+def worker(gpu, cfg, port=None):
     # Reuse the exact executable, flags, tokenizer and UUID/process check of the measured engine.
     sys.path.insert(0, str(ENGINE))
     import engine_probe
+    # The Birget environment and model snapshots moved together in December.
+    system = engine_probe.bench.DATA / 'system'
+    if (system / 'venvs/ratsynth-qwen4-vllm/bin/vllm').is_file():
+        engine_probe.BASE = system
+        engine_probe.MODEL = system / 'models/Qwen/Qwen4-35B-A3B' / engine_probe.REV
     engine_probe.bench.GPU_UUID.update(GPU_UUID)
     streams = cfg['max_num_seqs']
     widths = [str(n) for n in (224,288,320,352,400,432,448,464,480,496,544,560,576,608) if n <= streams]
     launcher = ENGINE / 'serve-20k/serve_fp8.py'
-    sys.argv = [str(launcher), '--gpu', str(gpu), '--port', str(19240 + gpu),
+    sys.argv = [str(launcher), '--gpu', str(gpu), '--port', str(port or 19240 + gpu),
                 '--context-length', '65536', '--streams', str(streams), '--moe-backend', 'humming',
                 '--host-ple', '--recurrent-state', 'bfloat16', '--memory-fraction', '0.97',
                 '--prefill-tokens', str(cfg['max_num_batched_tokens']), '--stream-interval', '8',
@@ -279,11 +284,16 @@ async def supervise(config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('role', choices=('run','worker','client'))
+    parser.add_argument('role', choices=('run','worker','client','serve'))
     parser.add_argument('--gpus', type=int, choices=GPU_UUID, nargs='+')
     parser.add_argument('--parent', type=int)
     args = parser.parse_args()
     cfg = json.loads((ROOT / 'configs/config.json').read_bytes())
+    if args.role == 'serve':
+        if not args.gpus or len(args.gpus) != 1:
+            parser.error('Specify one empty GPU for the standalone endpoint')
+        worker(args.gpus[0], cfg['local_articles'], port=19240)
+        return
     if args.role == 'run':
         asyncio.run(supervise(cfg))
         return
