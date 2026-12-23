@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """track.py: keeps the comparison page (aviz "sweeps_ablations_plots") up to date. It runs until it is stopped:
 
-  arun start moe-track --local -- 'python3 -u /root/agents/projects/ratmodel/pretrain_and_sft/scripts/track.py'
+  arun start moe-track --local -- 'python3 -u /root/agents/projects/ratmodel/pretrain/scripts/track.py'
 
 While a run listed in results/live_runs.json is queued or running, every 20 s: ask the run's machine for its state, copy
 its step log into results/, rebuild the page (scripts/make_compare.py) and publish it. Otherwise it is idle and only

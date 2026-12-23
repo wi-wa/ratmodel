@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Labeling + probe-training server for the kimi-grid page.
 
-  arun start labeler --local -- '/root/agents/projects/ratmodel/traces/.venv/bin/python -u /root/agents/projects/ratmodel/traces/labeler/server.py'
+  arun start labeler --local -- '/root/agents/projects/ratmodel/traces_collect_and_filter/.venv/bin/python -u /root/agents/projects/ratmodel/traces_collect_and_filter/labeler/server.py'
 
 Labels (token positions the user clicked, per reasoning trace) are the source of truth here, on the VPS:
   labels/labels.json      current labels, rewritten atomically after every click
@@ -169,7 +169,7 @@ def metrics(z, y, wt):
 # ---------- GPU worker on birget (labeler/worker.py) ----------
 # "wake up" starts it with arun (run `gpu-worker`, visible in the navigator) on the chosen GPUs and forwards
 # 127.0.0.1:8387 on this VPS to its port on birget through the existing ssh master; "shut down" stops it.
-AGENT = "projects/ratmodel/traces"
+AGENT = "projects/ratmodel/traces_collect_and_filter"
 BIRGET_DIR = "/data/students/wiwal2741/experiments/ratmodel/traces"
 WORKER_PY = "/data/students/wiwal2741/venvs/k2horizon/bin/python"
 FWD_PORT, RESERVE_GB = 8387, 20

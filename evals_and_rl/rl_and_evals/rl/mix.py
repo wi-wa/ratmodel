@@ -16,7 +16,7 @@ from rl.env import Env, MathEnv, CalcEnv, ShellEnv, TaskEnv, ChatEnv
 
 
 class LWEnv(Env):
-    """lesswrongbench (rl/lwbench.py = ratmodel/lesswrongbench/lwbench_env.py, see its SPEC.md): single turn, no tools.
+    """lesswrongbench (rl/lwbench.py, from ratmodel/evals_and_rl/lesswrongbench/lwbench_env.py, see its SPEC.md): single turn, no tools.
     Split: the documents are put in the order of a hash of their id and the questions of the first ones, n_test
     questions, are the test set; no document has questions on both sides."""
     name = "lwbench"

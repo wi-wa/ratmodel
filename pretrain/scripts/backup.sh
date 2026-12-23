@@ -6,7 +6,7 @@
 #      moved to birget:$B/versions/<time>/, so every old version stays.
 # The tracker (scripts/track.py) runs it when a run finishes; it can also be run by hand at any time.
 set -uo pipefail
-L=/root/agents/projects/ratmodel/pretrain_and_sft
+L=/root/agents/projects/ratmodel/pretrain
 B=/data/students/wiwal2741/experiments/pretrain_claude_backup
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 stamp=$(date +%Y%m%d_%H%M%S)

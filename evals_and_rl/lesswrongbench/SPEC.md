@@ -5,11 +5,11 @@ LessWrong, Alignment Forum, Slate Star Codex / ACX, lab and research-org blogs, 
 short correct answer that `\boxed{}` checks. No tools.
 
 ## Files
-| | VPS (source) | birget |
+| | VPS / repo (source) | birget |
 |---|---|---|
-| environment (stdlib only) | `ratmodel/lesswrongbench/lwbench_env.py` | `/data/students/wiwal2741/experiments/ratmodel/lesswrongbench/env/lwbench_env.py` |
-| data (16 MB) | `ratmodel/lesswrongbench/data/lwbench.jsonl` | `.../lesswrongbench/env/data/lwbench.jsonl` |
-| tests | `ratmodel/lesswrongbench/tests/test_env.py` | `.../lesswrongbench/env/tests/test_env.py` |
+| environment (stdlib only) | `ratmodel/evals_and_rl/lesswrongbench/lwbench_env.py` | `/data/students/wiwal2741/experiments/ratmodel/lesswrongbench/env/lwbench_env.py` |
+| data (16 MB, not in git) | `ratmodel/evals_and_rl/lesswrongbench/data/lwbench.jsonl` | `.../lesswrongbench/env/data/lwbench.jsonl` |
+| tests | `ratmodel/evals_and_rl/lesswrongbench/tests/test_env.py` | `.../lesswrongbench/env/tests/test_env.py` |
 
 ## Interface
 `LWBenchEnv` follows `rl/env.py` `Env` (it subclasses `rl.env.Env` when `rl` is importable): `tools = False`,

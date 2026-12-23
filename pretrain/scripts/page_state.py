@@ -2,7 +2,7 @@
 """page_state.py: keeps what the reader changed on the comparison page (row names, hidden and deleted rows, row
 colours) in one file on this VPS, so that every device shows the same list.
 
-  arun start moe-page-state --local -- 'python3 -u /root/agents/projects/ratmodel/pretrain_and_sft/scripts/page_state.py'
+  arun start moe-page-state --local -- 'python3 -u /root/agents/projects/ratmodel/pretrain/scripts/page_state.py'
 
 The page (scripts/compare_template.html) reads the list with GET /state and sends one change at a time with
 POST /state. The list is page/rows.json; every change is also appended to page/rows.log.jsonl, so a wrong click can be
