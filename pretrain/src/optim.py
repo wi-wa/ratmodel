@@ -41,7 +41,7 @@ def orthogonalize(U, steps):
     return newton_schulz(X, steps)
 
 
-def newton_schulz_tall(U, ss, steps):
+def newton_schulz_tall(U, ss, steps, fast20=False):
     """U [n, r, c] bf16 with r >= c, ss [n] its fp32 squared Frobenius norm. Iterates on the c x c Gram matrix:
     X <- X (a I + b A + c A^2), A = X^T X, starting from X0 = U / |U|. The scaling of X0 is folded into the
     first iteration so U is never rescaled in memory."""
@@ -50,11 +50,17 @@ def newton_schulz_tall(U, ss, steps):
     for it in range(steps):
         A = torch.bmm(X.mT, X)
         if it == 0:
-            A = (A.float() * inv2).to(torch.bfloat16)
+            if fast20:
+                K.scale_gram_(A, inv2)
+            else:
+                A = (A.float() * inv2).to(torch.bfloat16)
         P = torch.baddbmm(A, A, A, beta=NS_B, alpha=NS_C)
-        P.diagonal(dim1=-2, dim2=-1).add_(NS_A)
-        if it == 0:
-            P = (P.float() * inv2.sqrt()).to(torch.bfloat16)
+        if it == 0 and fast20:
+            K.scale_gram_(P, inv2.sqrt(), diagonal=NS_A)
+        else:
+            P.diagonal(dim1=-2, dim2=-1).add_(NS_A)
+            if it == 0:
+                P = (P.float() * inv2.sqrt()).to(torch.bfloat16)
         X = torch.bmm(X, P)
     return X
 
@@ -91,7 +97,7 @@ class Optimizer:
         warm = min(1.0, (s + 1) / max(1, cfg.warmup_steps))
         if cfg.decay_start:             # a cooldown from decay_start down to lr_floor of the peak at total_steps
             f = min(1.0, max(0.0, (s - cfg.decay_start) / (cfg.total_steps - cfg.decay_start)))
-            dec = 1.0 - (1.0 - cfg.lr_floor) * f
+            dec = cfg.lr_start - (cfg.lr_start - cfg.lr_floor) * f
         else:
             decay_steps = cfg.decay_frac * cfg.total_steps
             dec = min(1.0, (cfg.total_steps - s) / decay_steps) if decay_steps > 0 else 1.0
@@ -161,19 +167,27 @@ class Optimizer:
         # ---- experts: the momentum step per layer, Newton-Schulz for all layers of a matrix kind at once (two batched
         # products of L * E * n_par matrices instead of 2 L small ones: 29 Nov, 256 experts of 256)
         eo = getattr(self, "expert_off", 0)                 # expert sharding (src/parallel.py): master / momentum hold the own layers only
+        grad_off = eo if model.expert_stream else 0
         if self.fused:
             decay, stp = 1.0 - lr_mlp * cfg.weight_decay, lr_mlp * 0.2 * math.sqrt(max(d, h))
             act = active.int().contiguous()
             for name, n_par in (("w_gu", 2), ("w_d", 1)):
                 n = l1 - l0
                 U = torch.empty(n, E * n_par, d, h, dtype=torch.bfloat16, device=counts.device)
-                ss = torch.cat([K.muon_prep(acc[name][l], self.mom[name][l - eo], act[l], U[l - l0], cfg.muon_momentum, n_par) for l in range(l0, l1)])
+                # fast20 overwrites every row on the next first micro. Keep G
+                # read-only here, including on its owner, while computing momentum.
+                ss = torch.cat([K.muon_prep(acc[name][l - grad_off], self.mom[name][l - eo],
+                                            act[l], U[l - l0], cfg.muon_momentum, n_par,
+                                            clear=not cfg.fast20) for l in range(l0, l1)])
                 self._toc("expert.prep")
-                O = newton_schulz_tall(U.view(n * E * n_par, d, h), ss, cfg.ns_steps).view(n, E * n_par, d, h)
+                O = newton_schulz_tall(U.view(n * E * n_par, d, h), ss, cfg.ns_steps, fast20=cfg.fast20).view(n, E * n_par, d, h)
                 del U
                 self._toc("expert.newton_schulz")
                 for l in range(l0, l1):
                     K.muon_apply(O[l - l0], m[name][l - eo], model.work[name][l], act[l], decay, stp, n_par)
+                if self.sharded and model.cfg.fast20:
+                    from .parallel import publish
+                    publish(model, name)
                 self._toc("expert.apply")
                 del O
         assert self.fused or not eo, "expert sharding needs the fused expert step"
@@ -244,10 +258,16 @@ class Optimizer:
         stats["loss"] = float(model.loss_sum.item()) / max(1, model.n_tokens)
         done = ("w_gu", "w_d") if self.fused else ()      # the fused kernels already wrote these
         if self.sharded:            # the other layers' weights come from their owners first (parallel.gather), then
-            model.zero_grad()       # train.py refreshes the working copies of all
+            if model.cfg.fast20:
+                model.reset_after_step()
+            else:
+                model.zero_grad()       # train.py refreshes the working copies of all
         else:
             model.refresh_derived(skip=done)
-            model.zero_grad(skip=done)
+            if model.cfg.fast20:
+                model.reset_after_step()
+            else:
+                model.zero_grad(skip=done)
         self._toc("bias, refresh, zero")
         self.step_idx += 1
         return stats

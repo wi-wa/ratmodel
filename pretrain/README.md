@@ -411,7 +411,9 @@ keeps the two web-only corpora's tokenizers, held-out rows and statistics, and t
 
 Built on birget by `scripts/mix3_build.py` (steps `kimi`, `articles`, `raw`, `merge`; the user via master/claude, then the
 user: "also merge into it ... the ones the ratsynth are built from. All of those"). Folder
-`/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_tok32k/` (7.7 GB; work files in `data/mix_v3_work/`);
+`/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_tok32k/` (7.7 GB; work files in `data/mix_v3_work/`; its three
+train_* files were deleted on birget on 23 Dec 2026 at the user's request: only tokenizer.json and the val_* files are left there; the
+8k version `mix_v3_t8192` is on Olivia);
 `stats.json` and `SHA256SUMS` also in `results/corpora/mix_v3_tok32k/`. Same format, tokenizer (mix_v2's, 32,768 ids) and
 row length (4,096) as mix_v2, so `train.py --data <folder>` takes it as it is. `src/config.py` still defaults to mix_v2.
 
@@ -898,7 +900,7 @@ scripts/run23/hf_fetch.sh with sha256 checks; mix_v3's tokenizer):
 | Corpus | Rows | Content | Tokens | Steps |
 |---|---|---|---:|---:|
 | `r23_main_t8192` | 128 x 8,192 | articles 6.995B x3, raw 0.807B x4, code/maths 3.975B x2, Kimi 1.460B x2, agentic 1.834B x2 | 15.07B unique, 38.75B with passes | 36,943 |
-| `r23_cool_t32768` | 32 x 32,768 | articles 2.5B (high-priority sources, at most N per source), all raw, code/maths top 0.65B by score (per set, in proportion), Kimi 0.45B, agentic 1.4B | 5.81B | 5,554 |
+| `r23_cool_t32768` | 32 x 32,768 | articles 2.5B (high-priority sources, a cap per source), all raw, code/maths top 0.65B by score (per set, in proportion), Kimi 0.45B, agentic 1.4B, dialogues 0.028B x3 | 5.83B unique, 5.89B with passes | 5,631 |
 | `r23_sft_t32768` | 32 x 32,768 | successful agentic traces 1.3B (loss on assistant turns), replay on all tokens: articles 0.2B, raw 0.15B, code 0.05B, Kimi 0.1B | 1.80B | 1,719 |
 
 Formats as in the last run: articles and code `<bos>text<eos>`; raw title, body, "Comments", comments depth-first; Kimi in
@@ -911,12 +913,12 @@ identical in all three corpora: articles (first), kimi, lesswrong, scott, web, t
 agentic_asst (cool_v1's / sft_v1's), raw (new: 670 held-out raw documents of at most 16,384 tokens, 1.5M tokens) and code
 (new: 1.0M tokens). The headline weighs articles, kimi, raw, code and agentic (SFT: agentic_asst) by their share of the
 phase's trained tokens. Raw renders to 837M tokens (the plan's 819M counts without our comment headers). The 22,738
-dialogues were not on Hugging Face when the corpora were built: if they come before the cooldown starts, the cooldown
-corpus is rebuilt with them (3 passes).
+dialogues came to Hugging Face after the main corpus was built: they are in the cooldown only (3 passes; 1,097 left out by
+the same source rule: 447 from held-out sources, 650 from the other dropped sources), not in SFT.
 
 **Schedule.** Peak lr 1.50e-3 by the batch rule (`lr=0.0026390` at 128 rows of 8,192 = 256 rows of 4,096, steps_horizon
-over the 42,497 steps of main + cooldown), 100 warm-up steps, constant to step 31,402 (85% of the main phase), then linear
-to 0.1 of the peak at step 42,497 (0.55 at the switch to 32k). SFT (prepared, not started): 0.1 -> 0.01 over 1,719 steps,
+over the 42,574 steps of main + cooldown), 100 warm-up steps, constant to step 31,402 (85% of the main phase), then linear
+to 0.1 of the peak at step 42,574 (0.55 at the switch to 32k). SFT (prepared, not started): 0.1 -> 0.01 over 1,719 steps,
 optimizer state carried over. Weight decay 0.3, bias_rate 3e-3, MTP weight 0.3.
 
 **Mechanics.** scripts/run23/launch_run.py: the code frozen at a commit (Olivia `pretrain/run23_code_<commit>`), the

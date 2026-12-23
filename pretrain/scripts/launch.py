@@ -17,6 +17,7 @@
   scripts/launch.py "bs 512, 4 GPUs" batch_seqs=512 gpus=4   gpus=N: N GPUs of one machine share every step's rows
                                              (src/parallel.py): the same run as on one GPU, in less time. At most 4
                                              on Olivia (one node), 8 on birget and on Modal.
+  Add shard=2 for expert sharding or shard=3 for streamed expert gradients on Olivia.
   scripts/launch.py "to 300" stop_after=300  the run's lr schedule (total_steps), but the job ends after 300 steps (a
                                              short test of the start of a run; no held-out loss unless eval_n reaches it)
   scripts/launch.py "continued" resume=m1125_222458@3600 total_steps=18600 ...   resume=<run id>@<step>: a new run that
@@ -65,7 +66,7 @@ if any("=" not in a for a in args):
     stop("after the name, every argument must be key=value")
 
 # ---- what the launch line says about the run itself (the other key=value are config values)
-RUN_KEYS = dict(seed=int, eval_n=int, ckpt_n=int, sample_n=int, gpus=int, stop_after=int)    # values of the run, not of the model
+RUN_KEYS = dict(seed=int, eval_n=int, ckpt_n=int, sample_n=int, gpus=int, shard=int, stop_after=int)    # values of the run, not of the model
 
 
 def one(key, pattern, example):
@@ -88,6 +89,8 @@ run_args = [o for o in overrides if o.partition("=")[0] in RUN_KEYS]
 for o in run_args:
     key, _, text = o.partition("=")
     try:
+        if key == "shard" and int(text) not in (0, 1, 2, 3):
+            stop("shard must be 0, 1, 2 or 3")
         if RUN_KEYS[key](text) < 0:
             raise ValueError
     except ValueError:
@@ -175,6 +178,9 @@ else:
         run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", head, f"{P['host']}:{code(place)}/logs/{run_id}.jsonl"], "copying the log so far")
         os.remove(head)
     if place == "olivia":
+        if run_values.get("shard", 1) in (2, 3):
+            # Match the Olivia benchmarks, including the six-row case close to capacity.
+            train = "env PYTORCH_ALLOC_CONF=expandable_segments:True " + train
         # the job's time limit in minutes: per step 45 ms, 5.8 ms per row and 75 ms for the optimizer (measured at 2, 64
         # and 512 rows of 2,048 tokens: about 40, 5.0 to 5.5 and 65 to 70; per row of 1,664 tokens, rows of other
         # lengths in proportion), plus start-up and evaluations (5), 1.2 per

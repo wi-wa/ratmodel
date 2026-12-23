@@ -10,14 +10,17 @@ import bisect
 import numpy as np
 
 
-def sequences(offsets, length):
-    """(starts, lengths) of the sequences of the documents that `offsets` delimits."""
+def sequences(offsets, length, doc_values=None):
+    """(starts, lengths) of the sequences of the documents that `offsets` delimits; with doc_values (one per document)
+    also that value for every sequence."""
     ntargets = np.diff(offsets) - 1
     windows = (ntargets + length - 1) // length
     ids = np.repeat(np.arange(len(ntargets)), windows)
     within = np.arange(len(ids)) - np.repeat(windows.cumsum() - windows, windows)
     starts = offsets[ids] + within * length
     lengths = np.minimum(length, offsets[ids + 1] - 1 - starts)
+    if doc_values is not None:
+        return starts.astype(np.int64), lengths.astype(np.int64), np.asarray(doc_values)[ids]
     return starts.astype(np.int64), lengths.astype(np.int64)
 
 
@@ -87,15 +90,31 @@ def pack_all(starts, lengths, T):
 PASS_SEED = 1_000_003      # the random order of pass p of a run with seed s comes from the seed s + p * PASS_SEED
 
 
-def pack_passes(starts, lengths, T, n_rows, seed=0):
+def spread_order(repeats, rng):
+    """One "pass" of a corpus whose documents have their own numbers of passes (train_repeats.npy, 23 Dec 2026): sequence
+    s appears repeats[s] times; its j-th copy is placed at a random point of the j-th of repeats[s] equal parts of the
+    pass, so every source is spread evenly over the whole pass and the copies of one sequence lie apart (each copy in
+    its own shuffle and packing). Returns the order (sequence ids, with repeats) for pack()."""
+    repeats = np.asarray(repeats, dtype=np.int64)
+    ids = np.repeat(np.arange(len(repeats)), repeats)
+    j = np.arange(len(ids)) - np.repeat(np.cumsum(repeats) - repeats, repeats)
+    key = (j + rng.random(len(ids))) / np.repeat(np.maximum(repeats, 1), repeats)
+    return ids[np.argsort(key, kind="stable")]
+
+
+def pack_passes(starts, lengths, T, n_rows, seed=0, repeats=None):
     """Training rows for a run that may need more than one pass over the data: pass after pass, each a new random
     order of the sequences and a new packing, until n_rows rows exist. Pass 0 is pack() with the order of `seed`.
+    repeats (per sequence, optional): a pass holds sequence s repeats[s] times (spread_order).
 
     Returns (seg_start, seg_len, row_ptr, rows of every pass)."""
     tabs, per_pass, got = [], [], 0
     while got < n_rows:
         ps = seed + len(tabs) * PASS_SEED
-        order = np.random.default_rng(ps).permutation(len(starts))
+        if repeats is None:
+            order = np.random.default_rng(ps).permutation(len(starts))
+        else:
+            order = spread_order(repeats, np.random.default_rng(ps))
         s, l, ptr = pack(starts, lengths, order, T, n_rows - got, seed=ps)
         if len(ptr) < 2:
             break

@@ -2,6 +2,7 @@
 autograd. The kernels round their operands and outputs to bf16, so they agree to a few parts in a thousand.
 
   python3 scripts/check_kda.py           # the recurrence, the kernels around it, and one whole layer of the fast model
+  python3 scripts/check_kda.py segments  # segmented recurrence for D=128, same thresholds
   python3 scripts/check_kda.py time      # also the recurrence's time at the main run's shape
 """
 import sys, time
@@ -57,8 +58,15 @@ for name, (B, T, H, D), hard in (("3 chunks, heads of 64", (2, 48, 3, 64), False
     g_ref = torch.autograd.grad(o_ref, leaves, do.double())
     qb, kb, kt, gamc = decayed(q, k, g)
     flat = lambda t: t.reshape(B * T, -1).contiguous()
-    o, u, ck = C.kda_fwd(qb, kb, kt, flat(v), gamc, flat(beta), T, D)
-    dqb, dkb, dkt, dv, dbeta, hc = C.kda_bwd(qb, kb, kt, gamc, flat(beta), u, ck, flat(do), T, D)
+    span = 2 if D == 128 and "segments" in sys.argv else 0
+    if span:
+        args = (qb, kb, kt, flat(v), gamc, flat(beta), T, span)
+        first, _, seeds = C.kda_segment_fwd(*args)
+        o, u, ck = C.kda_segment_fwd(*args, restart=seeds)
+        assert torch.equal(first, o)
+    else:
+        o, u, ck = C.kda_fwd(qb, kb, kt, flat(v), gamc, flat(beta), T, D)
+    dqb, dkb, dkt, dv, dbeta, hc = C.kda_bwd(qb, kb, kt, gamc, flat(beta), u, ck, flat(do), T, D, span=span)
     e = g.double().view(B, T // 16, 16, H, D).cumsum(2).exp().view(B, T, H, D)
     r4 = lambda t: t.double().view(B, T, H, D)
     dgam = k.double() * e * r4(dkb) + q.double() * e * r4(dqb) - k.double() / e * r4(dkt)
@@ -110,6 +118,8 @@ for cfg, B in ((tiny(n_layer=4, d_model=128, head_dim=32, n_head=4, n_expert=16,
                (Config(n_layer=16, n_expert=4, top_k=2, vocab=1024, ctx=64, zero_init_out=False), 2),
                (Config(n_layer=20, kv_ratio=5, n_expert=4, top_k=2, vocab=1024, ctx=64, zero_init_out=False), 2)):
     T, d = cfg.ctx, cfg.d_model
+    if "segments" in sys.argv:
+        cfg.kda_segments = 2
     res = {}
     for backend in ("torch", "cuda"):
         torch.manual_seed(5)

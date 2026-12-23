@@ -111,6 +111,8 @@ class Config:
     decay_start: int = 0          # a cooldown that continues a run (8 Dec 2026): lr falls linearly from this step to
                                   # lr_floor times its peak at total_steps (0: decay_frac and to zero, as before)
     lr_floor: float = 0.0         # where that decay ends, as a fraction of the peak
+    lr_start: float = 1.0         # where that decay starts, as a fraction of the peak (23 Dec 2026: SFT goes on from the
+                                  # cooldown's end, 0.1 -> 0.01 of the peak)
     lr_steps: int = 0             # the run length lr is scaled for (steps_horizon); 0: total_steps. A cooldown that
                                   # lengthens a run keeps the peak lr of the run it continues (29,400 for the mix_v3 run)
     lr_rows: int = 0              # the rows per step lr is scaled for (batch_horizon); 0: batch_seqs. A cooldown with longer
@@ -130,6 +132,10 @@ class Config:
                                   # tokens times n_layer / n_virtual (a loop's passes keep their activations too)
     recompute: bool = True        # KDA layers keep only their projections' outputs for the backward and compute the rest
                                   # again there (29 Nov 2026): about half the activations, room for twice the rows
+    fast20: bool = False          # opt in to the fixed 20-layer pretraining path on Hopper
+    kda_segments: int = 0         # desired number of temporal segments, 0 disables, -1 selects by chain count
+    recompute_qkv: bool = False   # also replay the KDA input projections when recompute is on
+    recompute_moe: int = 0        # replay the expert up/gate products for this many early layer passes
     micro_tokens: int = 65536     # what fits one GH200 with the main model (16 layers, 256 experts of 256, heads of 128):
                                   # 16 rows of 4,096 peak at 97.9 GB of its 102, 32 do not fit (29 Nov 2026); launch.py
                                   # gives birget's A100s (80 GB) 32,768

@@ -100,6 +100,10 @@ QUACK_TUNED = os.environ.get("MOE_QUACK_TUNED", "1") == "1"   # quack's autotuni
 
 
 class FastModel:
+    paired_gates = False
+    prefetch_kda = False
+    main_ce = None
+
     def __init__(self, cfg, device="cuda", seed=0, act=torch.bfloat16, moe_backend=None, attn_backend=None, params=None,
                  kda_backend=None):
         self.cfg, self.dev, self.act = cfg, device, act
@@ -122,6 +126,7 @@ class FastModel:
         Lg, Lk = len(self.gi), len(self.ki)
         self.sched = cfg.schedule                                    # the layer of every layer pass (a loop repeats some)
         self.first_v = {l: self.sched.index(l) for l in range(L)}    # a layer's first pass: its gradient is complete once
+        self.expert_stream = None
         self.layer_done = None                                       # the backward is through it; layer_done(l) is called
         # documents packed into a row (scripts/sft.py; None: a row is one sequence): dict(rs = uint8 [N / 16], 1 at the
         # 16-token chunks where a document begins; cu = int32 [documents + 1], their starts in the flattened rows and N;
@@ -305,9 +310,12 @@ class FastModel:
         q = torch.empty(B, T, cfg.n_head, cfg.head_dim, dtype=self.act, device=self.dev)
         k = torch.empty(B, T, cfg.n_kv_head, cfg.head_dim, dtype=self.act, device=self.dev)
         v = torch.empty_like(k)
-        gate = None
+        gate = qg = None
         if cfg.attn_gate:       # value gate: sigmoid of one logit per token and key/value head, fp32
-            gate = torch.sigmoid(self._mm(u, self.work["w_vg"][i].t()).float())
+            if self.paired_gates and B == 4:
+                gate, qg = self._gates_fwd(u, i)
+            else:
+                gate = torch.sigmoid(self._mm(u, self.work["w_vg"][i].t()).float())
             if self.track_gate_stats:
                 self.vg_mean[i], self.vg_std[i] = gate.mean(0), gate.std(0)
         K.rope_fwd(qkv, self.cos, self.sin, self.master["qk_scale"][i], q, k, v, self.rq[iv], self.rk[iv], T, cfg, gate)
@@ -329,9 +337,10 @@ class FastModel:
             with torch.enable_grad():
                 o = self._flash(q, k, v) if self.docs is None else self._flex(q, k, v)
         self._toc("attn.flash_fwd")
-        o2, qg = o.detach().reshape(N, d), None
+        o2 = o.detach().reshape(N, d)
         if cfg.attn_qgate:      # query-side value gate: one sigmoid per token and query head, on what the head read
-            qg = torch.sigmoid(self._mm(u, self.work["w_qg"][i].t()).float())           # [N, H] fp32
+            if qg is None:
+                qg = torch.sigmoid(self._mm(u, self.work["w_qg"][i].t()).float())           # [N, H] fp32
             if self.track_gate_stats:
                 self.qg_mean[i], self.qg_std[i] = qg.mean(0), qg.std(0)
             if self.kern == "cuda":
@@ -384,6 +393,10 @@ class FastModel:
         self._toc("attn.rope_bwd")
         self._acc_mm(self.acc["w_qkv"][i], dqkv.t(), u)
         du = self._mm(dqkv, self.work["w_qkv"][i])
+        if self.paired_gates and B == 4:
+            self._gates_bwd(u, du, i, self.sg.to(self.act), dlq)
+            self._toc("attn.qkv_bwd")
+            return du
         if gate is not None:
             dl = self.sg.to(self.act)                                         # [N, Hk] gradient of the gate logits
             self._acc_mm(self.acc["w_vg"][i], dl.t(), u)
@@ -408,6 +421,10 @@ class FastModel:
         m = self.master
         return [self.work["kda_f2"][i], self.work["kda_g2"][i]] + [m[n][i] for n in KDA_ADAM]
 
+    def _kda_project(self, u, i):
+        W, d = self.work["kda_w"][i], self.cfg.d_model
+        return self._mm(u, W[:3 * d].t()), self._mm(u, W[3 * d:].t())
+
     def _kda_fwd(self, l, u, B, T, out, add):
         cfg, m = self.cfg, self.master
         i, N, d, Hd, D = self.ki[l], B * T, cfg.d_model, cfg.n_kda_head, cfg.kda_head_dim
@@ -423,17 +440,16 @@ class FastModel:
             kept = (y,)
         else:
             assert T % 16 == 0, "the KDA kernels take rows of a multiple of 16 tokens"
-            W = self.work["kda_w"][i]
-            QKV = self._mm(u, W[:3 * d].t())                               # the projections for q, k, v
-            SM = self._mm(u, W[3 * d:].t())                                # [N, 2D + Hd]: the decay's and the gate's bottleneck, the write logits
+            QKV, SM = self._kda_project(u, i)
             F = self._mm(SM[:, :D].contiguous(), self.work["kda_f2"][i].t())
             GLG = self._mm(SM[:, D:2 * D].contiguous(), self.work["kda_g2"][i].t())
             self._toc("kda.proj_gemm")
             qb, kb, kt, v, gamc, beta, rq, rk, o, uu, ck, ro, y = self._kda_inner(i, QKV, F, SM, GLG, T)
             self._mm(y, self.work["w_o"][l].t(), out=out, add=add)
             self._toc("kda.out_gemm")
-            if cfg.recompute:      # the backward computes everything after the projections again (_kda_inner): the
-                kept = (QKV, SM)   # layer keeps 4d of its 2d + 2D + Hd + 11d + chunk states per token (29 Nov)
+            if cfg.recompute:
+                restart = ck if self._segment_span(B, T) else None
+                kept = (None if cfg.recompute_qkv else (QKV, SM), restart)
             else:
                 kept = (QKV, SM, F, GLG, qb, kb, kt, gamc, beta, rq, rk, o, uu, ck, ro, y)
             if self.track_gate_stats:  # the decay per token: the 16th root of a chunk's
@@ -445,7 +461,16 @@ class FastModel:
             self.kda_track[i, 2] = gate.view(-1, Hd, D).mean((0, 2))
         return kept
 
-    def _kda_inner(self, i, QKV, F, SM, GLG, T):
+    def _segment_span(self, B, T):
+        cfg = self.cfg
+        n = cfg.kda_segments
+        if not n or not cfg.recompute or cfg.kda_head_dim != 128:
+            return 0
+        if n < 0:
+            n = max(1, 128 // (B * cfg.n_kda_head))
+        return (T // 16 + n - 1) // n
+
+    def _kda_inner(self, i, QKV, F, SM, GLG, T, restart=None):
         """A KDA layer from its projections to the input of W_o (kernels): the recurrence's inputs, the recurrence (o,
         uu and the state at every chunk, ck), the gated output norm (y, ro)."""
         cfg, m, D = self.cfg, self.master, self.cfg.kda_head_dim
@@ -453,7 +478,11 @@ class FastModel:
         qb, kb, kt, v, gamc, beta, rq, rk = C.kda_prep(QKV, F, SM, 2 * D, m["kda_conv"][i], self.kda_ealog[i], m["kda_dt"][i], T, D,
                                                         cfg.kda_floor, cfg.norm_eps, rs=rs)
         self._toc("kda.inputs")
-        o, uu, ck = C.kda_fwd(qb, kb, kt, v, gamc, beta, T, D, rs=rs)
+        span = self._segment_span(QKV.shape[0] // T, T)
+        if span:
+            o, uu, ck = C.kda_segment_fwd(qb, kb, kt, v, gamc, beta, T, span, rs, restart)
+        else:
+            o, uu, ck = C.kda_fwd(qb, kb, kt, v, gamc, beta, T, D, rs=rs)
         self._toc("kda.recurrence")
         y, ro = C.kda_out(o, GLG, m["kda_gb"][i], m["kda_on"][i], D, cfg.norm_eps)
         self._toc("kda.output")
@@ -463,11 +492,12 @@ class FastModel:
         cfg, m = self.cfg, self.master
         i, N, d, Hd, D = self.ki[l], B * T, cfg.d_model, cfg.n_kda_head, cfg.kda_head_dim
         if self.kda_backend != "torch" and cfg.recompute:
-            QKV, SM = cache
+            projections, restart = cache
+            QKV, SM = self._kda_project(u, i) if projections is None else projections
             D_ = cfg.kda_head_dim
             F = self._mm(SM[:, :D_].contiguous(), self.work["kda_f2"][i].t())
             GLG = self._mm(SM[:, D_:2 * D_].contiguous(), self.work["kda_g2"][i].t())
-            qb, kb, kt, _, gamc, beta, rq, rk, o, uu, ck, ro, y = self._kda_inner(i, QKV, F, SM, GLG, T)
+            qb, kb, kt, _, gamc, beta, rq, rk, o, uu, ck, ro, y = self._kda_inner(i, QKV, F, SM, GLG, T, restart)
             self._toc("kda.recompute")
             cache = (QKV, SM, F, GLG, qb, kb, kt, gamc, beta, rq, rk, o, uu, ck, ro, y)
         y = cache[-1]
@@ -494,7 +524,7 @@ class FastModel:
         do, dgl, dgb, don = C.kda_out_bwd(dy, o, GLG, ro, m["kda_gb"][i], m["kda_on"][i], D)
         self._toc("kda.output_bwd")
         rs = None if self.docs is None else self.docs["rs"]
-        dqb, dkb, dkt, dv, dbeta, hc = C.kda_bwd(qb, kb, kt, gamc, beta, uu, ck, do, T, D, rs=rs)
+        dqb, dkb, dkt, dv, dbeta, hc = C.kda_bwd(qb, kb, kt, gamc, beta, uu, ck, do, T, D, rs=rs, span=self._segment_span(B, T))
         self._toc("kda.recurrence_bwd")
         dQKV, dF, dbl, dtaps, ddt, dalog = C.kda_prep_bwd(QKV, F, rq, rk, beta, gamc, dqb, dkb, dkt, dv, hc, dbeta, m["kda_conv"][i],
                                                           self.kda_ealog[i], m["kda_dt"][i], T, D, cfg.kda_floor, rs=rs)
@@ -537,6 +567,16 @@ class FastModel:
         return dict(idx=idx.long(), s_sel=s_sel, ssum=ssum, gates=gates, cu=cu, tok=tok, rows=rows.view(-1, k),
                     gate_rows=gate_rows)
 
+    def _gated(self, u, w_gu, c):
+        # Replay the same grouped product with the original routing permutation.
+        from quack.gemm_interface import gemm_gated
+        R, h = c["tok"].shape[0], self.cfg.d_expert
+        H = torch.empty(R, 2 * h, dtype=self.act, device=self.dev)
+        A = torch.empty(R, h, dtype=self.act, device=self.dev)
+        gemm_gated(u, w_gu, activation="swiglu", preact_out=H, postact_out=A,
+                   cu_seqlens_m=c["cu"], A_idx=c["tok"], tuned=QUACK_TUNED)
+        return H, A
+
     def _moe_fwd(self, l, u, out, add):
         cfg = self.cfg
         c = self._route(l, u)
@@ -544,11 +584,8 @@ class FastModel:
         w_gu, w_d = self.work["w_gu"][l], self.work["w_d"][l]
         R, h = c["tok"].shape[0], cfg.d_expert
         if self.moe_backend == "quack":
-            from quack.gemm_interface import gemm, gemm_gated
-            H = torch.empty(R, 2 * h, dtype=self.act, device=self.dev)
-            A = torch.empty(R, h, dtype=self.act, device=self.dev)
-            gemm_gated(u, w_gu, activation="swiglu", preact_out=H, postact_out=A,
-                       cu_seqlens_m=c["cu"], A_idx=c["tok"], tuned=QUACK_TUNED)
+            from quack.gemm_interface import gemm
+            H, A = self._gated(u, w_gu, c)
             self._toc("moe.gemm_gated")
             Y = gemm(A, w_d.mT, cu_seqlens_m=c["cu"], tuned=QUACK_TUNED)
             self._toc("moe.gemm_down")
@@ -601,7 +638,10 @@ class FastModel:
         cfg = self.cfg
         w_gu, w_d = self.work["w_gu"][l], self.work["w_d"][l]
         R, h, N = c["tok"].shape[0], cfg.d_expert, u.shape[0]
-        H = c["H"]
+        H = c.pop("H")
+        if H is None:
+            H = self._gated(u, w_gu, c)[0]
+            self._toc("moe.recompute")
         quack = self.moe_backend == "quack"
         if quack:
             from quack.gemm_interface import gemm
@@ -616,9 +656,13 @@ class FastModel:
         del dA
         self._toc("moe.dswiglu")
         if quack:
-            self._acc_dw(g.mT, Ag, self.acc["w_d"][l], c)
+            stream = self.expert_stream
+            dd, dgu = stream.acquire() if stream else (self.acc["w_d"][l], self.acc["w_gu"][l])
+            self._acc_dw(g.mT, Ag, dd, c)
             self._toc("moe.dW_d")
-            self._acc_dw(u.mT, dH, self.acc["w_gu"][l], c)
+            self._acc_dw(u.mT, dH, dgu, c)
+            if stream:
+                stream.send(l)
             self._toc("moe.dW_gu")
             dX = gemm(dH, w_gu.mT, cu_seqlens_m=c["cu"], tuned=QUACK_TUNED)
         else:
@@ -632,7 +676,7 @@ class FastModel:
             self._toc("moe.dW")
             dX = self._per_expert(dH, w_gu.mT, span)
         self._toc("moe.dX")
-        del H, c["H"]
+        del H
         # router: gates = s_sel / sum(s_sel) (gate_norm=0: gates = s_sel), s = sigmoid(logit)
         dg = dgate_rows[c["rows"].long()]                                      # [N, k] fp32
         ds = (dg - (dg * c["gates"]).sum(-1, keepdim=True)) / c["ssum"] if cfg.gate_norm else dg
@@ -677,11 +721,17 @@ class FastModel:
             add = tr[self.slot_p[(n, j - 1)]] if j > 1 else None
             if is_moe:
                 cache = self._moe_fwd(l, u, out, add)
+                if v < cfg.recompute_moe and self.moe_backend == "quack":
+                    cache["H"] = None
             elif cfg.is_kda(l):
                 cache = self._kda_fwd(l, u, B, T, out, add)
             else:
                 cache = self._attn_fwd(l, u, B, T, out, add, self.gvi[v])
             if backward:
+                if self.prefetch_kda and is_moe and cfg.is_kda(l):
+                    # The expert backward can replay this layer's KDA
+                    # inputs while it finishes the router gradient.
+                    cache["kda"] = caches[-1]
                 caches.append(cache)
             del cache
         x = tr[self.slot_u[nsub]]
@@ -691,7 +741,7 @@ class FastModel:
         self._toc("lm.gemm_fwd")
         loss = torch.empty(N, device=self.dev)
         ce = C.cross_entropy_ if (self.kern == "cuda" and cfg.vocab in (32768, 16384, 1024)) else K.cross_entropy_
-        ce(logits, tgt_flat, loss)                              # logits <- softmax - onehot
+        (self.main_ce or ce)(logits, tgt_flat, loss)                              # logits <- softmax - onehot
         if mask is not None:                                    # padding: no loss, no gradient
             pad = torch.nonzero(~mask).flatten()
             if pad.numel():

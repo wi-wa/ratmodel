@@ -165,11 +165,14 @@ else:
         l1, g1, _, _ = fast(torch.bfloat16, None, "sdpa", split_on=0)      # the same inputs, so only the order of the
         w = compare("expert weight gradients: always-on expert's rows in 16 groups vs in one", lc, gc, l1, g1, groups=("w_gu", "w_d"))   # fp32 sums differs
         assert w > 0.99999, "splitting the always-on expert's rows changes the expert weight gradients"
+        del g1
+del gt, gc, mc
 if cfg.kda_layers and mode != "heads":    # the KDA kernels (scripts/check_kda.py tests each of them) against the same layers in
     moe = None if mode == "real" else "torch"                 # plain PyTorch: about as apart as bf16 is from fp32 below,
     lp, gp, _, _ = fast(torch.bfloat16, moe, "sdpa", kda="torch")       # since the kernels round their operands to bf16
     lk, gk, mk, _ = fast(torch.bfloat16, moe, "sdpa", kda="cuda")
     compare(f"bf16 KDA kernels ({mk.kda_backend}) vs KDA in PyTorch", lk, gk, lp, gp)
+    del gp, gk, mk
 refbf_loss, refbf, _ = reference(torch.bfloat16)
 compare("reference bf16 vs fp32", refbf_loss, refbf, ref32_loss, ref32)
 fa4 = torch.cuda.get_device_capability()[0] >= 9          # FlashAttention-4 has no backward for older GPUs (birget's A100)
@@ -181,6 +184,7 @@ for moe, attn in combos:
         compare(f"fast bf16 ({moe}, {attn}) vs ref fp32", loss, g, ref32_loss, ref32)
         compare(f"fast bf16 ({moe}, {attn}) vs ref bf16", loss, g, refbf_loss, refbf)
         print(f"   first call {dt:.1f}s; finite: {all(torch.isfinite(v).all().item() for v in g.values())}")
+        del g, m
     except Exception:
         import traceback; traceback.print_exc()
 print("peak mem GB", torch.cuda.max_memory_allocated() / 1e9)

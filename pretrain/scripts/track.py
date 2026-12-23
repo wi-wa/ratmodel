@@ -143,6 +143,51 @@ def sft_round(done):
     return bool(states)
 
 
+RUN_PAGE_T = {}                         # run id -> when its GPU-hours were last read
+
+
+def run_pages(man):
+    """Runs with their own page ("page" in results/live_runs.json, e.g. the December run): GPU-hours from sacct every 5
+    minutes (results/<id>.gpuh.json; a job counts for the phase it started in, read from its Slurm output), the page
+    (scripts/run23/page.py) rebuilt and published under the "page" name."""
+    for m in man:
+        if not m.get("page"):
+            continue
+        rid = m["id"]
+        if time.time() - RUN_PAGE_T.get(rid, 0) > 300:
+            RUN_PAGE_T[rid] = time.time()
+            try:
+                jobs = [j for j in str(m["job"]).split(",") if j]
+                out = ssh("olivia", "cd " + code("olivia") + " && sacct -X -n -P -o jobid,elapsedraw,alloctres -j " + ",".join(jobs)
+                          + "; echo ===; for j in " + " ".join(jobs) + "; do echo \"$j $(grep -m1 -o 'phase [a-z]*' logs/slurm-$j.out 2>/dev/null)\"; done")
+                acct, _, ph = out.partition("===")
+                phase_of = {l.split()[0]: l.split()[-1] for l in ph.strip().splitlines() if len(l.split()) == 3}
+                tot, by = 0.0, {}
+                for l in acct.strip().splitlines():
+                    f = l.split("|")
+                    if len(f) < 3 or not f[1].isdigit():
+                        continue
+                    g = next((int(x.split("=")[1]) for x in f[2].split(",") if x.startswith("gres/gpu=")), 0)
+                    h = int(f[1]) * g / 3600
+                    tot += h
+                    by[phase_of.get(f[0].split(".")[0], "?")] = by.get(phase_of.get(f[0].split(".")[0], "?"), 0) + h
+                tests = float(m.get("tests_gpuh", 0))
+                json.dump(dict(total=tot + tests, run=tot, tests=tests, by_phase=by, read=time.strftime("%H:%M")),
+                          open(os.path.join(RES, f"{rid}.gpuh.json"), "w"))
+            except Exception as ex:                           # noqa: BLE001 (keep the tracker alive)
+                say(f"GPU-hours of {rid}: {str(ex)[-200:]}")
+        out_dir = os.path.join(L, "report_" + m["page"])
+        r = subprocess.run([sys.executable, os.path.join(L, "scripts", "run23", "page.py"), rid, out_dir], cwd=L,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+        if r.returncode:
+            say(f"page of {rid} failed:", r.stdout.strip()[-400:])
+            continue
+        p = subprocess.run(["aviz", "publish", m["page"], out_dir, "--title", m.get("page_title", m["page"])],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+        if p.returncode:
+            say(f"aviz failed for {m['page']}: " + p.stdout.strip()[-300:])
+
+
 def publish():
     r = subprocess.run([sys.executable, os.path.join(L, "scripts", "make_compare.py"), os.path.join(L, "report_live")],
                        cwd=L, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
@@ -266,6 +311,10 @@ def main():
                         except Exception:                      # noqa: BLE001
                             pass
         publish()
+        try:
+            run_pages([m for m in pending])
+        except Exception as ex:                               # noqa: BLE001 (keep the tracker alive)
+            say(f"run pages: {str(ex)[-300:]}")
         time.sleep(20)
 
 

@@ -329,9 +329,9 @@ def cross_entropy_(logits, targets, loss):
 # ----------------------------------------------------------------------------------------------------------------
 @triton.jit
 def _muon_prep(G, M, ACT, U, SS, mu, d: tl.constexpr, W: tl.constexpr, BW: tl.constexpr, NP: tl.constexpr,
-               h: tl.constexpr, BR: tl.constexpr, NB: tl.constexpr):
+               h: tl.constexpr, BR: tl.constexpr, NB: tl.constexpr, CLEAR: tl.constexpr):
     """M <- mu M + G (kept if the expert is idle); U <- mu M + G (Nesterov), de-interleaved, bf16;
-    G <- 0; SS[e, parity, block] <- partial sum of squares of the bf16 U (fp32)."""
+    Clear G only if requested. SS[e, parity, block] <- partial sum of squares of the bf16 U (fp32)."""
     e = tl.program_id(0)
     blk = tl.program_id(1)
     cols = tl.arange(0, BW)
@@ -349,7 +349,8 @@ def _muon_prep(G, M, ACT, U, SS, mu, d: tl.constexpr, W: tl.constexpr, BW: tl.co
         mn = mu * m + g
         u = (mu * mn + g).to(tl.bfloat16)
         tl.store(M + off, tl.where(act > 0, mn, m).to(tl.bfloat16), mask=cmask)
-        tl.store(G + off, tl.zeros_like(g), mask=cmask)
+        if CLEAR:
+            tl.store(G + off, tl.zeros_like(g), mask=cmask)
         tl.store(U + ((e.to(tl.int64) * NP + par) * d + c) * h + j, u, mask=cmask)
         uf = u.to(tl.float32)
         sq = tl.where(cmask, uf * uf, 0.0)
@@ -358,6 +359,26 @@ def _muon_prep(G, M, ACT, U, SS, mu, d: tl.constexpr, W: tl.constexpr, BW: tl.co
     tl.store(SS + (e * NP + 0) * NB + blk, ss0)
     if NP == 2:
         tl.store(SS + (e * NP + 1) * NB + blk, ss1)
+
+
+@triton.jit
+def _scale_gram(X, SCALE, A: tl.constexpr, W: tl.constexpr):
+    block, m = tl.program_id(0), tl.program_id(1)
+    pos = block * W + tl.arange(0, W)
+    i = m * 320 * 320 + pos
+    x = tl.load(X + i)
+    if A != 0.0:
+        # First round the diagonal addition as P.diagonal().add_ does.
+        x = tl.where(pos % 321 == 0, (x.to(tl.float32) + A).to(tl.bfloat16), x)
+    scale = tl.load(SCALE + m)
+    tl.store(X + i, (x.to(tl.float32) * scale).to(tl.bfloat16))
+
+
+def scale_gram_(x, scale, diagonal=0.0):
+    """Scale a batch of 320x320 bf16 matrices, without an fp32 temporary."""
+    assert x.is_contiguous() and x.dtype == torch.bfloat16 and x.shape[1:] == (320, 320)
+    assert scale.is_contiguous() and scale.dtype == torch.float32 and scale.numel() == len(x)
+    _scale_gram[(50, len(x))](x, scale, diagonal, 2048)
 
 
 @triton.jit
@@ -381,12 +402,12 @@ def _muon_apply(O, WM, WB, ACT, decay, step, d: tl.constexpr, W: tl.constexpr, B
         tl.store(WB + off, wn.to(tl.bfloat16), mask=cmask)
 
 
-def muon_prep(G, M, active, U, mu, n_par, br=8):
+def muon_prep(G, M, active, U, mu, n_par, br=8, clear=True):
     """G fp32 / M bf16 [E, d, n_par*h]; U bf16 [E*n_par, d, h]. Returns the fp32 sum of squares per matrix."""
     E, d, W = G.shape
     nb = d // br
     ss = torch.empty(E * n_par, nb, device=G.device)
-    _muon_prep[(E, nb)](G, M, active, U, ss, mu, d, W, _p2(W), n_par, W // n_par, br, nb, num_warps=4)
+    _muon_prep[(E, nb)](G, M, active, U, ss, mu, d, W, _p2(W), n_par, W // n_par, br, nb, clear, num_warps=4)
     return ss.sum(1)
 
 

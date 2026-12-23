@@ -48,6 +48,8 @@ def lib():
         _lib.moek_set_wpb(WPB)
         _lib.moek_set_split.argtypes = [_I, _I]
         _lib.moek_kda_set_qw8.argtypes = [_I]
+        _lib.moek_seg_fwd.argtypes = [_P] * 10 + [_I] * 4 + [_P]
+        _lib.moek_seg_bwd.argtypes = [_P] * 16 + [_I] * 4 + [_P]
     return _lib
 
 
@@ -176,6 +178,27 @@ def kda_prep_bwd(P, F, RQ, RK, BETA, GAMC, dQB, dKB, dKT, dV, HC, dBETA, taps, e
     return dP, DF, DBL, ptaps.sum(0), pdt.sum(0), palog.sum(0)
 
 
+def kda_segment_fwd(qb, kb, kt, v, gamc, beta, T, span, rs=None, restart=None):
+    """First call saves a full precision restart every span chunks. Second call
+    replays the segments in parallel, returning the usual backward cache."""
+    N, H = beta.shape
+    assert T % 16 == 0 and span > 0 and v.shape == (N, H * 128)
+    shape = (N // T * H, (T // 16 - 1) // span, 128 * 128)
+    o = torch.empty_like(v)
+    if restart is None:
+        seeds = torch.empty(shape, dtype=torch.float32, device=v.device)
+        u = ck = None
+    else:
+        assert restart.shape == shape and restart.dtype == torch.float32 and restart.is_contiguous()
+        seeds, u = restart, torch.empty_like(v)
+        ck = torch.empty(N // T * H, T // 16, 128 * 128, dtype=v.dtype, device=v.device)
+    mats = _chunkmat(qb, kb, kt, beta, T, 128, 0)
+    _ok(lib().moek_seg_fwd(qb.data_ptr(), kb.data_ptr(), kt.data_ptr(), v.data_ptr(), gamc.data_ptr(), mats.data_ptr(),
+                            o.data_ptr(), None if u is None else u.data_ptr(), None if ck is None else ck.data_ptr(),
+                            seeds.data_ptr(), N // T, T, H, span, _ptr(rs)), "seg_fwd")
+    return o, u, seeds if ck is None else ck
+
+
 def kda_fwd(qb, kb, kt, v, gamc, beta, T, D, rs=None):
     """The KDA recurrence from kda_prep's outputs. Returns o, u (bf16 [N, H * D]) and the state at the start of every
     16 tokens (bf16 [rows * H, T / 16, D * D], in the order the kernels hold it; the first chunk's is not written):
@@ -200,7 +223,7 @@ def _chunkmat(qb, kb, kt, beta, T, D, trans):
     return mats
 
 
-def kda_bwd(qb, kb, kt, gamc, beta, u, ckpt, do, T, D, rs=None):
+def kda_bwd(qb, kb, kt, gamc, beta, u, ckpt, do, T, D, rs=None, span=0):
     """The gradient of kda_fwd from do, the gradient of o: of qb, kb, kt and v (bf16 [N, H * D]), of beta (fp32
     [N, H]), and hc (fp32 [N / 16, H * D]): what the summed log decays get at each chunk's last token from all the
     tokens after the chunk (kda_prep_bwd adds it to what they get inside the chunk)."""
@@ -208,9 +231,13 @@ def kda_bwd(qb, kb, kt, gamc, beta, u, ckpt, do, T, D, rs=None):
     dqb, dkb, dkt, dv = (torch.empty_like(u) for _ in range(4))
     dbeta, hc = torch.empty_like(beta), torch.empty_like(gamc)
     mats = _chunkmat(qb, kb, kt, beta, T, D, 1)
-    _ok(lib().moek_kda_bwd(qb.data_ptr(), kb.data_ptr(), kt.data_ptr(), gamc.data_ptr(), beta.data_ptr(), u.data_ptr(), ckpt.data_ptr(),
-                           do.data_ptr(), mats.data_ptr(), dqb.data_ptr(), dkb.data_ptr(), dkt.data_ptr(), dv.data_ptr(), dbeta.data_ptr(), hc.data_ptr(),
-                           N // T, T, H, D, _ptr(rs)), "kda_bwd")
+    args = [x.data_ptr() for x in (qb, kb, kt, gamc, beta, u, ckpt, do, mats, dqb, dkb, dkt, dv, dbeta, hc)]
+    if span and T // 16 > span:
+        assert D == 128 and span > 0
+        seeds = torch.empty(N // T * H, (T // 16 - 1) // span, D * D, dtype=torch.float32, device=u.device)
+        _ok(lib().moek_seg_bwd(*args, seeds.data_ptr(), N // T, T, H, span, _ptr(rs)), "seg_bwd")
+    else:
+        _ok(lib().moek_kda_bwd(*args, N // T, T, H, D, _ptr(rs)), "kda_bwd")
     return dqb, dkb, dkt, dv, dbeta, hc
 
 

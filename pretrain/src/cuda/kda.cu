@@ -1505,6 +1505,8 @@ __global__ void __launch_bounds__(32 * QW, 1) bwd4_k(const bf16* __restrict__ qb
     }
 }
 
+#include "segments.cu"
+
 }  // namespace kda
 
 extern "C" {
@@ -1610,6 +1612,30 @@ int moek_kda_bwd(const bf16* qb, const bf16* kb, const bf16* kt, const float* ga
     if (D == 64) kda::bwd_k<64><<<grid, block, kda::BwdMem<64>::SIZE>>>(qb, kb, kt, gamc, beta, u, ckpt, dout, dqb, dkb, dkt, dv, dbeta, hc, T, H);
     else if (D == 32) kda::bwd_k<32><<<grid, block, kda::BwdMem<32>::SIZE>>>(qb, kb, kt, gamc, beta, u, ckpt, dout, dqb, dkb, dkt, dv, dbeta, hc, T, H);
     else return -1;
+    CHECK();
+}
+
+// Segmented KDA. The original d=128 backward uses 4 cooperating warps,
+// with different storage from the single warp d=64 kernel.
+int moek_seg_fwd(const bf16* qb, const bf16* kb, const bf16* kt, const bf16* v, const float* gamc, const bf16* mats,
+                 bf16* o, bf16* u, bf16* ckpt, float4* seeds, int rows, int T, int H, int span, const unsigned char* rs) {
+    if (T % 16 || span <= 0) return -3;
+    int ns = (T/16+span-1)/span;
+    if (ckpt)
+        kda::seg::chain_k<kda::seg::REPLAY><<<dim3(rows*H,ns),256>>>(qb,kb,kt,v,gamc,mats,o,u,ckpt,seeds,T,H,span,ns,rs);
+    else
+        kda::seg::chain_k<kda::seg::FORWARD><<<rows*H,256>>>(qb,kb,kt,v,gamc,mats,o,u,ckpt,seeds,T,H,span,ns,rs);
+    CHECK();
+}
+
+int moek_seg_bwd(const bf16* qb, const bf16* kb, const bf16* kt, const float* gamc, const float* beta, const bf16* u,
+                 const bf16* ckpt, const bf16* dout, const bf16* mats, bf16* dqb, bf16* dkb, bf16* dkt, bf16* dv,
+                 float* dbeta, float* hc, float4* seeds, int rows, int T, int H, int span, const unsigned char* rs) {
+    if (T % 16 || span <= 0) return -3;
+    int ns = (T/16+span-1)/span;
+    if (ns>1)
+        kda::seg::chain_k<kda::seg::REVERSE><<<rows*H,256>>>(qb,kb,kt,dout,gamc,mats,nullptr,nullptr,nullptr,seeds,T,H,span,ns,rs);
+    kda::seg::adjoint_k<<<dim3(rows*H,ns),256>>>(qb,kb,kt,gamc,beta,u,ckpt,dout,mats,dqb,dkb,dkt,dv,dbeta,hc,seeds,T,H,span,rs);
     CHECK();
 }
 

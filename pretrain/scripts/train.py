@@ -5,7 +5,7 @@
 
 scripts/launch.py starts the runs that go on the page; this is what it runs, through scripts/run.sh, on every machine.
 """
-import argparse, base64, json, math, os, sys, time
+import argparse, base64, hashlib, json, math, os, sys, time
 JOB_T0 = float(os.environ.get("JOB_T0") or time.time())   # start of the Slurm job script
 from src import parallel
 RANK, WORLD = parallel.start()      # --gpus N: this is one of N processes with a GPU each (src/parallel.py)
@@ -34,7 +34,7 @@ ap.add_argument("--gpus", type=int, default=1, help="data parallelism: this many
 ap.add_argument("--shard", type=int, default=1, help="with several GPUs: every layer's Muon matrices are stepped by one "
                                                      "GPU and their gradient summed into it during the backward (1, the default) "
                                                      "or every GPU sums and steps everything (0); 2: as 1, and the experts' fp32 weights and momentum are kept by "
-                                                     "their owner only (expert sharding, src/parallel.py; the 20-layer model needs it)")
+                                                     "their owner only. 3: as 2, stream expert gradients to the owner after every pass")
 ap.add_argument("--log", default=None, help="append one JSON record per step here")
 ap.add_argument("--eval_n", type=int, default=1, help="held-out loss at this many evenly spaced points of the run, the last one at its end (0: never; 1: at the end only)")
 ap.add_argument("--ckpt_n", type=int, default=0, help="checkpoints at this many evenly spaced points of the run, the last one at its end (0: none); they go to --ckpt_dir as step_<steps done>.pt")
@@ -46,6 +46,10 @@ ap.add_argument("--data_start", type=int, default=0, help="the step at which thi
 ap.add_argument("--eval_at_start", action="store_true", help="with --data_start: the held-out loss before the first step on this corpus "
                 "(logged as point 0)")
 ap.add_argument("--minutes", type=float, default=0, help="stop cleanly after this much wall time")
+ap.add_argument("--phase_continues", action="store_true", help="the run goes on in another phase after --stop_after (scripts/run23/phase.py): no final record at the stop")
+ap.add_argument("--ckpt_keep", type=int, default=0, help="after each checkpoint keep only the newest this many step_*.pt of --ckpt_dir "
+                                                      "(and those of --ckpt_protect); 0: keep all")
+ap.add_argument("--ckpt_protect", default="", help="with --ckpt_keep: steps whose checkpoints are never removed, e.g. 37260,42790")
 ap.add_argument("--job_minutes", type=float, default=0, help="stop cleanly (with a checkpoint, if --ckpt_dir) once this much time has passed since "
                                                          "the start of the job script (JOB_T0): a run split into jobs of a fixed time limit, each with --resume")
 ap.add_argument("--diag", default="", help="comma-separated steps at which to print the diagnostics of src/diag.py")
@@ -102,7 +106,7 @@ def say_lr():
         n, r = cfg.lr_steps or cfg.total_steps, cfg.lr_rows or cfg.batch_seqs     # (a cooldown keeps its run's peak: lr_steps, lr_rows)
         print(f"lr for {n} steps of {r} rows: {cfg.lr * cfg.lr_scale():.4g} = {cfg.lr:g} * ({n} / "
               f"{cfg.steps_ref}) ^ {cfg.steps_horizon:g} * ({r} / {cfg.batch_ref}) ^ {cfg.batch_horizon:g}"
-              + (f"; from step {cfg.decay_start} it falls linearly to {cfg.lr_floor:g} of that at step {cfg.total_steps}" if cfg.decay_start else ""), flush=True)
+              + (f"; from step {cfg.decay_start} it falls linearly from {cfg.lr_start:g} to {cfg.lr_floor:g} of that at step {cfg.total_steps}" if cfg.decay_start else ""), flush=True)
 
 
 say_lr()
@@ -189,8 +193,41 @@ def table(tab, data, **kw):
     return d
 
 
-starts, lengths = sequences(offsets, T)
-tab = unpad(pack_passes(starts, r16(lengths), T, train_rows, seed=args.seed), starts, lengths)
+# train_repeats.npy (optional, one per document): a pass over the corpus holds a document that many times, each copy in
+# its own part of the pass (src/packing.py spread_order; 23 Dec 2026: articles 3, raw 4, code/maths, Kimi, agentic 2)
+rep_file = os.path.join(args.data, "train_repeats.npy")
+if os.path.exists(rep_file):
+    doc_rep = np.load(rep_file)
+    assert len(doc_rep) == len(offsets) - 1, "train_repeats.npy does not belong to train_offsets.npy"
+    starts, lengths, seq_rep = sequences(offsets, T, doc_rep)
+else:
+    (starts, lengths), seq_rep = sequences(offsets, T), None
+
+
+def packed_tables():
+    """pack_passes for this run, kept in <data>/pack_cache/ (packing tens of millions of sequences takes minutes; every
+    job of a split run needs the same tables)."""
+    key = hashlib.sha1(repr((T, bool(cfg.doc_mask), train_rows, args.seed, int(offsets[-1]), len(offsets),
+                             None if seq_rep is None else int(seq_rep.sum()))).encode()).hexdigest()[:16]
+    path = os.path.join(args.data, "pack_cache", f"{key}.npz")
+    try:
+        z = np.load(path)
+        return z["s"], z["l"], z["p"], [int(v) for v in z["passes"]]
+    except (OSError, KeyError, ValueError):
+        pass
+    tab = pack_passes(starts, r16(lengths), T, train_rows, seed=args.seed, repeats=seq_rep)
+    if not RANK:
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = f"{path}.{os.getpid()}.tmp.npz"
+            np.savez(tmp, s=tab[0], l=tab[1], p=tab[2], passes=np.asarray(tab[3], dtype=np.int64))
+            os.replace(tmp, path)
+        except OSError as ex:
+            print("could not keep the packing:", ex, flush=True)
+    return tab
+
+
+tab = unpad(packed_tables(), starts, lengths)
 seg_start, seg_len, row_ptr, passes = tab[0], tab[1], tab[2], tab[-1]
 packed = dict(train=table(tab, data, passes=passes, trained=trained))
 
@@ -257,6 +294,16 @@ def packed_batch(split, r0, n):
     return x, y, mask, (tok_bytes[y.view(-1)] * mask).sum()
 
 
+def rank_batches(r0, sizes):
+    """Gather this rank's packed pretraining rows with one host round trip per index tensor."""
+    x, y, mask, nbytes = packed_batch("train", r0, sum(sizes))
+    positions = [n * T for n in sizes]
+    # A packed sequence never crosses a row boundary. The position just
+    # before each split is already excluded from the two-token targets.
+    chunks = zip(x.split(sizes), y.split(sizes), mask.split(positions), packed_batch.mtp_valid.split(positions))
+    return chunks, nbytes
+
+
 def trained_targets(split, r0, n):
     """An SFT corpus: the number of trained targets in rows r0 .. r0+n (the step's divisor)."""
     p = packed[split]
@@ -296,6 +343,14 @@ def save_checkpoint(done, full=(None, None)):
     os.replace(path + ".tmp", path)
     off_clock += time.perf_counter() - ts
     print(f"checkpoint after step {done}: {path} ({os.path.getsize(path) / 1e9:.1f} GB, {time.perf_counter() - ts:.0f} s)", flush=True)
+    if args.ckpt_keep:                                   # the newest few (and the protected ones) stay
+        keep = {int(v) for v in args.ckpt_protect.split(",") if v.strip()}
+        have = sorted(int(f[5:-3]) for f in os.listdir(args.ckpt_dir) if f.startswith("step_") and f.endswith(".pt") and f[5:-3].isdigit())
+        for st in have[:-args.ckpt_keep]:
+            f = os.path.join(args.ckpt_dir, f"step_{st}.pt")
+            if st not in keep and st < done and os.stat(f).st_nlink == 1:     # (never a file hard-linked from another run's folder)
+                os.remove(f)
+                print(f"removed the older checkpoint step_{st}.pt (--ckpt_keep {args.ckpt_keep})", flush=True)
 
 
 def load_checkpoint(path):
@@ -319,8 +374,17 @@ def load_checkpoint(path):
     return state["step"]
 
 
+if args.ckpt_keep and not os.path.exists(os.path.join(args.ckpt_dir or "", ".rotate_ok")):
+    sys.exit("--ckpt_keep removes older checkpoints: only in a folder made for that (a file .rotate_ok in --ckpt_dir, written "
+             "by scripts/run23/launch_run.py for a new run's own folder)")
 t0 = time.perf_counter()
-model = FastModel(cfg, device=dev, seed=args.seed, attn_backend=args.attn)
+if cfg.fast20:
+    from src.fast20 import Fast20Model
+    if args.shard == 3:
+        raise ValueError("fast20 uses full gradient accumulators. Use --shard 2 on Olivia.")
+    model = Fast20Model(cfg, device=dev, seed=args.seed, attn_backend=args.attn)
+else:
+    model = FastModel(cfg, device=dev, seed=args.seed, attn_backend=args.attn)
 SHARD = WORLD > 1 and bool(args.shard)
 opt = Optimizer(model, cfg, own=parallel.own_layers(cfg) if SHARD else None)
 model.profile = opt.profile = args.profile
@@ -359,8 +423,8 @@ if args.resume and args.ckpt_dir and os.path.isdir(args.ckpt_dir):
 if WORLD > 1:
     parallel.init()
     parallel.sync(model, opt, everything=True)      # all start from the weights of process 0
-    if SHARD and args.shard == 2:
-        parallel.shard_experts(model, opt)
+    if SHARD and args.shard in (2, 3):
+        parallel.shard_experts(model, opt, stream=args.shard == 3)
         print(f"expert sharding: static memory now {torch.cuda.memory_allocated()/1e9:.1f} GB", flush=True)
 logf = open(args.log, "a") if args.log and not RANK else None
 if logf:
@@ -457,6 +521,9 @@ if args.eval_at_start and args.data_start and start_step == args.data_start and 
     run_eval(start_step, 0)
     if sampler and SFT:                  # the SFT runs' samples start at their step 0 (scripts/sft.py)
         write_samples(start_step, 0)
+if args.out:
+    init_peak = torch.cuda.max_memory_allocated() / 1e9
+    torch.cuda.reset_peak_memory_stats()
 while step + 1 < stop:
     step += 1
     if step == start_step + args.warm:
@@ -473,16 +540,24 @@ while step + 1 < stop:
         step_tokens = trained_targets("train", r0, B)
     step_bytes = torch.zeros((), dtype=torch.int64, device=dev)
     r0 += RANK * mine                    # this process's rows of the step
+    local_batches = None
+    if cfg.fast20 and trained is None:
+        local_batches, step_bytes = rank_batches(r0, sizes)
     track_mix = bool(logf and args.track_every and (step % args.track_every == 0 or step + 1 == stop))
     for micro, n in enumerate(sizes):
         model.track_gate_stats = track_mix and micro == len(sizes) - 1
         if SHARD and micro == len(sizes) - 1:          # the last micro-batch: each layer's sum starts once it is through
             model.layer_done = lambda l: parallel.reduce_layer(model, l)
-        x, y, mask, nb = packed_batch("train", r0, n)
+        if local_batches is None:
+            x, y, mask, nb = packed_batch("train", r0, n)
+            mv = packed_batch.mtp_valid if cfg.mtp else None
+        else:
+            x, y, mask, mv = next(local_batches)
         model.docs = packed_batch.docs
-        model.forward_backward(x, y, step_tokens, mask=mask, mtp_valid=packed_batch.mtp_valid if cfg.mtp else None)
+        model.forward_backward(x, y, step_tokens, mask=mask, mtp_valid=mv)
         model.docs = None
-        step_bytes += nb
+        if local_batches is None:
+            step_bytes += nb
         r0 += n
     model.track_gate_stats = False
     model.layer_done = None
@@ -570,6 +645,22 @@ while step + 1 < stop:
     if out_of_time:
         break
 
+if args.out:
+    # Benchmark only, outside timing. A nonfinite KDA layer can stop writing
+    # without making the loss nonfinite. Check every owner's state, including
+    # expert shards. A sum propagates nonfinites without tensor-sized temps.
+    state = [*model.master.values(), *model.work.values(), *opt.mom.values(),
+             *(t for pair in opt.adam.values() for t in pair), model.bias]
+    checks = torch.stack([x.sum(dtype=torch.float32) for x in state])
+    if not bool(checks.isfinite().all()):
+        raise FloatingPointError(f"nonfinite weights or optimizer state on rank {RANK}")
+    peaks = torch.tensor([init_peak, torch.cuda.max_memory_allocated() / 1e9], device=dev)
+    per_rank = [torch.empty_like(peaks) for _ in range(WORLD)]
+    if WORLD > 1:
+        torch.distributed.all_gather(per_rank, peaks)
+    else:
+        per_rank = [peaks]
+    init_gb, step_gb = torch.stack(per_rank).T.tolist()
 if RANK:                                 # the other processes of a --gpus run end here
     parallel.close()
     sys.exit(0)
@@ -624,13 +715,13 @@ final = dict(steps=len(log), job_seconds_at_end_of_training=t_train, tokens=sum(
 if WORLD > 1:
     final.update(gpus=WORLD, gpu_resyncs=parallel.resyncs)      # resyncs: how often the GPUs' weights had to be made equal again
 print("final:", json.dumps(final), flush=True)
-if logf and step + 1 >= stop:            # not when the job ended early: a later job continues the run (the tracker ends a run at its final record)
+if logf and step + 1 >= stop and not args.phase_continues:      # not when the job ended early: a later job continues the run (the tracker ends a run at its final record)
     logf.write(json.dumps(dict(final=final)) + "\n"); logf.flush()
 if args.out:
     json.dump(dict(final=final, data=data_rec, config=json.loads(cfg.to_json()), steady_ms=dt * 1e3, tok_s=tps, steady_steps=len(steady),
                    n_micro=len(sizes), fwdbwd_ms=1e3 * float(np.mean([r['fwdbwd'] for r in log[-len(steady):]])),
                    opt_ms=1e3 * float(np.mean([r['opt'] for r in log[-len(steady):]])),
-                   peak_mem_gb=torch.cuda.max_memory_allocated() / 1e9,
+                   peak_mem_gb=max(step_gb), init_gb=init_gb, step_gb=step_gb,
                    mfu={k: 6 * n * tps / (PEAK * WORLD) for k, n in mfus.items()}, gpus=WORLD,
                    **({} if logf else {"log": log}),
                    profile=dict(model.prof) if args.profile else None, gpu=gpu_state,
