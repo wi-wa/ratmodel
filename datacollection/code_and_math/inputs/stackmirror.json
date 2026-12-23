@@ -1,0 +1,450 @@
+[
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00000.parquet",
+    "size": 3069770120,
+    "sha256": "70be8469f5f961bbec5cbe3ed67ab478f886d0bebd515a4f2a933f17aaedfa0a"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00001.parquet",
+    "size": 3065100528,
+    "sha256": "c830203a463223f5d2cd9d397020459bd4f1f81a1146b7abce4f9eed583201b2"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00002.parquet",
+    "size": 3052879190,
+    "sha256": "e921b836107e084b2d62ac0677b10bccaf56c92cd8fb5c145249d3a43d90a096"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00003.parquet",
+    "size": 3075176213,
+    "sha256": "cb55e5cfb47a5f348824f3e01e7603eefcf0df74296509f3fd238db7d8d31466"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00004.parquet",
+    "size": 3069589748,
+    "sha256": "accc50c269067b12831a94cf4ec654734f848b58d68743eedda87a3ebb79593b"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00005.parquet",
+    "size": 3063249483,
+    "sha256": "4d0307f5a98f46ce6998a0239a90f4573d03b1bb239334821bc2bade4b5cedd6"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00006.parquet",
+    "size": 3053647512,
+    "sha256": "f8cc27ecc4040ea5de49b54bf71a8af34deec376cb3390e9d225bb4c28a7f374"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00007.parquet",
+    "size": 3061563746,
+    "sha256": "7e5e963685f6eb370d96b72a92175dddcf3e4695964d3839718041d9473185b1"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00008.parquet",
+    "size": 3067517294,
+    "sha256": "c630addfb1a7842f1fbcde1cc6196d7a9c807c80a622e512f0944069c03deea0"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00009.parquet",
+    "size": 3066959765,
+    "sha256": "6353dbb89a6ffba16404344ac453842df7624eca0cbc30d0efbc222f782e453d"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00010.parquet",
+    "size": 3070440361,
+    "sha256": "e02a00fbfad228c3524005bd3a3877c080f2527239c33c20ba5127040d1fbe0e"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00011.parquet",
+    "size": 3075250527,
+    "sha256": "33ddda354eb6d4bfdaa6cd059e8fdc0efe2a1765af360ebf2ef09c7cde52ee16"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00012.parquet",
+    "size": 3085191212,
+    "sha256": "9a104e894a18619cec056a3bed4ebaac28bf927cbc04c4a6a518cba628598539"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00013.parquet",
+    "size": 3068950044,
+    "sha256": "09f20bb10b7cd5ecc8b4ee6b0a1953e4ab13675d8e2c0f6e2201705336ff65a2"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00014.parquet",
+    "size": 3057273265,
+    "sha256": "7220063b94b9f2f17400a739863efb887452d181c5f757fde0daaaee9092d697"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00015.parquet",
+    "size": 3075040388,
+    "sha256": "da0fa453753a9dec3f555b4142c3ba4e16a64f10661fa9a098ff47a68b6d55a3"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00016.parquet",
+    "size": 3059195009,
+    "sha256": "9a2d777e990bbf82008e9e264d7c6d856067afc3921afdd44d0b31134a1edbbc"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00017.parquet",
+    "size": 3084848955,
+    "sha256": "9c58b3ba5edfad0745d68a206a688a9e58c6560a6201d551d0a0f4b9189287aa"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00018.parquet",
+    "size": 3072180093,
+    "sha256": "30ed0f56bfab603251355b52cef10ae927f29344a40ff5b566cca07903ba4c3c"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00019.parquet",
+    "size": 3068128941,
+    "sha256": "e767132863e27e5ee5975606934877ca0e91ac368abc61d18d83658c184278b0"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00020.parquet",
+    "size": 3077706636,
+    "sha256": "8cbbc7d23e39ff7e88450d8335ac4211bda2d0845c4fcf8f13a32c6fd436b947"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00021.parquet",
+    "size": 3067303316,
+    "sha256": "f45a431ca1b777c187303abcc747cc7e156f73c8e99d053022d99941ba35c6f3"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00022.parquet",
+    "size": 3067792906,
+    "sha256": "674882e9f54bfa7a09fee110a1f97b2caa3a92a78e572b2b0bc5dd8b0f8784dc"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00023.parquet",
+    "size": 3052062586,
+    "sha256": "00c512f4ea2e442066939ecc54adf663c9b6e8b0e3c4c68d0a5bc9383b86c2de"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00024.parquet",
+    "size": 3077117496,
+    "sha256": "cfc2aba7737c23dbf8a8553ef4c69dc9fc5ebc45de56463ec5bbe3b70c5d37c5"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00025.parquet",
+    "size": 3066893762,
+    "sha256": "2a2840138417614eb483ab00b479f61e150b3b6ce14158ac28545ad5dea3a072"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00026.parquet",
+    "size": 3054987781,
+    "sha256": "31ae3c97fb075dfd85ecd60d475a2dac42d0672cf7100f6f344945423bb739d3"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00027.parquet",
+    "size": 3069475288,
+    "sha256": "78e18b7ff218982f686e8f04a113943950b13ee206df794cfaeb761cb3b49dbd"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00028.parquet",
+    "size": 3069371421,
+    "sha256": "192c915cd8d08c054e4b8e1290614deb6f83d548ff17c5e958f7035c33f7bd1e"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00029.parquet",
+    "size": 3057741262,
+    "sha256": "568dfe88d26a3950a4aab84b365dce465ce05f2eaf1950c01dc1f76834d30a76"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00030.parquet",
+    "size": 3071003149,
+    "sha256": "19b5eb853c70e44eb773fef1bd44753903de815786b8cb67b7656dd6150502ff"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00031.parquet",
+    "size": 3073513004,
+    "sha256": "749ca52c1da60d4d45b8c041f78a95d9f6173976d672cb2d6abbae07c7a9d7d0"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00032.parquet",
+    "size": 3058935291,
+    "sha256": "b1bebef37d46b4a4f15fef726a78c16bd0322ec16c0c2be56c7b9f2c4261cc54"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00033.parquet",
+    "size": 3069942367,
+    "sha256": "e45a5ba1c4b606b3979b900bcbe96fc9388384bc5235c0312b57243fa396f19c"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00034.parquet",
+    "size": 3073617999,
+    "sha256": "940809192503ae333647b43dde0ef5225deb2725886b92fca6a2719ded5aba24"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00035.parquet",
+    "size": 3078932017,
+    "sha256": "c35f31fa8e84cade7022ac9ec5cdbe1643fe9c3990fb17e88c08c8068f656d6c"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00036.parquet",
+    "size": 3076618423,
+    "sha256": "86d702084d56f3d3725b11a69396572b809abd4e6d341928c4be71bab85da8ba"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00037.parquet",
+    "size": 3061668968,
+    "sha256": "3f0edec2528c9cb4f88cacda99f9d521a25f19ed47baa332ff134e317a9ed06c"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00038.parquet",
+    "size": 3055294810,
+    "sha256": "986c9d42f853958b9ec924489343a218348466152016592589080cb3d8e3d09b"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00039.parquet",
+    "size": 3058364286,
+    "sha256": "373c8f3d97b027ea547a9c44b1a56c2fd45cf5cf95cc9773907e0c7a15c1e258"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00040.parquet",
+    "size": 3064442155,
+    "sha256": "d2728a0a2109e9f0e57aae8dc401b2609c727770265831291d61c59583c14f11"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00041.parquet",
+    "size": 3074960412,
+    "sha256": "c90c3973a1645549c5042cd14b94ded52b97c9b3117c291a78e6d209898eba84"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00042.parquet",
+    "size": 3062586579,
+    "sha256": "37e4f438feb928e15ebaf06664c59c3a7537797df55ff4d79286645517c93464"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00043.parquet",
+    "size": 3055809308,
+    "sha256": "f2725054e3d805237dda612c7946302f0fc2cb63c4e3aaeea1701896d074112c"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00044.parquet",
+    "size": 3067394379,
+    "sha256": "56970fa439a107b9f2ec3d7f3460df4def40d9ccf8f1a77039cdd59f04611760"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00045.parquet",
+    "size": 3068761483,
+    "sha256": "a44a5ad0032151e0d304354e077b34bb065717c6c3b4edeb2e13627723ee0e12"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00046.parquet",
+    "size": 3057756457,
+    "sha256": "924b591e7bd198c1b61c3530b92a9fd7e82a789c22e1555355e5ebbc1e683039"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00047.parquet",
+    "size": 3065135612,
+    "sha256": "7080440ad68b46b2cacbbca2d7719746336b0e38973eae7178f8b6e0179d46e7"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00048.parquet",
+    "size": 3078502653,
+    "sha256": "eac4c8eff61beb7f3e4e2ccd39f8affb37ed8721a9a1b188bedec3fcab88723e"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00049.parquet",
+    "size": 3070392961,
+    "sha256": "1c7286ee6c017500c46dd4002b538c3d38c06e2d4b96181c3f21681be9faaec0"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00050.parquet",
+    "size": 3069961487,
+    "sha256": "cc9468496f16fe8de9254f7ffbbf1459d0205b2fd05b01ef9f58af75559d748d"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00051.parquet",
+    "size": 3058355450,
+    "sha256": "a5aa95df95459d7571f929e5a04ab9f05fb41614a5bb006096c30f1d30849adc"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00052.parquet",
+    "size": 3064076937,
+    "sha256": "009a3d7c12f2d81e2b64b3b167a681e02b91d27a1da567b90e91266e99098131"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00053.parquet",
+    "size": 3056447937,
+    "sha256": "aada10d7f8b3663bacd6a3d81a88223639d4ed42f8f105a83e2576a500f0492e"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00054.parquet",
+    "size": 3076187835,
+    "sha256": "7e0ebd031d2405201d2945ee89f9443b5c914a3f32484eec8ab8d2ee24ac681d"
+  },
+  {
+    "source": "stackmirror",
+    "repo": "TechxGenus/stack-edu",
+    "revision": "b832df25147b0a08ffe08e07d4023ed8e272a806",
+    "path": "shard_00055.parquet",
+    "size": 2114039013,
+    "sha256": "170c82f285b5eb9ea064c927f11d8bb2205f8bc8d2416f209f4cc267eb86e160"
+  }
+]

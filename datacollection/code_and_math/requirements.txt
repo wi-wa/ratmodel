@@ -1,0 +1,5 @@
+# Packages the selection scripts need beyond the article generation environment
+# (tiktoken, numpy, requests and orjson come from that environment).
+pyarrow==27.0.0
+xxhash==4.1.0
+zstandard==0.26.0

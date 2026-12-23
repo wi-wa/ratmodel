@@ -1,0 +1,178 @@
+[
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/.gitattributes",
+    "size": 1334,
+    "sha256": null
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_0.jsonl.gz",
+    "size": 517848187,
+    "sha256": "f400ce6a8c199d4dc2d9d43f1b412c5c64414192d96835a42642149ff6910beb"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_1.jsonl.gz",
+    "size": 518967800,
+    "sha256": "4c97a2cb15288794cf9da7c6742c5eaba10c3035f36a6416ad3cdffd46385813"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_10.jsonl.gz",
+    "size": 522484646,
+    "sha256": "2c931dc0e5aaf6323fdbd229c535827abbed33726c1a33049504260292b61eb6"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_11.jsonl.gz",
+    "size": 519502101,
+    "sha256": "9365ad4a670c716cde5878bb9779727ca53d75917507ec6ddfb12891a4790efc"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_12.jsonl.gz",
+    "size": 510190342,
+    "sha256": "d38ed891d0770d750790400f147e46cbecae6d4393d3be05e7e556d04eb2fe24"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_13.jsonl.gz",
+    "size": 518456291,
+    "sha256": "b7b1c2385269b2f180781cbe357d261e1c425d652f7e32dd14b90d91f3bdeaf9"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_14.jsonl.gz",
+    "size": 537958995,
+    "sha256": "418e8f56a6f65f934396144d1cfe924b26cfed04e111a0d190f2a1942aa08308"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_15.jsonl.gz",
+    "size": 522802027,
+    "sha256": "c2b720a9040006872789d0dd89127a2ecc65b7b017be1d6894ac5f4b60735faf"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_16.jsonl.gz",
+    "size": 519335486,
+    "sha256": "22c12c6934b7fc74642d1478564db6c7da646f50883cd6260684ce681a8b7c2a"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_17.jsonl.gz",
+    "size": 516366618,
+    "sha256": "f9efd41cebe8f45da98faab015a0af35b757dcff559ed063f290f85ebef8c6fb"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_18.jsonl.gz",
+    "size": 515487177,
+    "sha256": "79eb6c9a927f7c63cf3eae2fc61862c4795dc99e807561a09fa4f34542536527"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_19.jsonl.gz",
+    "size": 519648030,
+    "sha256": "f2ce37bf7594e0378550b9459828091ce7f2f6e9f7a22c94e2063b21f7fba6a7"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_2.jsonl.gz",
+    "size": 518446851,
+    "sha256": "e79528cbd2c163f90cf48dfecc66108a3cf23ab34dd7dc3a0433ee51016d3a6d"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_20.jsonl.gz",
+    "size": 185560159,
+    "sha256": "47f407854771bb1cb8fe70a40d453f163ea5ae4ad68e75a986645f511f75d9cd"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_3.jsonl.gz",
+    "size": 511545028,
+    "sha256": "74fc8bdf4d6aad2909d3413a9df34f00327c4b3883883e82c132c8ff4bfe4777"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_4.jsonl.gz",
+    "size": 515922015,
+    "sha256": "37d048f798853c8443de9687978b5054fd547474ce169e4175eb4b39d2d5f5f4"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_5.jsonl.gz",
+    "size": 522510763,
+    "sha256": "785e5201864d00f51be704ffa8a02e48391cb4c1ee3dab808dd7792a9ec92f16"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_6.jsonl.gz",
+    "size": 522890639,
+    "sha256": "5d450280af15b02d9ec509bc512a6cc47dac255507cd6c78963f6c7a2751e23b"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_7.jsonl.gz",
+    "size": 512948362,
+    "sha256": "5ede973c83e1eaf76bb6688ec6aa1f7702b5c5707b261e7accc3fce21a9f2be7"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_8.jsonl.gz",
+    "size": 516382858,
+    "sha256": "f8ff7d482db5b9f3e08cf13e7262abc5a56c5fa8ebec3d5fd50fedcb1be0eae3"
+  },
+  {
+    "source": "proof",
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "path": "train/proofpile_train_9.jsonl.gz",
+    "size": 519252417,
+    "sha256": "55d52fd3869eff14fd3fb97961c00613784e18ab5d7565fe3c51b4acf740eae9"
+  }
+]

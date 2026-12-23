@@ -1,0 +1,1762 @@
+[
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00000.parquet",
+    "size": 1153828174,
+    "sha256": "cd73cc1882209c1f33a61824436b19110f575bb039cbc1c6d0973e735ef8ee53"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00001.parquet",
+    "size": 1155999131,
+    "sha256": "5d3c6e72b64f5718aa5732ad51dbf928a3b1cc43d880497b1ff510682f60fd8d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00002.parquet",
+    "size": 1153677165,
+    "sha256": "1efee371047726f80743e96d4010307ffca0f00501eacaa654e3f138e7973aef"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00003.parquet",
+    "size": 1152579059,
+    "sha256": "91c9ad79f7fd60da3d76954779b0aecec15713f637ba87c79ef7ab4b0b21d619"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00004.parquet",
+    "size": 1154929161,
+    "sha256": "a4d0a21544d16988e9f7b097640eb4e392ae0ad8db240562f7d22a12618b9c0e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "C/00005.parquet",
+    "size": 1157311674,
+    "sha256": "ce457f9b3f5c90a59f5458bdcf9e92a20352ac1caea0232b92dc390481ae1bdb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00000.parquet",
+    "size": 826509209,
+    "sha256": "89c4056398497924ecfbfe70e8798e71e908daadd727f54b26c73e64608fa972"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00001.parquet",
+    "size": 824494532,
+    "sha256": "2604b8bb2fc11df14d34cc24f6737cf52b4acb7990c9bc0c80e36e148edc847d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00002.parquet",
+    "size": 822455962,
+    "sha256": "3437eca67e8dd6df640457f56ea7c809c8bde5744495c92f2c56e42e6e9dab6d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00003.parquet",
+    "size": 823447536,
+    "sha256": "af82e419b3f86c40c0814177ded3732b285af1e35eed2a5aeff01279fcbd6993"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00004.parquet",
+    "size": 824671052,
+    "sha256": "d91df753c78554764933eecac85eed34afdd1defb4f01cdbc00af5ac0faed850"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00005.parquet",
+    "size": 821084949,
+    "sha256": "161c5dc8de980bffbfb53a889af7b4581d3b2334777c2aff31517a516cb5efd2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00006.parquet",
+    "size": 821304897,
+    "sha256": "dc0e6385ef29d3d90bf77484f4b92342bab324ee581e6a298d17310c35fe3fe8"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00007.parquet",
+    "size": 824714640,
+    "sha256": "12c15d9d137feacf8a72ec742990100ddeb55834cf7dae05097a9a421cfa0cb5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00008.parquet",
+    "size": 823452046,
+    "sha256": "10f4ba0f6c5b0cff59298513f1be26bb30c9b584465c5e7ec056cdf6b8e30fe9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00009.parquet",
+    "size": 823388987,
+    "sha256": "9fe006119c3056b9908c0d96969d43ea23ab6bb86b8948c845bec431890b4514"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00010.parquet",
+    "size": 821944055,
+    "sha256": "5f49b15d0138f277f7e6372340948ccae612eb08c1d67c059d3ff96bbd5d1f84"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00011.parquet",
+    "size": 822283629,
+    "sha256": "0ea08e80758d49dee9c6bb56aff0fca35f0b83d60fbdf4ef2aff4f498fc74ce9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00012.parquet",
+    "size": 822924371,
+    "sha256": "817cd33a4e7ad3b7ff4da277768126f5f6e93424e0351dcb29e593551e66589d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00013.parquet",
+    "size": 820860189,
+    "sha256": "987880df502be82026fe74817bf1f3fdbddaf894f8cc8172117f99ebaec7e46d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "CSharp/00014.parquet",
+    "size": 824651538,
+    "sha256": "db718a6e3058de80f168dece3b62b73b80252ceb4b84436080a91452c0e7fd74"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00000.parquet",
+    "size": 1051867080,
+    "sha256": "57dca7b5984ddb00c25471470e0bc8e43a9a89462848c437bd23447ad333cd4e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00001.parquet",
+    "size": 1047434324,
+    "sha256": "ca26b6bd299288c987244e8e1cc7f592ff7853766099c69751b05b9dc38f6fc1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00002.parquet",
+    "size": 1051368843,
+    "sha256": "ba7d15ebde7af697d6b6a6fc624e01cab52d9973657b3d1c318a67fc3e56dca0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00003.parquet",
+    "size": 1053346552,
+    "sha256": "4906e6324c5afe806599bb278bf665a6e8f703049071ba67a95ea28aa51223ac"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00004.parquet",
+    "size": 1052486833,
+    "sha256": "4b2e64168b463ef8468fdba42a3c533bf2c114a34211504979c8ebce6886481e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00005.parquet",
+    "size": 1048554149,
+    "sha256": "0c9960f36fc83b47e05b181c87c0a4273f28d451cf63df2fc3c4483f279bcf04"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00006.parquet",
+    "size": 1049211113,
+    "sha256": "187d55867885ee112d3f6b95cebd42f140fd653f5261a59928a5aceeb050372a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00007.parquet",
+    "size": 1051643860,
+    "sha256": "1208a8cd0d8e5a6acbc2df644c5bb997640262b12d5613af7a33b302309896a9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00008.parquet",
+    "size": 1050902523,
+    "sha256": "99a5281e45509daa0dbb0172a75af4af7ecf3e0f7049eb4ff8eecd9e6a87cf87"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00009.parquet",
+    "size": 1049831054,
+    "sha256": "4a6a0fc8e1a0d94d8822174a5a7c9a49754b1008080c84e8d63a74b3848f9e0c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00010.parquet",
+    "size": 1055067541,
+    "sha256": "2aba6cf2ba6c063de5ea66ecb85f72a825b7e38074dd387f6b2117848dc86795"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00011.parquet",
+    "size": 1048898148,
+    "sha256": "3bf438b8636363b86d3533381d31dcb31c672bde8a3cb0b31d4e26a66c56fca0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00012.parquet",
+    "size": 1051643132,
+    "sha256": "3b95b3c7d8fb7f11d8e4ca0ade13d241eeb60a48a6b2362c5d5e69227efde14d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00013.parquet",
+    "size": 1052883608,
+    "sha256": "41b7922828c7eb30e3aca8e70c4a720244a66a639a7095129246d58f6aba97c0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00014.parquet",
+    "size": 1050804594,
+    "sha256": "439609d3f4c5b7d669796b9085f901e37c0e911bdb8f64b094c2229b93142398"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00015.parquet",
+    "size": 1051217847,
+    "sha256": "3072f7bbce845ebf68f7c27c7911353884508fde46000425467c2083c9d454a8"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00016.parquet",
+    "size": 1053379116,
+    "sha256": "f6a02f13699cfe4688d322571823a33833be8703b2af28ede647cf475fde734e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Cpp/00017.parquet",
+    "size": 1053295291,
+    "sha256": "a3ee022d904c21516999c44caf4dc5d9ea2f0a327884ac8a7dd54d66f7b43a07"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Go/00000.parquet",
+    "size": 1078472121,
+    "sha256": "2bf3ec4e8ba6d816a6779d4b549de702ded13a8bc499c720e5a8c5bdbbe18266"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Go/00001.parquet",
+    "size": 1085571132,
+    "sha256": "a76b06cb2a9417e03e5fd0db1228195a1b1e077be22840fa1d383c5da7a73c6a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00000.parquet",
+    "size": 897546528,
+    "sha256": "fea31d44555246307e1b7addbdb519d83620f25a6b0cc8cbfcccf34b773f7dda"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00001.parquet",
+    "size": 896177472,
+    "sha256": "990139982aa311ee1beaf9aa929b1a0113935474941e374972d7a1093ea332e5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00002.parquet",
+    "size": 892214361,
+    "sha256": "d44fe77e43b6607c4b11ba6cd49e97c72442016b503829d5fcb3d4e2344808f3"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00003.parquet",
+    "size": 899446793,
+    "sha256": "ab32ade2419818c89ade883e40b3029a4c1e7565fceba4640e1b7844008961fa"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00004.parquet",
+    "size": 900858472,
+    "sha256": "f61fd47f9a49950279460a0b81d3d6666537b0efa26cde50de3ce82084bdf30e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00005.parquet",
+    "size": 894801978,
+    "sha256": "472105e5019acc8d513c64168cc7637014aa51bac0acbb08b7bb6498720a56f4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00006.parquet",
+    "size": 894026246,
+    "sha256": "03eedf76677792bf2c7b977bee0b49a22425116a2a84015e997c08eb14b95cba"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00007.parquet",
+    "size": 897001648,
+    "sha256": "863ec2d930778ad74a592d0f636fbdcd900b21596847f2d037398bd0d5e24c2e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00008.parquet",
+    "size": 896152340,
+    "sha256": "946edcee5e08a5cc5582728416b3522567719d11286e681c635b6876cda74386"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00009.parquet",
+    "size": 891520438,
+    "sha256": "7408e8b394bcfe096aec717453e9a97f142c33b060cd2539ee8381f1514cdf2e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00010.parquet",
+    "size": 894006826,
+    "sha256": "1b5119f11ae6549582f58e71faf0932375af6c6f770011f0d320a80ee4fd0973"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00011.parquet",
+    "size": 899654579,
+    "sha256": "bd3dbe0dc24024417d4bd0662ab0fdcd0f9971ea91a1965bcef7bf935c26b9f1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00012.parquet",
+    "size": 902499995,
+    "sha256": "c2cf14baaaa71c8cd3702f08872107da8bcdadc44eefe805bfd462f44b7d6881"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00013.parquet",
+    "size": 895969257,
+    "sha256": "827ca0ac169b4aef78e6baa0215683efaf37813dd778fc887fdf8a5472b1c20c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00014.parquet",
+    "size": 891700263,
+    "sha256": "49f1ac188d1a4514a5d322efc74bc937d97a5c3778b26cfa0be546390660b5b2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00015.parquet",
+    "size": 900429645,
+    "sha256": "7e7566b19c0599faa3be7a544991a11175a03a0f3a5742f3c3902200ebce6385"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00016.parquet",
+    "size": 895646089,
+    "sha256": "e9ba5647b00820b3b774a40e1934f0eca2b688870ae22ae21a4e7102e76c4453"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00017.parquet",
+    "size": 894108837,
+    "sha256": "56c00a87e82bd7dc5b6da2504c952048f6c72c685b4669e65ef14b9d0ecc3635"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00018.parquet",
+    "size": 891489498,
+    "sha256": "86766ce906bf353452948cd045b082d09b2f7bafa0af94861cb66fca6d967473"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00019.parquet",
+    "size": 905429550,
+    "sha256": "946a894fd48ac97d27b7e2bb295a51c2b71410df3478e56af1136edc67ba66e1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00020.parquet",
+    "size": 894672517,
+    "sha256": "7769cb464f6d37f7fe3839059dfdf7d3da469dc959cf9ea61962aff2e307a42e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00021.parquet",
+    "size": 893845232,
+    "sha256": "7b0150d3bf106dbe201c567b228e9d75c97153f997c3147c8be344f861ccd839"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00022.parquet",
+    "size": 892232255,
+    "sha256": "86ef02e54eeb2f03c334d8a483052dd7a3acc0be99937fb78f55af88a52749dd"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00023.parquet",
+    "size": 902295423,
+    "sha256": "75d9f5524c341e9ff1384883d97bb69355212e8ee6a704de666f15b0b7701d0a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00024.parquet",
+    "size": 894580747,
+    "sha256": "488307b536f6d2edc40e09bae783e20756b273a1d828ea481a15d0d83aaa387b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00025.parquet",
+    "size": 896457904,
+    "sha256": "843a1090afe2ace2156426a9fcd4d98842987575c5e3d3e04974ccbaf7e1e90c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00026.parquet",
+    "size": 895992375,
+    "sha256": "29349990d76cdd4926fd72b6f750c3992eb4d9d0730a1d9a4ad6f84efc364f09"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00027.parquet",
+    "size": 908443814,
+    "sha256": "f3f47b11be5b3561071e37340ca3da4e477a81a32e196d67872f3aa4a6c6c5cb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00028.parquet",
+    "size": 895670459,
+    "sha256": "5c9740acdee5887a12159e9f305e7f1ea904ddbbd7458572de1cd4cf4443f836"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00029.parquet",
+    "size": 894228472,
+    "sha256": "780f18fc959fbfb9941d863c1a211a371a1f0f45064bfa79e0b4134d7f6e30bd"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00030.parquet",
+    "size": 894275306,
+    "sha256": "8ac7f136463ceefaf4ce88c577946892eda979cfd636b5275b873f02d5425fb7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00031.parquet",
+    "size": 902567856,
+    "sha256": "54c784be32e44fe9df6fdcdee93e9d3a449ac115571bffe54241898a6138c379"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00032.parquet",
+    "size": 893216936,
+    "sha256": "24adb08256c3e9f96543336cbf6e15c7d933fa125e0024c3ca07feedd87594ac"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00033.parquet",
+    "size": 891952335,
+    "sha256": "1ca79719211e162cd583e581129eda7f01a7a3d20f20e184fbbdda5b448283ee"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00034.parquet",
+    "size": 895081447,
+    "sha256": "3a07a3b7f03551498cd9c2c9eb88a8b77b2a2478ce79990bb7ad9bebbf6e9600"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00035.parquet",
+    "size": 904079950,
+    "sha256": "fd092865b7db85f4221849e974009f4ee06b2a19a6812dca01a654acae069038"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00036.parquet",
+    "size": 895354822,
+    "sha256": "d072af3533b5d8524bce8af7d4ddf74491ffe179025ab8fd6c4862eda11cd75c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00037.parquet",
+    "size": 894380248,
+    "sha256": "fd818b4a88539bf3dcd3727b7e5a25ae11ebc4866452eecb658f26473b39335b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00038.parquet",
+    "size": 894651804,
+    "sha256": "76a53922aa69bf78ee9cb1a0eb8d8ef97a0ec6328ddb8f1d9b03617b44577a3c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00039.parquet",
+    "size": 898692213,
+    "sha256": "d5cd2389a81bc744804dfe9e64cda33e997aa59f26d1f40b5be8e36782b17984"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00040.parquet",
+    "size": 897215162,
+    "sha256": "7313abd574fcbcb3a514f4a056cbc54ea44ac61dcf1e7dd57400b853c6d09644"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00041.parquet",
+    "size": 895453141,
+    "sha256": "0c7315abfae967e59da5a2ea268902e52b736087e6f3c8366b3e51566dee3ce6"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00042.parquet",
+    "size": 898563200,
+    "sha256": "2e325d84d4681f1edda5d3314112187fb5e46e3b2e339cdf1fd66699e478451e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00043.parquet",
+    "size": 900967623,
+    "sha256": "52dc36d370a7947e375fca2756f86aa7aa7b9f9345c8c44d354cd92ddd91ecbe"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00044.parquet",
+    "size": 892595044,
+    "sha256": "80dc818570c2cb39ad0c1271e42a477d72275db691dad1a300bdaa1cb3a85fec"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00045.parquet",
+    "size": 892993594,
+    "sha256": "33c801bd2fd9ff6dd2abbc21c3e7b9d8fc9e9f064568ddd5e34a54d16d157953"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00046.parquet",
+    "size": 901739393,
+    "sha256": "5e592f8eda45ded9026142530e0de424393ca4f717923dd1f3c561f4961d86a4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00047.parquet",
+    "size": 897436966,
+    "sha256": "a035d7d8c6ad9c002106ad9d4487e9fac23340cbb4e074265937d76aad1f75e0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00048.parquet",
+    "size": 895457918,
+    "sha256": "db4b027f3a065a8cd6a770742c62564dd3c37b1ae4679689e9b75bfd6a604e2f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00049.parquet",
+    "size": 894966253,
+    "sha256": "c7963ef8545f8e3e908b6815cc007ade53ade2b0c890e05f407a817db458c97a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00050.parquet",
+    "size": 897917855,
+    "sha256": "3da444fda525fc858eb852eb5f71e944f1040f6762eeabd593f70e725aa716d2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00051.parquet",
+    "size": 895723259,
+    "sha256": "ee921c2144b0a1947a4a5ff3b125da1fcc0ccfa28cd963b57745b8dac8858744"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00052.parquet",
+    "size": 896356705,
+    "sha256": "bf62ea9533efe7f19437f2476376c844893c17e3802516270f617cbc075230f2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00053.parquet",
+    "size": 892139314,
+    "sha256": "b61414b428bb24b641ea6f0af54d204784a34c6f20d749ea74a95e6de27037cb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00054.parquet",
+    "size": 898441042,
+    "sha256": "6be33617d60ea5d8b3bc3f589966cd9ead679a96bcccfe0f41ece8d42af0092b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00055.parquet",
+    "size": 897540576,
+    "sha256": "29da9221e4e0621cdec31524fc30b00922bf54a8d419606ee788338b9d6d4bfe"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00056.parquet",
+    "size": 896401956,
+    "sha256": "d2f5f22d67cc61fb30bb35a42c95690c6f975bf8d707ff076180272004ac9b21"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00057.parquet",
+    "size": 895689820,
+    "sha256": "7d418e6b48983e8c50a367ee6c3f7f79dc2abd1e3ab24a0d5fde203f768b6ead"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Java/00058.parquet",
+    "size": 900332681,
+    "sha256": "1ea64a8ea6068ce87ef2ea00b705ab4a61b8c776cdff676f87d512a14694535c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00000.parquet",
+    "size": 1030535931,
+    "sha256": "d463b862348b688094e1abfd679aedd82ed33c60ec3f9da9cecc79c090804328"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00001.parquet",
+    "size": 1025426411,
+    "sha256": "5ea4e40e407dc11dd67af7d7cf5de9c5de35e4bbd3f241b924ae324a4df2d469"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00002.parquet",
+    "size": 1032432788,
+    "sha256": "696ca9751dfb9258c08f7d1c1d0a168285c63331623a8ec60e6bd268e862e89b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00003.parquet",
+    "size": 1029490690,
+    "sha256": "8f09ddda47a6018b2cffb05512946980f98e68f4637e97c0c1002e860a242414"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00004.parquet",
+    "size": 1033772561,
+    "sha256": "0b775c0e2fec22a6d28170409b5846b469065db0d7ba8eb93180aff61cfb9918"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00005.parquet",
+    "size": 1035869383,
+    "sha256": "4749f7cc257d9203d13f0d91f1d88cc84061a761447bc41e024f4f747499eb97"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00006.parquet",
+    "size": 1033843231,
+    "sha256": "89c78765c364a8c74d3dd4fe06be4d7ea5d40c249bde83a046964ec8c2ee4b69"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00007.parquet",
+    "size": 1032903258,
+    "sha256": "6ec7a456470d246fee8171f73b6836187c3c9e1b577fdb327f989c7ac0049ece"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00008.parquet",
+    "size": 1028623872,
+    "sha256": "24383a56cea1d3ee52ce39937176a6649b973171e989b2332528953670b0d5b1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00009.parquet",
+    "size": 1031759696,
+    "sha256": "1d4f03c89dc9c2b8a071ae7a10ab07e22b2c72a4888556794950190edde175ff"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00010.parquet",
+    "size": 1033260994,
+    "sha256": "8e3f648d951d0498e9c5aa0978ece2ebd3a66758c8f0eb0ab61b08333725763b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00011.parquet",
+    "size": 1031300357,
+    "sha256": "2df8af4381b8390148ae7a07f3e2ced7c32f58cf18eeef53bf23a88c6719ea6e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00012.parquet",
+    "size": 1030290793,
+    "sha256": "4919513cc55d8dcd20409c0b480baf031283b5a9d2159001c6c8b5c129b2743e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00013.parquet",
+    "size": 1028396649,
+    "sha256": "9f883d1ec59ee7341ca57d377a7d374e79bc47f090560e20085e6fb543ae5ed3"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "JavaScript/00014.parquet",
+    "size": 1027972936,
+    "sha256": "1d2f0089642b6cadb2d66b170e68066123df4bff55057d03110f2974e78a997e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00000.parquet",
+    "size": 1327234342,
+    "sha256": "f1187757217d011f137247a6f1f67bb0742f1d7338e276dbec66b230b04e6057"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00001.parquet",
+    "size": 1314869230,
+    "sha256": "afb4c7a2334f2daed10f70028a9fadd54deb99e96ce449c2955f828530683583"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00002.parquet",
+    "size": 1318021112,
+    "sha256": "734eb21cad198ce795c3f39c605bd0abd9d9069f69032d93c02e695228a618e4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00003.parquet",
+    "size": 1312949140,
+    "sha256": "ad3bb692f71f63816b4ae3617d3a23db0b01f0ba54acb1f6c936daf66dd79286"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00004.parquet",
+    "size": 1313641298,
+    "sha256": "dff55a07031dfef4b67528aaa52f2989d153ef10d341b87b52d08e502df94afb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00005.parquet",
+    "size": 1326828656,
+    "sha256": "9fd9cf4d5574dab5725ee2231555dca8cabb2fb09834b04c3467aa4c6dc17103"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00006.parquet",
+    "size": 1307546479,
+    "sha256": "00614841cb24b3ff551f5b48338f71e3c27c5c29193d1b40f88859001ed8f3d0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00007.parquet",
+    "size": 1317063710,
+    "sha256": "3220e924216a38bfb2bb676a8f57c55ddfe2defcbd17a3eade338300cad33c0e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00008.parquet",
+    "size": 1312557777,
+    "sha256": "29c52ff72e443d9cf3445363dac52e64635165c9a2c0cccac71587905daa1ff5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00009.parquet",
+    "size": 1312440255,
+    "sha256": "0e009efd6ebf692423e8cba84bce599393f89f9306a2b907bb70621796681cb7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00010.parquet",
+    "size": 1312362725,
+    "sha256": "c9a563fbe41c6e2bfb69168685d4594680d20fab7f3f1b0d22dc6989c0e36bb5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00011.parquet",
+    "size": 1331551551,
+    "sha256": "28894421678ce26096a8d4d00f0901f2519328051e8e62148965c54ba0229dbe"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00012.parquet",
+    "size": 1329856133,
+    "sha256": "330fff492992c31d137863bd221b5849faec4d8d2c7a13d7cf5149f5b6a1d1f8"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00013.parquet",
+    "size": 1317614538,
+    "sha256": "08b3cdc662d12796bc6a214e2e8b889179872732abf3bb5cdde298d074b07c30"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00014.parquet",
+    "size": 1322087311,
+    "sha256": "ebc34200992bc24961c9c6d2c8b213e836d169bcd326ff4c6bc9b7e56112352e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00015.parquet",
+    "size": 1311995719,
+    "sha256": "e1ca02a64e5d67a0c1a2d879920126a37cf91a816664b62d9fb7dc92eeaa3de0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00016.parquet",
+    "size": 1328718845,
+    "sha256": "cabeee7be233efad141b923e369d2b2e5660bf1269f56e3019a480403750dbd4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00017.parquet",
+    "size": 1321011199,
+    "sha256": "f5af492daac3b8795325f1b83d0aba2438672a46ba9487d6c5e74aa2ddd5ae3f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00018.parquet",
+    "size": 1320633966,
+    "sha256": "0e8c00ac39dff99b55e6cdc59a4facd46ee928f7d840f60d3c108483db632be9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00019.parquet",
+    "size": 1320150669,
+    "sha256": "6199c9c5e4d9b1f31140b775656fac7b2aecf280e9fafbdc6b30bac003ad2e0c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00020.parquet",
+    "size": 1313460563,
+    "sha256": "c6b1e07947fe748ec9998d48041691068804250f91e15ec914da68f9343945ed"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00021.parquet",
+    "size": 1323611585,
+    "sha256": "ce4c3fdd31f2fcf791eaa5744d12783a676db56614404ff2d306a2e4b5ddba24"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00022.parquet",
+    "size": 1323000271,
+    "sha256": "89d515c62e14e961492a005c9474b7f7d6d6f03709e49d6aec93fe14f3ac6415"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00023.parquet",
+    "size": 1318492629,
+    "sha256": "bb99bd61c5c23169149f72e42efb5cb926f4d90696a85321182cf22f5c4ce2d4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00024.parquet",
+    "size": 1314180719,
+    "sha256": "3d61a734788db824ef7693fba2fa340d6640c3ba3401c6c38ee907e0fe8f358f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00025.parquet",
+    "size": 1317662796,
+    "sha256": "21680a7aec0b7e21da81031cedafee6cc63f42fd867052127668a327c71cb3e8"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00026.parquet",
+    "size": 1311826519,
+    "sha256": "c1735f88d67430462c3579b803ab4e24e8ccdd6823077fe280dbccbf55d44944"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00027.parquet",
+    "size": 1318508033,
+    "sha256": "c940b8cbd84b85b263352ba0af247a8ad8a5563c1d449d06c600f69ccad38f63"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00028.parquet",
+    "size": 1322560751,
+    "sha256": "39ee0c506cc6074788092439738dca067457501b796e56794eb18085792a49f2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00029.parquet",
+    "size": 1327727049,
+    "sha256": "7cee2a21288da4d5d22753c3c03a21bbc376b5e733ee913190581686d5900f89"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00030.parquet",
+    "size": 1336177762,
+    "sha256": "ec5188b29f497a16acc6c830b750873c663299f63c1817f6ecf270da85ce289b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00031.parquet",
+    "size": 1316460157,
+    "sha256": "b7127c3cf3b496a350d191a3ca2296022003c8cb0d7bfad869e1fbd310ebcc66"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00032.parquet",
+    "size": 1321858160,
+    "sha256": "e295b18433771fb85cea9dc97ba9ab153eb7468d30840f309e55d292b2e68944"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00033.parquet",
+    "size": 1323290567,
+    "sha256": "b4877078835c0e62118115cf6a8a867b0747d5921b6c4a488d7f10c2d8ad6baf"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00034.parquet",
+    "size": 1333103486,
+    "sha256": "944a0b38e9d01c020b68bf222bd46ca67614e1565b57600f7dc2c8090a35c392"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00035.parquet",
+    "size": 1317184542,
+    "sha256": "d3eb0704d1b8275ce465b956db3d419910a194d9968225f2ebc396892893801f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00036.parquet",
+    "size": 1319421194,
+    "sha256": "6d43935c2d5a248d7b3071079354540fc928a8d07eb537e6e8f1fdb613fc7a7b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00037.parquet",
+    "size": 1314545764,
+    "sha256": "c334e39be8c85ce61364803a60a3e818ab740732dfe3eeea7e00b592be639535"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00038.parquet",
+    "size": 1317071644,
+    "sha256": "f863ef13fa3983f38a50b83af4e9e7195420bbe4407fee934c0cd778e0856725"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00039.parquet",
+    "size": 1322608582,
+    "sha256": "c3d81b5d2ca0dbb22d899f270f7cbf6f450dd82db47592e61e35ce98812675dc"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00040.parquet",
+    "size": 1323780210,
+    "sha256": "a278dfa51781e28b558108ad29c657607cc802ad54de0d47146515bf6e88731d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Markdown/00041.parquet",
+    "size": 1327315192,
+    "sha256": "7c64df1f69c99a4b840c08eab3e8832666c88084caf9e24172c77a717e1b29fa"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00000.parquet",
+    "size": 970127262,
+    "sha256": "2c9439dfe3935aa70b1d35c636e75ea0710bb1c4613d70f21539da72788c360f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00001.parquet",
+    "size": 967913760,
+    "sha256": "6f2ada1cddb65266f3fabe06d2c834c028cd868a7cf91a2f776b3cef187f434f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00002.parquet",
+    "size": 971886911,
+    "sha256": "bf5d2a5b4246af317f9ce414cc581aa70b48c0be7eb7524362dad184b6a9fc51"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00003.parquet",
+    "size": 969064224,
+    "sha256": "f7d02a76239c563eb8472e6af81bb35526b5aa01cb394f45529a66f1a669e7f4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00004.parquet",
+    "size": 968463674,
+    "sha256": "a160786878af8d6004401b22e8e1d39d9fdd597d05ae220ef224d55dd818c7f9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00005.parquet",
+    "size": 973102412,
+    "sha256": "623749df7386e7d51817f360ab5e0eb8353508e323814d325aef353712718ed5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00006.parquet",
+    "size": 971841522,
+    "sha256": "d6e57121eb9308ba6290723a6a017cb5b305825f16e4c4a494ddc13995efcfc7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00007.parquet",
+    "size": 972525100,
+    "sha256": "8c994d1b155d29fc1d8c7312aa40df9f0816e5c8d783648cfac5e3ff232efafb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00008.parquet",
+    "size": 970849079,
+    "sha256": "f724d6d070aa4d647b1dd699aac0c95a274e0e3adb92fc0dbdb8f2a39568cbde"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00009.parquet",
+    "size": 968858630,
+    "sha256": "7686466a3100628843fe0bb2242f85926c2c422928468dbaa06352eef264eeda"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00010.parquet",
+    "size": 970004751,
+    "sha256": "ea0f22d790cde267ed60b4045efe00a1e38dfa97c3470ffbecab0ddf0a6f768c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "PHP/00011.parquet",
+    "size": 970956814,
+    "sha256": "3c5bdfc33d881f236abab61b65cc4d693c307edfbd481e74653a6be368afe2f7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00000.parquet",
+    "size": 1087684971,
+    "sha256": "767fef86b32b6d92fe2925cc1158c78d4a9fe54aa376961cd65491b06c6ac63a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00001.parquet",
+    "size": 1097426852,
+    "sha256": "2df0411ff4c2b1140987fe533702426639741018beea25e235f48df584a980c0"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00002.parquet",
+    "size": 1088587156,
+    "sha256": "9e845a6bc868311bb0386d133766b77eff205bd169a09962a7b047c782c34a8d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00003.parquet",
+    "size": 1097485365,
+    "sha256": "95d5b2bfd9e3ef5bbd8f84d1a5e47cfd9106cc5f7ed3bb79e94f424fb57a023e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00004.parquet",
+    "size": 1079770693,
+    "sha256": "6e399d9de2c0f6bcc2c8f7c69b9bf3650a2930e7dc03524cc32cfd6f6b770d45"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00005.parquet",
+    "size": 1092304228,
+    "sha256": "c2dfed29ed175a9cc749b1351149566ff406f656e18de95eca405db2eda9e5a6"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00006.parquet",
+    "size": 1086653299,
+    "sha256": "cda6119a2776e198a060d299ec207ecf64a21e6b02770525edcb71ea99fef26a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00007.parquet",
+    "size": 1083166328,
+    "sha256": "3f14cb4f459ab54808e135d4bc8bd17291c4dfec1861582c44fd150e8646708b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00008.parquet",
+    "size": 1085778931,
+    "sha256": "a0757c3aaef7e5cbfa867da3d16b16e27e7ae9bca9ac0b5a18fc356b7ac16ec5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00009.parquet",
+    "size": 1086141752,
+    "sha256": "825ae107a65f22afab21169aa081e53c6f51e9f545d86836a60a34503c6a4d5f"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00010.parquet",
+    "size": 1089789816,
+    "sha256": "82d2691e1959efbce5cd686badd007c71cf5acd1219e4546bd516de8539e315d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00011.parquet",
+    "size": 1089816143,
+    "sha256": "a4ebbf53befddb1d4d31bf106fe04fbf47905e5bb7f14f0de567b26d9a7ba437"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00012.parquet",
+    "size": 1086941278,
+    "sha256": "3be6280f6ef1011fdd460f4b2ee203c4171ab02806880b8b4cdf043a4516fb56"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00013.parquet",
+    "size": 1090080536,
+    "sha256": "c2875bf6bb30de6da502d6e4058fdd7fc59c27cc1bb264f8dd0c5acb9637fcc1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00014.parquet",
+    "size": 1090355108,
+    "sha256": "7cdb0132b700dfdfbe19796dae2caf711edc18ef569ae568af972f9b33311156"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00015.parquet",
+    "size": 1084177305,
+    "sha256": "cc10b3124f0ebe4cb9ab02c0711be2afc65be667b9291b3663f989016bf92ec2"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00016.parquet",
+    "size": 1086060279,
+    "sha256": "467d896c5f839e5598d5e642088d50f1ccf339e6c646367742f7f678ad916d1c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00017.parquet",
+    "size": 1091076955,
+    "sha256": "60f5167db1e0bc4fb03adea51d04c11ad2f8046a9649eceebff29a8567eb05a9"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00018.parquet",
+    "size": 1095241218,
+    "sha256": "ffe76c2ed7af37994d6898eb691a18e30a0efab2261fdc44159b64923e6623bd"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00019.parquet",
+    "size": 1086375437,
+    "sha256": "edb6a0b780116ea38b4223e9116a3cd4f46e1167aa437bece5ddea1c8aa0751d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00020.parquet",
+    "size": 1085718184,
+    "sha256": "38d4ffb3ef5a36e9676003f76903b88f2f0162492a9b89e3a2a55c890d67ba2b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00021.parquet",
+    "size": 1091106948,
+    "sha256": "6f286b750d175beaed17115e6ef9e1387cd89ee40af814247b164628df6b9f43"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00022.parquet",
+    "size": 1090900178,
+    "sha256": "e1f937ff0c761fb36ac9a72cead1c373fd1dc6e9f042bfefe862cb70181d3e50"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00023.parquet",
+    "size": 1084073703,
+    "sha256": "c49e5254b82f3c6600db2d79b6900e499f506f712b07c9bd1739b21245834be4"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00024.parquet",
+    "size": 1084627756,
+    "sha256": "77b40f45c2a5884f0a93513adb216ffe14e7d276f849e9e0ab0f7a88b22a57d7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00025.parquet",
+    "size": 1087147173,
+    "sha256": "e05e4d4b33262b088cebaf72ec750339360086427017402f78cf377e8ded15bb"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00026.parquet",
+    "size": 1092054509,
+    "sha256": "931ec982f7983fa725674d2b93e5f59fa40d922abfd0c8e50033a5510e47008e"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00027.parquet",
+    "size": 1088076526,
+    "sha256": "0b6a7b1f430d94ab82696c8b3cec5569de7eaa97ab539a311d2216f63844c527"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Python/00028.parquet",
+    "size": 1085305702,
+    "sha256": "565faa701db3ab67222ff458fdbdef55edc404b6c223d884866c7fd5fe1866c5"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Ruby/00000.parquet",
+    "size": 1234108318,
+    "sha256": "c1c11577d1630674f2e3e7d1e4d747e74d4c7e9e0271b5c6c7fe86459b480d54"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Ruby/00001.parquet",
+    "size": 1232389457,
+    "sha256": "c42ee5389a50b78dac37899bd9febfa19f54f0c84a18823bb9708bb698590c98"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Rust/00000.parquet",
+    "size": 1009491339,
+    "sha256": "1e5002e51ad7a7474a648307cb0d266e1df08e7a673395fa484e89d91b442b45"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Rust/00001.parquet",
+    "size": 1012401283,
+    "sha256": "2665e8fecababe50dae3be1f99628a59544685c278cc45aa29d8fff5333015a7"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00000.parquet",
+    "size": 733523814,
+    "sha256": "683807c8e91295e792e4872740a0c771bfb2c5d881bf65aa7e6a1ee39c6ab4b1"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00001.parquet",
+    "size": 786662393,
+    "sha256": "a643ab81cfc11c44ae8727ead1afd81a57dbf24e8faa1fb9123204441785bb78"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00002.parquet",
+    "size": 757961376,
+    "sha256": "ead905fc5d3c50aca764137207ba0a9bf1910668528f46e3b3caf52304cbd837"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00003.parquet",
+    "size": 750060275,
+    "sha256": "77703d034a0254cbef5aaaec86d46c8d425cc6fc4104367a5cb3306ed47e2667"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00004.parquet",
+    "size": 781979436,
+    "sha256": "c98fd59965877d7620a88be5edce25261ff4d9fc4ddc258f2eae66dc4d010a13"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00005.parquet",
+    "size": 763139930,
+    "sha256": "a17302537cfec5a105071e0bcfd9f8c93985a21c30ac1f7b000fb8e09c7f003a"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00006.parquet",
+    "size": 778904061,
+    "sha256": "4df2f4ea757d1279e6084dd79bf19b1538d756499fb2568095a34081417b5397"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "SQL/00007.parquet",
+    "size": 772348961,
+    "sha256": "1d81ee1ea2d72a7303d9ce25a424784c1e6dd59b787d63df9398a1ef9bfab6cd"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Shell/00000.parquet",
+    "size": 1384442381,
+    "sha256": "bac0558176ee2d794c2db17740ef9a7f225c5d958e0c99164ed4e63964dfec24"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Shell/00001.parquet",
+    "size": 1402109663,
+    "sha256": "5a84101a868e7c417be2066b162d68c03a4d8c65d40fd39ae45a61b28a25b633"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Shell/00002.parquet",
+    "size": 1385914533,
+    "sha256": "5ea1758f9023b811375cdc6d8e9de7f56e2f72890a73d4f7547b14d99d4d333c"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Swift/00000.parquet",
+    "size": 919166019,
+    "sha256": "d92396c60bfb1aec5694e6cbe356eb0f1c9ab1802adccf3ef873372150cdc629"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Swift/00001.parquet",
+    "size": 919230390,
+    "sha256": "d5b4afcd78f8a092ced603ab8f1df3aafb17343c2ba7663016ec5e1777c4e0ed"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "Swift/00002.parquet",
+    "size": 919770860,
+    "sha256": "3bb69acd803c5707d7d6c760569f07848a4ac2d31a9a4b3b1b25c90214cdf12d"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "TypeScript/00000.parquet",
+    "size": 1074110990,
+    "sha256": "96b515021b9bcf598d1f0a3108159b4509da512973a643626d4deec358d55267"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "TypeScript/00001.parquet",
+    "size": 1073928155,
+    "sha256": "289c6a7d935cb1eab36d8cbd8c333b352eb2ce43b406bfd9c95085c68549ec4b"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "TypeScript/00002.parquet",
+    "size": 1072721087,
+    "sha256": "f1f8ee723c513ea97f41827b744e644f07c83d7d39ee3b9c4740e86af62484ec"
+  },
+  {
+    "source": "stack",
+    "repo": "affjljoo3581/stack-edu",
+    "revision": "b9d29ba29c3a5bc6dd7819588c756cfaa819f9ac",
+    "path": "TypeScript/00003.parquet",
+    "size": 1075822310,
+    "sha256": "f79d28e8884b2c3002c5dbb8f29d64cdba22dcda6c873caa96a78df2dc9f946f"
+  }
+]
