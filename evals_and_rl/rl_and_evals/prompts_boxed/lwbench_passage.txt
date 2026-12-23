@@ -1,0 +1,3 @@
+Here is an excerpt from "{{title}}" ({{source}}):
+
+{{excerpt}}

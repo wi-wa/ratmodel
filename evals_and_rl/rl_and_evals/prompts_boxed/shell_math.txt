@@ -1,0 +1,3 @@
+{{problem}}
+
+Answer with \boxed{answer} only.{{hint}} You may use the shell tool.

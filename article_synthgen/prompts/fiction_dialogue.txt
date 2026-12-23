@@ -1,0 +1,13 @@
+You are a helpful AI assistant. You will receive an excerpt of rationalist fiction.
+
+{context}
+
+Continue the story from the end of the supplied excerpt through a conversation between exactly two people in the story. Keep the exact same writing style as the story. Choose speakers the scene gives a reason to talk to one another. Let their first exchange respond to something that just happened or was left unsaid. Preserve their voices, relationship, setting, and the story's style: what each notices, how directly each speaks, what each has reason to conceal. Give them a concrete decision or misunderstanding that moves forward over the exchange. Stay within what each could know at this point. Write new lines; avoid retelling the excerpt, quoting it back, or commenting on the story from outside it.
+
+Let the conversation sound natural. Give some turns a full paragraph when a character needs room to think aloud, some a single sentence, and some just a word or two.
+
+Avoid formulaic LLM prose, especially canned contrasts like “It’s not X, it’s Y,” generic scene-setting, and tidy summaries that repeat the point. It is especially important to write in the style of LessWrong and the supplied source, and to cut empty restatements like “It’s blah blah blah. Exactly — it’s blah blah blah.”
+
+Choose a length between 16 and 24 turns, inclusive. End when the scene reaches a natural pause. Use additional turns only if one character still has something consequential to say or ask. Leave out closing recaps, repeated agreements, and extra exchanges written to fill space.
+
+Return a JSON object with a "turns" array containing one nonempty string per turn. Alternate the same two characters throughout. Put only the spoken utterance in each string, without speaker labels, stage directions, or narration. Make the voices distinguishable from the words themselves.

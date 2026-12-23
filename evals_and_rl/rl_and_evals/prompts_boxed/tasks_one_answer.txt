@@ -1,0 +1,3 @@
+{{task}}
+
+Answer with \boxed{answer} only.

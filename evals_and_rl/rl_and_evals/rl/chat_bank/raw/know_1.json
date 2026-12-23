@@ -1,0 +1,1124 @@
+[
+ {
+  "q": "How many days are in a week?",
+  "a": "7",
+  "alt": [
+   "seven"
+  ]
+ },
+ {
+  "q": "How many hours are in one day?",
+  "a": "24",
+  "alt": [
+   "twenty four",
+   "twenty-four"
+  ]
+ },
+ {
+  "q": "How many months are in a year?",
+  "a": "12",
+  "alt": [
+   "twelve"
+  ]
+ },
+ {
+  "q": "What is the opposite of hot?",
+  "a": "cold",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of up?",
+  "a": "down",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of empty?",
+  "a": "full",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of happy?",
+  "a": "sad",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of fast?",
+  "a": "slow",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of wet?",
+  "a": "dry",
+  "alt": []
+ },
+ {
+  "q": "What is the opposite of night?",
+  "a": "day",
+  "alt": []
+ },
+ {
+  "q": "What colour is fresh snow?",
+  "a": "white",
+  "alt": []
+ },
+ {
+  "q": "Which animal says meow?",
+  "a": "cat",
+  "alt": []
+ },
+ {
+  "q": "Which animal says woof?",
+  "a": "dog",
+  "alt": []
+ },
+ {
+  "q": "How many legs does a cat have?",
+  "a": "4",
+  "alt": [
+   "four"
+  ]
+ },
+ {
+  "q": "How many wheels does a bicycle have?",
+  "a": "2",
+  "alt": [
+   "two"
+  ]
+ },
+ {
+  "q": "What sweet sticky food do bees make?",
+  "a": "honey",
+  "alt": []
+ },
+ {
+  "q": "What do you call a baby dog?",
+  "a": "puppy",
+  "alt": [
+   "pup",
+   "puppies"
+  ]
+ },
+ {
+  "q": "What do you call a baby cat?",
+  "a": "kitten",
+  "alt": [
+   "kittens"
+  ]
+ },
+ {
+  "q": "What do we call the bright light in the sky during the day?",
+  "a": "sun",
+  "alt": [
+   "the sun"
+  ]
+ },
+ {
+  "q": "What shape has three sides?",
+  "a": "triangle",
+  "alt": [
+   "triangles"
+  ]
+ },
+ {
+  "q": "What shape has four equal sides?",
+  "a": "square",
+  "alt": [
+   "squares"
+  ]
+ },
+ {
+  "q": "What do you wear on your wrist to tell the time?",
+  "a": "watch",
+  "alt": [
+   "watches"
+  ]
+ },
+ {
+  "q": "What do we call frozen water?",
+  "a": "ice",
+  "alt": []
+ },
+ {
+  "q": "What number comes right after nine?",
+  "a": "10",
+  "alt": [
+   "ten"
+  ]
+ },
+ {
+  "q": "How many fingers are on one hand?",
+  "a": "5",
+  "alt": [
+   "five"
+  ]
+ },
+ {
+  "q": "Which day comes right after friday?",
+  "a": "saturday",
+  "alt": []
+ },
+ {
+  "q": "Which month comes right after january?",
+  "a": "february",
+  "alt": [
+   "feb"
+  ]
+ },
+ {
+  "q": "Which day of the week comes right after monday?",
+  "a": "tuesday",
+  "alt": []
+ },
+ {
+  "q": "What do you call a person who puts out fires?",
+  "a": "firefighter",
+  "alt": [
+   "fire fighter",
+   "fireman"
+  ]
+ },
+ {
+  "q": "What do you call a person who delivers letters?",
+  "a": "postman",
+  "alt": [
+   "postwoman",
+   "mail carrier",
+   "letter carrier"
+  ]
+ },
+ {
+  "q": "What do you use to make a phone call?",
+  "a": "phone",
+  "alt": [
+   "telephone",
+   "mobile",
+   "mobile phone"
+  ]
+ },
+ {
+  "q": "What is the name of the big round ball of rock we live on?",
+  "a": "earth",
+  "alt": [
+   "the earth",
+   "planet earth"
+  ]
+ },
+ {
+  "q": "How many ears do most people have?",
+  "a": "2",
+  "alt": [
+   "two"
+  ]
+ },
+ {
+  "q": "What do we call the water that falls from clouds?",
+  "a": "rain",
+  "alt": [
+   "rainwater"
+  ]
+ },
+ {
+  "q": "What do you call a group of trees?",
+  "a": "forest",
+  "alt": [
+   "woods"
+  ]
+ },
+ {
+  "q": "What insect makes honey?",
+  "a": "bee",
+  "alt": [
+   "bees"
+  ]
+ },
+ {
+  "q": "What sound does a dog make?",
+  "a": "bark",
+  "alt": [
+   "barks",
+   "barking"
+  ]
+ },
+ {
+  "q": "What do you use to measure how hot you are?",
+  "a": "thermometer",
+  "alt": [
+   "thermometers"
+  ]
+ },
+ {
+  "q": "What do you call the animal with a long trunk?",
+  "a": "elephant",
+  "alt": [
+   "elephants"
+  ]
+ },
+ {
+  "q": "Which animal has a very long neck?",
+  "a": "giraffe",
+  "alt": [
+   "giraffes"
+  ]
+ },
+ {
+  "q": "Which big cat has a mane?",
+  "a": "lion",
+  "alt": [
+   "lions"
+  ]
+ },
+ {
+  "q": "What do you call a baby cow?",
+  "a": "calf",
+  "alt": [
+   "calves"
+  ]
+ },
+ {
+  "q": "What do you call the place where a horse sleeps?",
+  "a": "stable",
+  "alt": [
+   "stables"
+  ]
+ },
+ {
+  "q": "What do you call a person who looks after your teeth?",
+  "a": "dentist",
+  "alt": [
+   "dentists"
+  ]
+ },
+ {
+  "q": "What do you call a person whose job is cutting hair?",
+  "a": "hairdresser",
+  "alt": [
+   "hairdressers",
+   "barber",
+   "barbers"
+  ]
+ },
+ {
+  "q": "What do you sit on at a dining table?",
+  "a": "chair",
+  "alt": [
+   "chairs"
+  ]
+ },
+ {
+  "q": "What do you sleep in at night?",
+  "a": "bed",
+  "alt": [
+   "beds"
+  ]
+ },
+ {
+  "q": "What do you brush your teeth with?",
+  "a": "toothbrush",
+  "alt": [
+   "toothbrushes",
+   "tooth brush"
+  ]
+ },
+ {
+  "q": "What do you use to boil water quickly?",
+  "a": "kettle",
+  "alt": [
+   "kettles"
+  ]
+ },
+ {
+  "q": "What appliance keeps food cold?",
+  "a": "fridge",
+  "alt": [
+   "refrigerator"
+  ]
+ },
+ {
+  "q": "What do you hang over a window to block the light?",
+  "a": "curtain",
+  "alt": [
+   "curtains"
+  ]
+ },
+ {
+  "q": "Which object shows your reflection?",
+  "a": "mirror",
+  "alt": [
+   "mirrors"
+  ]
+ },
+ {
+  "q": "What do you use to sweep up dust from the floor?",
+  "a": "broom",
+  "alt": [
+   "brooms"
+  ]
+ },
+ {
+  "q": "What do you use to dry your hands after washing?",
+  "a": "towel",
+  "alt": [
+   "towels"
+  ]
+ },
+ {
+  "q": "What do you turn to unlock a door?",
+  "a": "key",
+  "alt": [
+   "keys"
+  ]
+ },
+ {
+  "q": "What do you screw into a lamp to make it light up?",
+  "a": "bulb",
+  "alt": [
+   "light bulb",
+   "lightbulb",
+   "bulbs"
+  ]
+ },
+ {
+  "q": "What do you use to cut paper into shapes?",
+  "a": "scissors",
+  "alt": [
+   "scissor",
+   "a pair of scissors"
+  ]
+ },
+ {
+  "q": "What soft thing do you rest your head on in bed?",
+  "a": "pillow",
+  "alt": [
+   "pillows"
+  ]
+ },
+ {
+  "q": "What do you lie under in bed to keep warm?",
+  "a": "blanket",
+  "alt": [
+   "blankets"
+  ]
+ },
+ {
+  "q": "What do you use to wipe a table clean?",
+  "a": "cloth",
+  "alt": [
+   "cloths"
+  ]
+ },
+ {
+  "q": "What tool pushes small metal pins through paper to join it?",
+  "a": "stapler",
+  "alt": [
+   "staplers"
+  ]
+ },
+ {
+  "q": "What do you use to see tiny things up close?",
+  "a": "magnifying glass",
+  "alt": [
+   "magnifier",
+   "magnifying glasses"
+  ]
+ },
+ {
+  "q": "What do you use to lock your bicycle?",
+  "a": "lock",
+  "alt": [
+   "locks"
+  ]
+ },
+ {
+  "q": "What tool do you use to tighten a screw?",
+  "a": "screwdriver",
+  "alt": [
+   "screwdrivers"
+  ]
+ },
+ {
+  "q": "What tool do you use to hit a nail?",
+  "a": "hammer",
+  "alt": [
+   "hammers"
+  ]
+ },
+ {
+  "q": "What do you use to hang your clothes in a wardrobe?",
+  "a": "hanger",
+  "alt": [
+   "hangers"
+  ]
+ },
+ {
+  "q": "What is the name of the cupboard where you keep your clothes?",
+  "a": "wardrobe",
+  "alt": [
+   "closet"
+  ]
+ },
+ {
+  "q": "What do you use to watch films and programmes at home?",
+  "a": "television",
+  "alt": [
+   "tv",
+   "t v"
+  ]
+ },
+ {
+  "q": "What do you use to wash your hair?",
+  "a": "shampoo",
+  "alt": [
+   "shampoos"
+  ]
+ },
+ {
+  "q": "What do you use to wash your body in the bath?",
+  "a": "soap",
+  "alt": [
+   "soaps"
+  ]
+ },
+ {
+  "q": "What do you use to comb your hair?",
+  "a": "comb",
+  "alt": [
+   "combs"
+  ]
+ },
+ {
+  "q": "What do you wear on your head to keep warm?",
+  "a": "hat",
+  "alt": [
+   "hats"
+  ]
+ },
+ {
+  "q": "What do you wear on your hands when it is cold?",
+  "a": "gloves",
+  "alt": [
+   "glove"
+  ]
+ },
+ {
+  "q": "Which part of a shirt goes around your neck?",
+  "a": "collar",
+  "alt": [
+   "collars"
+  ]
+ },
+ {
+  "q": "What do you wear around your waist to hold your trousers up?",
+  "a": "belt",
+  "alt": [
+   "belts"
+  ]
+ },
+ {
+  "q": "What is the small round fastener on a shirt called?",
+  "a": "button",
+  "alt": [
+   "buttons"
+  ]
+ },
+ {
+  "q": "What is the name of the string you tie to fasten your shoes?",
+  "a": "shoelace",
+  "alt": [
+   "shoelaces",
+   "laces",
+   "lace"
+  ]
+ },
+ {
+  "q": "What do you put on your feet before your shoes?",
+  "a": "socks",
+  "alt": [
+   "sock"
+  ]
+ },
+ {
+  "q": "What do you wear over your eyes to protect them from bright sun?",
+  "a": "sunglasses",
+  "alt": [
+   "sunglass",
+   "sun glasses"
+  ]
+ },
+ {
+  "q": "What do you wear around your neck to keep warm in winter?",
+  "a": "scarf",
+  "alt": [
+   "scarves"
+  ]
+ },
+ {
+  "q": "What is the metal fastener that closes a jacket?",
+  "a": "zip",
+  "alt": [
+   "zipper",
+   "zips",
+   "zip fastener"
+  ]
+ },
+ {
+  "q": "What do you wear on your feet in the snow?",
+  "a": "boots",
+  "alt": [
+   "boot"
+  ]
+ },
+ {
+  "q": "What do you call the soft clothes you wear to bed?",
+  "a": "pyjamas",
+  "alt": [
+   "pajamas",
+   "pyjama",
+   "pajama",
+   "pj",
+   "pjs"
+  ]
+ },
+ {
+  "q": "What do you call the part of a shirt that covers your arm?",
+  "a": "sleeve",
+  "alt": [
+   "sleeves"
+  ]
+ },
+ {
+  "q": "What do you call the cloth band worn across the head to keep hair back?",
+  "a": "headband",
+  "alt": [
+   "head band"
+  ]
+ },
+ {
+  "q": "What do hens lay?",
+  "a": "eggs",
+  "alt": [
+   "egg"
+  ]
+ },
+ {
+  "q": "What sweet brown food is made from cocoa beans?",
+  "a": "chocolate",
+  "alt": [
+   "chocolates"
+  ]
+ },
+ {
+  "q": "What white drink do cows give us?",
+  "a": "milk",
+  "alt": []
+ },
+ {
+  "q": "What long yellow fruit has a curved shape?",
+  "a": "banana",
+  "alt": [
+   "bananas"
+  ]
+ },
+ {
+  "q": "What colour is a ripe tomato?",
+  "a": "red",
+  "alt": []
+ },
+ {
+  "q": "What hot drink do many people make from tea leaves and hot water?",
+  "a": "tea",
+  "alt": []
+ },
+ {
+  "q": "How many eggs are in a dozen?",
+  "a": "12",
+  "alt": [
+   "twelve"
+  ]
+ },
+ {
+  "q": "What white powder do we add to food to make it salty?",
+  "a": "salt",
+  "alt": []
+ },
+ {
+  "q": "What meal do you eat first thing in the morning?",
+  "a": "breakfast",
+  "alt": []
+ },
+ {
+  "q": "What sweet frozen food do people eat on hot days?",
+  "a": "ice cream",
+  "alt": [
+   "icecream",
+   "ice-cream"
+  ]
+ },
+ {
+  "q": "What green vegetable looks like a tiny tree?",
+  "a": "broccoli",
+  "alt": []
+ },
+ {
+  "q": "What orange vegetable is long and thin?",
+  "a": "carrot",
+  "alt": [
+   "carrots"
+  ]
+ },
+ {
+  "q": "What fine powder is used to make bread?",
+  "a": "flour",
+  "alt": []
+ },
+ {
+  "q": "What do you add to tea to make it sweet?",
+  "a": "sugar",
+  "alt": []
+ },
+ {
+  "q": "What is the colour of a lemon?",
+  "a": "yellow",
+  "alt": []
+ },
+ {
+  "q": "What is the name of the white part inside an egg?",
+  "a": "egg white",
+  "alt": []
+ },
+ {
+  "q": "What do you call bread that has been heated until golden?",
+  "a": "toast",
+  "alt": [
+   "toasted bread"
+  ]
+ },
+ {
+  "q": "What soft yellow food is made from cream and spread on bread?",
+  "a": "butter",
+  "alt": [
+   "butters"
+  ]
+ },
+ {
+  "q": "What dairy food is made from milk and often cut into slices?",
+  "a": "cheese",
+  "alt": [
+   "cheeses"
+  ]
+ },
+ {
+  "q": "What do you use to cut bread?",
+  "a": "knife",
+  "alt": [
+   "knives",
+   "bread knife"
+  ]
+ },
+ {
+  "q": "What appliance bakes cakes?",
+  "a": "oven",
+  "alt": [
+   "ovens"
+  ]
+ },
+ {
+  "q": "What do you use to stir soup in a pot?",
+  "a": "spoon",
+  "alt": [
+   "spoons"
+  ]
+ },
+ {
+  "q": "What do you use to peel a potato?",
+  "a": "peeler",
+  "alt": [
+   "peelers",
+   "vegetable peeler"
+  ]
+ },
+ {
+  "q": "What do you call the metal sheet you bake biscuits on?",
+  "a": "tray",
+  "alt": [
+   "baking tray",
+   "baking sheet",
+   "trays"
+  ]
+ },
+ {
+  "q": "What machine washes your dirty plates?",
+  "a": "dishwasher",
+  "alt": [
+   "dish washer",
+   "dishwashers"
+  ]
+ },
+ {
+  "q": "What do you use to weigh food?",
+  "a": "scales",
+  "alt": [
+   "scale"
+  ]
+ },
+ {
+  "q": "What do you put on a pan to keep the steam in?",
+  "a": "lid",
+  "alt": [
+   "lids"
+  ]
+ },
+ {
+  "q": "What machine makes bread slices golden?",
+  "a": "toaster",
+  "alt": [
+   "toasters"
+  ]
+ },
+ {
+  "q": "What do you use to grate cheese?",
+  "a": "grater",
+  "alt": [
+   "graters"
+  ]
+ },
+ {
+  "q": "What do you use to open a tin of beans?",
+  "a": "tin opener",
+  "alt": [
+   "can opener",
+   "tin openers",
+   "can openers"
+  ]
+ },
+ {
+  "q": "What do you use to scoop soup from a pot?",
+  "a": "ladle",
+  "alt": [
+   "ladles"
+  ]
+ },
+ {
+  "q": "What device heats food quickly using waves?",
+  "a": "microwave",
+  "alt": [
+   "microwaves",
+   "microwave oven"
+  ]
+ },
+ {
+  "q": "What do you use to mix cake batter?",
+  "a": "whisk",
+  "alt": [
+   "whisks"
+  ]
+ },
+ {
+  "q": "What do you use to drain pasta?",
+  "a": "colander",
+  "alt": [
+   "colanders"
+  ]
+ },
+ {
+  "q": "What is the name of the shop that sells bread?",
+  "a": "bakery",
+  "alt": [
+   "bakeries"
+  ]
+ },
+ {
+  "q": "Where do you go to buy medicine?",
+  "a": "pharmacy",
+  "alt": [
+   "chemist",
+   "chemists"
+  ]
+ },
+ {
+  "q": "What do you call a line of people waiting their turn?",
+  "a": "queue",
+  "alt": [
+   "line",
+   "queues",
+   "lines"
+  ]
+ },
+ {
+  "q": "What do you call the amount of money something costs?",
+  "a": "price",
+  "alt": [
+   "prices",
+   "cost"
+  ]
+ },
+ {
+  "q": "What is the shop called that sells flowers?",
+  "a": "florist",
+  "alt": [
+   "florists",
+   "flower shop"
+  ]
+ },
+ {
+  "q": "What do you call a person who buys things in a shop?",
+  "a": "customer",
+  "alt": [
+   "customers",
+   "shopper",
+   "buyer"
+  ]
+ },
+ {
+  "q": "What paper do you get after paying for your shopping?",
+  "a": "receipt",
+  "alt": [
+   "receipts"
+  ]
+ },
+ {
+  "q": "What do you call the person who owns a shop?",
+  "a": "shopkeeper",
+  "alt": [
+   "shop owner",
+   "storekeeper",
+   "owner"
+  ]
+ },
+ {
+  "q": "What do you call a store that sells mainly shoes?",
+  "a": "shoe shop",
+  "alt": [
+   "shoe store",
+   "shoe shops"
+  ]
+ },
+ {
+  "q": "What is the name of the place where you borrow books?",
+  "a": "library",
+  "alt": [
+   "libraries"
+  ]
+ },
+ {
+  "q": "What is the name of the shop that sells meat?",
+  "a": "butcher",
+  "alt": [
+   "butchers"
+  ]
+ },
+ {
+  "q": "What do you call the money you get back after paying more than the price?",
+  "a": "change",
+  "alt": [
+   "the change",
+   "coins"
+  ]
+ },
+ {
+  "q": "What do you call paper money?",
+  "a": "banknote",
+  "alt": [
+   "bank note",
+   "banknotes",
+   "note",
+   "notes",
+   "bill",
+   "bills"
+  ]
+ },
+ {
+  "q": "What is the opposite of spend?",
+  "a": "save",
+  "alt": [
+   "saves",
+   "saving"
+  ]
+ },
+ {
+  "q": "What is 2 plus 2?",
+  "a": "4",
+  "alt": [
+   "four"
+  ]
+ },
+ {
+  "q": "What is 5 plus 5?",
+  "a": "10",
+  "alt": [
+   "ten"
+  ]
+ },
+ {
+  "q": "What is 10 minus 3?",
+  "a": "7",
+  "alt": [
+   "seven"
+  ]
+ },
+ {
+  "q": "What is half of 10?",
+  "a": "5",
+  "alt": [
+   "five"
+  ]
+ },
+ {
+  "q": "What is double 3?",
+  "a": "6",
+  "alt": [
+   "six"
+  ]
+ },
+ {
+  "q": "What do you call the time of year when leaves fall from trees?",
+  "a": "autumn",
+  "alt": [
+   "fall"
+  ]
+ },
+ {
+  "q": "How many sides does a triangle have?",
+  "a": "3",
+  "alt": [
+   "three"
+  ]
+ },
+ {
+  "q": "What do you call the newspaper you read the news in?",
+  "a": "newspaper",
+  "alt": [
+   "newspapers",
+   "paper"
+  ]
+ },
+ {
+  "q": "What do we call the fine bits of dirt that gather in a house?",
+  "a": "dust",
+  "alt": [
+   "dirt"
+  ]
+ },
+ {
+  "q": "What do you call a building where people live?",
+  "a": "house",
+  "alt": [
+   "home",
+   "houses"
+  ]
+ },
+ {
+  "q": "What do you call the room where you sleep?",
+  "a": "bedroom",
+  "alt": [
+   "bed room"
+  ]
+ },
+ {
+  "q": "What do you call the room where you wash yourself?",
+  "a": "bathroom",
+  "alt": [
+   "bath room"
+  ]
+ },
+ {
+  "q": "What colour are most leaves in summer?",
+  "a": "green",
+  "alt": []
+ },
+ {
+  "q": "What colour is the sky on a clear day?",
+  "a": "blue",
+  "alt": []
+ },
+ {
+  "q": "What colour is coal?",
+  "a": "black",
+  "alt": []
+ },
+ {
+  "q": "What shape is a coin?",
+  "a": "circle",
+  "alt": [
+   "circles"
+  ]
+ },
+ {
+  "q": "What do you call a piece of money made of metal?",
+  "a": "coin",
+  "alt": [
+   "coins"
+  ]
+ },
+ {
+  "q": "What knitted top with long sleeves keeps you warm?",
+  "a": "jumper",
+  "alt": [
+   "jumpers",
+   "sweater",
+   "sweaters"
+  ]
+ },
+ {
+  "q": "What small sharp tool do you use for sewing?",
+  "a": "needle",
+  "alt": [
+   "needles"
+  ]
+ },
+ {
+  "q": "What do you use to thread a needle?",
+  "a": "thread",
+  "alt": [
+   "threads"
+  ]
+ },
+ {
+  "q": "What clear liquid do you drink when you are thirsty?",
+  "a": "water",
+  "alt": []
+ },
+ {
+  "q": "What chewy sweet do you blow bubbles with?",
+  "a": "bubble gum",
+  "alt": [
+   "bubblegum"
+  ]
+ },
+ {
+  "q": "How many legs does a spider have?",
+  "a": "8",
+  "alt": [
+   "eight"
+  ]
+ },
+ {
+  "q": "How many legs does a bird have?",
+  "a": "2",
+  "alt": [
+   "two"
+  ]
+ },
+ {
+  "q": "What is the name of the place where you buy books?",
+  "a": "bookshop",
+  "alt": [
+   "book shop",
+   "bookstore",
+   "book store"
+  ]
+ },
+ {
+  "q": "Which animal says moo?",
+  "a": "cow",
+  "alt": [
+   "cows"
+  ]
+ },
+ {
+  "q": "Which animal says oink?",
+  "a": "pig",
+  "alt": [
+   "pigs"
+  ]
+ }
+]

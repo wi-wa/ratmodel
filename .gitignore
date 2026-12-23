@@ -1,0 +1,63 @@
+# ratmodel: code and small state only. Datasets live on Hugging Face, tokenised corpora and
+# checkpoints on Olivia, generation work on birget (see DATA.md). Never commit data or credentials.
+__pycache__/
+*.pyc
+.venv*/
+.ruff_cache/
+.pytest_cache/
+.claude/
+*.lock
+*.npy
+*.npz
+*.bin
+*.pt
+*.safetensors
+*.so
+.env
+.env.*
+
+# the user's notes and agent-private files stay out of the public repo
+/user_notes/
+user_notes_before_27nov/
+.agent
+.exposed
+CLAUDE.md
+AGENTS.md
+STATE.md
+
+# a tuning agent's scratch copy of pretrain/ (its result is merged into pretrain/)
+/cdx_pretrain_and_sft/
+
+# article_synthgen
+/article_synthgen/outputs/
+/article_synthgen/archives/
+
+# datacollection
+/datacollection/raw_data/
+/datacollection/corpus_v2/
+/datacollection/downloads/
+
+# traces_collect_and_filter
+/traces_collect_and_filter/kimi_pb/
+/traces_collect_and_filter/emb*/
+/traces_collect_and_filter/labels/
+/traces_collect_and_filter/token_traces*
+/traces_collect_and_filter/viz/tokens.json
+/traces_collect_and_filter/labeler/worker.json
+
+# pretrain
+/pretrain/logs/
+/pretrain/report_live/
+/pretrain/page/rows.json
+/pretrain/page/rows.log.jsonl
+/pretrain/results/*
+!/pretrain/results/*.config.json
+!/pretrain/results/live_runs.json
+!/pretrain/results/sft_runs.json
+!/pretrain/results/eval_bpb*/
+!/pretrain/results/corpora/
+
+# evals_and_rl
+/evals_and_rl/rl_and_evals/results/
+/evals_and_rl/rl_and_evals/ckpt/
+/evals_and_rl/lesswrongbench/data/

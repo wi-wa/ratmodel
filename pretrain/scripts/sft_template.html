@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFT runs</title>
+<style>
+:root { --bg:#fbfbfa; --card:#ffffff; --ink:#1c1e21; --ink2:#555b63; --mute:#8a9099; --grid:#e6e8eb; --line:#d5d8dd;
+        --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --tok:#7a4bc2; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#131416; --card:#1b1d20; --ink:#eceef1; --ink2:#b3b9c2; --mute:#7d848e; --grid:#2a2d32; --line:#383c42;
+          --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767; --tok:#b896f0; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 16px 14px 48px; }
+a { color: var(--s1); }
+h1 { font-size: 19px; margin: 6px 0 2px; } h2 { font-size: 16px; margin: 26px 0 8px; }
+.sub { color: var(--ink2); font-size: 13.5px; margin: 0 0 10px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 10px 8px; margin-top:10px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.ttl { font-weight:600; font-size:13.5px; margin: 2px 2px 4px; }
+svg { display:block; width:100%; height:auto; }
+svg text { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; min-width:640px; font-size:13.5px; }
+th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--grid); font-variant-numeric: tabular-nums; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; white-space:normal; }
+th { color:var(--ink2); font-weight:600; font-size:12.5px; }
+.sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:7px; vertical-align:-1px; }
+.st { color: var(--mute); font-size: 12px; margin-left: 6px; }
+.key { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; color:var(--ink2); margin: 2px 2px 6px; }
+.key i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin: 4px 2px 8px; font-size: 13px; color: var(--ink2); }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+.seg button { font:inherit; font-size:13px; color:var(--ink2); background:transparent; border:0; padding:5px 11px; cursor:pointer; }
+.seg button.on { background:var(--s1); color:#fff; }
+select { font:inherit; font-size:13px; padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); max-width: 88vw; }
+.cols { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.prompt { background: var(--bg); border:1px solid var(--grid); border-radius:6px; padding:8px 10px; white-space:pre-wrap; overflow-wrap:anywhere;
+          font: 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.out { white-space:pre-wrap; overflow-wrap:anywhere; font-size: 13.5px; }
+.lab { font-size: 12px; color: var(--mute); font-weight: 600; margin: 8px 0 2px; }
+.ct { color: var(--tok); font-family: ui-monospace,monospace; font-size: 12px; }
+tr.hid td { opacity:.45; }
+.hb { font:inherit; font-size:12px; color:var(--ink2); background:transparent; border:1px solid var(--line); border-radius:6px; padding:2px 9px; margin-top:4px; cursor:pointer; }
+.hb:hover { color:var(--ink); border-color:var(--mute); }
+.layout { display:grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; align-items: start; }
+.side { position: sticky; top: 8px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 6px 8px; font-size:12px; margin-top:10px; }
+.side .hd { display:flex; justify-content:space-between; align-items:center; color:var(--mute); font-weight:600; margin: 0 2px 4px; }
+.side .hd button { font:inherit; font-size:11.5px; color:var(--s1); background:none; border:0; padding:0 0 0 6px; cursor:pointer; }
+.side label { display:flex; gap:5px; align-items:center; padding:2px; border-radius:4px; cursor:pointer; line-height:1.25; }
+.side label:hover { background: var(--bg); }
+.side input { margin:0; accent-color: var(--s1); }
+.side .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; min-width:0; }
+.side .off .nm { color: var(--mute); }
+.side .run { color: var(--s3); font-size: 10px; }
+.pair { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.runblk { border-top: 1px solid var(--grid); padding-top: 4px; margin-top: 6px; }
+details.card summary { cursor:pointer; font-weight:600; font-size:13.5px; color: var(--ink2); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; display:flex; flex-wrap:wrap; gap: 0 10px; }
+  .side .hd { width: 100%; }
+  .side label { max-width: 46%; }
+  .pair { grid-template-columns: 1fr; }
+}
+.tip { position:fixed; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:7px; padding:6px 8px;
+       font-size:12.5px; box-shadow:0 3px 12px rgba(0,0,0,.18); display:none; z-index:5; }
+</style>
+</head>
+<body>
+<main>
+<div class="sub"><a href="../">← sweeps_ablations_plots</a></div>
+<h1>SFT runs</h1>
+<p class="sub" id="status">loading…</p>
+<div class="layout">
+<aside class="side" id="side"></aside>
+<div>
+<p class="sub" style="margin-top:10px">Fine-tuning runs from a pretraining checkpoint (v1-v5: scripts/sft.py; v6: scripts/train.py on an SFT
+  corpus; README, "SFT"). Training loss and expert load are means of 10 steps; the held-out losses and the samples are
+  measured at step 0 and then every 100 steps (v1-v5) or 237 steps (v6). Steps count from the start of the SFT run.
+  Tick runs on the left to show or hide them (shared by every device).</p>
+<div class="bar"><span id="malbl">Training loss: moving average</span>
+  <div class="seg" id="masel" role="group" aria-labelledby="malbl"><button data-ma="1">1</button><button data-ma="2">2</button><button data-ma="4">4</button><button data-ma="8">8</button><button data-ma="16">16</button></div>
+  <span>× 10 steps</span></div>
+<div class="grid">
+  <div class="card"><div class="ttl">Training loss (nats per trained token)</div><svg id="c_loss"></svg></div>
+  <div class="card"><div class="ttl">Held-out conversations (nats per trained token)</div><svg id="c_sft"></svg></div>
+  <div class="card"><div class="ttl">Pretraining held-out set (bits per byte)</div><svg id="c_pre"></svg></div>
+  <div class="card"><div class="ttl">Expert load, busiest / mean (worst layer)</div><svg id="c_load"></svg></div>
+</div>
+<h2>Samples</h2>
+<div class="card">
+  <div class="bar">
+    <label>Step <select id="ssel"></select></label>
+    <label>Prompt <select id="psel"><option value="-1">all</option></select></label>
+    <span class="st" style="margin:0">a step other than 0: step 0 on the left for comparison</span>
+  </div>
+  <div id="samples"></div>
+</div>
+<h2>Details</h2>
+<details class="card scroll"><summary>Table of runs (lr, losses, load, speed)</summary><table id="tab"></table></details>
+</div>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const COLORS = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7', '--s8'];
+let ma = 1;
+try { ma = [1, 2, 4, 8, 16].includes(+localStorage.getItem('sft.ma')) ? +localStorage.getItem('sft.ma') : 1; } catch (e) {}
+// trailing moving average over n points (as the main page)
+function smooth(ys, n) {
+  if (n <= 1) return ys;
+  const out = new Array(ys.length); let acc = 0;
+  for (let i = 0; i < ys.length; i++) { acc += ys[i]; if (i >= n) acc -= ys[i - n]; out[i] = acc / Math.min(i + 1, n); }
+  return out;
+}
+const short = r => r.short || r.name;
+let D = null, SMP = null;
+// ---- hidden runs: kept by scripts/page_state.py (the main page's list, ids "sft/<run id>"), so every device agrees.
+//      data.json carries a copy for the first look; a change is shown at once and sent to the server.
+const SYNC = location.protocol + '//' + location.hostname + ':8446/state';
+let HID = null, syncOk = null;
+const key = id => 'sft/' + id;
+const isHid = r => !!(HID || (D && D.hidden) || {})[key(r.id)];
+const vis = () => D.runs.map((r, i) => [r, i]).filter(([r]) => !isHid(r));
+async function pullHidden() {
+  try {
+    const r = await fetch(SYNC + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    HID = (await r.json()).hidden || {}; syncOk = true;
+  } catch (e) { syncOk = false; }
+  if (D) { render(); renderSamples(); }
+}
+async function setHidden(ids, on) {
+  HID = Object.assign({}, HID || (D && D.hidden) || {});
+  for (const id of ids) { if (on) HID[key(id)] = 1; else delete HID[key(id)]; }
+  render(); renderSamples();
+  for (const id of ids) {
+    try {
+      const r = await fetch(SYNC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+                                    body: JSON.stringify({ op: 'hide', id: key(id), on }) });
+      if (!r.ok) throw 0;
+      HID = (await r.json()).state.hidden || {}; syncOk = true;
+    } catch (e) { syncOk = false; }
+  }
+  render(); renderSamples();
+}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fmt = (v, d) => v == null ? '–' : (+v).toFixed(d);
+function tokens(s) { return esc(s).replace(/&lt;(\/?think|user|assistant|end_of_turn|bos)&gt;/g, '<span class="ct">&lt;$1&gt;</span>'); }
+
+function chart(id, series, opt = {}) {
+  const svg = document.getElementById(id), W = 460, H = 230, L = 46, R = 10, T = 8, B = 26;
+  const pts = series.flatMap(s => s.x.map((x, i) => [x, s.y[i]])).filter(p => p[1] != null && isFinite(p[1]));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">no data yet</text>`; return; }
+  let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0]));
+  let y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  if (opt.ymaxq) { const ys = pts.map(p => p[1]).sort((a, b) => a - b); y1 = Math.min(y1, ys[Math.floor(ys.length * opt.ymaxq)] * 1.05); }
+  if (x1 === x0) x1 = x0 + 1; const pad = (y1 - y0) * 0.06 || 0.01; y0 -= pad; y1 += pad;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (Math.min(y, y1) - y0) / (y1 - y0)) * (H - T - B);
+  let h = '';
+  const nice = (a, b, n) => { const s = Math.pow(10, Math.floor(Math.log10((b - a) / n))); const st = [1, 2, 5, 10].map(k => k * s).find(k => (b - a) / k <= n); const o = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) o.push(v); return o; };
+  for (const v of nice(y0, y1, 5)) h += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--grid')}"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(4)}</text>`;
+  for (const v of nice(x0, x1, 6)) h += `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${v}</text>`;
+  series.forEach(s => {
+    const p = s.x.map((x, i) => [x, s.y[i]]).filter(q => q[1] != null && isFinite(q[1]));
+    if (!p.length) return;
+    h += `<path d="${p.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
+    if (opt.dots) for (const q of p) h += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="${s.c}" stroke="${css('--card')}" stroke-width="1.5"><title>${s.name}: step ${q[0]}, ${q[1]}</title></circle>`;
+  });
+  svg.innerHTML = h;
+  svg.onmousemove = e => {
+    const r = svg.getBoundingClientRect(), xv = x0 + ((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (x1 - x0);
+    const rows = series.map(s => { let bi = -1, bd = 1e18; s.x.forEach((x, i) => { const d = Math.abs(x - xv); if (d < bd && s.y[i] != null) { bd = d; bi = i; } }); return bi < 0 ? '' : `<div><span class="sw" style="background:${s.c}"></span>${esc(s.name)}: step ${s.x[bi]} <b>${(+s.y[bi]).toFixed(4)}</b></div>`; }).join('');
+    const tip = document.getElementById('tip'); tip.innerHTML = rows; tip.style.display = rows ? 'block' : 'none';
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - 250) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+  };
+  svg.onmouseleave = () => document.getElementById('tip').style.display = 'none';
+}
+
+function render() {
+  const runs = D.runs, col = i => css(COLORS[i % COLORS.length]), shown = vis();
+  document.getElementById('status').textContent = (D.going ? `${D.going} running` : 'all finished') + ` · updated ${D.updated}` +
+    (syncOk === false ? ' · hidden runs: could not reach the sync server (changes kept on this device until reload)' : '');
+  let t = '<tr><th>Run</th><th>Steps</th><th>lr</th><th>Train loss</th><th>Held-out conv.</th><th>Pretrain held-out</th><th>Load max/mean</th><th>s/step</th><th>MFU</th></tr>';
+  runs.forEach((r, i) => {
+    const e = r.evals[r.evals.length - 1] || {}, e0 = r.evals[0] || {};
+    t += `<tr class="${isHid(r) ? 'hid' : ''}"><td><span class="sw" style="background:${col(i)}"></span><b>${esc(r.name)}</b><span class="st">${r.state}</span><div class="st" style="margin:0">${esc(r.note)}</div></td>
+      <td>${r.steps_done}${r.total ? ' / ' + r.total : ''}</td><td>${r.lr ? r.lr.toExponential(2) : '–'}<div class="st">×${r.lr_factor ?? '–'}</div></td>
+      <td>${fmt(r.loss[r.loss.length - 1], 3)}</td><td>${fmt(e.sft, 4)}<div class="st">from ${fmt(e0.sft, 4)}</div>${e.sft_sets && Object.keys(e.sft_sets).length ? '<div class="st">' + Object.entries(e.sft_sets).map(([k, v]) => k + ' ' + v.toFixed(3)).join(' · ') + '</div>' : ''}</td>
+      <td>${fmt(e.pre, 4)}<div class="st">from ${fmt(e0.pre, 4)}</div></td><td>${fmt(r.load_now, 2)}</td><td>${fmt(r.sec, 2)}</td><td>${r.mfu == null ? '–' : (100 * r.mfu).toFixed(1) + '%'}</td></tr>`;
+  });
+  document.getElementById('tab').innerHTML = t;
+  document.getElementById('side').innerHTML = `<div class="hd"><span>Runs</span><span><button data-all="1">all</button><button data-all="0">none</button></span></div>` +
+    runs.map((r, i) => `<label class="${isHid(r) ? 'off' : ''}" title="${esc(r.name)}"><input type="checkbox" data-id="${esc(r.id)}" ${isHid(r) ? '' : 'checked'}><span class="sw" style="background:${col(i)};margin:0"></span><span class="nm">${esc(short(r))}</span>${r.state === 'running' ? '<span class="run">●</span>' : ''}</label>`).join('');
+  document.querySelectorAll('#masel button').forEach(b => b.classList.toggle('on', +b.dataset.ma === ma));
+  const S = f => shown.map(([r, i]) => Object.assign({ name: short(r), c: col(i) }, f(r)));
+  chart('c_loss', S(r => ({ x: r.x, y: smooth(r.loss, ma) })), { ymaxq: 0.98 });
+  chart('c_sft', S(r => ({ x: r.evals.map(e => e.step), y: r.evals.map(e => e.sft) })), { dots: true });
+  chart('c_pre', S(r => ({ x: r.evals.map(e => e.step), y: r.evals.map(e => e.pre) })), { dots: true });
+  chart('c_load', S(r => ({ x: r.x, y: r.load })), {});
+  const steps = [...new Set(shown.flatMap(([r]) => r.sample_steps))].sort((a, b) => a - b), ss = document.getElementById('ssel');
+  const keep = ss.value; ss.innerHTML = steps.map(s => `<option value="${s}">${s}</option>`).join('');
+  ss.value = keep !== '' && steps.includes(+keep) ? keep : String(steps[steps.length - 1] ?? '');
+}
+
+function renderSamples() {
+  if (!SMP || !D) return;
+  const step = document.getElementById('ssel').value, pi = +document.getElementById('psel').value;
+  const ps = document.getElementById('psel');
+  if (ps.options.length === 1) SMP.prompts.forEach((p, i) => ps.add(new Option(`${i + 1}: ${p.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)}`, i)));
+  const have = vis().filter(([r]) => SMP.runs[r.id] && SMP.runs[r.id][step] && Object.keys(SMP.runs[r.id][step]).length);
+  let h = '';
+  SMP.prompts.forEach((p, i) => {
+    if (pi >= 0 && i !== pi) return;
+    h += `<div class="card"><div class="lab">PROMPT ${i + 1}</div><div class="prompt">${tokens(p)}</div><div class="cols">`;
+    for (const [r, k] of have) {
+      const o = SMP.runs[r.id][step][p];
+      if (o === undefined) continue;                       // an older run without this prompt
+      const lab = s => `<div class="lab"><span class="sw" style="background:${css(COLORS[k % COLORS.length])}"></span>${esc(short(r))} · step ${s} · sampled</div>`;
+      if (step === '0') { h += `<div>${lab(0)}<div class="out">${tokens(o)}</div></div>`; continue; }
+      const z = (SMP.runs[r.id]['0'] || {})[p];
+      h += `<div class="runblk" style="grid-column:1/-1"><div class="pair"><div>${lab(0)}<div class="out">${z === undefined ? '<span class="st" style="margin:0">no step-0 sample</span>' : tokens(z)}</div></div>` +
+           `<div>${lab(step)}<div class="out">${tokens(o)}</div></div></div></div>`;
+    }
+    h += '</div></div>';
+  });
+  document.getElementById('samples').innerHTML = have.length ? h : '<p class="sub">No samples at this step yet.</p>';
+}
+
+async function load() {
+  try {
+    D = await (await fetch('data.json?' + Date.now())).json(); render();
+    SMP = await (await fetch('samples.json?' + Date.now())).json(); renderSamples();
+  } catch (e) { document.getElementById('status').textContent = 'could not load the data: ' + e; }
+}
+document.getElementById('ssel').onchange = renderSamples;
+document.addEventListener('change', e => {
+  const c = e.target.closest('#side input[type=checkbox]'); if (!c || !D) return;
+  setHidden([c.dataset.id], !c.checked);
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('#side button[data-all]');
+  if (a && D) { const on = a.dataset.all === '1'; setHidden(D.runs.filter(r => isHid(r) === on).map(r => r.id), !on); return; }
+  const m = e.target.closest('#masel button');
+  if (m && D) { ma = +m.dataset.ma; try { localStorage.setItem('sft.ma', ma); } catch (x) {} render(); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pullHidden(); });
+document.getElementById('psel').onchange = renderSamples;
+load().then(pullHidden);
+setInterval(() => { if (D && D.going && document.visibilityState === 'visible') load(); }, 60000);
+</script>
+</body>
+</html>

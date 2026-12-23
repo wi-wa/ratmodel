@@ -1,0 +1,61 @@
+{
+ "_about": "Every setting that determines an RL run (scripts/rl_train.py reads this file; a command-line flag overrides one value for one run; each run writes what it really used to <out>/config.json). Keys starting with _ are comments. Not here: machine paths (checkpoint, tokenizer, data, output folder).",
+
+ "_environments": "env: comma-separated mix, problems split evenly. shell = MATH with the shell tool, tasks = procedural shell tasks, lwbench = LessWrongBench (no tool), chat = instruction-following conversations (rl/chat.py; several user turns, each reply checked, reward = turns answered right / turns; uses level, curriculum, eval_per).",
+ "env": "shell,tasks,lwbench,chat",
+ "prompts": 256,
+ "n": 32,
+ "steps": 128,
+ "max_new": 4096,
+ "max_prompt": 1024,
+ "temp": 1.0,
+ "seed": 0,
+
+ "_efforts": "Thinking efforts: the word after ' think' in the prompt, and its cost per generated token (reward - cost * tokens; negative = bonus). Problems go round the words in turn. {} = no efforts.",
+ "efforts": {"low": 2e-4, "medium": 5e-5, "high": 0.0, "max": -5e-5},
+
+ "_budgets": "Per thinking effort: [reasoning tokens a turn may have, turns a rollout may have]. When a turn's reasoning reaches the first, </think> is put in for the model (not trained on) and it goes on to its call or answer. A rollout whose last allowed turn ends in a tool call is over with reward 0. max_new stays as the limit on the whole rollout (tool output included). {} = no budgets.",
+ "budgets": {"low": [400, 12], "medium": [800, 16], "high": [1200, 24], "max": [2048, 32]},
+
+ "_optimizer": "Adam on the adapter; lr rises linearly over warmup steps; grad_clip = global gradient norm limit (0 = off).",
+ "lr": 2e-4,
+ "warmup": 8,
+ "betas": "0.7,0.95",
+ "eps": 1e-8,
+ "grad_clip": 0.5,
+ "passes": 1,
+ "clip": 0.2,
+
+ "_adapter": "rank of the low-rank adapters; alpha 0 = sqrt(d / rank).",
+ "rank": 8,
+ "alpha": 0.0,
+
+ "_tools": "shell_timeout: seconds per command; shell_chars: characters of output the model sees; level: starting level of every task family; curriculum: a family's level rises after `patience` steps with reward above `up` at that level and falls after `patience` steps below `down`, `at_level` = share of its tasks at its level (rest split one below / one above); must_half: old must-use half-credit (off); hint: text added to tool prompts; tool_def: calculator only (unused).",
+ "shell_timeout": 10,
+ "shell_chars": 400,
+ "level": 1,
+ "curriculum": {"up": 0.6, "down": 0.05, "patience": 3, "at_level": 0.7},
+ "must_half": false,
+ "hint": "",
+ "tool_def": "short",
+
+ "_evaluation": "eval_every 0 = no evaluations. eval_problems: test problems per environment; eval_n: sampled rollouts per test problem; eval_per: test tasks per family and level.",
+ "eval_every": 0,
+ "eval_problems": 500,
+ "eval_n": 4,
+ "eval_per": 4,
+
+ "_throughput": "Do not change results, only speed and memory: sampler slots, training micro-batch rows x row_tokens, shrink; keep_rollouts: save sample rollouts every this many steps.",
+ "slots": 1024,
+ "rows": 12,
+ "row_tokens": 5120,
+ "shrink": 0.75,
+ "keep_rollouts": 4,
+
+ "_safety": "save_every: also keep a copy of the adapter every this many steps (adapter_step<k>.pt; 0 = never). max_lp_gap: a step is not trained on when the trainer and the sampler disagree about the sampled tokens by more than this (mean |log-prob gap| per token; healthy is about 0.04; 0 = off).",
+ "_replay": "expert_replay: 1 = the sampler records which experts computed every token and the training pass uses the same ones, so trainer and sampler score the same computation (0 = the trainer chooses experts on its own, as before 11 Dec).",
+ "expert_replay": 1,
+
+ "save_every": 4,
+ "max_lp_gap": 0.15
+}

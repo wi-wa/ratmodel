@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lwsynthgen · Generation and corpus</title>
+<link rel="stylesheet" href="inventory.css">
+<script src="inventory.js?v=3" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><span class="wordmark">lwsynthgen</span><nav aria-label="Dashboard views"><a href="#progress" data-view="progress">Progress</a><a href="#charts" data-view="charts">Corpus statistics</a><a href="#generated" data-view="generated">Output statistics</a><a href="#samples" data-view="samples">Sample viewer</a></nav></div></header>
+<main class="wrap">
+<section id="progress">
+<div class="headline"><h1>Generation progress</h1><span id="run-state" class="state"></span></div>
+<div class="progress-panel"><div class="section-head"><h2 id="progress-text">Loading progress…</h2><span id="run-percent"></span></div><progress id="overall-bar" value="0" max="1" aria-label="Completed outputs"></progress><p id="run-detail" class="meta"></p></div>
+<h2>By source</h2><div class="table-wrap"><table><thead><tr><th>Source</th><th>Articles</th><th>SFT dialogues</th></tr></thead><tbody id="progress-rows"></tbody></table></div>
+</section>
+<section id="charts" hidden>
+<div class="headline"><h1>Corpus inventory</h1><a class="download" href="sources.tsv" download>Download counts ↓</a></div>
+<div class="totals"><div><span>Sources</span><strong id="sources-count">—</strong></div><div><span>Records</span><strong id="records-count">—</strong></div><div><span>Estimated tokens</span><strong id="tokens-count">—</strong></div></div>
+<div class="section-head"><div><h2>Source comparison</h2><p id="method">Token estimates use one token per four characters of title, body and comment text.</p></div><label class="toggle"><input type="checkbox" id="comments-toggle" checked> Include comments</label></div>
+<div class="mobile-choices" aria-label="Chart to display"><button type="button" data-metric="records" aria-pressed="true">Records</button><button type="button" data-metric="total" aria-pressed="false">Total tokens</button><button type="button" data-metric="average" aria-pressed="false">Average length</button></div>
+<div class="plots" id="plots"></div>
+</section>
+<section id="generated" hidden>
+<div class="headline"><h1>Generated output statistics</h1></div>
+<div class="totals"><div><span>Outputs</span><strong id="output-count">—</strong></div><div><span>Article tokens</span><strong id="article-tokens">—</strong></div><div><span>SFT tokens</span><strong id="dialogue-tokens">—</strong></div></div>
+<p class="meta">Estimated tokens use one token per four characters of generated article text or spoken turns.</p>
+<h2>By model</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>Reasoning</th><th>Articles</th><th>SFT dialogues</th></tr></thead><tbody id="model-rows"></tbody></table></div>
+<h2>By source</h2><div class="table-wrap"><table><thead><tr><th rowspan="2">Source</th><th colspan="3">Articles</th><th colspan="3">SFT dialogues</th></tr><tr><th>Count</th><th>Total tokens</th><th>Mean tokens</th><th>Count</th><th>Total tokens</th><th>Mean tokens</th></tr></thead><tbody id="output-rows"></tbody></table></div>
+</section>
+<section id="samples" hidden>
+<div class="headline"><h1>Generated sample viewer</h1></div>
+<div class="controls"><div class="field"><label for="source">Source</label><select id="source"><option value="">All sources</option></select></div>
+<div class="field"><label for="kind">Output type</label><select id="kind"><option value="article">Article</option><option value="dialogue">SFT dialogue</option></select></div>
+<div class="field"><label for="model">Model</label><select id="model"><option value="">All models</option></select></div>
+<button id="draw" type="button" class="primary" disabled>Draw sample</button><span id="pool"></span></div>
+<p id="sample-status" role="status" aria-live="polite"></p>
+<article id="reader" hidden>
+<div class="record-head"><div class="byline" id="sample-source"></div><h2 id="article-title"></h2><div class="meta" id="article-info"></div></div>
+<h3>System prompt</h3><pre id="system-text"></pre>
+<h3>Source material sent to the model</h3><div class="input-panel"><div id="input-title" class="byline"></div><div id="input-body" class="prose"></div><div id="input-comments"></div></div>
+<details><summary>Exact user message</summary><pre id="exact-input"></pre></details>
+<h3>Model output</h3><div id="result-text" class="prose"></div><ol id="turn-list"></ol>
+<details><summary>Stored model response</summary><pre id="exact-output"></pre></details>
+</article></section>
+<p id="init-error" role="alert" hidden></p></main></body></html>

@@ -1,0 +1,26 @@
+{
+ "web": {
+  "bpb": 0.9319586916378212,
+  "bytes": 2801653.0,
+  "tokens": 600915.0
+ },
+ "lesswrong": {
+  "bpb": 1.0783519523502023,
+  "bytes": 887550.0,
+  "tokens": 200834.0
+ },
+ "scott": {
+  "bpb": 1.1003771417382804,
+  "bytes": 481234.0,
+  "tokens": 109401.0
+ },
+ "traces": {
+  "bpb": 1.129957766351092,
+  "bytes": 972004.0,
+  "tokens": 287625.0
+ },
+ "headline": 1.0104109122036025,
+ "model": "openai-community/gpt2-medium",
+ "context": 1024,
+ "seconds": 60
+}

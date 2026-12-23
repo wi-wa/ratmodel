@@ -1,0 +1,71 @@
+[
+ {
+  "id": "sft_lr01",
+  "name": "SFT lr 0.1x (5.1e-5)",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft/logs/sft_lr01.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft_lr01",
+  "note": "from the 10-hour run's step 20,000 (m1130_005049), 2 epochs, 8 rows per step",
+  "short": "v1 lr 0.1x"
+ },
+ {
+  "id": "sft_lr03",
+  "name": "SFT lr 0.3x (1.5e-4)",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft/logs/sft_lr03.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft_lr03",
+  "note": "from the 10-hour run's step 20,000 (m1130_005049), 2 epochs, 8 rows per step",
+  "short": "v1 lr 0.3x"
+ },
+ {
+  "id": "sft2b_lr01",
+  "name": "SFT v2 (birget, 2 A100): mwdf x2 + Kimi 200M + replay, lr 0.1x (8.4e-5)",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft2/logs/sft2b_lr01.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft2b_lr01",
+  "note": "from step 20,000; 1 pass, 32 rows per step on 2 A100, documents masked (flex attention), earlier turns' reasoning stripped",
+  "short": "v2 mwdf+Kimi"
+ },
+ {
+  "id": "sft3_lw",
+  "name": "SFT v3 (birget, 4 A100): (v2 mix + lwsynthgen dialogues) x2 + lwsynthgen articles + raw LW corpus 10%, lr 0.1x",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft3/logs/sft3_lw.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft3_lw",
+  "note": "from step 20,000; 64 rows per step (4 x 16, micro-batches of 8); lwsynthgen snapshot 1 Dec 12:20; all of Project Lawful, HPMOR, Scott",
+  "short": "v3 +lwsynthgen"
+ },
+ {
+  "id": "sft4_lw",
+  "name": "SFT v4 (birget, 4 A100): core x3 (fresh replay) + lwsynthgen dialogues x3 + all articles + LW threads x2 + raw 10%",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft4/logs/sft4_lw.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft4_lw",
+  "note": "from step 20,000; 64 rows per step (4 x 16, micro-batches of 8); lwsynthgen final snapshot; Scott/PL/HPMOR x2; samples sampled only, new prompts",
+  "short": "v4 core x3"
+ },
+ {
+  "id": "sft5_lw",
+  "name": "SFT v5 (birget, 4 A100): core x3 + Kimi reasoning pass + lwsynthgen dialogues x3 + all 71k articles + LW threads x4 + all raw",
+  "where": "birget",
+  "log": "/data/students/wiwal2741/experiments/ratmodel/train/claude_sft5/logs/sft5_lw.jsonl",
+  "session": "projects/ratmodel/pretrain_and_sft/sft5_lw",
+  "note": "from step 20,000; 64 rows per step (4 x 16, micro-batches of 8); lwsynthgen snapshot 2 Dec 00:37; Scott/PL/HPMOR x2; held-out files as v4",
+  "short": "v5 +Kimi reasoning"
+ },
+ {
+  "id": "m1209_073133",
+  "name": "SFT v6 (Olivia, 4 GH200): agentic traces (successful, assistant turns + tool calls only) + Kimi/articles/raw replay, 32k, from the cooldown",
+  "where": "olivia",
+  "log": "/cluster/projects/nn12233k/wiwal2741/pretrain/claude/logs/m1209_073133.jsonl",
+  "job": "3303777,3303916",
+  "format": "train",
+  "from": 31308,
+  "total": 1900,
+  "lr_factor": 0.2,
+  "ckpt": "m1208_161822/step_31308.pt",
+  "rows": 16,
+  "note": "scripts/train.py on sft_v1_t32768 (1 pass, 0.996B tokens, 0.477B trained); 16 rows of 32,768 per step; lr 2.64e-4 -> 1.3e-5 linear, optimizer state carried; SFT held-out = agentic_asst (nats per trained token); pretraining = cooldown held-out headline (bits per byte); not comparable with v1-v5 numerically (other base model, corpus, held-out sets)",
+  "short": "v6 agentic 32k"
+ }
+]

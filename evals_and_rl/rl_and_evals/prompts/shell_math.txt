@@ -1,0 +1,3 @@
+{{problem}}
+
+Give the final answer as \boxed{answer}.{{hint}} You may use the shell tool.

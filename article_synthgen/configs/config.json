@@ -1,0 +1,92 @@
+{
+  "run": {
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "effort_level": "off",
+    "fiction_dialogue_model": "anthropic/claude-sonnet-5.5",
+    "fiction_dialogue_provider": "anthropic",
+    "fiction_dialogue_effort_level": "medium",
+    "max_tokens": 32000,
+    "target_pretrain_docs": 1445345,
+    "exhaust_article_rotation": true,
+    "target_sft_docs": 0,
+    "corpus_pairs_per_source": 8,
+    "corpus_mode": "local_qwen_articles",
+    "nonfiction_dialogue_model": "deepseek/deepseek-v4.1-flash-1017",
+    "nonfiction_dialogue_provider": "sail-research",
+    "nonfiction_dialogue_effort_level": "low",
+    "dialogue_source_weights": {
+      "acx_guest": 64,
+      "ai_futures": 128,
+      "ai_impacts": 64,
+      "alicorn": 32,
+      "alignment_forum": 32,
+      "anthropic": 64,
+      "apollo_research": 64,
+      "arbital": 64,
+      "arc": 128,
+      "deepmind": 32,
+      "epoch_ai": 32,
+      "flashes": 64,
+      "gwern": 64,
+      "hpmor": 128,
+      "lesswrong": 16,
+      "luminosity": 64,
+      "metr": 64,
+      "metropolitan_man": 64,
+      "miri": 128,
+      "openai": 32,
+      "overcoming_bias": 32,
+      "paul_christiano": 128,
+      "project_lawful": 128,
+      "radiance": 128,
+      "redwood_research": 128,
+      "scott_acx": 32,
+      "scott_lesswrong": 16,
+      "scott_squid314": 32,
+      "scott_ssc": 64,
+      "unsong": 128,
+      "zvi_ai": 128
+    },
+    "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c"
+  },
+  "anthropic": {
+    "api_version": "2026-10-21",
+    "max_open_requests": 256,
+    "request_timeout": 1200,
+    "requests_per_minute": 4000,
+    "input_tokens_per_minute": 2000000,
+    "output_tokens_per_minute": 400000
+  },
+  "knobs": {
+    "max_open_requests": 32,
+    "request_timeout": 120,
+    "max_new_requests_per_second": 8
+  },
+  "local_articles": {
+    "base_url": "http://127.0.0.1:19240/v1",
+    "model": "qwen4-local",
+    "concurrency": 1536,
+    "visit_group_size": 8,
+    "max_num_seqs": 512,
+    "max_num_batched_tokens": 8192,
+    "replica_urls": [
+      "http://127.0.0.1:19241/v1",
+      "http://127.0.0.1:19242/v1",
+      "http://127.0.0.1:19243/v1",
+      "http://127.0.0.1:19244/v1",
+      "http://127.0.0.1:19245/v1",
+      "http://127.0.0.1:19246/v1"
+    ],
+    "request_timeout": 7200,
+    "enable_thinking": false
+  },
+  "batch": {
+    "enabled": false,
+    "pilot_per_model": 128,
+    "requests_per_batch": 256,
+    "concurrent_batches": 128,
+    "result_check_seconds": 30,
+    "max_attempts": 1,
+    "article_provider": "sail-research"
+  }
+}

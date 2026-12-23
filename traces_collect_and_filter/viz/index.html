@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kimi traces</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+html,body{margin:0;background:#fff;color:#000;font:14px/1.6 system-ui,sans-serif}
+button{background:#f2f2f2;color:#000;border:1px solid #999;border-radius:4px;padding:5px 12px;font:inherit;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+#nav{display:flex;justify-content:center;gap:8px;padding:8px}
+#nav button.cur{background:#000;color:#fff;border-color:#000}
+#g{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;padding:2px;width:min(100vw,calc(100vh - 50px));margin:auto;box-sizing:border-box}
+#g div{aspect-ratio:1;background:#d4d8de;cursor:pointer}
+#g div.m{background:#3b6fc4}
+#g div.l{background:#2e9a55}
+#g div:hover{outline:1px solid #000}
+#g div.sep{aspect-ratio:auto;height:1px;grid-column:1/-1;background:#888;margin:6px 0;cursor:default;outline:none}
+#t,#tr{display:none;max-width:900px;margin:auto;padding:0 12px 40px}
+#bar{position:sticky;top:0;background:#fff;padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ccc;margin-bottom:10px}
+#bar button.on{background:#f4c7c7;border-color:#c33}
+#out{color:#333;font-variant-numeric:tabular-nums}
+.err{color:#c00}
+#x pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font:inherit}
+#x{font-family:monospace}
+#x .q{white-space:pre-wrap;word-wrap:break-word;color:#555;background:#f3f4f6;padding:8px 10px;border-radius:4px;margin-bottom:12px}
+#x .h{color:#888;font-size:12px;font-family:sans-serif;margin:16px 0 4px;border-top:1px solid #ccc;padding-top:6px}
+#x span{border-radius:2px}
+#x.c span{cursor:pointer}
+#x span:hover{outline:1px solid #000}
+#x span.z{display:inline-block;min-width:4px}
+#x span.s{background:#f2c94c;color:#000}
+#x span.n{background:#9cc7f2;color:#000}
+#x span.w{opacity:.5}
+#x span.a{outline:2px dashed #000}
+#x.p span.s{background:none;box-shadow:inset 0 -3px #d4a017}
+#x.p span.n{background:none;box-shadow:inset 0 -3px #000}
+#mode{min-width:1.6em;text-align:center;font-weight:700}
+#mode.pos{background:#f2c94c;border-color:#b8901a}
+#mode.neg{background:#9cc7f2;border-color:#2a7fd4}
+#cnt{font-variant-numeric:tabular-nums}
+#tip{position:fixed;display:none;pointer-events:none;background:#000;color:#fff;font:12px/1.2 ui-monospace,monospace;padding:3px 6px;border-radius:3px;z-index:9}
+#knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;margin:8px 0 12px}
+#knobs label{display:flex;flex-direction:column;font-size:12px;color:#444}
+#knobs input{font:inherit;font-size:14px;padding:3px 5px;border:1px solid #bbb;border-radius:4px}
+#trb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#prog{font-variant-numeric:tabular-nums;color:#333}
+table{border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}
+td,th{padding:3px 12px;text-align:right;border-bottom:1px solid #e3e3e3}th{font-weight:600;color:#444}td:first-child,th:first-child{text-align:left}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.charts>div{height:220px}
+#wrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+#ws{font-variant-numeric:tabular-nums;color:#333}
+#wp{display:none;border:1px solid #ccc;border-radius:6px;padding:8px 10px;margin:6px 0}
+#wl label{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums;padding:2px 0;cursor:pointer}
+#wl .busy{color:#999}
+</style></head><body>
+<div id="nav"><button id="nl">trace labeler</button><button id="nt">train</button></div>
+<div id="g"></div>
+<div id="t"><div id="bar"><button id="mode" class="pos">+</button><span id="cnt"></span><button id="bp">show prediction</button><button id="be">eval</button><span id="out"></span><span id="err" class="err"></span></div><div id="x"></div></div>
+<div id="tr">
+ <div id="wrow"><button id="wk">wake up</button><span id="ws"></span></div>
+ <div id="wp"><div id="wl"></div><button id="wgo">start</button> <button id="wno">cancel</button></div>
+ <div id="knobs">
+  <label>mlp neurons<input id="k_h" type="text"></label>
+  <label>learning rate<input id="k_lr" type="text"></label>
+  <label>weight decay<input id="k_wd" type="text"></label>
+  <label>input dropout<input id="k_drop_in" type="text"></label>
+  <label>hidden dropout<input id="k_drop_hid" type="text"></label>
+  <label>validation fraction<input id="k_val_frac" type="text"></label>
+  <label>balance classes (1/0)<input id="k_balance" type="text"></label>
+  <label>context (neighbours each side)<input id="k_ctx" type="text"></label>
+  <label>residual layers<input id="k_layers" type="text"></label>
+  <label>epochs<input id="k_epochs" type="number" min="1" step="1"></label>
+  <label>batch size (0 = full)<input id="k_batch" type="number" min="0" step="1"></label>
+  <label>num seeds<input id="k_num_seeds" type="number" min="1" step="1"></label>
+ </div>
+ <div id="trb"><button id="go" disabled>train</button><button id="stop" disabled>stop</button><span id="prog"></span><span id="terr" class="err"></span></div>
+ <div id="single"><table id="res"></table>
+ <div class="charts"><div><canvas id="c_loss"></canvas></div><div><canvas id="c_bacc"></canvas></div><div><canvas id="c_pos"></canvas></div><div><canvas id="c_neg"></canvas></div><div id="ensbox" style="display:none"><canvas id="c_ens"></canvas></div></div></div>
+ <div id="gridres" class="charts"></div>
+</div>
+<div id="tip"></div>
+<script>
+const API='https://'+location.hostname+':8450';
+const $=id=>document.getElementById(id);
+const g=$('g'),t=$('t'),tr=$('tr'),x=$('x'),out=$('out'),err=$('err'),tip=$('tip'),cnt=$('cnt'),bm=$('mode'),bp=$('bp'),be=$('be');
+let P=null,TOK={},NR={},QS={},SRC={},SP=[],ORD=[],SQ={},LAB={},NEG={},EMB=new Set(),cur=-1,pred=false,anchor=null,M=1;
+const has=(D,i,k)=>!!(D[i]&&D[i].has(k));
+function api(p,body){return fetch(API+p,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>({error:'HTTP '+r.status}));if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j})}
+function fail(e){err.textContent=String(e.message||e)}
+const f3=v=>v==null?'–':v.toFixed(3);
+
+/* ---------- trace labeler ---------- */
+function sq(i){const d=SQ[i];if(d)d.className=((LAB[i]&&LAB[i].size)||(NEG[i]&&NEG[i].size))?'l':(EMB.has(i)?'m':'')}
+function counts(){let a=0,b=0;for(const i of ORD){a+=LAB[i]?LAB[i].size:0;b+=NEG[i]?NEG[i].size:0}cnt.textContent='+'+a+' / −'+b}
+function paint(){SP.forEach((s,k)=>{s.classList.toggle('s',has(LAB,cur,k));s.classList.toggle('n',has(NEG,cur,k))})}
+const SEED=.85,PUNCT=/[.!?\n]/;  // sentence ends: a token containing . ! ? or a line break
+function spread(p,tok,nr){  // p > SEED -> its whole sentence red; a punctuation token belongs to the sentence on its left
+ const n=p.length,red=new Uint8Array(n),B=k=>PUNCT.test(tok[k]||''),lo=k=>k<nr?0:nr,hi=k=>k<nr?nr:n;  // reasoning/answer kept apart
+ for(let s=0;s<n;s++){if(!(p[s]>SEED))continue;red[s]=1;
+  for(let j=s-1;j>=lo(s)&&!B(j);j--)red[j]=1;
+  if(!B(s))for(let j=s+1;j<hi(s);j++){red[j]=1;if(B(j))break}}
+ return red}
+function setMode(m){M=m;bm.textContent=m?'+':'−';bm.className=m?'pos':'neg'}
+function render(){
+ x.innerHTML='';SP=[];const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;x.appendChild(e);return e};
+ if(QS[cur])el('div','q',QS[cur]);
+ const n=NR[cur]==null?TOK[cur].length:NR[cur];let f=el('pre');
+ TOK[cur].forEach((s,k)=>{if(k===n){el('div','h','answer');f=el('pre')}
+  const sp=document.createElement('span');sp.textContent=s||'​';if(!s)sp.className='z';sp._k=k;SP.push(sp);f.appendChild(sp)});
+ x.className=EMB.has(cur)?'c':'';paint();
+}
+
+function show(){
+ const h=location.hash.slice(1),i=parseInt(h);
+ $('nl').classList.toggle('cur',h!=='train');$('nt').classList.toggle('cur',h==='train');
+ g.style.display=t.style.display=tr.style.display='none';cur=-1;tip.style.display='none';
+ if(h==='train'){tr.style.display='block';Object.values(CH).forEach(c=>c.resize());wtick();return}
+ if(isNaN(i)||!TOK[i]){g.style.display='grid';return}
+ cur=i;pred=false;P=null;anchor=null;bp.classList.remove('on');bp.disabled=!EMB.has(i);out.textContent='';err.textContent='';
+ render();t.style.display='block';scrollTo(0,0)}
+x.addEventListener('mousedown',e=>{if(e.shiftKey)e.preventDefault()});
+x.addEventListener('click',e=>{
+ const sp=e.target;if(sp._k===undefined||!EMB.has(cur))return;
+ const S=SP,k=sp._k,i=cur,cls=M;let ps,on;
+ if(e.shiftKey&&anchor){const a=Math.min(anchor.pos,k),b=Math.max(anchor.pos,k);ps=[];for(let q=a;q<=b;q++)ps.push(q);on=anchor.cls===cls?anchor.on:true}
+ else{ps=[k];on=!has(cls?LAB:NEG,i,k)}
+ if(anchor&&S[anchor.pos])S[anchor.pos].classList.remove('a');anchor={pos:k,on,cls};sp.classList.add('a');
+ ps.forEach(q=>S[q].classList.add('w'));
+ api('/label',{idx:i,pos:ps,on,cls}).then(j=>{LAB[i]=new Set(j.pos);NEG[i]=new Set(j.neg);sq(i);counts();err.textContent='';if(i===cur)paint()})
+  .catch(e=>{fail('NOT SAVED: '+e.message);if(anchor&&anchor.pos===k){S[k].classList.remove('a');anchor=null}}).finally(()=>ps.forEach(q=>S[q]&&S[q].classList.remove('w')))});
+bm.onclick=()=>setMode(1-M);
+bp.onclick=()=>{err.textContent='';
+ if(pred){pred=false;P=null;tip.style.display='none';x.classList.remove('p');bp.classList.remove('on');SP.forEach(s=>{s.style.background='';s.style.color=''});return}
+ const i=cur;api('/predict?idx='+i).then(j=>{if(i!==cur)return;pred=true;P=j.p;x.classList.add('p');bp.classList.add('on');
+  const red=spread(j.p,TOK[i],NR[i]);SP.forEach((s,k)=>{s.style.background=red[k]?'#e00':'';s.style.color=red[k]?'#fff':''})}).catch(fail)};
+be.onclick=()=>{err.textContent='';out.textContent='…';
+ api('/eval').then(j=>{out.textContent='pos '+f3(j.pos)+' · neg '+f3(j.neg)+' · bal acc '+f3(j.bacc)}).catch(e=>{out.textContent='';fail(e)})};
+x.addEventListener('mousemove',e=>{const sp=e.target;if(!pred||!P||sp._k===undefined){tip.style.display='none';return}
+ const k=sp._k;tip.textContent=P[k].toFixed(3);tip.style.display='block';
+ tip.style.left=Math.min(e.clientX+12,innerWidth-60)+'px';tip.style.top=(e.clientY+14)+'px'});
+x.addEventListener('mouseleave',()=>tip.style.display='none');
+$('nl').onclick=()=>{location.hash=''};$('nt').onclick=()=>{location.hash='train'};
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='Escape'){location.hash='';return}
+ if(cur<0||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const j=ORD.indexOf(cur)+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<ORD.length){e.preventDefault();location.hash=ORD[j]}}
+ else if(e.key==='p'&&!bp.disabled)bp.onclick();
+ else if(e.key==='c')setMode(1-M)});
+
+/* ---------- train ---------- */
+const GK=['h','lr','wd','drop_in','drop_hid','val_frac','balance','ctx','layers'],SK=['epochs','batch','num_seeds'];
+const LBL={h:'mlp neurons',lr:'learning rate',wd:'weight decay',drop_in:'input dropout',drop_hid:'hidden dropout',val_frac:'validation fraction',balance:'balance classes',ctx:'context (neighbours each side)',layers:'residual layers',layer:'embedding layer'};
+const COL={train:'#257de0',val:'#f47230'};
+const CH={};let GCH=[];
+function knobsGet(){const c={};
+ for(const k of GK){const v=$('k_'+k).value.split(/[\s,;]+/).filter(Boolean);
+  c[k]=k==='balance'?v.map(x=>/^(1|true|on|yes)$/i.test(x)):v.map(Number)}
+ for(const k of SK)c[k]=Math.round(Number($('k_'+k).value));return c}
+function knobsSet(c){for(const k of GK)if(c[k]!==undefined)$('k_'+k).value=[].concat(c[k]).map(v=>k==='balance'?(v?1:0):v).join(', ');
+ for(const k of SK)if(c[k]!==undefined)$('k_'+k).value=c[k]}
+function knobsSave(){const r={};for(const k of [...GK,...SK])r[k]=$('k_'+k).value;localStorage.kimiKnobs3=JSON.stringify(r)}
+$('knobs').addEventListener('change',knobsSave);
+function mkChart(el,title,sets,catX){
+ return new Chart(el,{type:'line',data:{labels:[],datasets:sets.map(s=>({label:s,data:[],borderColor:COL[s]||COL.train,backgroundColor:COL[s]||COL.train,borderWidth:2,pointRadius:catX?4:0,pointHoverRadius:5,tension:0}))},
+  options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+   plugins:{title:{display:true,text:title,color:'#000',font:{size:13,weight:'600'}},legend:{display:sets.length>1,labels:{boxWidth:12,color:'#333'}},
+    tooltip:{callbacks:{title:it=>(catX?catX+' ':'epoch ')+it[0].label,label:it=>(sets.length>1?it.dataset.label+' ':'')+(it.raw==null?'–':it.raw.toFixed(4))}}},
+   scales:{x:{title:{display:true,text:catX||'epoch',color:'#666'},ticks:{color:'#666',maxTicksLimit:catX?20:6},grid:{display:false}},y:{title:{display:!!catX,text:'val balanced accuracy',color:'#666'},ticks:{color:'#666',maxTicksLimit:5},grid:{color:'#eee'}}}}})}
+function drawJob(j){
+ if(!j||!j.id){$('prog').textContent='';return}
+ const run=j.running;
+ $('prog').textContent=run?((j.n_models>1?'models '+(j.models_done||0)+' / '+j.n_models+' · ':'')+'epoch '+(j.epoch||0)+' / '+(j.cfg?j.cfg.epochs:'')):
+  j.error?'':j.done?(j.grid?'done · '+j.n_combos+' settings × '+j.cfg.num_seeds+' seeds · '+j.seconds+' s':(j.saved?'saved best seed ('+j.best_seed+') · '+j.seconds+' s':(j.save_error?'':'saving…'))):'stopped · not saved';
+ $('terr').textContent=j.error||j.save_error||'';
+ $('go').disabled=!!run||WS.state!=='ready';$('stop').disabled=!run;
+ if(j.grid){$('single').style.display='none';$('gridres').style.display='grid';drawGrid(j);return}
+ $('single').style.display='block';$('gridres').style.display='none';
+ const H=j.history||[],last=H[H.length-1];
+ for(const [id,key] of [['c_loss','loss'],['c_bacc','bacc'],['c_pos','pos'],['c_neg','neg']]){const c=CH[id];if(!c)continue;
+  c.data.labels=H.map(r=>r.epoch);c.data.datasets[0].data=H.map(r=>r.train[key]);c.data.datasets[1].data=H.map(r=>r.val[key]);c.update()}
+ const EN=j.ensemble||[];$('ensbox').style.display=EN.length>1?'block':'none';
+ if(CH.c_ens&&EN.length>1){const c=CH.c_ens;c.data.labels=EN.map(r=>String(r.k));c.data.datasets[0].data=EN.map(r=>r.train.loss);c.data.datasets[1].data=EN.map(r=>r.val.loss);c.update()}
+ $('res').innerHTML=last?'<tr><th></th><th>loss</th><th>pos</th><th>neg</th><th>bal acc</th><th>n+</th><th>n−</th></tr>'+['train','val'].map(s=>{const m=last[s];return '<tr><td>'+s+'</td><td>'+f3(m.loss)+'</td><td>'+f3(m.pos)+'</td><td>'+f3(m.neg)+'</td><td>'+f3(m.bacc)+'</td><td>'+m.n_pos+'</td><td>'+m.n_neg+'</td></tr>'}).join(''):'';
+}
+let gridDrawn=null;
+function drawGrid(j){
+ if(!j.results||!window.Chart){if(gridDrawn!==j.id){GCH.forEach(c=>c.destroy());GCH=[];$('gridres').innerHTML=''}return}
+ if(gridDrawn===j.id)return;gridDrawn=j.id;GCH.forEach(c=>c.destroy());GCH=[];$('gridres').innerHTML='';
+ for(const k of GK){const vals=j.cfg[k];if(!vals||vals.length<2)continue;
+  const ys=vals.map(v=>{const b=j.results.filter(r=>r.cfg[k]===v).map(r=>r.val.bacc).filter(x=>x!=null);return b.length?b.reduce((a,c)=>a+c,0)/b.length:null});
+  const d=document.createElement('div'),cv=document.createElement('canvas');d.appendChild(cv);$('gridres').appendChild(d);
+  const c=mkChart(cv,LBL[k],['val'],LBL[k]);c.data.datasets[0].borderColor=c.data.datasets[0].backgroundColor=COL.train;
+  c.data.labels=vals.map(v=>k==='balance'?(v?'on':'off'):String(v));c.data.datasets[0].data=ys;c.update();GCH.push(c)}
+}
+let poll=null;
+function watch(){clearTimeout(poll);api('/train').then(r=>{drawJob(r.job);if(r.job&&(r.job.running||(r.job.done&&!r.job.grid&&!r.job.saved&&!r.job.save_error)))poll=setTimeout(watch,700)}).catch(e=>{$('terr').textContent=e.message})}
+$('go').onclick=()=>{$('terr').textContent='';knobsSave();
+ api('/train',knobsGet()).then(()=>{gridDrawn=null;watch()}).catch(e=>{$('terr').textContent=e.message})};
+$('stop').onclick=()=>api('/train/stop',{}).catch(e=>{$('terr').textContent=e.message});
+/* worker: wake up / shut down, GPU picker with live VRAM + load */
+let WS={state:'asleep'},wpoll=null,picking=false;
+const gtxt=g=>'GPU '+g.index+' · '+g.mem_used.toFixed(1)+' / '+g.mem_total.toFixed(0)+' GB · '+g.util.toFixed(0)+'%';
+function drawWorker(){
+ const st=WS.state,awake=st!=='asleep';
+ $('wk').textContent=awake?'shut down':'wake up';$('wk').disabled=false;
+ const mine=(WS.gpu_stats||[]).filter(g=>(WS.gpus||[]).includes(g.index));
+ $('ws').textContent=(st==='asleep'?'asleep':st==='ready'?'awake':st)+(mine.length?' · '+mine.map(gtxt).join(' | '):'')+(WS.error&&st!=='starting'?' · '+WS.error:'')+(WS.gpu_error?' · '+WS.gpu_error:'');
+ $('go').disabled=st!=='ready'||$('stop').disabled===false;
+ if(picking){const sel=new Set([...document.querySelectorAll('#wl input:checked')].map(i=>+i.value));
+  $('wl').innerHTML=(WS.gpu_stats||[]).map(g=>'<label class="'+(g.mem_used>1||g.util>5?'busy':'')+'"><input type="checkbox" value="'+g.index+'"'+(sel.has(g.index)?' checked':'')+'> '+gtxt(g)+'</label>').join('')||(WS.gpu_error||'…')}
+}
+function wtick(){clearTimeout(wpoll);if(location.hash!=='#train')return;
+ api('/worker').then(r=>{WS=r;drawWorker()}).catch(e=>{$('ws').textContent=e.message}).finally(()=>{wpoll=setTimeout(wtick,3000)})}
+$('wk').onclick=()=>{
+ if(WS.state!=='asleep'){if(!confirm('Shut down the GPU worker?'))return;$('wk').disabled=true;api('/shutdown',{}).then(r=>{WS=r;drawWorker()}).catch(e=>{$('terr').textContent=e.message});return}
+ picking=true;$('wp').style.display='block';drawWorker()};
+$('wno').onclick=()=>{picking=false;$('wp').style.display='none'};
+$('wgo').onclick=()=>{const g=[...document.querySelectorAll('#wl input:checked')].map(i=>+i.value);if(!g.length)return;
+ $('wgo').disabled=true;api('/wake',{gpus:g}).then(r=>{WS=r;picking=false;$('wp').style.display='none';drawWorker()}).catch(e=>{$('terr').textContent=e.message}).finally(()=>{$('wgo').disabled=false})};
+
+/* ---------- start ---------- */
+if(window.Chart)for(const [id,t] of [['c_loss','loss'],['c_bacc','balanced accuracy'],['c_pos','pos (mean p on positives)'],['c_neg','neg (1 − mean p on negatives)']])CH[id]=mkChart($(id),t,['train','val']);
+if(window.Chart){CH.c_ens=mkChart($('c_ens'),'ensemble of the first k seeds: loss',['train','val'],'seeds averaged');CH.c_ens.options.scales.y.title.text='loss'}
+Promise.all([fetch('tokens.json').then(r=>r.json()),api('/labels').catch(e=>{fail('labels server: '+e.message);return {labels:{},neg:{},emb:[]}}),api('/train').catch(()=>null)]).then(([tk,lb,job])=>{
+ tk.forEach(([i,t,n,q,src])=>{TOK[i]=t;NR[i]=n;QS[i]=q;SRC[i]=src||'kimi';ORD.push(i)});EMB=new Set(lb.emb);
+ for(const k in lb.labels)LAB[+k]=new Set(lb.labels[k]);for(const k in (lb.neg||{}))NEG[+k]=new Set(lb.neg[k]);
+ ORD.forEach((i,j)=>{if(j&&SRC[i]!==SRC[ORD[j-1]]){const s=document.createElement('div');s.className='sep';g.appendChild(s)}
+  const d=document.createElement('div');d.onclick=()=>location.hash=i;g.appendChild(d);SQ[i]=d;sq(i)});
+ counts();
+ knobsSet(job&&job.defaults||{});let saved={};try{saved=JSON.parse(localStorage.kimiKnobs3||'{}')}catch(e){}
+ for(const k in saved)if($('k_'+k))$('k_'+k).value=saved[k];
+ if(job&&job.job){drawJob(job.job);if(job.job.running)watch()}
+ if(err.textContent){document.body.prepend(err)}
+ show()});
+</script></body></html>

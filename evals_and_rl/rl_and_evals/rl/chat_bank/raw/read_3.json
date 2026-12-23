@@ -1,0 +1,1262 @@
+[
+ {
+  "text": "At Lark Hill School, the chess club meets on Tuesday in room 12. Its leader is Tomas Brevik, who is 14 years old. The club owns eight green boards and one old clock. Members pay a fee of 3 coins each term. Last month the club beat the team from Pine Valley by two games. The next match is set for the first Friday in May, and the winners will receive a silver cup shaped like a rook.",
+  "qa": [
+   {
+    "q": "Which day does the chess club meet?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "Who leads the chess club?",
+    "a": "Tomas Brevik"
+   },
+   {
+    "q": "What colour are the boards?",
+    "a": "green"
+   },
+   {
+    "q": "Which village did the club beat?",
+    "a": "Pine Valley"
+   }
+  ]
+ },
+ {
+  "text": "The Marrow Street Library opened its reading room on Monday morning. Librarian Ines Okafor counted 412 books on the new shelves. Children under nine may borrow up to four titles for two weeks. The library charges 20 cents per day for late returns. Every Thursday at four o'clock, Mr. Felix Auer reads a story about a brave otter named Pim. The reading room has blue carpet and a yellow door.",
+  "qa": [
+   {
+    "q": "Which street is the library on?",
+    "a": "Marrow Street"
+   },
+   {
+    "q": "How many books are on the new shelves?",
+    "a": "412"
+   },
+   {
+    "q": "What is the name of the brave otter?",
+    "a": "Pim"
+   },
+   {
+    "q": "What colour is the carpet?",
+    "a": "blue"
+   }
+  ]
+ },
+ {
+  "text": "The Ridgeview Falcons won their first game of the season on Saturday. Coach Dana Whitford praised goalkeeper Marek Lind, who saved six shots in the second half. The final score was 3 to 1 against the Ashford Rovers. The field at Cobb Park is 90 meters long, and the team trains there every Wednesday evening. Captain Sofia Ruiz scored the winning goal wearing her orange socks.",
+  "qa": [
+   {
+    "q": "Who saved six shots?",
+    "a": "Marek Lind"
+   },
+   {
+    "q": "Against which team did the Falcons play?",
+    "a": "Ashford Rovers"
+   },
+   {
+    "q": "Where does the team train?",
+    "a": "Cobb Park"
+   },
+   {
+    "q": "On which day do they train?",
+    "a": "Wednesday"
+   }
+  ]
+ },
+ {
+  "text": "The Hollowmere spelling contest took place in the old gym on Friday. Forty-two students entered, and the youngest was Priya Naidoo, aged seven. The judge, Mr. Yannick Morrow, gave the word aqueduct to the final round. The winner, Bram Keller from Oakfield School, spelled it correctly and received a red ribbon. Second place went to Lena Vogt, who had practised every night after dinner.",
+  "qa": [
+   {
+    "q": "Where was the contest held?",
+    "a": "old gym"
+   },
+   {
+    "q": "How old was the youngest student?",
+    "a": "seven"
+   },
+   {
+    "q": "Which school did the winner attend?",
+    "a": "Oakfield School"
+   },
+   {
+    "q": "Who was the judge?",
+    "a": "Yannick Morrow"
+   }
+  ]
+ },
+ {
+  "text": "The pottery workshop at Blue Heron Hall runs every Saturday from nine until noon. Instructor Juno Adeyemi teaches students to throw clay bowls on wheels. Each student pays 15 dollars for materials and keeps two finished pieces. In March, the class fired 36 mugs in the kiln, and most came out with a speckled brown glaze. The studio is on the second floor, above a bakery called Maple Loaf.",
+  "qa": [
+   {
+    "q": "Where does the workshop run?",
+    "a": "Blue Heron Hall"
+   },
+   {
+    "q": "Which object did the class fire in March?",
+    "a": "mugs"
+   },
+   {
+    "q": "What colour was most of the glaze?",
+    "a": "speckled brown"
+   },
+   {
+    "q": "What is the bakery called?",
+    "a": "Maple Loaf"
+   }
+  ]
+ },
+ {
+  "text": "The Sunnyside Gardening Club planted 120 tulip bulbs along the north fence last October. Its secretary, Greta Halvorsen, keeps the records in a blue notebook. Members meet on the third Sunday of each month at half past ten. The club's compost bin holds about three cubic meters of leaves. Next spring, volunteers will add a bench painted white beside the gate, which was donated by the Dunmore family.",
+  "qa": [
+   {
+    "q": "How many tulip bulbs were planted?",
+    "a": "120"
+   },
+   {
+    "q": "Who is the secretary?",
+    "a": "Greta Halvorsen"
+   },
+   {
+    "q": "Along which fence were the bulbs planted?",
+    "a": "north fence"
+   },
+   {
+    "q": "Who donated the bench?",
+    "a": "Dunmore family"
+   }
+  ]
+ },
+ {
+  "text": "The Kestrel Hill robotics team built a small car called Vega. The car weighs 2 kilograms and can drive 30 meters in under ten seconds. Team leader Oscar Lindqvist and his cousin Mina Scott tested it every afternoon in the basement lab. At the regional fair in Verdant City, judges gave the car a score of 88 points. The team plans to enter the national round in June, using a new battery from Brightwell Labs.",
+  "qa": [
+   {
+    "q": "What is the car called?",
+    "a": "Vega"
+   },
+   {
+    "q": "Which city hosted the regional fair?",
+    "a": "Verdant City"
+   },
+   {
+    "q": "Where did the team test the car?",
+    "a": "basement lab"
+   },
+   {
+    "q": "Which company made the new battery?",
+    "a": "Brightwell Labs"
+   }
+  ]
+ },
+ {
+  "text": "Old Mill Library in Corran Town is open from seven in the morning until nine at night. The children's section has 830 picture books, and the oldest is a 1928 atlas bound in green cloth. Head librarian Teodora Banks asked volunteers to reshelve the poetry section by Friday. Visitors may use the three computers near the stairs for one hour at no cost.",
+  "qa": [
+   {
+    "q": "Which town is the library in?",
+    "a": "Corran Town"
+   },
+   {
+    "q": "How many picture books are in the children's section?",
+    "a": "830"
+   },
+   {
+    "q": "What colour is the atlas cloth?",
+    "a": "green"
+   },
+   {
+    "q": "Which day is the reshelving deadline?",
+    "a": "Friday"
+   }
+  ]
+ },
+ {
+  "text": "The Dunmore Cup is a cycling race for riders under sixteen. This year it started at the harbour gate and finished at Crane Bridge after 12 kilometers. Riders from six schools took part, and the first across the line was Ivo Marsh, who finished in 38 minutes. Race officials, led by Ms. Hana Petrova, handed out medals in the yellow tent beside the water tower.",
+  "qa": [
+   {
+    "q": "Where did the race finish?",
+    "a": "Crane Bridge"
+   },
+   {
+    "q": "Who was the first rider across the line?",
+    "a": "Ivo Marsh"
+   },
+   {
+    "q": "What colour is the tent?",
+    "a": "yellow"
+   },
+   {
+    "q": "Who led the race officials?",
+    "a": "Hana Petrova"
+   }
+  ]
+ },
+ {
+  "text": "The Saturday coding camp at Redlands Community Center teaches children to build simple games. Instructor Kaito Mensah brings twelve laptops and a box of foam dice. On the first day, students made a game where a frog jumps across lily pads. Lunch is served at noon in the room called Harbor Four, and families can collect the projects at five o'clock.",
+  "qa": [
+   {
+    "q": "What is the name of the center?",
+    "a": "Redlands Community Center"
+   },
+   {
+    "q": "Who is the instructor?",
+    "a": "Kaito Mensah"
+   },
+   {
+    "q": "Which animal jumps across the lily pads?",
+    "a": "frog"
+   },
+   {
+    "q": "Which room serves lunch?",
+    "a": "Harbor Four"
+   }
+  ]
+ },
+ {
+  "text": "The Tallow Creek swim club hosted its annual relay on a cold Sunday in February. Eleven teams entered, and the water temperature was 14 degrees. Anika Brooks swam the last leg for the Blue Otters and touched the wall in 52 seconds. Her grandfather, who coached the club for thirty years, cheered from the balcony wearing a striped scarf.",
+  "qa": [
+   {
+    "q": "Which day was the relay held?",
+    "a": "Sunday"
+   },
+   {
+    "q": "How many teams entered?",
+    "a": "Eleven"
+   },
+   {
+    "q": "Which team did Anika swim for?",
+    "a": "Blue Otters"
+   },
+   {
+    "q": "What pattern was the scarf?",
+    "a": "striped"
+   }
+  ]
+ },
+ {
+  "text": "The Maple Street Book Club meets in the back room of Penrose Cafe every second Wednesday. The club has nineteen members and is reading a novel called The Silver Orchard this month. Founder Ruth Calder chooses the books and brings lemon cake for everyone. The next meeting is on the 21st at seven in the evening.",
+  "qa": [
+   {
+    "q": "Where does the club meet?",
+    "a": "Penrose Cafe"
+   },
+   {
+    "q": "How many members does the club have?",
+    "a": "nineteen"
+   },
+   {
+    "q": "What is the title of this month's novel?",
+    "a": "The Silver Orchard"
+   },
+   {
+    "q": "Who founded the club?",
+    "a": "Ruth Calder"
+   }
+  ]
+ },
+ {
+  "text": "Ferncliff Lending Library sent 56 boxes of old maps to the district museum last June. Each box was labeled with the name of its donor, such as Pieter Rosen or June Adair. The maps show towns that no longer exist, and one shows a river that ran through the valley until 1890. Staff expect the exhibit to open on the second Monday of October.",
+  "qa": [
+   {
+    "q": "Which library sent the maps?",
+    "a": "Ferncliff Lending Library"
+   },
+   {
+    "q": "How many boxes were sent?",
+    "a": "56"
+   },
+   {
+    "q": "Until what year did the river run?",
+    "a": "1890"
+   },
+   {
+    "q": "Which donor is named first?",
+    "a": "Pieter Rosen"
+   }
+  ]
+ },
+ {
+  "text": "The woodworking workshop in Garrow Yard runs on Thursdays for students aged twelve and older. Last week Mr. Dante Ruiz showed the class how to cut dovetail joints with a thin brass saw. Each student made a small wooden box, which took about four hours. The boxes will be sold at the spring market for 9 dollars each, and all money goes to the school roof fund.",
+  "qa": [
+   {
+    "q": "Where is the workshop held?",
+    "a": "Garrow Yard"
+   },
+   {
+    "q": "On which day does the workshop run?",
+    "a": "Thursdays"
+   },
+   {
+    "q": "What kind of joints did the class cut?",
+    "a": "dovetail joints"
+   },
+   {
+    "q": "What material is the saw made of?",
+    "a": "brass"
+   }
+  ]
+ },
+ {
+  "text": "Northgate Primary School has a new garden with twenty raised beds. Principal Eleni Forde asked the fourth-grade class to measure the rows, and they found the longest bed is six meters. Pupils grew carrots, beans and purple cabbage this year. The garden is open every Monday after lunch, and a sign near the gate asks visitors to wait.",
+  "qa": [
+   {
+    "q": "How many raised beds are in the garden?",
+    "a": "twenty"
+   },
+   {
+    "q": "Who is the principal?",
+    "a": "Eleni Forde"
+   },
+   {
+    "q": "Which vegetable was purple?",
+    "a": "purple cabbage"
+   },
+   {
+    "q": "Which day is the garden open?",
+    "a": "Monday"
+   }
+  ]
+ },
+ {
+  "text": "The Harrow Valley science fair drew 64 projects this spring. Judges looked at rockets, solar ovens and a model of a volcano made from baking soda. First prize went to Nadia Reyes for a study of how plants grow toward light. The fair ran in the sports hall of Clement High School, and the awards began at 2:30 on Saturday afternoon.",
+  "qa": [
+   {
+    "q": "How many projects were entered?",
+    "a": "64"
+   },
+   {
+    "q": "Who won first prize?",
+    "a": "Nadia Reyes"
+   },
+   {
+    "q": "Which school hosted the fair?",
+    "a": "Clement High School"
+   },
+   {
+    "q": "What natural feature was modelled from baking soda?",
+    "a": "volcano"
+   }
+  ]
+ },
+ {
+  "text": "The Juniper Lake rowing crew practises at dawn on the still water. Coach Benedikt Olsen has trained the crew since 2019, and they keep their boat in a red shed by the dock. Last summer they rowed 14 kilometers in a single morning. The crew's newest member, Hollis Greer, is only fifteen but already strokes the boat. The team's motto is painted on the oar.",
+  "qa": [
+   {
+    "q": "What is the name of the lake?",
+    "a": "Juniper Lake"
+   },
+   {
+    "q": "Where is the boat kept?",
+    "a": "red shed"
+   },
+   {
+    "q": "Who strokes the boat?",
+    "a": "Hollis Greer"
+   },
+   {
+    "q": "Who coaches the crew?",
+    "a": "Benedikt Olsen"
+   }
+  ]
+ },
+ {
+  "text": "Brightwater Branch Library reopened on the first of April after three months of repairs. The new reading corner has six beanbag chairs and a rug shaped like a turtle. Staff member Iris Chong says the most popular book is a field guide to insects, which has been borrowed 73 times. The branch is open from ten until five on weekdays and closes early on Sundays.",
+  "qa": [
+   {
+    "q": "Which library reopened?",
+    "a": "Brightwater Branch Library"
+   },
+   {
+    "q": "How many beanbag chairs are in the corner?",
+    "a": "six"
+   },
+   {
+    "q": "What shape is the rug?",
+    "a": "turtle"
+   },
+   {
+    "q": "Who is the staff member?",
+    "a": "Iris Chong"
+   }
+  ]
+ },
+ {
+  "text": "The Westfield tennis club held its open day on a windy Tuesday. Coach Pablo Herrera ran drills for children aged six to ten on the clay courts. The fastest serve recorded that day was 96 kilometers per hour, hit by a girl named Ayesha Khan. Lunch was grilled sausages and lemon water, and the club will hold its autumn tournament in September.",
+  "qa": [
+   {
+    "q": "On which day was the open day?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "What surface are the courts?",
+    "a": "clay"
+   },
+   {
+    "q": "Whose serve was the fastest?",
+    "a": "Ayesha Khan"
+   },
+   {
+    "q": "Which club held the open day?",
+    "a": "Westfield tennis club"
+   }
+  ]
+ },
+ {
+  "text": "The Greenbrook Astronomy Club meets on the roof of the old observatory every clear night. Members bring their own telescopes, and the club owns two large ones paid for by a grant. In July, the group watched Saturn through a 20 centimeter lens and counted seven of its rings. The next public viewing is scheduled for Friday, when the gates open at eight.",
+  "qa": [
+   {
+    "q": "Where does the club meet?",
+    "a": "old observatory"
+   },
+   {
+    "q": "Which planet did the group watch?",
+    "a": "Saturn"
+   },
+   {
+    "q": "How many large telescopes does the club own?",
+    "a": "two"
+   },
+   {
+    "q": "When is the next public viewing?",
+    "a": "Friday"
+   }
+  ]
+ },
+ {
+  "text": "Fern Street Print Shop offers a two-hour lesson in letterpress printing every Wednesday. Students set metal type by hand and print posters on a press built in 1952. Designer Lucia Varga charges 25 euros per session and supplies the paper. Last week, a student printed 48 cards using ink the color of plums.",
+  "qa": [
+   {
+    "q": "What is the name of the shop's street?",
+    "a": "Fern Street"
+   },
+   {
+    "q": "What year was the press built?",
+    "a": "1952"
+   },
+   {
+    "q": "Who is the designer?",
+    "a": "Lucia Varga"
+   },
+   {
+    "q": "What fruit is the ink's colour compared to?",
+    "a": "plums"
+   }
+  ]
+ },
+ {
+  "text": "The Ardent Choir Festival invited 17 groups to perform in the cathedral hall this year. Each group had six minutes on stage, and the choir from Valmont College sang a piece about rivers. Judge Simone Achebe praised their clear high voices and awarded them a trophy shaped like a lyre. The festival will return to Merrow Town next winter.",
+  "qa": [
+   {
+    "q": "How many groups were invited?",
+    "a": "17"
+   },
+   {
+    "q": "Where was the festival held?",
+    "a": "cathedral hall"
+   },
+   {
+    "q": "Which college's choir sang about rivers?",
+    "a": "Valmont College"
+   },
+   {
+    "q": "What shape is the trophy?",
+    "a": "lyre"
+   }
+  ]
+ },
+ {
+  "text": "The Harbor Street Library lends telescopes to families for one weekend. A telescope costs nothing to borrow, but users must leave a deposit of 40 dollars. Last year the library lent 215 telescopes, mostly to families with children aged eight or older. The lending desk is staffed by Oliver Ng, who keeps a logbook with a green cover.",
+  "qa": [
+   {
+    "q": "Which library lends telescopes?",
+    "a": "Harbor Street Library"
+   },
+   {
+    "q": "How much is the deposit?",
+    "a": "40 dollars"
+   },
+   {
+    "q": "How many telescopes were lent last year?",
+    "a": "215"
+   },
+   {
+    "q": "Who staffs the lending desk?",
+    "a": "Oliver Ng"
+   }
+  ]
+ },
+ {
+  "text": "The Pelican Bay sailing team trained off the coast all spring. Their boat, named Gull, has a white sail with a blue stripe. Captain Marisol Dube led the team to a bronze medal at the regional race held in Port Calder. Her younger brother Teo steered the boat during the final leg, which lasted 47 minutes.",
+  "qa": [
+   {
+    "q": "What is the boat called?",
+    "a": "Gull"
+   },
+   {
+    "q": "Which medal did the team win?",
+    "a": "bronze"
+   },
+   {
+    "q": "Which port hosted the race?",
+    "a": "Port Calder"
+   },
+   {
+    "q": "Who steered the final leg?",
+    "a": "Teo"
+   }
+  ]
+ },
+ {
+  "text": "Silverlake Middle School starts its winter term on the eighth of January. The school band will perform at the town hall on Thursday evening, and the drummer is a student named Emil Park. Principal Harriet Quinn announced that the new science lab will have eleven microscopes, each with a yellow case. Parents can collect report cards from the front office after noon.",
+  "qa": [
+   {
+    "q": "Which school starts a winter term?",
+    "a": "Silverlake Middle School"
+   },
+   {
+    "q": "Who is the drummer?",
+    "a": "Emil Park"
+   },
+   {
+    "q": "How many microscopes will the lab have?",
+    "a": "eleven"
+   },
+   {
+    "q": "What colour is each microscope case?",
+    "a": "yellow"
+   }
+  ]
+ },
+ {
+  "text": "The Dovedale Rugby Club held trials for its under-thirteen squad on Monday. Twenty-six boys and girls ran sprints across the muddy pitch. Coach Ruben Tate chose eleven players for the squad, and the top sprinter was Kofi Adisa, who ran 100 meters in 14 seconds. The next training session is at the far field, behind the bakery on Lamb Lane.",
+  "qa": [
+   {
+    "q": "Which club held the trials?",
+    "a": "Dovedale Rugby Club"
+   },
+   {
+    "q": "On which day were the trials held?",
+    "a": "Monday"
+   },
+   {
+    "q": "Who was the top sprinter?",
+    "a": "Kofi Adisa"
+   },
+   {
+    "q": "Which street is the far field near?",
+    "a": "Lamb Lane"
+   }
+  ]
+ },
+ {
+  "text": "The Kingfisher Knitting Circle gathers in the reading room of Wellbrook Library. Members have made 73 scarves for the winter shelter this year. Treasurer Agnes Holt keeps the yarn accounts, and she reports that the group spent 58 dollars on wool. Meetings begin at six on Tuesday, and new knitters are welcome to borrow needles from a wooden box.",
+  "qa": [
+   {
+    "q": "Where does the circle gather?",
+    "a": "Wellbrook Library"
+   },
+   {
+    "q": "How many scarves have been made?",
+    "a": "73"
+   },
+   {
+    "q": "Who is the treasurer?",
+    "a": "Agnes Holt"
+   },
+   {
+    "q": "What can new knitters borrow?",
+    "a": "needles"
+   }
+  ]
+ },
+ {
+  "text": "The Oakhurst puzzle race drew teams from twelve towns, and the final round lasted almost five hours. Sixteen teams reached the last table. The winner, Sami Okonkwo, wore a grey jacket and solved the final puzzle in a wooden room. His team received a prize of 500 dollars and a cup engraved with the year 2026.",
+  "qa": [
+   {
+    "q": "How many towns sent teams?",
+    "a": "twelve"
+   },
+   {
+    "q": "Who won the puzzle race?",
+    "a": "Sami Okonkwo"
+   },
+   {
+    "q": "What colour was the winner's jacket?",
+    "a": "grey"
+   },
+   {
+    "q": "How much was the prize?",
+    "a": "500 dollars"
+   }
+  ]
+ },
+ {
+  "text": "Marlow Dance Studio offers a beginners' class for adults on Sunday mornings. The instructor, Caroline Osei, teaches simple steps to music from the 1970s. Each class costs 12 pounds, and students should bring soft white shoes. In the last session, eighteen adults learned a waltz in only forty minutes. Afterwards, the group shared tea and biscuits in the small front room.",
+  "qa": [
+   {
+    "q": "Which studio offers the class?",
+    "a": "Marlow Dance Studio"
+   },
+   {
+    "q": "Who is the instructor?",
+    "a": "Caroline Osei"
+   },
+   {
+    "q": "What colour shoes should students bring?",
+    "a": "white"
+   },
+   {
+    "q": "Which dance did the adults learn?",
+    "a": "waltz"
+   }
+  ]
+ },
+ {
+  "text": "Cedar Point Reading Room opened a new section for graphic novels on Wednesday. The shelves hold 140 titles, and the most borrowed one is a story about a fox who runs a bakery. Volunteer Bashir Noor sorts the books by color on the third shelf. The room closes at eight each night, except on Saturdays when it shuts at noon.",
+  "qa": [
+   {
+    "q": "Which room opened a new section?",
+    "a": "Cedar Point Reading Room"
+   },
+   {
+    "q": "How many titles are on the shelves?",
+    "a": "140"
+   },
+   {
+    "q": "Which animal runs the bakery in the story?",
+    "a": "fox"
+   },
+   {
+    "q": "Who sorts the books?",
+    "a": "Bashir Noor"
+   }
+  ]
+ },
+ {
+  "text": "Alder Hill Academy runs a robotics club after school on Thursdays. This term, students built a robot arm from plastic tubes and old motors. Ava Lindgren, aged thirteen, programmed the arm to pick up cups. The club's trophy case holds three ribbons and a small silver gear. Meetings end at 4:45, and parents wait by the north door.",
+  "qa": [
+   {
+    "q": "Which academy runs the club?",
+    "a": "Alder Hill Academy"
+   },
+   {
+    "q": "What did the arm pick up?",
+    "a": "cups"
+   },
+   {
+    "q": "Who programmed the arm?",
+    "a": "Ava Lindgren"
+   },
+   {
+    "q": "Which door do parents wait by?",
+    "a": "north door"
+   }
+  ]
+ },
+ {
+  "text": "The Pinecrest curling club held its winter bonspiel over three cold days. Each team played seven games on the ice, and the ice was kept at minus four degrees. The team skipped by Hanne Lund won the final with a score of 9 to 6. Their broom handles were painted orange so spectators could follow the sweeping.",
+  "qa": [
+   {
+    "q": "Which club held the bonspiel?",
+    "a": "Pinecrest curling club"
+   },
+   {
+    "q": "Who skipped the winning team?",
+    "a": "Hanne Lund"
+   },
+   {
+    "q": "What colour were the broom handles?",
+    "a": "orange"
+   },
+   {
+    "q": "How many days did the bonspiel last?",
+    "a": "three"
+   }
+  ]
+ },
+ {
+  "text": "The Brookfield poetry slam allowed each poet three minutes on stage. Fourteen poets signed up, and the host, Wren Dalton, kept a stopwatch in a leather pouch. The best-loved poem was about a lighthouse keeper who taught his cat to read. The prize was a book of maps and a pencil with a rubber tip, and it went to Jonah Pike.",
+  "qa": [
+   {
+    "q": "Which event was held?",
+    "a": "poetry slam"
+   },
+   {
+    "q": "How many poets signed up?",
+    "a": "Fourteen"
+   },
+   {
+    "q": "Who was the host?",
+    "a": "Wren Dalton"
+   },
+   {
+    "q": "Who won the prize?",
+    "a": "Jonah Pike"
+   }
+  ]
+ },
+ {
+  "text": "Juniper Lane Stamp Club meets above the post office every other Friday. Members trade stamps from Peru, Japan and Norway, and the club keeps a catalog with 1,200 entries. Founder Harold Brandt donated a magnifying glass shaped like a shell. Next month they will hold a swap meet in the community hall on Elm Road.",
+  "qa": [
+   {
+    "q": "Which club meets above the post office?",
+    "a": "Juniper Lane Stamp Club"
+   },
+   {
+    "q": "How many catalog entries are there?",
+    "a": "1,200"
+   },
+   {
+    "q": "Who donated the magnifying glass?",
+    "a": "Harold Brandt"
+   },
+   {
+    "q": "Which road has the community hall?",
+    "a": "Elm Road"
+   }
+  ]
+ },
+ {
+  "text": "The sewing room at Mistral Community House teaches basic repairs for adults who want to fix their clothes. Instructor Priscilla Owusu shows students how to sew on buttons and patch denim. Classes last 90 minutes, and each student brings one shirt and one pair of scissors. The room smells of lavender, and there are six sewing machines painted mint green.",
+  "qa": [
+   {
+    "q": "Where is the sewing room?",
+    "a": "Mistral Community House"
+   },
+   {
+    "q": "Who is the instructor?",
+    "a": "Priscilla Owusu"
+   },
+   {
+    "q": "How long does a class last?",
+    "a": "90 minutes"
+   },
+   {
+    "q": "What colour are the machines?",
+    "a": "mint green"
+   }
+  ]
+ },
+ {
+  "text": "The Starling Creek lacrosse team wore new purple jerseys for the first time on Saturday. Coach Dale Fenwick said the jerseys were a gift from the Harmon family. The team scored 11 goals against the Redbank Hawks and won by four. Goalie Rosa Bell made 19 saves, and the crowd chanted her name at the final whistle.",
+  "qa": [
+   {
+    "q": "What colour were the new jerseys?",
+    "a": "purple"
+   },
+   {
+    "q": "Who gave the jerseys to the team?",
+    "a": "Harmon family"
+   },
+   {
+    "q": "Which team did the lacrosse team beat?",
+    "a": "Redbank Hawks"
+   },
+   {
+    "q": "Who was the goalie?",
+    "a": "Rosa Bell"
+   }
+  ]
+ },
+ {
+  "text": "Hillcrest Language Center offers Spanish classes on Tuesdays and Fridays. The newest teacher, Emeka Vance, grew up in Lagos and speaks four languages. Students practise by ordering pretend meals from a paper menu. The center charges 85 dollars per term, and the first class begins on the twelfth of February at half past six.",
+  "qa": [
+   {
+    "q": "Which center offers the classes?",
+    "a": "Hillcrest Language Center"
+   },
+   {
+    "q": "Which language is taught?",
+    "a": "Spanish"
+   },
+   {
+    "q": "Where did the teacher grow up?",
+    "a": "Lagos"
+   },
+   {
+    "q": "How much does the center charge per term?",
+    "a": "85 dollars"
+   }
+  ]
+ },
+ {
+  "text": "Willow Bend Archive holds letters written by sailors in the 1800s. The archivist, Maud Fenner, has cataloged 2,300 letters in grey boxes. Visitors must wear cotton gloves when handling the pages. The archive is open on Monday and Wednesday afternoons, and you must book a seat at least two days early.",
+  "qa": [
+   {
+    "q": "Who wrote the letters in the archive?",
+    "a": "sailors"
+   },
+   {
+    "q": "Who is the archivist?",
+    "a": "Maud Fenner"
+   },
+   {
+    "q": "How many letters have been cataloged?",
+    "a": "2,300"
+   },
+   {
+    "q": "What must visitors wear?",
+    "a": "cotton gloves"
+   }
+  ]
+ },
+ {
+  "text": "The Ember Valley piano competition began at nine in the morning in the old theatre. Judges listened to 31 pianists play pieces by Chopin and Bach. The youngest competitor, Lila Stroud, is only eight, and she played a short waltz with great care. Her prize was a black piano stool and a month of free lessons from the teacher Anton Kiel.",
+  "qa": [
+   {
+    "q": "Where was the competition held?",
+    "a": "old theatre"
+   },
+   {
+    "q": "How many pianists took part?",
+    "a": "31"
+   },
+   {
+    "q": "Who is the youngest competitor?",
+    "a": "Lila Stroud"
+   },
+   {
+    "q": "What was the prize?",
+    "a": "black piano stool"
+   }
+  ]
+ },
+ {
+  "text": "The Halden hockey league finished its season with a match at the frozen lake. Players wore thick wool socks and white helmets. The home team, the Frostbite Foxes, lost 2 to 5 but cheered anyway, since the match raised 1,000 dollars for the library roof. Referee Bella Sunde blew the whistle at exactly three in the afternoon.",
+  "qa": [
+   {
+    "q": "Where was the match played?",
+    "a": "frozen lake"
+   },
+   {
+    "q": "What colour were the helmets?",
+    "a": "white"
+   },
+   {
+    "q": "Which team was the home team?",
+    "a": "Frostbite Foxes"
+   },
+   {
+    "q": "How much money did the match raise?",
+    "a": "1,000 dollars"
+   }
+  ]
+ },
+ {
+  "text": "The Crestline Debate Society meets in room 9 on Wednesdays. This term the topic is whether cities should have more bike lanes. Speaker Idris Warner argued for ten minutes and used a chart drawn in purple marker. The society's secretary, Nell Rowan, writes the minutes in a spiral notebook that she keeps in her backpack.",
+  "qa": [
+   {
+    "q": "Which society meets on Wednesdays?",
+    "a": "Crestline Debate Society"
+   },
+   {
+    "q": "Which room is the society's meeting room?",
+    "a": "room 9"
+   },
+   {
+    "q": "What colour marker was used for the chart?",
+    "a": "purple"
+   },
+   {
+    "q": "Who is the secretary?",
+    "a": "Nell Rowan"
+   }
+  ]
+ },
+ {
+  "text": "The beekeeping workshop at Orchard House begins in April with a lesson on protective suits. Instructor Ruth Gale brings two empty hives and a jar of wild honey. Students learn to spot a queen bee among 40 thousand workers. The workshop costs 60 euros, and participants take home a small candle made from wax they helped collect.",
+  "qa": [
+   {
+    "q": "Where is the workshop held?",
+    "a": "Orchard House"
+   },
+   {
+    "q": "What does the lesson in April cover?",
+    "a": "protective suits"
+   },
+   {
+    "q": "What does Ruth Gale bring?",
+    "a": "two empty hives"
+   },
+   {
+    "q": "How much does the workshop cost?",
+    "a": "60 euros"
+   }
+  ]
+ },
+ {
+  "text": "Pinewood Children's Library moved to a new building on Dorset Street last autumn. The building has a glass roof, a puppet stage, and 14 reading tables. Librarian Nora Haddad says the puppet shows run each Saturday at eleven. The library's oldest book is a copy of Aesop's fables printed in Leeds.",
+  "qa": [
+   {
+    "q": "Which library moved buildings?",
+    "a": "Pinewood Children's Library"
+   },
+   {
+    "q": "Which street is the new building on?",
+    "a": "Dorset Street"
+   },
+   {
+    "q": "How many reading tables are there?",
+    "a": "14"
+   },
+   {
+    "q": "Where was the oldest book printed?",
+    "a": "Leeds"
+   }
+  ]
+ },
+ {
+  "text": "The Marigold Netball Club trained on the windy court behind the church. Coach Sadie Rowe set a target of 50 passes without a drop. The team reached 47 in the final drill, and the captain, Yara Osman, cheered so loudly that the goal umpire laughed. Their first game is on the twenty-third of May against Stonebridge.",
+  "qa": [
+   {
+    "q": "Which club trained behind the church?",
+    "a": "Marigold Netball Club"
+   },
+   {
+    "q": "Who is the coach?",
+    "a": "Sadie Rowe"
+   },
+   {
+    "q": "How many passes was the target?",
+    "a": "50"
+   },
+   {
+    "q": "Who is the captain?",
+    "a": "Yara Osman"
+   }
+  ]
+ },
+ {
+  "text": "The Thornbury cooking contest took place on Sunday in the school kitchen. Eight students prepared dishes in forty minutes, and the judges tasted each plate. The winning recipe was a lentil soup with lemon and mint, made by Felix Adair. He received a wooden spoon, a gift card for 25 dollars, and an invitation to cook at the spring fair.",
+  "qa": [
+   {
+    "q": "On which day was the contest held?",
+    "a": "Sunday"
+   },
+   {
+    "q": "Where was the contest held?",
+    "a": "school kitchen"
+   },
+   {
+    "q": "What was the winning dish?",
+    "a": "lentil soup"
+   },
+   {
+    "q": "Who made the winning recipe?",
+    "a": "Felix Adair"
+   }
+  ]
+ },
+ {
+  "text": "Parkside Elementary bought 32 new desks this summer for its third-grade classrooms. The desks have blue tops and folding seats that the janitor, Dale Quincy, tested himself. Students moved in on the first Monday of September, and the principal, Carmen Diaz, said the room felt much quieter. The school is at the end of Foxglove Road.",
+  "qa": [
+   {
+    "q": "Which school bought new desks?",
+    "a": "Parkside Elementary"
+   },
+   {
+    "q": "How many desks were bought?",
+    "a": "32"
+   },
+   {
+    "q": "What colour are the desk tops?",
+    "a": "blue"
+   },
+   {
+    "q": "Which road is the school on?",
+    "a": "Foxglove Road"
+   }
+  ]
+ },
+ {
+  "text": "Lantern Hill Library runs a summer reading challenge that lasts for eight weeks. Readers who finish six books receive a bookmark made from recycled paper. Last summer, the youngest reader, Milo Strand, finished 23 books and won a trip to the aquarium in Dover. The challenge begins on June 3 and ends on August 1.",
+  "qa": [
+   {
+    "q": "Which library runs the challenge?",
+    "a": "Lantern Hill Library"
+   },
+   {
+    "q": "How long does the challenge last?",
+    "a": "eight weeks"
+   },
+   {
+    "q": "Who was the youngest reader?",
+    "a": "Milo Strand"
+   },
+   {
+    "q": "Which town has the aquarium?",
+    "a": "Dover"
+   }
+  ]
+ },
+ {
+  "text": "The Quarry Lane photography club meets in a converted barn on the edge of town. Members bring prints to share, and the club's yearly theme this time is Shadows. Member Bianca Roux won the autumn prize with a photo of a bicycle leaning against a wall. The club charges 18 dollars a year in membership fees, which covers paper and light bulbs.",
+  "qa": [
+   {
+    "q": "Where does the club meet?",
+    "a": "converted barn"
+   },
+   {
+    "q": "What is the yearly theme?",
+    "a": "Shadows"
+   },
+   {
+    "q": "Who won the autumn prize?",
+    "a": "Bianca Roux"
+   },
+   {
+    "q": "How much are the yearly fees?",
+    "a": "18 dollars"
+   }
+  ]
+ },
+ {
+  "text": "Saltmarsh Glass Studio runs blowing classes every Friday evening. Teacher Odile Brenner shows students how to gather molten glass on a long metal pipe. Each piece takes about twenty minutes to cool in the annealer. Students usually leave with one vase, one bowl, and a small green marble. The studio opened in 2011 beside the old fish market.",
+  "qa": [
+   {
+    "q": "Which studio runs the blowing classes?",
+    "a": "Saltmarsh Glass Studio"
+   },
+   {
+    "q": "Who teaches the classes?",
+    "a": "Odile Brenner"
+   },
+   {
+    "q": "What do students gather on the pipe?",
+    "a": "molten glass"
+   },
+   {
+    "q": "Where is the studio?",
+    "a": "old fish market"
+   }
+  ]
+ },
+ {
+  "text": "The Hightower trivia night narrowed its field to three teams after two hours. The final question was about lighthouses, and it was answered first by a team called the Night Owls. Their captain, Kenji Lowe, is eleven years old and has never missed a quiz. The prize was a box of chocolate coins.",
+  "qa": [
+   {
+    "q": "Which event narrowed its field?",
+    "a": "trivia night"
+   },
+   {
+    "q": "Which team answered first?",
+    "a": "Night Owls"
+   },
+   {
+    "q": "Who is the captain?",
+    "a": "Kenji Lowe"
+   },
+   {
+    "q": "What was in the prize box?",
+    "a": "chocolate coins"
+   }
+  ]
+ },
+ {
+  "text": "The Larkwood rowing regatta ran on the river Tess all Saturday. Boats from nine clubs raced 500 meters in pairs. The Larkwood junior pair came third, rowing in a boat painted sky blue. Their coach, Felipe Duarte, gave them a plate of cold pancakes at the finish line and a speech about patience.",
+  "qa": [
+   {
+    "q": "Which regatta ran on the river?",
+    "a": "Larkwood rowing regatta"
+   },
+   {
+    "q": "How many clubs took part?",
+    "a": "nine"
+   },
+   {
+    "q": "Which river hosted the regatta?",
+    "a": "Tess"
+   },
+   {
+    "q": "What colour was the boat?",
+    "a": "sky blue"
+   }
+  ]
+ },
+ {
+  "text": "Ridgemont Music School holds auditions for its winter concert on the last Thursday of November. Pianist Alice Ferreira will judge the flute and violin entries. The auditions take place in room 204, and each performer must bring sheet music in a plastic folder. Last year, 58 students tried out and 22 were chosen.",
+  "qa": [
+   {
+    "q": "Which school holds the auditions?",
+    "a": "Ridgemont Music School"
+   },
+   {
+    "q": "Who will judge the entries?",
+    "a": "Alice Ferreira"
+   },
+   {
+    "q": "Which room hosts the auditions?",
+    "a": "room 204"
+   },
+   {
+    "q": "How many students tried out last year?",
+    "a": "58"
+   }
+  ]
+ },
+ {
+  "text": "The Mistwood quiz team won its regional final by a single point. Captain Dara Quill answered the last question about bridges, and the team earned a trophy carved from driftwood. Members include a nurse, a plumber, and a retired teacher named Gordon Pell. They meet every Monday at the Anchor Inn, where the pizza is always cold.",
+  "qa": [
+   {
+    "q": "Which team won the regional final?",
+    "a": "Mistwood quiz team"
+   },
+   {
+    "q": "Who is the captain?",
+    "a": "Dara Quill"
+   },
+   {
+    "q": "What is the trophy carved from?",
+    "a": "driftwood"
+   },
+   {
+    "q": "Who is the retired teacher?",
+    "a": "Gordon Pell"
+   }
+  ]
+ },
+ {
+  "text": "Oriel Park Library is building a collection of seed packets for local gardeners. Volunteers have sorted 412 packets into labeled tins. The most popular seed is a purple bean that grows up to four meters. Tuesdays are reserved for seed swaps, and the librarian, Jonas Marr, asks everyone to bring a pencil.",
+  "qa": [
+   {
+    "q": "Which library is building the seed collection?",
+    "a": "Oriel Park Library"
+   },
+   {
+    "q": "How many packets have been sorted?",
+    "a": "412"
+   },
+   {
+    "q": "Which seed is the most popular?",
+    "a": "purple bean"
+   },
+   {
+    "q": "Who is the librarian?",
+    "a": "Jonas Marr"
+   }
+  ]
+ },
+ {
+  "text": "Harbor Lights Sewing Circle meets in the basement of St. Ann's church. Members learn to make quilts, and each quilt takes about 60 hours to finish. The group's oldest member, Ada Winslow, has been sewing since she was nine. Materials are provided free of charge, and the circle asks only for a donation of old fabric.",
+  "qa": [
+   {
+    "q": "Which circle meets in the basement?",
+    "a": "Harbor Lights Sewing Circle"
+   },
+   {
+    "q": "Where does the circle meet?",
+    "a": "basement"
+   },
+   {
+    "q": "How long does a quilt take to finish?",
+    "a": "60 hours"
+   },
+   {
+    "q": "Who is the oldest member?",
+    "a": "Ada Winslow"
+   }
+  ]
+ },
+ {
+  "text": "The Corwen Hill marathon for schools covered 5 kilometers around the lake. Teams from four schools entered, and the winning time was close to twenty minutes. Runner Gabriel Notte wore bright orange shoes and crossed the finish line with a broad smile. Cheerleaders from Maple Grove School handed out bananas to every runner.",
+  "qa": [
+   {
+    "q": "How many schools entered teams?",
+    "a": "four"
+   },
+   {
+    "q": "Who was the winning runner?",
+    "a": "Gabriel Notte"
+   },
+   {
+    "q": "What colour were the runner's shoes?",
+    "a": "bright orange"
+   },
+   {
+    "q": "Which school's cheerleaders handed out bananas?",
+    "a": "Maple Grove School"
+   }
+  ]
+ },
+ {
+  "text": "The Wren Hollow Library sold old encyclopedias at its spring fair for one dollar each. Volunteer Fred Gallo priced the volumes by the color of their spines. A set of twelve red books sold within the first hour. The fair raised 340 dollars for new computers in the children's room.",
+  "qa": [
+   {
+    "q": "Which library held the spring fair?",
+    "a": "Wren Hollow Library"
+   },
+   {
+    "q": "Who priced the volumes?",
+    "a": "Fred Gallo"
+   },
+   {
+    "q": "How many red books were in the set?",
+    "a": "twelve"
+   },
+   {
+    "q": "How much money did the fair raise?",
+    "a": "340 dollars"
+   }
+  ]
+ },
+ {
+  "text": "The Bramble End running club meets at the stone bridge every Sunday at seven in the morning. The group runs a loop of six kilometers past the mill and back. Last month, the club welcomed a new member named Isla Penn, who had never run farther than the bus stop. She finished the loop in fifty minutes with her yellow headband on.",
+  "qa": [
+   {
+    "q": "Which club meets at the stone bridge?",
+    "a": "Bramble End running club"
+   },
+   {
+    "q": "Where does the club meet?",
+    "a": "stone bridge"
+   },
+   {
+    "q": "What is the new member's name?",
+    "a": "Isla Penn"
+   },
+   {
+    "q": "What colour was the headband?",
+    "a": "yellow"
+   }
+  ]
+ },
+ {
+  "text": "Quill Road Animation Workshop teaches teenagers how to draw moving cartoons. Each student makes a flipbook with 60 pages, and the best one shows a dragon chasing a bus. Instructor Nico Brandt uses a light table borrowed from the art department. Sessions run from four until six on Wednesday and Friday.",
+  "qa": [
+   {
+    "q": "Which workshop teaches cartoon drawing?",
+    "a": "Quill Road Animation Workshop"
+   },
+   {
+    "q": "Who is the instructor?",
+    "a": "Nico Brandt"
+   },
+   {
+    "q": "How many pages does each flipbook have?",
+    "a": "60"
+   },
+   {
+    "q": "What creature does the best flipbook show?",
+    "a": "dragon"
+   }
+  ]
+ },
+ {
+  "text": "The Hawthorn skating club held its ice show on Saturday night under bright purple lights. Twelve skaters performed routines to songs from old films. The oldest performer, Maurice Lenz, is seventy years old and spun 8 times on one foot. Tickets cost 7 dollars, and the proceeds bought a new sound system.",
+  "qa": [
+   {
+    "q": "Which club held the ice show?",
+    "a": "Hawthorn skating club"
+   },
+   {
+    "q": "What colour were the lights?",
+    "a": "purple"
+   },
+   {
+    "q": "How many skaters performed?",
+    "a": "Twelve"
+   },
+   {
+    "q": "Who is the oldest performer?",
+    "a": "Maurice Lenz"
+   }
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "source": "Nemotron-CC v1, quality=high/kind=actual, https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html",
+  "rule": "documents of 2049+ tokens cut to their first 2049 (no end-of-text); documents of 1849 to 2048 tokens whole, plus end-of-text; shorter ones dropped",
+  "files": {
+    "train_tokens.bin": "uint16, the training documents back to back",
+    "train_offsets.npy": "int64, where each training document starts, plus the end",
+    "val_tokens.bin": "uint16, 128 held-out documents of 2049 tokens each (2048 inputs and targets)",
+    "tokenizer.json": "the tokenizer the ids come from"
+  },
+  "train": {
+    "documents": 4916780,
+    "tokens": 9999737758,
+    "bytes": 45536689833,
+    "cut": 4196547,
+    "whole": 720233,
+    "padding_one_document_per_row": 0.007422809101879202
+  },
+  "held_out": {
+    "documents": 128,
+    "tokens": 262272,
+    "bytes": 1177786
+  },
+  "scanned": {
+    "shards": 243,
+    "docs": 65666814,
+    "chars": 224367463644,
+    "short_text": 50571082,
+    "short_tokens": 10174948,
+    "bad": 0,
+    "kept_whole": 720779,
+    "kept_cut": 4200005,
+    "download_bytes": 86928081229
+  },
+  "shards_used": 243,
+  "complete_shards": 247
+}

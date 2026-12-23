@@ -1,0 +1,13 @@
+#!/bin/bash
+# oj <jobname> <minutes> <command...> : copy the code to Olivia, run the command as one GPU job, wait, print its output.
+# (On birget the same without a queue: scripts/places.py sync birget, then arun start <name> -d <its folder> -- 'scripts/run.sh <command>'.)
+set -euo pipefail
+name=$1; mins=$2; shift 2
+L=$(cd "$(dirname "$0")/.." && pwd)
+R=/cluster/projects/nn12233k/wiwal2741/pretrain/claude
+python3 "$L/scripts/places.py" sync olivia
+printf -v cmd '%q ' "$@"
+out=$(ssh olivia "cd $R && mkdir -p logs && sbatch --parsable --wait --job-name=$name --time=00:$mins:00 scripts/run.sbatch $cmd" || true)
+jid=${out%%;*}
+echo "job $jid"
+ssh olivia "cd $R && tail -c ${OJ_TAIL:-20000} logs/slurm-$jid.out; sacct -j $jid -X -n -o JobID,State,Elapsed,NodeList"

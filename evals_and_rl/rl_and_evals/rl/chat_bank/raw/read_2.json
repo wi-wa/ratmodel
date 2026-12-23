@@ -1,0 +1,1262 @@
+[
+ {
+  "text": "Captain Ada Lindqvist left the harbor of Port Kessel on Monday with the cargo ship Bright Heron. The ship carried 340 crates of apples and 12 barrels of salt. Its crew had nine members, and the youngest, a boy named Tomas, was just 16. After four days at sea the ship reached the island of Orum, where the fog was thick and grey. The crew unloaded the crates at a small wooden pier before sunset.",
+  "qa": [
+   {
+    "q": "On which day did the captain leave the harbor?",
+    "a": "Monday"
+   },
+   {
+    "q": "How many crates of apples were carried?",
+    "a": "340"
+   },
+   {
+    "q": "What was the name of the youngest crew member?",
+    "a": "Tomas"
+   },
+   {
+    "q": "What colour was the fog?",
+    "a": "grey"
+   }
+  ]
+ },
+ {
+  "text": "The night train to Varnholm left platform seven at 22:15 with only twelve passengers aboard. Conductor Ilse Brandt checked each ticket by the light of a small brass lamp. Near the village of Peld, the train stopped for eleven minutes so workers could move a fallen pine tree. A young painter named Otto sat by the window, sketching a red barn. By dawn the train reached Varnholm, where the station clock showed six minutes past five.",
+  "qa": [
+   {
+    "q": "Which platform did the night train leave from?",
+    "a": "seven"
+   },
+   {
+    "q": "How many passengers were aboard?",
+    "a": "twelve"
+   },
+   {
+    "q": "What colour was the barn?",
+    "a": "red"
+   },
+   {
+    "q": "How many minutes did the train stop near Peld?",
+    "a": "eleven"
+   }
+  ]
+ },
+ {
+  "text": "On Thursday, a group of four climbers set out from the hut at Skarn Pass. Their goal was the peak called White Tooth, which stands 2,814 metres above the sea. Leader Mira Osvald carried a rope of 60 metres and a blue tent. The weather turned cold by noon, and the team waited two hours under a rock ledge. They reached the summit at 4 pm, took three photographs, and descended before dark.",
+  "qa": [
+   {
+    "q": "On which day did the group set out?",
+    "a": "Thursday"
+   },
+   {
+    "q": "How many climbers were in the group?",
+    "a": "four"
+   },
+   {
+    "q": "What colour was the tent?",
+    "a": "blue"
+   },
+   {
+    "q": "What was the surname of the leader?",
+    "a": "Osvald"
+   }
+  ]
+ },
+ {
+  "text": "Courier Jonas Pell loaded his green van at the depot in Ardley on Saturday morning. He had 27 parcels, most of them small boxes of tea and glass jars. His first stop was Mrs. Hanna Ruud on Cedar Lane, who waited with a dog named Biscuit. The route ran through the hills and took 3 hours. By lunch time Jonas had delivered 19 parcels and was ready for a short break in the town square.",
+  "qa": [
+   {
+    "q": "How many parcels did Jonas load?",
+    "a": "27"
+   },
+   {
+    "q": "What colour was the van?",
+    "a": "green"
+   },
+   {
+    "q": "What was the dog's name?",
+    "a": "Biscuit"
+   },
+   {
+    "q": "On which day did the delivery start?",
+    "a": "Saturday"
+   }
+  ]
+ },
+ {
+  "text": "The Arctic survey team of six left the coastal village of Qaarsvik on April 3 with two sledges and eight sled dogs. Its leader, Ruth Okonkwo, measured ice thickness every 5 kilometres. The team's cook, Bram Lidstrom, packed 14 tins of pea soup. On the ninth day a storm forced them to camp inside a snow cave for 2 days. They reached the glacier on the twelfth day, where the sky was a pale violet.",
+  "qa": [
+   {
+    "q": "How many sled dogs did the team have?",
+    "a": "eight"
+   },
+   {
+    "q": "How many tins of soup did the cook pack?",
+    "a": "14"
+   },
+   {
+    "q": "What colour was the sky at the glacier?",
+    "a": "violet"
+   },
+   {
+    "q": "Who was the leader of the team?",
+    "a": "Ruth Okonkwo"
+   }
+  ]
+ },
+ {
+  "text": "The old ferry Marisol carried passengers between the islands of Teva and Lorn. On Tuesday it left at seven in the morning with 88 people and a cow named Dolly in the hold. The captain, Egon Tarr, guided the ship through a channel lined with red buoys. Halfway across, a seagull landed on the railing and refused to move. The ferry docked at Lorn at ten past nine, two minutes late, and the passengers hurried down the wooden ramp.",
+  "qa": [
+   {
+    "q": "On which day did the ferry leave?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "How many people were on board?",
+    "a": "88"
+   },
+   {
+    "q": "Who was the captain?",
+    "a": "Egon Tarr"
+   },
+   {
+    "q": "What colour were the buoys?",
+    "a": "red"
+   }
+  ]
+ },
+ {
+  "text": "The freight train Long Ember pulled 41 wagons of coal across the plains of Hovel Flats. Driver Greta Simms checked the brakes at every station. The train passed the salt mine at Brone at noon, and a signal man waved a yellow flag. Greta had been driving trains for 19 years, longer than anyone else on the line. The coal would reach the power station at Dunmar by Friday evening, three days ahead of schedule.",
+  "qa": [
+   {
+    "q": "How many wagons did the train pull?",
+    "a": "41"
+   },
+   {
+    "q": "Who was the driver?",
+    "a": "Greta Simms"
+   },
+   {
+    "q": "What colour was the flag?",
+    "a": "yellow"
+   },
+   {
+    "q": "How many years had Greta been driving trains?",
+    "a": "19"
+   }
+  ]
+ },
+ {
+  "text": "Dr. Selma Varga led a team of geologists into the Rhune Canyon in late June. Their camp sat beside a silver river and held 6 tents, 3 radios and a stove. Each morning the team climbed the northern wall, collecting rock samples in cloth bags. On the fifth day, Selma found a fossil shell the size of a plate. She labelled it number 27 and wrote its location in a green notebook.",
+  "qa": [
+   {
+    "q": "Which canyon did the team enter?",
+    "a": "Rhune Canyon"
+   },
+   {
+    "q": "What colour was the river?",
+    "a": "silver"
+   },
+   {
+    "q": "How many tents were in the camp?",
+    "a": "6"
+   },
+   {
+    "q": "What colour was the notebook?",
+    "a": "green"
+   }
+  ]
+ },
+ {
+  "text": "The supply boat Kestrel Two sailed from Brindle Quay on Wednesday with forty-two boxes of medicine. Its skipper, Nils Harrow, promised to reach the village of Osk before noon. A storm slowed the boat near the reef, so the crew lit a yellow lamp for help. Nils delivered the boxes to nurse Pia Dahl at 11:40. The villagers paid 150 coins for the fast service, which was twice the usual price.",
+  "qa": [
+   {
+    "q": "Which quay did the boat sail from?",
+    "a": "Brindle Quay"
+   },
+   {
+    "q": "On which day did the boat sail?",
+    "a": "Wednesday"
+   },
+   {
+    "q": "Who was the nurse who received the boxes?",
+    "a": "Pia Dahl"
+   },
+   {
+    "q": "How many coins did the villagers pay?",
+    "a": "150"
+   }
+  ]
+ },
+ {
+  "text": "Last summer, Tomasz and his sister Wren hiked the Grey Ridge trail, which is 14 kilometres long. They started at the stone bridge of Kelm at seven in the morning. Wren carried a red flask and a map folded into eight parts. At the halfway lake they ate bread with goat cheese. They reached the trail's end near the chapel of St. Brigid by four o'clock, tired but happy.",
+  "qa": [
+   {
+    "q": "Which trail did they hike?",
+    "a": "Grey Ridge"
+   },
+   {
+    "q": "How long is the trail in kilometres?",
+    "a": "14"
+   },
+   {
+    "q": "What did they eat at the halfway lake?",
+    "a": "goat cheese"
+   },
+   {
+    "q": "What was the name of the boy?",
+    "a": "Tomasz"
+   }
+  ]
+ },
+ {
+  "text": "On the Hillward line, the old steam engine number 9 was prepared for its final trip on Sunday. Mechanic Ilona Price polished the brass whistle for two hours. Passengers bought tickets for 8 coins each, and the train was full by eight o'clock. The engine carried the group through twelve tunnels and across the iron bridge at Frome. Children waved white handkerchiefs from every window as the engine rolled toward the city of Nasse.",
+  "qa": [
+   {
+    "q": "Which day was the final trip?",
+    "a": "Sunday"
+   },
+   {
+    "q": "What colour were the handkerchiefs?",
+    "a": "white"
+   },
+   {
+    "q": "Who polished the whistle?",
+    "a": "Ilona Price"
+   },
+   {
+    "q": "Which city was the train heading toward?",
+    "a": "Nasse"
+   }
+  ]
+ },
+ {
+  "text": "Mail carrier Peter Quist drove a small electric cart across the island of Harrow Mere every Thursday. This week he carried 73 letters, two birthday cakes and a parcel of seeds for the school in Bell Cove. The road was muddy, so he slowed to 20 kilometres per hour. At the lighthouse he met Ada Brook, who signed for the parcel with a silver pen. Peter finished his round before the church bell rang six times.",
+  "qa": [
+   {
+    "q": "How many letters did he carry?",
+    "a": "73"
+   },
+   {
+    "q": "What did the parcel for the school contain?",
+    "a": "seeds"
+   },
+   {
+    "q": "Who signed for the parcel?",
+    "a": "Ada Brook"
+   },
+   {
+    "q": "What colour was the pen?",
+    "a": "silver"
+   }
+  ]
+ },
+ {
+  "text": "The expedition to the Velden Caves began on a cold Monday in February. Eight researchers packed lamps, ropes and a folding boat. Their guide, Marta Iliev, had mapped the caves twice before. Deep inside, the team found a pool of water as clear as glass and a crack shaped like a door. Marta measured the crack at 3 metres tall. They marked the entrance with an orange flag before leaving at dusk.",
+  "qa": [
+   {
+    "q": "Which caves did the expedition explore?",
+    "a": "Velden Caves"
+   },
+   {
+    "q": "How many researchers went inside?",
+    "a": "Eight"
+   },
+   {
+    "q": "Who was the guide?",
+    "a": "Marta Iliev"
+   },
+   {
+    "q": "What colour was the flag?",
+    "a": "orange"
+   }
+  ]
+ },
+ {
+  "text": "Driver Samuel Oyelaran hauled a load of frozen fish from Tarrow Bay to the city of Bessin. The truck left at 4 am on Friday and carried 26 crates in its cold box. Halfway along the coast road a deer stepped onto the asphalt, and Samuel braked hard. The fish arrived at the market with the temperature still at minus 2 degrees. The market manager, Lena Hoff, paid him 900 crowns on the spot.",
+  "qa": [
+   {
+    "q": "From which bay did the truck start?",
+    "a": "Tarrow Bay"
+   },
+   {
+    "q": "How many crates were in the truck?",
+    "a": "26"
+   },
+   {
+    "q": "How many crowns did Lena pay?",
+    "a": "900"
+   },
+   {
+    "q": "What was the name of the market manager?",
+    "a": "Lena Hoff"
+   }
+  ]
+ },
+ {
+  "text": "The tall sailing ship Gull Maiden left the port of Vessa with a crew of 22 and a hold full of cotton. Her captain, Abel Strand, kept a log of every wind change. On the tenth night the lookout spotted a red light far to the south. It turned out to be a fishing boat with a torn sail. The crew towed the boat to the harbor of Corrin, arriving on Sunday after a voyage of 31 days.",
+  "qa": [
+   {
+    "q": "Which port did the ship leave?",
+    "a": "Vessa"
+   },
+   {
+    "q": "How many crew members did the ship have?",
+    "a": "22"
+   },
+   {
+    "q": "What was the captain's name?",
+    "a": "Abel Strand"
+   },
+   {
+    "q": "How many days was the voyage?",
+    "a": "31"
+   }
+  ]
+ },
+ {
+  "text": "A rescue team from the village of Brenta set out at dawn to reach a hiker stuck on Crow Peak. The hiker, Felix Amani, had twisted his ankle near a waterfall. The team carried a stretcher, warm blankets and a radio with a long antenna. They found Felix sitting under a larch tree, eating a cold apple. The helicopter arrived at 10:30 and lifted him gently into the air.",
+  "qa": [
+   {
+    "q": "Which village sent the rescue team?",
+    "a": "Brenta"
+   },
+   {
+    "q": "Which peak was the hiker stuck on?",
+    "a": "Crow Peak"
+   },
+   {
+    "q": "What had the hiker twisted?",
+    "a": "ankle"
+   },
+   {
+    "q": "What kind of tree was he sitting under?",
+    "a": "larch"
+   }
+  ]
+ },
+ {
+  "text": "Ferry driver Mina Oduya carried 12 bicycles and a grand piano from the mainland to the island of Sela. The piano belonged to a music teacher named Hugo Penn. It was wrapped in grey blankets and strapped to a wooden pallet. The crossing took 45 minutes in choppy water. Hugo waited on the dock wearing a yellow raincoat and holding a clipboard with the delivery notes.",
+  "qa": [
+   {
+    "q": "Which island was the piano taken to?",
+    "a": "Sela"
+   },
+   {
+    "q": "What colour were the blankets?",
+    "a": "grey"
+   },
+   {
+    "q": "What colour was Hugo's raincoat?",
+    "a": "yellow"
+   },
+   {
+    "q": "How many bicycles were on board?",
+    "a": "12"
+   }
+  ]
+ },
+ {
+  "text": "In March, the desert survey crew reached the salt flats of Qamar Basin. They drove three jeeps across 210 kilometres of cracked earth. Team photographer Irina Solberg took pictures of a dry lake shaped like a star. At night the temperature fell to minus 5 degrees. The crew slept in canvas tents and ate dried peas with rice. Their supply plane was scheduled to land on Wednesday at the edge of the basin.",
+  "qa": [
+   {
+    "q": "Which basin did the crew reach?",
+    "a": "Qamar Basin"
+   },
+   {
+    "q": "How many jeeps did they drive?",
+    "a": "three"
+   },
+   {
+    "q": "What shape was the dry lake?",
+    "a": "star"
+   },
+   {
+    "q": "On which day was the supply plane due?",
+    "a": "Wednesday"
+   }
+  ]
+ },
+ {
+  "text": "The tram line of Oberwil runs twelve stops from the harbor to the old market square. Conductor Benedikt Frei rings a bell at every stop. Last Tuesday a child lost a green mitten at the third stop, and the conductor returned it at the end of the line. The tram carries about 300 riders each day. Its newest carriage has seats covered in blue cloth and a small bookshelf near the door.",
+  "qa": [
+   {
+    "q": "Which town does the tram line serve?",
+    "a": "Oberwil"
+   },
+   {
+    "q": "How many stops does the line have?",
+    "a": "twelve"
+   },
+   {
+    "q": "What colour was the lost mitten?",
+    "a": "green"
+   },
+   {
+    "q": "Who rings the bell?",
+    "a": "Benedikt Frei"
+   }
+  ]
+ },
+ {
+  "text": "Olga's bakery in Trask Street sends out 80 loaves every morning by bicycle. Today the delivery boy, Kofi Adjei, had a basket of rye bread and seven sweet buns. He pedaled past the bridge, the post office and the closed toy shop. The last customer was Mr. Dunn at number 14, who always pays in coins. Kofi returned to the bakery by ten o'clock, whistling a tune he had learned at school.",
+  "qa": [
+   {
+    "q": "How many loaves were sent out?",
+    "a": "80"
+   },
+   {
+    "q": "Which street is the bakery on?",
+    "a": "Trask Street"
+   },
+   {
+    "q": "What kind of bread was in the basket?",
+    "a": "rye bread"
+   },
+   {
+    "q": "What is the delivery boy's name?",
+    "a": "Kofi Adjei"
+   }
+  ]
+ },
+ {
+  "text": "The river expedition set off from the town of Maren on a rainy Friday. Four canoes carried packs, cameras and a sack of dried mangoes. Leader Pim Visser wrote in a notebook each time the river bent. On the second night a jaguar was heard in the trees, so the team moved their tents to a sandbar. The canoes reached the falls on Sunday, where they unloaded everything and walked around the rocks.",
+  "qa": [
+   {
+    "q": "Which town did the expedition leave?",
+    "a": "Maren"
+   },
+   {
+    "q": "On which day did they set off?",
+    "a": "Friday"
+   },
+   {
+    "q": "How many canoes were there?",
+    "a": "Four"
+   },
+   {
+    "q": "Who wrote in the notebook?",
+    "a": "Pim Visser"
+   }
+  ]
+ },
+ {
+  "text": "The research ship Azure Finch spent 9 weeks surveying the cold waters near Nordhal. Its scientist, Dr. Yusuf Karim, lowered a net to 400 metres each day. The crew caught silver fish, spiny crabs and one small octopus. Yusuf named the octopus Pepper and kept it in a glass tank. On the final morning, the ship turned home with a hold full of samples and a crew that could barely stand.",
+  "qa": [
+   {
+    "q": "How many weeks did the survey last?",
+    "a": "9"
+   },
+   {
+    "q": "How deep was the net lowered?",
+    "a": "400"
+   },
+   {
+    "q": "What did they name the octopus?",
+    "a": "Pepper"
+   },
+   {
+    "q": "Which place were the waters near?",
+    "a": "Nordhal"
+   }
+  ]
+ },
+ {
+  "text": "Our mountain hut at Veskil sits 1,900 metres above the valley. Last August, the guide Ingrid Moss led six hikers up the eastern path. They carried wool socks, a copper kettle and four bottles of water. Near the top a sudden hail storm forced them to shelter behind a boulder shaped like a bear. By sunset the sky had cleared, and the hikers were back at the hut, sipping hot cocoa.",
+  "qa": [
+   {
+    "q": "Which place is the mountain hut at?",
+    "a": "Veskil"
+   },
+   {
+    "q": "What metal was the kettle made of?",
+    "a": "copper"
+   },
+   {
+    "q": "What was the boulder shaped like?",
+    "a": "bear"
+   },
+   {
+    "q": "How many hikers did the guide lead?",
+    "a": "six"
+   }
+  ]
+ },
+ {
+  "text": "A drone pilot named Zara Kell delivered medicine to three remote farms in the hills of Morrow. Each drone flight covered 6 kilometres and took 14 minutes. The first package landed in a field of barley near Hollin Farm. The second went to the orchard of a couple who waved from their porch. The final drop was a blue cooler of insulin delivered at dusk to the goat shed.",
+  "qa": [
+   {
+    "q": "Where did the first package land?",
+    "a": "barley"
+   },
+   {
+    "q": "What colour was the cooler?",
+    "a": "blue"
+   },
+   {
+    "q": "How many kilometres did each flight cover?",
+    "a": "6"
+   },
+   {
+    "q": "How many minutes did each flight take?",
+    "a": "14"
+   }
+  ]
+ },
+ {
+  "text": "The sleeper train from Dorne to the coast carried a family of five. Their father, Rafael Bekele, held a paper map and a box of lemon cookies. The train rolled past fields of sunflowers and a lake covered in white swans. At midnight it stopped in the town of Yarrow for 20 minutes. The youngest child, Lila, slept through the whole stop, dreaming of the sea.",
+  "qa": [
+   {
+    "q": "How many people were in the family?",
+    "a": "five"
+   },
+   {
+    "q": "Where did the sleeper train start?",
+    "a": "Dorne"
+   },
+   {
+    "q": "Which town did the train stop in at midnight?",
+    "a": "Yarrow"
+   },
+   {
+    "q": "What birds floated on the lake?",
+    "a": "swans"
+   }
+  ]
+ },
+ {
+  "text": "Scientists from the lab at Vaddis set out on July 8 to count reindeer in the northern tundra. Their jeep had a roof rack holding 4 binoculars and a yellow tent. The team, led by Professor Sanne Holm, counted 317 animals in one day. They noted that the herd moved south by 12 kilometres. At the end of the week the team packed their samples into metal boxes and drove home.",
+  "qa": [
+   {
+    "q": "Which place did the scientists set out from?",
+    "a": "Vaddis"
+   },
+   {
+    "q": "How many animals did they count?",
+    "a": "317"
+   },
+   {
+    "q": "Who led the team?",
+    "a": "Sanne Holm"
+   },
+   {
+    "q": "What colour was the tent?",
+    "a": "yellow"
+   }
+  ]
+ },
+ {
+  "text": "Helen Tan works for a flower shop called Petal Row. On Monday she delivered 15 bouquets to the hospital, the library and a wedding at the old mill. Each bouquet was wrapped in pink paper and tied with white string. The wedding bouquet held 40 roses, which took her an hour to arrange. Helen drove her small silver car through heavy rain to finish the route before dark.",
+  "qa": [
+   {
+    "q": "Which flower shop does she work for?",
+    "a": "Petal Row"
+   },
+   {
+    "q": "Which day did she make the deliveries?",
+    "a": "Monday"
+   },
+   {
+    "q": "What colour was the paper?",
+    "a": "pink"
+   },
+   {
+    "q": "How many roses were in the wedding bouquet?",
+    "a": "40"
+   }
+  ]
+ },
+ {
+  "text": "The old steamer Brisk Lantern was due in Pellhaven on the 14th of May. Captain Oskar Lind had carried 600 sacks of wheat across the Gulf of Ruin. A fog bank slowed the steamer for six hours near the cliffs. Deckhand Rosa Ferreira spotted a lighthouse beam at 3 in the morning. The steamer tied up at the town pier at noon, two hours behind schedule, with every sack intact.",
+  "qa": [
+   {
+    "q": "Which port was the steamer due in?",
+    "a": "Pellhaven"
+   },
+   {
+    "q": "What did the steamer carry?",
+    "a": "wheat"
+   },
+   {
+    "q": "Who was the deckhand?",
+    "a": "Rosa Ferreira"
+   },
+   {
+    "q": "How many sacks did the steamer carry?",
+    "a": "600"
+   }
+  ]
+ },
+ {
+  "text": "Three students from Halvard College spent their spring break hiking the Rusk range. They carried 18 kilograms each, including sleeping bags and a rolled-up mat. Their route passed a frozen tarn named Lake Iris, where Noor Haddad sketched the clouds. On the final day they descended to the village of Torvel. Noor's notebook was full of pencil drawings of marmots.",
+  "qa": [
+   {
+    "q": "Which college did the students come from?",
+    "a": "Halvard College"
+   },
+   {
+    "q": "How many kilograms did each student carry?",
+    "a": "18"
+   },
+   {
+    "q": "What was the name of the frozen tarn?",
+    "a": "Lake Iris"
+   },
+   {
+    "q": "Who sketched the clouds?",
+    "a": "Noor Haddad"
+   }
+  ]
+ },
+ {
+  "text": "The mobile library van of Ostra County visits remote farms every second Wednesday. This month it carried 210 books, 6 board games and one very old atlas. The driver, Gunnar Feld, parked beside the red well in the village of Sandry. A girl named Mina borrowed three picture books about whales. Gunnar stamped each card with a purple ink pad before the van drove on.",
+  "qa": [
+   {
+    "q": "Which county does the van serve?",
+    "a": "Ostra County"
+   },
+   {
+    "q": "How many books did the van carry?",
+    "a": "210"
+   },
+   {
+    "q": "Who was the driver?",
+    "a": "Gunnar Feld"
+   },
+   {
+    "q": "What colour was the ink pad?",
+    "a": "purple"
+   }
+  ]
+ },
+ {
+  "text": "Ticket clerk Vera Holmgren sold 45 tickets for the autumn excursion to the island of Brae. The train left Caster Junction at 8:30 on Saturday. Children sang songs while the wheels clattered over the river bridge. Near the lighthouse, the carriage lights flickered and went out for 4 minutes. Vera handed out sandwiches with cheese and pickles, and everyone arrived at Brae cheerful and hungry.",
+  "qa": [
+   {
+    "q": "How many tickets did Vera sell?",
+    "a": "45"
+   },
+   {
+    "q": "Which junction did the train leave from?",
+    "a": "Caster Junction"
+   },
+   {
+    "q": "On which day was the excursion?",
+    "a": "Saturday"
+   },
+   {
+    "q": "Who was the ticket clerk?",
+    "a": "Vera Holmgren"
+   }
+  ]
+ },
+ {
+  "text": "The diving team reached the wreck of the sunken galleon Star of Lune at a depth of 35 metres. They had been searching for six weeks along the coast of Bradwick. Diver Sumi Watanabe found a bronze bell covered in green weed. The bell weighed 12 kilograms and was carefully lifted onto a red platform. The crew celebrated with lemon tea on the deck of their boat, the Sea Lark.",
+  "qa": [
+   {
+    "q": "How deep was the wreck?",
+    "a": "35"
+   },
+   {
+    "q": "What metal was the bell made of?",
+    "a": "bronze"
+   },
+   {
+    "q": "What was the boat called?",
+    "a": "Sea Lark"
+   },
+   {
+    "q": "Who found the bell?",
+    "a": "Sumi Watanabe"
+   }
+  ]
+ },
+ {
+  "text": "Parcel courier Niels Brandt crossed the Ardent Pass on Tuesday with a box of seeds for the village of Lorne. The pass is 1,250 metres high and the road is steep. Niels stopped at a stone shelter to eat cold potatoes and a tin of sardines. A goat with a bell on its neck blocked the road for a while. He reached Lorne after dark and left the parcel with the postmistress, Elin Mora.",
+  "qa": [
+   {
+    "q": "Which pass did the courier cross?",
+    "a": "Ardent Pass"
+   },
+   {
+    "q": "Which day did he cross the pass?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "What was the postmistress's name?",
+    "a": "Elin Mora"
+   },
+   {
+    "q": "What did the goat wear on its neck?",
+    "a": "bell"
+   }
+  ]
+ },
+ {
+  "text": "On the morning of March 19, the yacht Velvet Owl set sail from Corvo Marina with eleven guests. Skipper Hanne Berg navigated past the seals on the rocks. The guests spent the afternoon fishing for mackerel and singing old sea songs. At sunset the wind dropped to almost nothing. The yacht returned to Corvo Marina at nine, and every guest carried home a jar of smoked fish.",
+  "qa": [
+   {
+    "q": "What was the yacht called?",
+    "a": "Velvet Owl"
+   },
+   {
+    "q": "How many guests set sail?",
+    "a": "eleven"
+   },
+   {
+    "q": "Who was the skipper?",
+    "a": "Hanne Berg"
+   },
+   {
+    "q": "Which fish did the guests fish for?",
+    "a": "mackerel"
+   }
+  ]
+ },
+ {
+  "text": "The Bellamy family trekked to the glacier lake of Ysel in the first week of August. Their guide, Hamid Serin, carried a first-aid kit and a bright orange flare. They crossed a footbridge made of old ropes and planks. The children counted 23 waterfalls before lunch. At the lake, the water was a deep turquoise, and the youngest daughter, Edda, skipped stones until the sun went down.",
+  "qa": [
+   {
+    "q": "Which lake did the family visit?",
+    "a": "Ysel"
+   },
+   {
+    "q": "How many waterfalls did the children count?",
+    "a": "23"
+   },
+   {
+    "q": "What colour was the water?",
+    "a": "turquoise"
+   },
+   {
+    "q": "What was the guide's name?",
+    "a": "Hamid Serin"
+   }
+  ]
+ },
+ {
+  "text": "Dairy van driver Pavel Ruzicka left the farm at Kettle Hill at 5 o'clock with 64 bottles of milk. His route took him through the villages of Mora, Bellow and Brill. In Tessa he dropped off cream for a bakery owned by the Lindt sisters. The van's cooler kept everything cold, even on the sunny road past the orchard. Pavel finished his round at noon and gave the empty crates to his son.",
+  "qa": [
+   {
+    "q": "Which farm did the van leave from?",
+    "a": "Kettle Hill"
+   },
+   {
+    "q": "How many bottles of milk were loaded?",
+    "a": "64"
+   },
+   {
+    "q": "Who was the driver?",
+    "a": "Pavel Ruzicka"
+   },
+   {
+    "q": "In which village was the bakery?",
+    "a": "Tessa"
+   }
+  ]
+ },
+ {
+  "text": "Four archaeologists arrived at the ruins of Sahir Fort on a foggy Thursday. They found a clay jar with a painted fish and a bronze coin dated 412. Dr. Anika Sorensen wrote the date in her field book with a pencil. The site had been hidden under sand for 300 years. By evening the team had covered every trench with blue canvas to protect the finds.",
+  "qa": [
+   {
+    "q": "Which fort did they explore?",
+    "a": "Sahir Fort"
+   },
+   {
+    "q": "On which day did the team arrive?",
+    "a": "Thursday"
+   },
+   {
+    "q": "What date was on the coin?",
+    "a": "412"
+   },
+   {
+    "q": "Who wrote in the field book?",
+    "a": "Anika Sorensen"
+   }
+  ]
+ },
+ {
+  "text": "The mountain railway from Erdal climbs 900 metres in just 11 kilometres. The old train has three wooden carriages and a red engine named Bjorn. Ticket seller Lukas Weber sells hot chocolate from a silver flask. In winter, the track is covered with snow, and the driver must sand the rails every hour. Passengers say the view from the top is worth the long slow ride.",
+  "qa": [
+   {
+    "q": "Where does the railway start?",
+    "a": "Erdal"
+   },
+   {
+    "q": "How many carriages does the train have?",
+    "a": "three"
+   },
+   {
+    "q": "What was the engine named?",
+    "a": "Bjorn"
+   },
+   {
+    "q": "What drink does the ticket seller sell?",
+    "a": "hot chocolate"
+   }
+  ]
+ },
+ {
+  "text": "Sofia Adebayo runs a small furniture delivery service in the town of Greyport. On Friday she moved a wooden table, four chairs and a tall green cabinet to a flat on Harbor Street. The stairs were narrow, so she and her helper, Bertil, carried each piece by hand. The delivery took three hours. Sofia was paid 75 euros and received a cup of tea from the happy owner.",
+  "qa": [
+   {
+    "q": "Which town is the service in?",
+    "a": "Greyport"
+   },
+   {
+    "q": "How many chairs were moved?",
+    "a": "four"
+   },
+   {
+    "q": "How much was Sofia paid?",
+    "a": "75"
+   },
+   {
+    "q": "What colour was the cabinet?",
+    "a": "green"
+   }
+  ]
+ },
+ {
+  "text": "The rover team landed its test vehicle on a flat plain in the high desert of Ostrava Ridge. The rover, named Pilot, rolled for 4 days across red dust. Engineer Priya Nandakumar tracked its speed on a laptop. On the fifth day, one wheel stuck in a crater and needed a gentle push. The team cheered when the rover reached the marker stone, 2 kilometres away, with its solar panels still gleaming.",
+  "qa": [
+   {
+    "q": "Which ridge was the desert near?",
+    "a": "Ostrava Ridge"
+   },
+   {
+    "q": "What was the rover named?",
+    "a": "Pilot"
+   },
+   {
+    "q": "Who tracked the speed?",
+    "a": "Priya Nandakumar"
+   },
+   {
+    "q": "How many kilometres away was the marker stone?",
+    "a": "2"
+   }
+  ]
+ },
+ {
+  "text": "The cargo barge Haverlund carried tiles from the factory at Ruddock to the city of Aster. The barge had a crew of five and a small black dog named Tuck. Each night the crew tied the barge to a willow tree and cooked fish on a tin stove. On the third evening a bridge keeper named Odile Renard lifted the gate for them. The barge reached Aster on Monday with 1,800 tiles unbroken.",
+  "qa": [
+   {
+    "q": "Where were the tiles made?",
+    "a": "Ruddock"
+   },
+   {
+    "q": "What was the dog's name?",
+    "a": "Tuck"
+   },
+   {
+    "q": "Who lifted the gate for them?",
+    "a": "Odile Renard"
+   },
+   {
+    "q": "How many tiles were delivered?",
+    "a": "1,800"
+   }
+  ]
+ },
+ {
+  "text": "On Saturday, the scouts of Pinecrest Troop set out to climb Mount Harlow with 14 backpacks and a map drawn by their leader, Gabe Tully. The trail climbed through spruce forest and then over bare rock. Scout Lena Park carried a whistle, a compass and a small orange tarp. They reached the top just before lunch and wrote their names in a metal box left by earlier climbers.",
+  "qa": [
+   {
+    "q": "Which troop went hiking?",
+    "a": "Pinecrest Troop"
+   },
+   {
+    "q": "Which mountain did they climb?",
+    "a": "Mount Harlow"
+   },
+   {
+    "q": "What kind of forest was on the trail?",
+    "a": "spruce"
+   },
+   {
+    "q": "How many backpacks did they carry?",
+    "a": "14"
+   }
+  ]
+ },
+ {
+  "text": "Baker Ivo Mendel delivers his sourdough loaves to restaurants across the city of Lindqvist every dawn. On his three-wheeled cart he carries 36 loaves wrapped in brown paper. His favourite customer is a noodle house on Copper Lane, where the owner, Mei Lim, gives him a bowl of soup. Last week a sudden rainstorm soaked the paper, but none of the bread was ruined.",
+  "qa": [
+   {
+    "q": "Which city does the baker serve?",
+    "a": "Lindqvist"
+   },
+   {
+    "q": "How many loaves are on the cart?",
+    "a": "36"
+   },
+   {
+    "q": "Which lane has the noodle house?",
+    "a": "Copper Lane"
+   },
+   {
+    "q": "Who owns the noodle house?",
+    "a": "Mei Lim"
+   }
+  ]
+ },
+ {
+  "text": "The night express from Veyra to Tollund carried a crowd of 150 travelers on the last Sunday of September. A conductor named Franz Hollow announced each station through a crackling speaker. The dining car served pea soup, black coffee and little cakes shaped like owls. Near Tollund the train slowed for a herd of sheep crossing the tracks. Everyone arrived at dawn, yawning and happy.",
+  "qa": [
+   {
+    "q": "Where did the express start?",
+    "a": "Veyra"
+   },
+   {
+    "q": "How many travelers were aboard?",
+    "a": "150"
+   },
+   {
+    "q": "Who was the conductor?",
+    "a": "Franz Hollow"
+   },
+   {
+    "q": "What shape were the little cakes?",
+    "a": "owls"
+   }
+  ]
+ },
+ {
+  "text": "A team of six glaciologists spent 40 days on the ice cap of Brenner Dome. They drilled holes 25 metres deep and lowered tiny sensors into the ice. The camp had a yellow dome tent, a diesel heater and a bright red sled. Every evening, the chief scientist Dagny Lysne wrote the day's temperatures in a black ledger. Their final report was sent by radio on the last day.",
+  "qa": [
+   {
+    "q": "Which ice cap did the team study?",
+    "a": "Brenner Dome"
+   },
+   {
+    "q": "How deep were the holes?",
+    "a": "25"
+   },
+   {
+    "q": "Who was the chief scientist?",
+    "a": "Dagny Lysne"
+   },
+   {
+    "q": "What did the heater run on?",
+    "a": "diesel"
+   }
+  ]
+ },
+ {
+  "text": "Courier Rafa Quintero rides a cargo bike loaded with pottery for the shops of Sable Town. Today his load includes 9 vases, 22 cups and one big clay dish shaped like a moon. The first stop is a shop called Blue Kiln, where the owner tests each cup for cracks. Rafa wraps the bowl in straw and rides on, pausing only to fix a loose chain. He reaches the final customer before four.",
+  "qa": [
+   {
+    "q": "Which town is the courier serving?",
+    "a": "Sable Town"
+   },
+   {
+    "q": "How many cups were in the load?",
+    "a": "22"
+   },
+   {
+    "q": "What was the first shop called?",
+    "a": "Blue Kiln"
+   },
+   {
+    "q": "What did he wrap in straw?",
+    "a": "bowl"
+   }
+  ]
+ },
+ {
+  "text": "On Thursday the fishing trawler Silver Gannet hauled in 2,400 kilograms of herring off the coast of Ilse. Captain Greta Havlik ordered the nets raised at dawn. The crew included two brothers, Oli and Pascal, who sorted the fish into blue crates. By noon the boat was full, and it sailed for the harbor of Brenning, arriving with its engines coughing.",
+  "qa": [
+   {
+    "q": "What was the trawler called?",
+    "a": "Silver Gannet"
+   },
+   {
+    "q": "How many kilograms of herring were caught?",
+    "a": "2,400"
+   },
+   {
+    "q": "Which fish did the trawler catch?",
+    "a": "herring"
+   },
+   {
+    "q": "What colour were the crates?",
+    "a": "blue"
+   }
+  ]
+ },
+ {
+  "text": "The cable car to Crestline Hut carries 16 passengers per trip and climbs 800 metres in 9 minutes. Operator Hana Yilmaz checks the cables each morning with a torch. On a clear day you can see three lakes and a distant bridge. The hut serves warm soup, apple strudel and a hot drink called saffron tea. Hana says the best time to visit is early October, before the first snow.",
+  "qa": [
+   {
+    "q": "How many passengers fit in one trip?",
+    "a": "16"
+   },
+   {
+    "q": "What drink does the hut serve?",
+    "a": "saffron tea"
+   },
+   {
+    "q": "What is the best month to visit?",
+    "a": "October"
+   },
+   {
+    "q": "Who checks the cables each morning?",
+    "a": "Hana Yilmaz"
+   }
+  ]
+ },
+ {
+  "text": "A ferry company sent a refrigerated truck with 300 kilos of fresh cheese to the island of Mersk. The driver, Tobiah Greer, boarded the ferry at 6:15 on Wednesday. The cheese was wrapped in white cloth and kept at a chilly four degrees. On landing, a crowd of shoppers greeted him with applause. The mayor, Ines Carrow, signed the delivery note with a green pen.",
+  "qa": [
+   {
+    "q": "Which island received the cheese?",
+    "a": "Mersk"
+   },
+   {
+    "q": "Who was the driver?",
+    "a": "Tobiah Greer"
+   },
+   {
+    "q": "On which day did he board the ferry?",
+    "a": "Wednesday"
+   },
+   {
+    "q": "How many kilos of cheese were delivered?",
+    "a": "300"
+   }
+  ]
+ },
+ {
+  "text": "The botanists of the Ferro Valley expedition collected 88 species of wild orchids during their June survey. Each specimen was pressed between sheets of blotting paper and labelled in pencil. Team leader Kaito Mizuno kept a list of every plant in a leather notebook. One orchid had purple petals shaped like tiny birds. They sent the dried collection to the museum at Aldhaven by courier on Friday.",
+  "qa": [
+   {
+    "q": "Which valley did they survey?",
+    "a": "Ferro Valley"
+   },
+   {
+    "q": "How many species of orchids were collected?",
+    "a": "88"
+   },
+   {
+    "q": "Who was the team leader?",
+    "a": "Kaito Mizuno"
+   },
+   {
+    "q": "Which town has the museum?",
+    "a": "Aldhaven"
+   }
+  ]
+ },
+ {
+  "text": "The commuter train between Brookton and Felby stops at 14 small stations each day. Driver Ruby Shaw has worked this line since she was 24. On Monday morning a schoolboy named Arlo left his violin on the train. Ruby found it under seat 9 and handed it to the station master at Felby. Arlo collected the instrument that afternoon, grinning from ear to ear.",
+  "qa": [
+   {
+    "q": "Where does the commuter train start?",
+    "a": "Brookton"
+   },
+   {
+    "q": "How many small stations does it stop at?",
+    "a": "14"
+   },
+   {
+    "q": "Who is the driver?",
+    "a": "Ruby Shaw"
+   },
+   {
+    "q": "What did the schoolboy leave behind?",
+    "a": "violin"
+   }
+  ]
+ },
+ {
+  "text": "The postal boat Merrow Star brings letters to the lighthouse island of Skell every Saturday. Its crew of three unloads 47 bags onto a concrete jetty. Old Mr. Abbott, the lighthouse keeper, has waited for the boat for 30 years. This week he received a box of books, two paintings and a jar of honey from his sister in Coldharbour. He thanked the crew with a loaf of bread.",
+  "qa": [
+   {
+    "q": "What is the boat called?",
+    "a": "Merrow Star"
+   },
+   {
+    "q": "How many bags were unloaded?",
+    "a": "47"
+   },
+   {
+    "q": "Which island does the boat visit?",
+    "a": "Skell"
+   },
+   {
+    "q": "Where does his sister live?",
+    "a": "Coldharbour"
+   }
+  ]
+ },
+ {
+  "text": "The volcano survey team reached the crater rim of Mount Vessel after a three-hour climb. Their instruments measured the gas coming from a single vent, which hissed like a kettle. Researcher Bodil Ahlberg wore a yellow helmet and carried a sensor on a long pole. The readings were stable at 62 degrees. The team left the summit on Sunday evening, guided by headlamps through the dark.",
+  "qa": [
+   {
+    "q": "Which volcano did they survey?",
+    "a": "Mount Vessel"
+   },
+   {
+    "q": "Who carried the sensor?",
+    "a": "Bodil Ahlberg"
+   },
+   {
+    "q": "What colour was the helmet?",
+    "a": "yellow"
+   },
+   {
+    "q": "What temperature did the readings show?",
+    "a": "62"
+   }
+  ]
+ },
+ {
+  "text": "Captain Ronan Pike sailed the schooner Lark of Dunmore from the port of Caddle to the Isle of Varn. The voyage carried 8 passengers, 3 goats and a load of wool bales. On the second day a sudden squall snapped the foremast, but the crew repaired it in four hours. The schooner reached Varn on the morning of Thursday, sails patched with blue canvas.",
+  "qa": [
+   {
+    "q": "Which port did they leave?",
+    "a": "Caddle"
+   },
+   {
+    "q": "Who was the captain?",
+    "a": "Ronan Pike"
+   },
+   {
+    "q": "Which day did they reach the island?",
+    "a": "Thursday"
+   },
+   {
+    "q": "What colour was the canvas?",
+    "a": "blue"
+   }
+  ]
+ },
+ {
+  "text": "Anders Kilde drives a motorbike with a sidecar to deliver spare parts to farms in the valley of Eskdale. Today he carries 19 wrenches, a box of spark plugs and one old radio. The first farm is owned by the Bruun family, whose dog meets him at the gate. The second stop is a barn where a tractor waits with a broken axle. Anders says the valley roads are best driven on Tuesdays, when they are quiet.",
+  "qa": [
+   {
+    "q": "Which valley does he serve?",
+    "a": "Eskdale"
+   },
+   {
+    "q": "How many wrenches did he carry?",
+    "a": "19"
+   },
+   {
+    "q": "What was the family name?",
+    "a": "Bruun"
+   },
+   {
+    "q": "Which day are the roads quiet?",
+    "a": "Tuesdays"
+   }
+  ]
+ },
+ {
+  "text": "The Pelder expedition reached the base of the tallest rock tower on a windy morning in late May. Eight climbers roped together and crossed a snowfield the color of milk. Each climber carried a metal ice axe and a thermos of soup. The tower stood 540 metres high. Lead climber Yara Sundin reached the top first and waved a striped flag that could be seen from the valley.",
+  "qa": [
+   {
+    "q": "Which expedition is this?",
+    "a": "Pelder"
+   },
+   {
+    "q": "How tall was the tower?",
+    "a": "540"
+   },
+   {
+    "q": "Who was the lead climber?",
+    "a": "Yara Sundin"
+   },
+   {
+    "q": "What pattern was the flag?",
+    "a": "striped"
+   }
+  ]
+ },
+ {
+  "text": "The toy train of the Pinwell museum runs on a track of 3 loops around the courtyard. Its engine is a small green model built in 1932 by a retired engineer, Oskar Vance. Visitors can ride in a single red carriage for two coins. On the last Saturday of the month the museum hosts a story hour, and children gather under the old chestnut tree to listen.",
+  "qa": [
+   {
+    "q": "Which museum runs the toy train?",
+    "a": "Pinwell"
+   },
+   {
+    "q": "What year was the engine built?",
+    "a": "1932"
+   },
+   {
+    "q": "Who built the engine?",
+    "a": "Oskar Vance"
+   },
+   {
+    "q": "What kind of tree stands by the story hour?",
+    "a": "chestnut"
+   }
+  ]
+ },
+ {
+  "text": "Kalinda Moss runs a boat service that delivers mail to houses along the river of Tennet. Each morning she fills the boat with 25 envelopes, 4 parcels and a sack of fresh rolls. Her first customer is a fisherman named Doran, who lives in a yellow cottage with a red door. Kalinda ties up at each jetty, hands over the post, and sings a short song before pushing off again.",
+  "qa": [
+   {
+    "q": "Which river does the service cover?",
+    "a": "Tennet"
+   },
+   {
+    "q": "How many envelopes does she carry?",
+    "a": "25"
+   },
+   {
+    "q": "What is the fisherman's name?",
+    "a": "Doran"
+   },
+   {
+    "q": "What colour is the cottage?",
+    "a": "yellow"
+   }
+  ]
+ },
+ {
+  "text": "On the 15th of October, a team of seven surveyors began mapping the lost pass of Hollow Crest. Their leader, Idris Coombe, carried a brass compass that had belonged to his grandfather. They placed 11 wooden markers along the stream bed. By noon the mist had lifted, and the team could see the far side of the valley, where a single white cottage stood alone.",
+  "qa": [
+   {
+    "q": "Which pass were they mapping?",
+    "a": "Hollow Crest"
+   },
+   {
+    "q": "How many surveyors were in the team?",
+    "a": "seven"
+   },
+   {
+    "q": "What was the compass made of?",
+    "a": "brass"
+   },
+   {
+    "q": "Who was the leader?",
+    "a": "Idris Coombe"
+   }
+  ]
+ },
+ {
+  "text": "The old cargo liner Solvang Dawn left Port Morrow with 1,100 tons of rice. The ship's cook, Berta Lindahl, baked bread in an oven below deck. The crew of 30 spent long evenings playing cards and chess. On the 12th day they spotted a whale near the reef. The captain, Johan Ekberg, ordered the ship to slow down so everyone could watch it dive. The liner docked at Port Lenz on Saturday.",
+  "qa": [
+   {
+    "q": "Which port did the ship leave?",
+    "a": "Port Morrow"
+   },
+   {
+    "q": "How many tons of rice were on board?",
+    "a": "1,100"
+   },
+   {
+    "q": "Who was the cook?",
+    "a": "Berta Lindahl"
+   },
+   {
+    "q": "On which day did the liner dock?",
+    "a": "Saturday"
+   }
+  ]
+ }
+]

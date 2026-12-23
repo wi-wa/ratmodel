@@ -1,0 +1,3 @@
+{{passage}}{{question}}
+
+Answer with \boxed{answer} only, with only the short answer (a number, name or term) in the box.

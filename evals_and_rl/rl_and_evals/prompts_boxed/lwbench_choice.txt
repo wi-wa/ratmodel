@@ -1,0 +1,5 @@
+{{passage}}{{question}}
+
+{{options}}
+
+Answer with \boxed{letter} only: the letter of the correct option.

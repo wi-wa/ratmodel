@@ -1,0 +1,51 @@
+# Where the data lives
+
+Each dataset has one home. Other copies are either build inputs that can be deleted once the home copy is verified,
+or listed here as a known duplicate. Token counts use the project's 32,768-entry tokenizer (Mix v3).
+
+State on 23 December 2026.
+
+## Text datasets: Hugging Face `Ambulare/ratmodel` (public)
+
+288 JSONL files, 74.75 GB, under `data/`. This is the source of truth for all training text.
+
+| Folder | Content | Documents | Tokens |
+|---|---|---:|---:|
+| `data/articles/` | Synthetic articles (1,299,800 original + 2,892,697 high-yield) | 4,192,497 | 7,087,495,979 |
+| `data/raw_data/` | Raw rationalist sources: posts with comments | 238,075 | 818,775,663 |
+| `data/pretrain_code_and_math/` | FineMath 4+, Proof Pile, Stack-Edu | 2,850,598 | 4,000,000,000 |
+| `data/traces/kimi_k2_7/` | Sanitised Kimi reasoning traces | 806,964 | 1,460,241,001 (training format) |
+| `data/traces/` (six other sets) | Cleaned agentic traces | 117,320 | 1,833,789,305 (training format) |
+
+- 2,885 raw documents are held out (`metadata.held_out = true`, 14,068,781 tokens). 27,404 articles were generated
+  from them and are **not** removed from `data/articles/`: every corpus build must drop articles whose `source_id`
+  points at a held-out raw document.
+- The article field `rank` is a generation counter, not a quality score. Raw documents carry `metadata.priority`
+  (high / standard / other); 1,668,669 articles come from high-priority sources after the held-out filter.
+- Built by `article_synthgen/scripts/export_hf_ratmodel.py` (articles, raw data) and by build scripts that are
+  still only on birget (traces, code and mathematics).
+
+Not on Hugging Face yet: 22,738 generated dialogues (birget, `synthetic_articles/outputs/corpus/sft.jsonl`).
+
+## Tokenised corpora and checkpoints: Olivia
+
+- Corpora: `/cluster/projects/nn12233k/wiwal2741/pretrain/data/`
+  (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
+- Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/`
+  (`m1207_145816` pretraining, `m1208_161822` cooldown, `m1209_073133` SFT).
+
+## Generation and filtering work: birget
+
+Under `/data/students/wiwal2741/experiments/ratmodel/`:
+
+- `synthetic_articles/outputs/`: the generator's own exports, which keep prompts and raw model output.
+- `data_collection/corpus_v2/20261218-r2`: the canonical raw corpus; `downloads/` is the download cache.
+- `traces/`: Kimi source, cleaned trace sets, labels.
+- `train/ckpt/m1130_005049` (steps 18000 and 20000): the only copy of that run's checkpoints.
+
+Known duplicates on birget: byte-identical copies of the three older tokenised corpora, and three copies of
+Olivia checkpoints.
+
+## Logs, results and pages: VPS
+
+`pretrain/results/` and `pretrain/logs/` (not in git apart from small index files), and the published pages.

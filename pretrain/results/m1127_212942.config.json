@@ -1,0 +1,35 @@
+{
+  "architecture": {
+    "n_layer": 12,
+    "norm_eps": 3e-07,
+    "init_std": 0.01,
+    "emb_std": 0.1
+  },
+  "batch": {
+    "batch_seqs": 64
+  },
+  "optimizer": {
+    "lr": 0.00125,
+    "steps_horizon": -0.4,
+    "batch_horizon": 0.4,
+    "total_steps": 1000,
+    "lr_mlp_knob": 1.0,
+    "lr_router_knob": 0.6,
+    "lr_emb_knob": 5.0,
+    "lr_attnres_knob": 0.5,
+    "lr_bias_knob": 2.0
+  },
+  "run": {
+    "eval_n": 1,
+    "ckpt_n": 0,
+    "sample_n": 6,
+    "visualization_sample1": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20",
+    "visualization_sample2": "Alice: Hi Bob, did you finish the report for Monday?\nBob: Almost. I still need to add the sales numbers for March.\nAlice: Do you want me to send you the spreadsheet?\nBob: Yes please, that would save me a lot of time.\nAlice:",
+    "visualization_sample3": "The capital of France is",
+    "visualization_sample4": "As soon as the huge silvery sphere became visible in the sky, descending calmly and quickly as though it were rolling down through the air, there was panic all over the landmound's surface. All of her children abandoned their plows and pluckers, and ran in organized lines for shelter. Even Cripplemind - who'd simply been",
+    "visualization_sample5": "<user>What is 12 + 19?<end_of_turn>\n<assistant>",
+    "visualization_sample6": "<user>What is 12 + 19?<end_of_turn>\n think <assistant><think>",
+    "visualization_sample7": "<user>Who is your favorite person?<end_of_turn>\n<assistant>",
+    "visualization_sample8": "<user>Who is your favorite person?<end_of_turn>\n think <assistant><think>"
+  }
+}

@@ -1,0 +1,1068 @@
+{
+ "memory": [
+  {
+   "id": "dog_name",
+   "type": "name",
+   "tell": [
+    "My dog is called {value}.",
+    "The name of my dog is {value}.",
+    "I have a dog named {value}.",
+    "Just so you know, my dog's name is {value}.",
+    "My pup goes by {value}."
+   ],
+   "ask": [
+    "What is my dog's name again?",
+    "Remind me what I named my dog.",
+    "Do you remember my dog's name?",
+    "What was the name of my dog?",
+    "Which name did I give my dog?"
+   ]
+  },
+  {
+   "id": "cat_name",
+   "type": "name",
+   "tell": [
+    "My cat is called {value}.",
+    "The cat at home is named {value}.",
+    "I have a cat called {value}.",
+    "Our cat's name is {value}.",
+    "My kitty goes by {value}."
+   ],
+   "ask": [
+    "What's my cat called?",
+    "Remind me of my cat's name.",
+    "What name did I pick for the cat?",
+    "Do you recall my cat's name?",
+    "Which name did I give my cat?"
+   ]
+  },
+  {
+   "id": "sister_name",
+   "type": "name",
+   "tell": [
+    "My sister is called {value}.",
+    "The name of my older sister is {value}.",
+    "I have a sister named {value}.",
+    "My sister's name is {value}.",
+    "You should know my sister is {value}."
+   ],
+   "ask": [
+    "What is my sister's name?",
+    "Remind me what my sister is called.",
+    "Do you remember the name of my sister?",
+    "What was my sister's name again?",
+    "Which name did I say for my sister?"
+   ]
+  },
+  {
+   "id": "grandmother_name",
+   "type": "name",
+   "tell": [
+    "My grandmother is named {value}.",
+    "The name of my grandma is {value}.",
+    "My gran is called {value}.",
+    "I call my grandmother {value}.",
+    "My grandmother's first name is {value}."
+   ],
+   "ask": [
+    "What's my grandmother's name?",
+    "What did I say my grandma is called?",
+    "Remind me of my gran's name.",
+    "Which name is my grandmother's?",
+    "Do you remember what my grandmother is called?"
+   ]
+  },
+  {
+   "id": "best_friend_name",
+   "type": "name",
+   "tell": [
+    "My best friend is called {value}.",
+    "My closest friend is named {value}.",
+    "The name of my best mate is {value}.",
+    "I have a best friend named {value}.",
+    "My best friend's name is {value}."
+   ],
+   "ask": [
+    "What is my best friend's name?",
+    "Remind me who my best friend is called.",
+    "What did I say my best mate's name is?",
+    "Do you remember my closest friend's name?",
+    "Which name is my best friend's?"
+   ]
+  },
+  {
+   "id": "hamster_name",
+   "type": "name",
+   "tell": [
+    "My hamster is called {value}.",
+    "The hamster in our house is named {value}.",
+    "I have a hamster named {value}.",
+    "My little hamster goes by {value}.",
+    "Our hamster's name is {value}."
+   ],
+   "ask": [
+    "What is my hamster called?",
+    "Do you remember the hamster's name?",
+    "What did I name my hamster?",
+    "Remind me what my hamster is called.",
+    "Which name did I give the hamster?"
+   ]
+  },
+  {
+   "id": "neighbour_name",
+   "type": "name",
+   "tell": [
+    "My neighbour is called {value}.",
+    "My next-door neighbour is named {value}.",
+    "I live next to someone named {value}.",
+    "My neighbour's name is {value}.",
+    "The neighbour across the hall is {value}."
+   ],
+   "ask": [
+    "What is my neighbour's name?",
+    "Who is my next-door neighbour again?",
+    "Remind me of my neighbour's name.",
+    "What did I say my neighbour is called?",
+    "Do you remember the name of the neighbour?"
+   ]
+  },
+  {
+   "id": "favourite_colour",
+   "type": "colour",
+   "tell": [
+    "My favourite colour is {value}.",
+    "I love the colour {value} the most.",
+    "If I had to pick one colour, it would be {value}.",
+    "My go-to colour is {value}.",
+    "Of all colours, I like {value} best."
+   ],
+   "ask": [
+    "What is my favourite colour?",
+    "Which colour did I say I like best?",
+    "Remind me of my favourite colour.",
+    "What colour do I love most?",
+    "Do you remember my top colour?"
+   ]
+  },
+  {
+   "id": "car_colour",
+   "type": "colour",
+   "tell": [
+    "My car is {value}.",
+    "The car I drive is {value}.",
+    "My car's colour is {value}.",
+    "I bought a car in {value}.",
+    "My vehicle is painted {value}."
+   ],
+   "ask": [
+    "What colour is my car?",
+    "Remind me of the colour of my car.",
+    "What colour did I say my car is?",
+    "Which colour is the car I drive?",
+    "Do you remember my car's colour?"
+   ]
+  },
+  {
+   "id": "bike_colour",
+   "type": "colour",
+   "tell": [
+    "My bike is {value}.",
+    "The bicycle I ride is {value}.",
+    "My bike's colour is {value}.",
+    "My bike frame is {value}.",
+    "The bike in our shed is {value}."
+   ],
+   "ask": [
+    "What colour is my bike?",
+    "Remind me of my bicycle's colour.",
+    "Which colour did I say my bike is?",
+    "Do you recall the colour of my bike?",
+    "What colour is the bike I ride?"
+   ]
+  },
+  {
+   "id": "front_door_colour",
+   "type": "colour",
+   "tell": [
+    "Our front door is painted {value}.",
+    "The front door at home is {value}.",
+    "We painted the front door {value}.",
+    "Our entrance door is {value}.",
+    "The door to our flat is {value}."
+   ],
+   "ask": [
+    "What colour is our front door?",
+    "Remind me of the front door colour.",
+    "What colour did we paint the front door?",
+    "Do you remember the colour of our entrance door?",
+    "Which colour is the door to our flat?"
+   ]
+  },
+  {
+   "id": "backpack_colour",
+   "type": "colour",
+   "tell": [
+    "My backpack is {value}.",
+    "My rucksack is {value}.",
+    "The backpack I carry every day is {value}.",
+    "My daily bag is {value}.",
+    "The bag I take to classes is {value}."
+   ],
+   "ask": [
+    "What colour is my backpack?",
+    "Which colour is the bag I carry every day?",
+    "Remind me of my backpack colour.",
+    "Do you recall the colour of my rucksack?",
+    "What colour did I say my backpack is?"
+   ]
+  },
+  {
+   "id": "kitchen_wall_colour",
+   "type": "colour",
+   "tell": [
+    "We painted the kitchen wall {value}.",
+    "The kitchen walls are {value}.",
+    "Our kitchen is painted {value}.",
+    "I chose {value} for the kitchen wall.",
+    "The wall in the kitchen is {value}."
+   ],
+   "ask": [
+    "What colour is the kitchen wall?",
+    "Remind me what colour we painted the kitchen.",
+    "Which colour are the kitchen walls?",
+    "Do you remember the kitchen paint colour?",
+    "What did I say the kitchen wall colour was?"
+   ]
+  },
+  {
+   "id": "kayak_colour",
+   "type": "colour",
+   "tell": [
+    "My kayak is {value}.",
+    "The kayak I paddle is {value}.",
+    "I bought a kayak in {value}.",
+    "My kayak's hull is {value}.",
+    "The boat I kayak in is {value}."
+   ],
+   "ask": [
+    "What colour is my kayak?",
+    "Remind me of the colour of the kayak.",
+    "Which colour is the kayak I paddle?",
+    "Do you recall my kayak's colour?",
+    "What colour is the boat I kayak in?"
+   ]
+  },
+  {
+   "id": "home_city",
+   "type": "city",
+   "tell": [
+    "I live in {value}.",
+    "My home is in {value}.",
+    "I'm based in {value}.",
+    "My home city is {value}.",
+    "I call {value} home."
+   ],
+   "ask": [
+    "Where do I live?",
+    "Remind me which city I live in.",
+    "What is my home city?",
+    "Which city did I say I'm based in?",
+    "Do you remember where my home is?"
+   ]
+  },
+  {
+   "id": "birth_city",
+   "type": "city",
+   "tell": [
+    "I was born in {value}.",
+    "My birthplace is {value}.",
+    "I came into the world in {value}.",
+    "The city where I was born is {value}.",
+    "I was born and grew up in {value}."
+   ],
+   "ask": [
+    "Where was I born?",
+    "Remind me of my birthplace.",
+    "What city did I say I was born in?",
+    "Which city is my birthplace?",
+    "Do you recall where I came into the world?"
+   ]
+  },
+  {
+   "id": "office_city",
+   "type": "city",
+   "tell": [
+    "My office is in {value}.",
+    "I work in {value}.",
+    "The head office where I work is in {value}.",
+    "My workplace is located in {value}.",
+    "Our team is based in {value}."
+   ],
+   "ask": [
+    "Which city is my office in?",
+    "Where is my workplace?",
+    "Remind me where I work.",
+    "What city is the office in?",
+    "Do you remember where my office is?"
+   ]
+  },
+  {
+   "id": "sister_city",
+   "type": "city",
+   "tell": [
+    "My sister lives in {value}.",
+    "The city my sister moved to is {value}.",
+    "My sister is living in {value}.",
+    "My sibling has settled in {value}.",
+    "My sister's home is in {value}."
+   ],
+   "ask": [
+    "Where does my sister live?",
+    "Which city did my sister move to?",
+    "Remind me where my sister is living.",
+    "Do you recall my sister's city?",
+    "What city is my sister in?"
+   ]
+  },
+  {
+   "id": "holiday_city",
+   "type": "city",
+   "tell": [
+    "Last summer I went on holiday to {value}.",
+    "My favourite holiday destination is {value}.",
+    "I want to visit {value} next year.",
+    "I spent a week in {value} on holiday.",
+    "Our family trip was to {value}."
+   ],
+   "ask": [
+    "Where did I go on holiday?",
+    "Which city is my favourite holiday spot?",
+    "Remind me where I want to travel next year.",
+    "What was the city of our family trip?",
+    "Do you remember the holiday city?"
+   ]
+  },
+  {
+   "id": "grandparents_city",
+   "type": "city",
+   "tell": [
+    "My grandparents live in {value}.",
+    "My grandma and grandpa are in {value}.",
+    "My grandparents have a house in {value}.",
+    "My grandparents' home is in {value}.",
+    "The grandparents live in {value}, not far from us."
+   ],
+   "ask": [
+    "Where do my grandparents live?",
+    "Remind me which city my grandparents are in.",
+    "What city are my grandparents in?",
+    "Do you recall where grandma and grandpa live?",
+    "Which city is my grandparents' home in?"
+   ]
+  },
+  {
+   "id": "university_city",
+   "type": "city",
+   "tell": [
+    "I study in {value}.",
+    "My university is in {value}.",
+    "I'm a student in {value}.",
+    "My campus is in {value}.",
+    "I go to university in {value}."
+   ],
+   "ask": [
+    "Which city is my university in?",
+    "Where do I study?",
+    "Remind me where my campus is.",
+    "What city did I say I study in?",
+    "Do you remember where I go to university?"
+   ]
+  },
+  {
+   "id": "locker_number",
+   "type": "number",
+   "tell": [
+    "My gym locker number is {value}.",
+    "My locker is number {value}.",
+    "The locker I use is {value}.",
+    "Remember my locker: it is {value}.",
+    "I keep my things in locker {value}."
+   ],
+   "ask": [
+    "What is my locker number?",
+    "Which locker do I use?",
+    "Remind me of my locker number.",
+    "What number did I say my locker has?",
+    "Do you remember my locker number?"
+   ]
+  },
+  {
+   "id": "gym_door_code",
+   "type": "number",
+   "tell": [
+    "The code for the gym door is {value}.",
+    "The gym door code is {value}.",
+    "To get into the gym, punch in {value}.",
+    "I always use {value} on the gym door keypad.",
+    "The keypad code for the gym is {value}."
+   ],
+   "ask": [
+    "What is the gym door code?",
+    "Remind me of the code for the gym door.",
+    "What number is the gym door code?",
+    "Do you remember the gym door code?",
+    "What did I say the door code was?"
+   ]
+  },
+  {
+   "id": "flat_number",
+   "type": "number",
+   "tell": [
+    "Our flat is number {value}.",
+    "I live in flat {value}.",
+    "My apartment number is {value}.",
+    "Our flat's number is {value}.",
+    "We're in flat {value} on the second floor."
+   ],
+   "ask": [
+    "What is my flat number?",
+    "Which apartment number do I live in?",
+    "Remind me of our flat number.",
+    "What number is our flat?",
+    "Do you remember my apartment number?"
+   ]
+  },
+  {
+   "id": "bus_route_number",
+   "type": "number",
+   "tell": [
+    "I take bus {value} to work.",
+    "The bus I catch every morning is route {value}.",
+    "My daily bus is number {value}.",
+    "I always ride route {value}.",
+    "The bus that takes me home is {value}."
+   ],
+   "ask": [
+    "Which bus do I take to work?",
+    "What route is my daily bus?",
+    "Remind me of my bus number.",
+    "What number is the bus I catch?",
+    "Do you recall my bus route?"
+   ]
+  },
+  {
+   "id": "lucky_number",
+   "type": "number",
+   "tell": [
+    "My lucky number is {value}.",
+    "I always say {value} is my lucky number.",
+    "The number I think is lucky is {value}.",
+    "If I had to pick a lucky number, it's {value}.",
+    "My personal lucky number is {value}."
+   ],
+   "ask": [
+    "What is my lucky number?",
+    "Which number did I say is lucky for me?",
+    "Remind me of my lucky number.",
+    "What number is my favourite lucky one?",
+    "Do you remember my lucky number?"
+   ]
+  },
+  {
+   "id": "file_shelf_number",
+   "type": "number",
+   "tell": [
+    "The shelf where I keep my files is {value}.",
+    "I store my files on shelf {value}.",
+    "My file shelf is number {value}.",
+    "Files live on shelf {value} in the office.",
+    "The shelf for my paperwork is {value}."
+   ],
+   "ask": [
+    "Which shelf do I keep my files on?",
+    "What shelf holds my paperwork?",
+    "Remind me of my file shelf number.",
+    "What number is the shelf with my files?",
+    "Do you recall where my paperwork is kept?"
+   ]
+  },
+  {
+   "id": "work_gate_number",
+   "type": "number",
+   "tell": [
+    "The gate I use at work is number {value}.",
+    "I always enter work through gate {value}.",
+    "My work entrance is gate {value}.",
+    "The gate I come in through is {value}.",
+    "Gate {value} is my usual entrance at work."
+   ],
+   "ask": [
+    "Which gate do I use at work?",
+    "What is my usual work gate?",
+    "Remind me of my gate number.",
+    "Which entrance do I come in through?",
+    "Do you remember my work gate number?"
+   ]
+  },
+  {
+   "id": "notebook_word",
+   "type": "word",
+   "tell": [
+    "The word I wrote in my notebook is {value}.",
+    "I wrote {value} on the first page of my notebook.",
+    "My notebook's key word is {value}.",
+    "On my notebook cover I wrote the word {value}.",
+    "The word on my notebook is {value}."
+   ],
+   "ask": [
+    "What word did I write in my notebook?",
+    "Remind me of the word on my notebook.",
+    "What's the key word in my notebook?",
+    "Which word is on the cover of my notebook?",
+    "Do you remember the word from my notebook?"
+   ]
+  },
+  {
+   "id": "sticky_note_word",
+   "type": "word",
+   "tell": [
+    "I stuck a note that says {value} on the fridge.",
+    "The sticky note on my desk says {value}.",
+    "Remember the word {value} from my sticky note.",
+    "My sticky note reads {value}.",
+    "I wrote {value} on a sticky note."
+   ],
+   "ask": [
+    "What did my sticky note say?",
+    "Which word was on the sticky note?",
+    "Remind me what the note on my desk says.",
+    "What word is on my sticky note?",
+    "Do you recall what I wrote on the sticky note?"
+   ]
+  },
+  {
+   "id": "secret_word",
+   "type": "word",
+   "tell": [
+    "My secret word is {value}.",
+    "The secret word I chose is {value}.",
+    "Keep this secret word for me: {value}.",
+    "Only I know the secret word, which is {value}.",
+    "My secret word for the game is {value}."
+   ],
+   "ask": [
+    "What is my secret word?",
+    "Remind me of the secret word I chose.",
+    "Which secret word did I give you?",
+    "What did I say the secret word is?",
+    "Do you remember my secret word?"
+   ]
+  },
+  {
+   "id": "project_codename",
+   "type": "word",
+   "tell": [
+    "The codename for my project is {value}.",
+    "I call my project {value}.",
+    "My side project is codenamed {value}.",
+    "Our project codename is {value}.",
+    "I named my project {value}."
+   ],
+   "ask": [
+    "What is the codename for my project?",
+    "What did I call my project?",
+    "Remind me of the project codename.",
+    "Which codename did I pick for my project?",
+    "Do you remember what my side project is called?"
+   ]
+  },
+  {
+   "id": "reminder_word",
+   "type": "word",
+   "tell": [
+    "When I forget things, I repeat the word {value} to myself.",
+    "My reminder word for the week is {value}.",
+    "The word I use to remember my meetings is {value}.",
+    "My weekly reminder word is {value}.",
+    "I remind myself each morning with the word {value}."
+   ],
+   "ask": [
+    "What is my reminder word for the week?",
+    "Which word do I use to remember my meetings?",
+    "Remind me of my weekly word.",
+    "What did I say my reminder word is?",
+    "Do you recall the word I repeat to myself?"
+   ]
+  },
+  {
+   "id": "mug_word",
+   "type": "word",
+   "tell": [
+    "The mug I use at work has the word {value} printed on it.",
+    "My favourite mug says {value} on it.",
+    "There is a word {value} painted on my mug.",
+    "My coffee mug reads {value}.",
+    "The word on my coffee mug is {value}."
+   ],
+   "ask": [
+    "What word is on my mug?",
+    "Which word does my coffee mug say?",
+    "Remind me what my favourite mug reads.",
+    "What is written on the mug I use?",
+    "Do you remember the word printed on my mug?"
+   ]
+  },
+  {
+   "id": "job_title",
+   "type": "job",
+   "tell": [
+    "I work as a {value}.",
+    "My job is {value}.",
+    "My job title is {value}.",
+    "I'm employed as a {value}.",
+    "My profession is {value}."
+   ],
+   "ask": [
+    "What is my job?",
+    "What do I do for work?",
+    "Remind me of my job title.",
+    "What is my profession again?",
+    "Which job did I say I have?"
+   ]
+  },
+  {
+   "id": "sister_job",
+   "type": "job",
+   "tell": [
+    "My sister works as a {value}.",
+    "My sister's job is {value}.",
+    "My sister is a {value} by profession.",
+    "The job my sister has is {value}.",
+    "My sister trained to become a {value}."
+   ],
+   "ask": [
+    "What does my sister do for work?",
+    "What is my sister's job?",
+    "Remind me of my sister's profession.",
+    "Which job does my sister have?",
+    "Do you recall what my sister works as?"
+   ]
+  },
+  {
+   "id": "best_friend_job",
+   "type": "job",
+   "tell": [
+    "My best friend works as a {value}.",
+    "My best friend is a {value}.",
+    "The job of my best friend is {value}.",
+    "My closest friend is a {value}.",
+    "My best mate is a {value} by trade."
+   ],
+   "ask": [
+    "What does my best friend do for a living?",
+    "What job does my best friend have?",
+    "Remind me of my best friend's job.",
+    "Which profession is my best mate in?",
+    "Do you recall what my closest friend does?"
+   ]
+  },
+  {
+   "id": "dad_job",
+   "type": "job",
+   "tell": [
+    "My dad works as a {value}.",
+    "My father is a {value}.",
+    "My dad's job is {value}.",
+    "The work my dad does is {value}.",
+    "My father is employed as a {value}."
+   ],
+   "ask": [
+    "What does my dad do?",
+    "What is my father's job?",
+    "Remind me of my dad's profession.",
+    "Which job does my father have?",
+    "Do you recall what my dad works as?"
+   ]
+  },
+  {
+   "id": "partner_job",
+   "type": "job",
+   "tell": [
+    "My partner works as a {value}.",
+    "My partner's job is {value}.",
+    "My partner is a {value}.",
+    "The job my partner does is {value}.",
+    "My partner is employed as a {value}."
+   ],
+   "ask": [
+    "What does my partner do for work?",
+    "What job does my partner have?",
+    "Remind me of my partner's profession.",
+    "Which job is my partner in?",
+    "Do you recall my partner's job?"
+   ]
+  },
+  {
+   "id": "neighbour_job",
+   "type": "job",
+   "tell": [
+    "My neighbour works as a {value}.",
+    "My neighbour's job is {value}.",
+    "My next-door neighbour is a {value}.",
+    "The job my neighbour does is {value}.",
+    "My neighbour is employed as a {value}."
+   ],
+   "ask": [
+    "What does my neighbour do for a living?",
+    "What is my neighbour's job?",
+    "Remind me of my neighbour's profession.",
+    "Which job does the neighbour have?",
+    "Do you recall what my neighbour works as?"
+   ]
+  }
+ ],
+ "smalltalk": [
+  "Good morning!",
+  "Hi there, how are you doing today?",
+  "Hello again, nice to see you.",
+  "Thanks a lot, that was really helpful.",
+  "Thank you so much for your patience.",
+  "Ok, got it.",
+  "That makes sense to me now.",
+  "Nice weather we are having today.",
+  "It is raining again, what a gloomy day.",
+  "I love the sound of rain on the window.",
+  "Good evening, I hope your day went well.",
+  "Have a great weekend!",
+  "Haha, that was funny.",
+  "You are very kind, thank you.",
+  "I'm feeling tired today, but happy to chat.",
+  "Do you like music?",
+  "What is your favourite season of the year?",
+  "Sorry for the late reply, I was busy.",
+  "No worries at all, take your time.",
+  "Wow, that sunset looked amazing.",
+  "I just had a cup of coffee and feel awake now.",
+  "Long day at the office, glad it's over.",
+  "Cheers, talk to you later.",
+  "Goodnight, sleep well.",
+  "Nice to meet you.",
+  "You're a good listener, thanks for being here.",
+  "That's a great idea.",
+  "I agree with you completely.",
+  "Hmm, I see what you mean.",
+  "Fair enough, I hadn't thought of it that way.",
+  "Yes, that is right.",
+  "No, not really, I'm just browsing.",
+  "Oh, I didn't know that, interesting.",
+  "I'm in a good mood today.",
+  "The bus was late this morning, typical.",
+  "Autumn leaves look so pretty right now.",
+  "It's so cold outside that I stayed in.",
+  "I finally finished my book last night.",
+  "Do you enjoy reading books?",
+  "Do you like sunny days or cloudy ones?",
+  "I think I'll go for a walk after lunch.",
+  "The birds outside are singing very loudly today.",
+  "My cat just knocked a cup off the table, ha.",
+  "Well, that was a surprising ending to the film.",
+  "I'm glad we had this little chat.",
+  "Thanks for cheering me up a bit.",
+  "You always know how to make me smile.",
+  "Have a lovely day ahead!",
+  "Good to hear from you again.",
+  "Alright then, see you around.",
+  "I'm just taking a short break, be back soon.",
+  "Hmm, that sounds like a nice plan.",
+  "Splendid, I'm happy with that.",
+  "Perfect, thanks for being so quick to respond.",
+  "I like the way you talk, it's friendly.",
+  "Morning! The sun is out today, finally.",
+  "It's a windy day, my hat nearly flew away.",
+  "I'm not in a rush today, so we can chat a while.",
+  "Do you think it's better to be an early bird or a night owl?",
+  "Is it fun to be a chatbot all day?",
+  "What kind of music would you enjoy?",
+  "That's so neat, I didn't expect that.",
+  "Ha, you made me laugh out loud.",
+  "Good night and thanks again.",
+  "My week has been pretty relaxed so far.",
+  "It's nice to have a quiet evening at home.",
+  "I'm going to make some tea now.",
+  "The kettle just boiled, I'm about to have breakfast.",
+  "Winter is coming, I can feel it in the air.",
+  "I'm happy the spring flowers are blooming.",
+  "What a beautiful morning for a bike ride.",
+  "I enjoy a good thunderstorm from the window.",
+  "Did you have a good day?",
+  "Thanks, you've been a great help today.",
+  "That's very generous of you to say.",
+  "I appreciate your kind words.",
+  "Okay, sounds good to me.",
+  "Sure, that works for me.",
+  "Right, I understand now.",
+  "Ah, I see, thanks for explaining.",
+  "Yes, I'm doing well, thanks for asking.",
+  "I'm doing fine, just a bit sleepy.",
+  "My day is going well so far.",
+  "Life is good, thanks for checking in.",
+  "I'm glad the rain has stopped.",
+  "Snow is falling outside, it looks like a postcard.",
+  "Summer holidays are almost here, I can't wait.",
+  "The park was full of people today, nice to see.",
+  "I'm looking forward to the weekend.",
+  "Monday already, where did the week go?",
+  "Time flies when you're having fun.",
+  "I think I'm getting the hang of this.",
+  "Nice chat, I enjoyed it a lot.",
+  "You have a good sense of humour.",
+  "That was a kind thing to say.",
+  "Hello, it's me again.",
+  "Hey, what's up?",
+  "Greetings from a sunny balcony.",
+  "I'm having a slow, cosy afternoon.",
+  "Do you ever get bored of chatting?",
+  "I like how calm this conversation feels.",
+  "Good work on that, well done.",
+  "Haha, you're funny today.",
+  "My coffee has gone cold, oh well.",
+  "The cafe down the road has lovely cake.",
+  "Dinner was tasty, I'm full and happy.",
+  "I feel relaxed after my swim.",
+  "We went to the seaside last weekend and it was lovely.",
+  "My neighbour's dog barked all night, what a racket.",
+  "I'm enjoying a quiet Sunday morning.",
+  "Ugh, the traffic this morning was terrible.",
+  "It's a good day to be outdoors.",
+  "Oh well, these things happen.",
+  "Never mind, we'll try again tomorrow.",
+  "That's a cool trick, nicely done.",
+  "Wonderful news, I'm so pleased to hear it.",
+  "Congratulations on the great result!",
+  "Sorry, I think I typed the wrong thing.",
+  "Oops, my mistake, carry on.",
+  "Let's just take it easy today.",
+  "I'm a bit nervous about my exam tomorrow.",
+  "Good luck to me, I guess!",
+  "I'm happy with how the garden looks this spring.",
+  "Strange dream I had last night, honestly.",
+  "Do you enjoy the sound of the ocean?",
+  "I could listen to jazz all afternoon.",
+  "Have you ever tried ice cream in winter?",
+  "It's a lovely day for a picnic.",
+  "Oh nice, that's a pleasant surprise.",
+  "Thank you, that's exactly the mood I needed.",
+  "Let me just sit with my thoughts for a moment.",
+  "Hello friend, hope you're well.",
+  "Alright, I'm off to bed now.",
+  "Good afternoon, lovely to chat with you.",
+  "I'll be quiet for a minute while I drink my tea.",
+  "You're easy to talk to, thanks.",
+  "Lol, that's a good one.",
+  "My phone battery is almost dead, but I'm still here chatting.",
+  "Aw, that's adorable.",
+  "Wow, the stars are really bright tonight.",
+  "Fresh bread smells so good this morning.",
+  "I like the quiet hour before the sun comes up.",
+  "Hmm, I'm still thinking about what you said earlier.",
+  "Happy Friday, almost weekend!",
+  "Really, that's something else.",
+  "Thanks for keeping me company.",
+  "My sofa is very comfy this evening.",
+  "I'm glad we get to talk like this.",
+  "It's been a lovely, relaxing day.",
+  "Take care, and have a great rest of your day."
+ ],
+ "file_q": {
+  "f_value": [
+   "What value does the setting {key} have in `{file}`?",
+   "What is the value of {key} in `{file}`?",
+   "Which value is set for {key} in `{file}`?",
+   "Can you tell me what {key} is set to in `{file}`?",
+   "In `{file}`, what does {key} equal?",
+   "What does the {key} setting say in `{file}`?",
+   "Look in `{file}` and tell me the value of {key}.",
+   "What is {key} set to in the file `{file}`?",
+   "I forgot, what's the value for {key} in `{file}`?",
+   "Check `{file}` for {key} and tell me its value."
+  ],
+  "f_lines": [
+   "How many lines does `{file}` have?",
+   "What is the line count of `{file}`?",
+   "How long is `{file}` in lines?",
+   "Count the lines in `{file}` for me.",
+   "How many lines are in the file `{file}`?",
+   "Number of lines in `{file}`?",
+   "Tell me how many lines `{file}` contains.",
+   "How many rows of text does `{file}` have?",
+   "Is `{file}` long? How many lines is it?",
+   "What's the total number of lines in `{file}`?"
+  ],
+  "f_first": [
+   "What does the first line of `{file}` say?",
+   "What is on the first line of `{file}`?",
+   "Show me the opening line of `{file}`.",
+   "What is the first line in `{file}`?",
+   "Read me the first line of `{file}`.",
+   "What's the very first line of `{file}`?",
+   "Which text is at the top of `{file}`?",
+   "What does `{file}` start with on line one?",
+   "Tell me the first line of the file `{file}`.",
+   "What is written in the first line of `{file}`?"
+  ],
+  "f_last": [
+   "What does the last line of `{file}` say?",
+   "What is on the final line of `{file}`?",
+   "Show me the last line in `{file}`.",
+   "What is the last line of `{file}`?",
+   "Read me the final line of `{file}`.",
+   "What's the very last line of `{file}`?",
+   "Which text is at the bottom of `{file}`?",
+   "How does `{file}` end? What is its last line?",
+   "Tell me the last line of the file `{file}`.",
+   "What is written on the final line of `{file}`?"
+  ],
+  "f_which": [
+   "Which file in this folder contains the word {word}?",
+   "Which file here has the word {word} in it?",
+   "Find the file in the current folder that mentions {word}.",
+   "Is there a file in this folder with the word {word}? Which one?",
+   "Which of the files in the current directory includes {word}?",
+   "Where in this folder is the word {word} written?",
+   "Tell me which file in the current folder has {word}.",
+   "Which file contains {word} in this directory?",
+   "Search this folder: which file has the word {word}?",
+   "Which document here mentions the word {word}?"
+  ],
+  "f_count_files": [
+   "How many files are in the current folder?",
+   "How many files are in this folder?",
+   "What is the number of files in the current directory?",
+   "Count the files in this folder for me.",
+   "How many files does this directory hold?",
+   "Tell me how many files are here.",
+   "How many files are sitting in the current folder?",
+   "What's the file count in this directory?",
+   "How many files does this folder contain?",
+   "Number of files in the current folder?"
+  ],
+  "f_line_n": [
+   "What does line {n} of `{file}` say?",
+   "What is on line {n} of `{file}`?",
+   "Show me line {n} in `{file}`.",
+   "Read line {n} of the file `{file}`.",
+   "What text is on line number {n} of `{file}`?",
+   "Which words are on line {n} of `{file}`?",
+   "Tell me what line {n} of `{file}` contains.",
+   "Can you print line {n} from `{file}`?",
+   "What's written on line {n} of `{file}`?",
+   "In `{file}`, what is line {n}?"
+  ]
+ },
+ "unknown": [
+  "That information isn't in the table.",
+  "I don't have that detail.",
+  "You haven't told me that yet.",
+  "I'm not sure, you never mentioned it.",
+  "Sorry, I don't know that.",
+  "That wasn't shared with me earlier.",
+  "I have no record of that.",
+  "You didn't tell me that, so I can't say.",
+  "I don't have that saved anywhere.",
+  "Nothing about that came up in our chat.",
+  "I can't find that in what you've shared.",
+  "That detail was never given to me.",
+  "I don't recall you mentioning that.",
+  "Sorry, that isn't something I was told.",
+  "I haven't got that information.",
+  "You never said that, so I don't know.",
+  "There is no entry for that here.",
+  "That isn't in the notes I have.",
+  "I wasn't given that fact.",
+  "I can't answer that, it wasn't provided.",
+  "That has not been mentioned before.",
+  "I don't have any note about that.",
+  "Sorry, I have no answer for that yet.",
+  "Could you share that? I don't have it.",
+  "That information is missing from what you gave me.",
+  "I'm afraid I don't know that one.",
+  "It seems that was never told to me.",
+  "No such detail appears in our conversation.",
+  "I don't see that anywhere in what we discussed.",
+  "Sorry, that was not in the data you shared.",
+  "I lack that information at the moment.",
+  "You haven't given me that, so I can't say.",
+  "That answer is not available to me.",
+  "I'm unable to find that in our chat.",
+  "Nothing I have covers that question.",
+  "That was not provided, so I can't tell you.",
+  "I don't know, as it was never stored.",
+  "There's no record of that in this conversation.",
+  "I can't say, since you didn't mention it.",
+  "That isn't something I have on file."
+ ],
+ "missing_people": [
+  "phone number",
+  "email address",
+  "shoe size",
+  "blood type",
+  "hair colour",
+  "height",
+  "favourite film",
+  "postcode",
+  "middle name",
+  "driving licence number",
+  "eye colour",
+  "tax number",
+  "star sign",
+  "political party",
+  "bank balance",
+  "allergies",
+  "favourite book",
+  "weight",
+  "birthday",
+  "marital status",
+  "nationality",
+  "hobby",
+  "favourite food",
+  "glasses prescription",
+  "social security number",
+  "passport number",
+  "religion",
+  "languages spoken",
+  "sleep schedule",
+  "favourite song"
+ ],
+ "missing_products": [
+  "weight",
+  "country of origin",
+  "warranty length",
+  "dimensions",
+  "material",
+  "manufacturer",
+  "barcode",
+  "serial number",
+  "expiry date",
+  "customer rating",
+  "battery life",
+  "shipping weight",
+  "release year",
+  "model number",
+  "power rating",
+  "voltage",
+  "brand slogan",
+  "delivery time",
+  "return policy",
+  "size chart",
+  "packaging type",
+  "number of reviews",
+  "sales tax rate",
+  "production date",
+  "supplier address",
+  "certification",
+  "flavour",
+  "warehouse location",
+  "discount code",
+  "user manual"
+ ]
+}

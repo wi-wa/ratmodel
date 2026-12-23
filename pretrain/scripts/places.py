@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""The machines a run can go to. Every one of them has the same two folders under its root:
+
+  <root>/claude          this folder's code (src/, scripts/, configs/, the runs' config copies) and logs/, which only
+                         exists there: one step log (<run id>.jsonl) and one output file per run
+  <root>/data/<corpus>   the corpora (src/config.py names the one in use)
+
+and runs the same command through scripts/run.sh, which brings the software (the sglang container, or on birget a
+venv with the same library versions). What differs is how a run is started and asked about:
+
+  olivia   a Slurm job (scripts/run.sbatch), one to four GH200 of a node
+  birget   a tmux session started with `arun`, on free A100s (80 GB) of the machine; no queue
+  modal    a container with one to eight H200 (scripts/modal_app.py), started from birget's copy of the code, where
+           the Modal login is; its corpora are on the volume moe-pretrain-data, its logs and checkpoints on
+           moe-pretrain-runs
+
+  places.py sync <olivia|birget>   copy the code there (launch.py does this before every run)
+  places.py logs                   copy the logs of Olivia and birget into logs/ here (scripts/backup.sh)
+"""
+import io, os, shlex, subprocess, sys, tarfile
+
+L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(L, "results")
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
+PLACES = {
+    "olivia": dict(host="olivia", root="/cluster/projects/nn12233k/wiwal2741/pretrain", gpu="GH200", max_gpus=4,
+                   ckpt="/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt"),
+    "birget": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="A100", max_gpus=8,
+                   ckpt="/data/students/wiwal2741/experiments/ratmodel/train/ckpt"),
+    "modal": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="H200", max_gpus=8,
+                  python="/data/students/wiwal2741/venvs/mwdf-py311/bin/python"),      # the venv that has the modal package
+}
+DOWN = ("If this says 'Permission denied' or names a control socket, the shared ssh connection is down: "
+        "reconnect the uib session, then run this again.")
+
+
+def code(place):
+    return PLACES[place]["root"] + "/claude"
+
+
+def ssh(place, cmd, text=True, timeout=240):
+    """Standard output of a shell command on the place's machine. Raises RuntimeError when ssh itself fails."""
+    r = subprocess.run(SSH + [PLACES[place]["host"], cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout,
+                       universal_newlines=text)
+    if r.returncode == 255:
+        raise RuntimeError("ssh failed: " + (r.stderr if text else r.stderr.decode(errors="replace")).strip()[-300:])
+    return r.stdout
+
+
+def sync(place):
+    """The code and the runs' config copies to the place's machine. Only src/, scripts/ and configs/ are made equal
+    to the ones here; logs/ there is never touched."""
+    r = subprocess.run(["rsync", "-a", "--delete", "-e", " ".join(SSH), "--exclude", "__pycache__", "--include", "/src/***",
+                        "--include", "/scripts/***", "--include", "/configs/***", "--include", "/results/",
+                        "--include", "/results/*.config.json", "--exclude", "*", L + "/", f"{PLACES[place]['host']}:{code(place)}/"],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    if r.returncode:
+        raise RuntimeError(f"copying the code to {PLACES[place]['host']} failed: {r.stderr.strip()[-300:]}")
+
+
+def keep(base, blob, folder=RES):
+    """Write <folder>/<base>, unless what is there is longer (a log only grows)."""
+    dst = os.path.join(folder, base)
+    if os.path.exists(dst) and len(blob) < os.path.getsize(dst):
+        return
+    tmp = os.path.join(folder, "." + base + ".tmp")
+    with open(tmp, "wb") as out:
+        out.write(blob)
+    os.replace(tmp, dst)
+
+
+def fetch_logs(place, names):
+    """Copy logs/<name>.jsonl of runs on Olivia or birget into results/ (a run that has not started has none yet)."""
+    data = ssh(place, f"cd {code(place)} && tar cf - " + " ".join(shlex.quote(f"logs/{n}.jsonl") for n in names) + " 2>/dev/null", text=False)
+    if not data.strip(b"\0"):
+        return
+    with tarfile.open(fileobj=io.BytesIO(data)) as tf:
+        for member in tf:
+            base = os.path.basename(member.name)
+            if member.isfile() and base.endswith(".jsonl"):
+                keep(base, tf.extractfile(member).read())
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["sync"] and sys.argv[2:] and sys.argv[2] in ("olivia", "birget"):
+        sync(sys.argv[2])
+    elif sys.argv[1:] == ["logs"]:
+        # files whose name is already in results/ (the run logs track.py fetches there) are not copied again: the
+        # byte-identical duplicates in logs/ were deleted on 5 Dec 2026 at the user's request
+        import tempfile
+        skip = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False)
+        skip.write("".join(f"/{n}\n" for n in sorted(os.listdir(RES)) if os.path.isfile(os.path.join(RES, n))))
+        skip.close()
+        bad = 0
+        for place in ("olivia", "birget"):
+            bad += subprocess.run(["rsync", "-a", "--exclude-from", skip.name, "-e", " ".join(SSH),
+                                   f"{PLACES[place]['host']}:{code(place)}/logs/",
+                                   os.path.join(L, "logs") + "/"]).returncode != 0
+        os.unlink(skip.name)
+        sys.exit(bad)
+    else:
+        sys.exit(__doc__)

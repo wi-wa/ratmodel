@@ -1,0 +1,3 @@
+{{task}}
+
+Give the three answers in the order of the tasks, separated by commas, as \boxed{answer 1, answer 2, answer 3}.

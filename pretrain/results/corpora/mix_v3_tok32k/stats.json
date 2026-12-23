@@ -1,0 +1,158 @@
+{
+ "what": "mix_v3_tok32k: the cleaned Kimi K2.7 traces + ratsynth's synthgen articles (scripts/mix3_build.py)",
+ "rule": "mix_v3: a pretraining corpus of the cleaned Kimi K2.7 traces, ratsynth's synthgen articles (7 Dec 2026, the user via\nmaster/claude) and the source documents the articles were written from (ratsynth's raw_data, 31 sources; the user), with mix_v2's tokenizer (32,768 ids), rows of 4,096, in mix_v2's corpus format, built on birget.\n\n  mix3_build.py kimi       the cleaned Kimi conversations (kimi_traces' cleaned_kimi_sft, 4 shards) in mwdf's chat template\n                           with the reasoning of every assistant turn shown:\n                             <bos><user>q<end_of_turn>\\n think <assistant><think>r</think>\\n a<end_of_turn>[\\n<user>...]<eos>\n                           (an assistant turn whose reasoning is empty: \\n<assistant>a<end_of_turn>). Left out: conversations\n                           whose user turns share a 13-word sequence with the GSM8K test set or MATH-500 (as in sft_prep.py).\n  mix3_build.py articles   the articles (field \"text\"): <bos>text<eos>. Left out: those whose source text (\"user_input\") shares a\n                           13-word sequence with mix_v2's held-out LessWrong / Scott documents (as in sft_prep_lw.py).\n  mix3_build.py raw        every document of ratsynth's raw_data/*.jsonl (31 sources: LessWrong, Alignment Forum, Scott\n                           Alexander, ...), once, formatted as in sft_prep_lw.py: title, body, then \"Comments\" and the\n                           comments depth-first (\"Comment:\" / \"Reply:\"), as <bos>text<eos>. Left out: those that share a\n                           13-word sequence with mix_v2's held-out LessWrong / Scott documents.\n  mix3_build.py merge      held out: Kimi conversations (about HELD tokens; training conversations with the same first user\n                           message are left out) and articles (one article of each of randomly drawn source documents, about\n                           HELD tokens; all other articles of those source documents, and the source documents themselves (raw), are left out\n                           of training). Every\n                           document longer than a row (4,097 tokens) is cut into consecutive blocks of 4,096 inputs and one\n                           target (block k = tokens[4096k : 4096k + 4097], so neighbouring blocks share one token and every\n                           target is scored once, as src/packing.py would cut it). All documents and blocks are shuffled\n                           (seed 0) and written as one train_tokens.bin (uint16) with train_offsets.npy and train_sources.npy\n                           (0 articles, 1 kimi, 2 raw). Held-out sets: val_kimi, val_articles, and mix_v2's (val_tokens.bin = web\n                           rows, lesswrong, scott, traces). The headline loss weighs articles, kimi and raw by their share of\n                           the training tokens; raw's held-out sets are mix_v2's LessWrong and Scott (raw's share split between\n                           them as raw's Scott Alexander sources to the rest); web and traces weight 0. stats.json, SHA256SUMS.\n\nEvery step can be run again: what is finished is kept.\n",
+ "row_tokens": 4096,
+ "vocab": 32768,
+ "special": {
+  "<bos>": 32759,
+  "<think>": 32760,
+  "</think>": 32761,
+  "<user>": 32762,
+  "<assistant>": 32763,
+  "<end_of_turn>": 32764,
+  "<tool>": 32765,
+  "</tool>": 32766
+ },
+ "bos": 32759,
+ "eos": 32767,
+ "train": {
+  "tokens": 4111282330,
+  "documents_and_blocks": 2406761,
+  "sources": [
+   "articles",
+   "kimi",
+   "raw"
+  ],
+  "articles": {
+   "documents": 1278440,
+   "blocks": 1279527,
+   "tokens": 2326063813,
+   "bytes": 12626424758
+  },
+  "kimi": {
+   "documents": 801576,
+   "blocks": 1016940,
+   "tokens": 1460241001,
+   "bytes": 4863786058
+  },
+  "raw": {
+   "documents": 52553,
+   "blocks": 110294,
+   "tokens": 324977516,
+   "bytes": 1516903832
+  },
+  "cut": {
+   "articles": {
+    "documents_cut": 1042,
+    "blocks_from_them": 2129,
+    "tokens_in_them": 5033889,
+    "longest": 26214
+   },
+   "kimi": {
+    "documents_cut": 82976,
+    "blocks_from_them": 298340,
+    "tokens_in_them": 1035109472,
+    "longest": 133268
+   },
+   "raw": {
+    "documents_cut": 20717,
+    "blocks_from_them": 78458,
+    "tokens_in_them": 273524286,
+    "longest": 902202
+   }
+  }
+ },
+ "held_out": {
+  "articles": {
+   "documents": 561,
+   "tokens": 1000098,
+   "bytes": 5427192
+  },
+  "kimi": {
+   "documents": 512,
+   "tokens": 1012311,
+   "bytes": 3367047
+  },
+  "mix_v2": "val_tokens.bin (web rows), val_lesswrong, val_scott, val_traces: copied from mix_v2_tok32k"
+ },
+ "held_out_sets": [
+  "lesswrong",
+  "scott",
+  "traces",
+  "articles",
+  "kimi"
+ ],
+ "held_out_first": "web",
+ "held_out_weights": {
+  "web": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "lesswrong": {
+   "tokens": 0.07662232042994604,
+   "bytes": 0.07736083363793307
+  },
+  "scott": {
+   "tokens": 0.002422972477486077,
+   "bytes": 0.00244632594899636
+  },
+  "traces": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "articles": {
+   "tokens": 0.5657757425284875,
+   "bytes": 0.6642999209418985
+  },
+  "kimi": {
+   "tokens": 0.35517896456408043,
+   "bytes": 0.2558929194711721
+  }
+ },
+ "held_out_rule": "headline = articles, kimi and raw weighted by their share of the training tokens (bytes for bits per byte); raw's share on mix_v2's lesswrong (0.969) and scott (0.031) sets; web and traces weight 0",
+ "overlap_check": {
+  "articles": 0,
+  "kimi": 0
+ },
+ "left_out": {
+  "kimi_same_first_message": 2133,
+  "articles_of_held_out_sources": 15870,
+  "raw_sources_of_held_out_articles": 561
+ },
+ "build": {
+  "kimi": {
+   "read": 806964,
+   "assistant turns": 860297,
+   "assistant turns without reasoning": 1438,
+   "left out: GSM8K / MATH-500 overlap": 2743,
+   "kept, names itself / Kimi / Moonshot": 178,
+   "kept": 804221,
+   "tokens": 1463243303,
+   "assistant turns with an empty answer": 135,
+   "gsm8k_questions": 1319,
+   "math500_problems": 500,
+   "chunks": 83
+  },
+  "articles": {
+   "read": 1299800,
+   "left out: source overlaps mix_v2's held-out LessWrong / Scott": 4929,
+   "kept": 1294871,
+   "tokens": 2355526530,
+   "file": "/data/students/wiwal2741/experiments/ratsynth/synthgen/outputs/corpus/pretrain.jsonl",
+   "bytes": 54943055590,
+   "sha256": "0db39dfd569d43898480226761f2d629f24e0860061c1c9292d1e74a9244ef61",
+   "chunks": 819,
+   "held_out_documents": 112
+  },
+  "raw": {
+   "read": 53359,
+   "kept": 53114,
+   "tokens": 328517203,
+   "left out: overlaps mix_v2's held-out LessWrong / Scott": 245,
+   "files": 31,
+   "chunks": 124,
+   "held_out_documents": 112
+  },
+  "seed": 0
+ }
+}

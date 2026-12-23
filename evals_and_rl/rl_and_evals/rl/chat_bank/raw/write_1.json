@@ -1,0 +1,2343 @@
+[
+ {
+  "prompt": "Write a note thanking my neighbour for watering my plants while I was away.",
+  "topic": [
+   "thank",
+   "thanks",
+   "thankful",
+   "plants",
+   "plant",
+   "watering",
+   "water",
+   "away",
+   "neighbour",
+   "grateful",
+   "appreciate",
+   "help",
+   "kind"
+  ]
+ },
+ {
+  "prompt": "Write a message inviting my cousins to a barbecue at our house next Saturday.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "cousins",
+   "cousin",
+   "barbecue",
+   "saturday",
+   "house",
+   "gather",
+   "join",
+   "food",
+   "family",
+   "weekend"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my colleague for missing our meeting on Tuesday morning.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "apologies",
+   "sorry",
+   "missed",
+   "missing",
+   "meeting",
+   "tuesday",
+   "colleague",
+   "reschedule",
+   "understand",
+   "forgive"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my roommate that the rent is due on Friday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "reminding",
+   "rent",
+   "due",
+   "friday",
+   "pay",
+   "payment",
+   "paid",
+   "roommate",
+   "deadline",
+   "forget",
+   "month"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my friend who just got engaged.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "engaged",
+   "engagement",
+   "wedding",
+   "celebrate",
+   "celebration",
+   "happy",
+   "happiness",
+   "proud",
+   "love",
+   "news"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my teacher for helping me prepare for my final exam.",
+  "topic": [
+   "thank",
+   "thanks",
+   "teacher",
+   "teachers",
+   "teaching",
+   "exam",
+   "exams",
+   "prepare",
+   "preparation",
+   "helped",
+   "help",
+   "grateful",
+   "lessons"
+  ]
+ },
+ {
+  "prompt": "Write a message to my sister wishing her luck at her job interview tomorrow.",
+  "topic": [
+   "luck",
+   "lucky",
+   "sister",
+   "job",
+   "jobs",
+   "interview",
+   "interviews",
+   "tomorrow",
+   "wish",
+   "wishing",
+   "good",
+   "confident",
+   "success"
+  ]
+ },
+ {
+  "prompt": "Write a note to the building manager asking for the broken elevator to be fixed.",
+  "topic": [
+   "elevator",
+   "broken",
+   "break",
+   "fixed",
+   "fix",
+   "fixing",
+   "repair",
+   "repaired",
+   "manager",
+   "building",
+   "request",
+   "requested",
+   "please"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my book club for a meeting about a novel we all read.",
+  "topic": [
+   "book",
+   "books",
+   "club",
+   "meeting",
+   "novel",
+   "novels",
+   "read",
+   "reading",
+   "reader",
+   "discuss",
+   "discussion",
+   "members",
+   "invite"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to my coworker for covering my shift last week.",
+  "topic": [
+   "thank",
+   "thanks",
+   "coworker",
+   "coworkers",
+   "shift",
+   "shifts",
+   "covering",
+   "covered",
+   "cover",
+   "appreciate",
+   "appreciated",
+   "favour",
+   "kind"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my mother that her dentist appointment is on Thursday morning.",
+  "topic": [
+   "remind",
+   "reminder",
+   "appointment",
+   "appointments",
+   "dentist",
+   "dental",
+   "thursday",
+   "morning",
+   "mother",
+   "mom",
+   "forget",
+   "time",
+   "schedule"
+  ]
+ },
+ {
+  "prompt": "Write a message congratulating my brother on passing his driving test.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "brother",
+   "passed",
+   "passing",
+   "pass",
+   "driving",
+   "driver",
+   "drive",
+   "test",
+   "tests",
+   "proud"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my neighbour for playing loud music late last night.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "neighbour",
+   "neighbours",
+   "loud",
+   "music",
+   "late",
+   "night",
+   "noise",
+   "noisy",
+   "played"
+  ]
+ },
+ {
+  "prompt": "Write a note inviting my friends over for a dinner party on Sunday.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "friends",
+   "friend",
+   "dinner",
+   "party",
+   "parties",
+   "sunday",
+   "over",
+   "host",
+   "hosting",
+   "cook"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you letter to my grandmother for the knitted scarf she sent me.",
+  "topic": [
+   "thank",
+   "thanks",
+   "grandmother",
+   "grandma",
+   "knitted",
+   "knit",
+   "scarf",
+   "scarves",
+   "sent",
+   "gift",
+   "gifts",
+   "warm",
+   "warmth"
+  ]
+ },
+ {
+  "prompt": "Write a message to my team reminding everyone that the report is due on Monday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "team",
+   "teams",
+   "report",
+   "reports",
+   "due",
+   "monday",
+   "deadline",
+   "submit",
+   "submitted",
+   "submission",
+   "reminded"
+  ]
+ },
+ {
+  "prompt": "Write a welcome message for a new colleague who starts on our project next week.",
+  "topic": [
+   "welcome",
+   "welcomed",
+   "colleague",
+   "colleagues",
+   "new",
+   "joining",
+   "joined",
+   "join",
+   "project",
+   "projects",
+   "week",
+   "start",
+   "starting"
+  ]
+ },
+ {
+  "prompt": "Write a note to my son's teacher asking whether he can have extra reading time.",
+  "topic": [
+   "teacher",
+   "teachers",
+   "son",
+   "school",
+   "reading",
+   "read",
+   "extra",
+   "time",
+   "ask",
+   "asking",
+   "asked",
+   "support",
+   "learning"
+  ]
+ },
+ {
+  "prompt": "Write a condolence message to a friend whose father has passed away.",
+  "topic": [
+   "condolences",
+   "sympathy",
+   "sorry",
+   "loss",
+   "lost",
+   "father",
+   "passed",
+   "grief",
+   "grieving",
+   "thinking",
+   "comfort",
+   "support",
+   "memory"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to a receptionist who fit me in for an urgent appointment.",
+  "topic": [
+   "thank",
+   "thanks",
+   "receptionist",
+   "appointment",
+   "urgent",
+   "urgently",
+   "fit",
+   "fitting",
+   "kind",
+   "patient",
+   "patience",
+   "grateful",
+   "appreciate"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my neighbours that the bins go out on Wednesday night.",
+  "topic": [
+   "remind",
+   "reminder",
+   "neighbours",
+   "neighbour",
+   "bins",
+   "bin",
+   "wednesday",
+   "night",
+   "collection",
+   "collected",
+   "rubbish",
+   "recycling",
+   "street"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to a housewarming party for friends who helped me move.",
+  "topic": [
+   "invite",
+   "invitation",
+   "housewarming",
+   "party",
+   "parties",
+   "friends",
+   "friend",
+   "moved",
+   "moving",
+   "helped",
+   "help",
+   "home",
+   "house"
+  ]
+ },
+ {
+  "prompt": "Write a message to my father wishing him a happy birthday.",
+  "topic": [
+   "birthday",
+   "birthdays",
+   "happy",
+   "wish",
+   "wishing",
+   "father",
+   "dad",
+   "celebrate",
+   "celebrating",
+   "years",
+   "age",
+   "old",
+   "love"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my flatmate for eating the leftovers she had saved.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "flatmate",
+   "leftovers",
+   "leftover",
+   "ate",
+   "eating",
+   "food",
+   "saved",
+   "save",
+   "replace"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to a friend who drove me to the airport at dawn.",
+  "topic": [
+   "thank",
+   "thanks",
+   "friend",
+   "friends",
+   "drove",
+   "driving",
+   "drive",
+   "driver",
+   "airport",
+   "flight",
+   "early",
+   "dawn",
+   "morning"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations note to my colleague on her promotion.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "colleague",
+   "colleagues",
+   "promotion",
+   "promoted",
+   "promote",
+   "hard",
+   "work",
+   "worked",
+   "deserved",
+   "success"
+  ]
+ },
+ {
+  "prompt": "Write a note to my landlord asking when the heating will be repaired.",
+  "topic": [
+   "landlord",
+   "heating",
+   "heat",
+   "repair",
+   "repaired",
+   "repairs",
+   "cold",
+   "freezing",
+   "asking",
+   "ask",
+   "request",
+   "when",
+   "soon"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my colleagues for a farewell lunch on Friday.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "colleagues",
+   "colleague",
+   "farewell",
+   "goodbye",
+   "lunch",
+   "lunches",
+   "friday",
+   "leaving",
+   "leave",
+   "celebrate"
+  ]
+ },
+ {
+  "prompt": "Write a message to my aunt thanking her for the birthday card and money.",
+  "topic": [
+   "thank",
+   "thanks",
+   "aunt",
+   "auntie",
+   "birthday",
+   "card",
+   "cards",
+   "money",
+   "gift",
+   "generous",
+   "generosity",
+   "appreciate",
+   "kind"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my students that the library closes early on Friday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "students",
+   "student",
+   "library",
+   "libraries",
+   "closes",
+   "closed",
+   "closing",
+   "early",
+   "friday",
+   "hours",
+   "books"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations note to my neighbour's child on winning the spelling bee.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "winning",
+   "won",
+   "win",
+   "winner",
+   "spelling",
+   "bee",
+   "child",
+   "proud",
+   "clever",
+   "hard"
+  ]
+ },
+ {
+  "prompt": "Write an apology to a customer for a delayed order from our small shop.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "customer",
+   "customers",
+   "delayed",
+   "delay",
+   "delays",
+   "order",
+   "orders",
+   "shipping",
+   "shipped"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my grandparents for a family picnic in the park.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "grandparents",
+   "grandmother",
+   "grandfather",
+   "family",
+   "picnic",
+   "picnics",
+   "park",
+   "sunny",
+   "weather",
+   "food"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my boss for the flexible hours this month.",
+  "topic": [
+   "thank",
+   "thanks",
+   "boss",
+   "manager",
+   "flexible",
+   "flexibility",
+   "hours",
+   "hour",
+   "month",
+   "allowed",
+   "understanding",
+   "appreciate",
+   "appreciated"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my husband to pick up the dry cleaning on the way home.",
+  "topic": [
+   "remind",
+   "reminder",
+   "husband",
+   "pick",
+   "picking",
+   "picked",
+   "dry",
+   "cleaning",
+   "cleaner",
+   "pickup",
+   "way",
+   "home",
+   "errand"
+  ]
+ },
+ {
+  "prompt": "Write a message congratulating my cousin on her new baby.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "cousin",
+   "baby",
+   "babies",
+   "born",
+   "birth",
+   "newborn",
+   "welcome",
+   "family",
+   "happy",
+   "joy"
+  ]
+ },
+ {
+  "prompt": "Write a note to my classmate apologizing for forgetting to share the notes.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "classmate",
+   "classmates",
+   "forgot",
+   "forgetting",
+   "forget",
+   "notes",
+   "share",
+   "shared",
+   "sharing"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my neighbours for a street clean-up on Saturday morning.",
+  "topic": [
+   "invite",
+   "invitation",
+   "neighbours",
+   "neighbour",
+   "street",
+   "clean",
+   "cleaning",
+   "cleanup",
+   "saturday",
+   "morning",
+   "volunteer",
+   "together",
+   "community"
+  ]
+ },
+ {
+  "prompt": "Write a message to my friend thanking her for listening when I needed to talk.",
+  "topic": [
+   "thank",
+   "thanks",
+   "friend",
+   "friends",
+   "listening",
+   "listened",
+   "listen",
+   "talk",
+   "talked",
+   "support",
+   "supported",
+   "grateful",
+   "appreciate"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to a teacher who just retired after thirty years.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "teacher",
+   "teachers",
+   "retired",
+   "retirement",
+   "retire",
+   "years",
+   "career",
+   "students",
+   "service",
+   "proud"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my elderly neighbour that her prescription is ready at the pharmacy.",
+  "topic": [
+   "remind",
+   "reminder",
+   "neighbour",
+   "elderly",
+   "prescription",
+   "pharmacy",
+   "medicine",
+   "medication",
+   "ready",
+   "collect",
+   "collected",
+   "pick",
+   "pharmacist"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my doctor for taking the time to explain my test results.",
+  "topic": [
+   "thank",
+   "thanks",
+   "doctor",
+   "doctors",
+   "explain",
+   "explained",
+   "explaining",
+   "results",
+   "result",
+   "test",
+   "tests",
+   "time",
+   "patient"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my friend for arriving two hours late to her wedding dinner.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "late",
+   "lateness",
+   "arrived",
+   "arriving",
+   "arrival",
+   "friend",
+   "wedding",
+   "dinner",
+   "hours"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my coworkers to join a charity run next month.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "coworkers",
+   "colleagues",
+   "charity",
+   "charities",
+   "run",
+   "running",
+   "runners",
+   "join",
+   "joining",
+   "month"
+  ]
+ },
+ {
+  "prompt": "Write a message to my mom wishing her a happy Mother's Day.",
+  "topic": [
+   "mother",
+   "mom",
+   "mothers",
+   "happy",
+   "wish",
+   "wishing",
+   "love",
+   "loved",
+   "celebrate",
+   "celebrating",
+   "day",
+   "flowers",
+   "thank"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my team that the office will be closed on Monday for maintenance.",
+  "topic": [
+   "remind",
+   "reminder",
+   "team",
+   "office",
+   "closed",
+   "closing",
+   "closure",
+   "monday",
+   "maintenance",
+   "repairs",
+   "notice",
+   "notify",
+   "notified"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations note to my neighbour whose daughter got into medical school.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "neighbour",
+   "daughter",
+   "medical",
+   "medicine",
+   "medic",
+   "school",
+   "accepted",
+   "acceptance",
+   "admitted",
+   "proud"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to a waiter who helped my family celebrate an anniversary.",
+  "topic": [
+   "thank",
+   "thanks",
+   "waiter",
+   "waitress",
+   "restaurant",
+   "family",
+   "celebrate",
+   "celebrated",
+   "celebration",
+   "anniversary",
+   "helped",
+   "help",
+   "service"
+  ]
+ },
+ {
+  "prompt": "Write a message to my younger sister apologizing for reading her diary.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "sister",
+   "sisters",
+   "diary",
+   "read",
+   "reading",
+   "private",
+   "privacy",
+   "trust",
+   "trusted"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my former classmates for a reunion at the old school.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "classmates",
+   "classmate",
+   "reunion",
+   "reunite",
+   "reunited",
+   "school",
+   "schools",
+   "old",
+   "former",
+   "years"
+  ]
+ },
+ {
+  "prompt": "Write a note to my tutor asking if we can move our lesson to Thursday.",
+  "topic": [
+   "tutor",
+   "tutors",
+   "tutoring",
+   "lesson",
+   "lessons",
+   "move",
+   "moved",
+   "moving",
+   "thursday",
+   "reschedule",
+   "rescheduled",
+   "time",
+   "available"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my friends for the surprise party they threw me.",
+  "topic": [
+   "thank",
+   "thanks",
+   "friends",
+   "friend",
+   "surprise",
+   "surprised",
+   "surprising",
+   "party",
+   "parties",
+   "threw",
+   "throw",
+   "organized",
+   "organize"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my parents that the family reunion is in July.",
+  "topic": [
+   "remind",
+   "reminder",
+   "parents",
+   "family",
+   "reunion",
+   "july",
+   "summer",
+   "date",
+   "planned",
+   "plan",
+   "plans",
+   "calendar",
+   "schedule"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my nephew for finishing his first marathon.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "nephew",
+   "marathon",
+   "marathons",
+   "finished",
+   "finishing",
+   "finish",
+   "finishes",
+   "run",
+   "running",
+   "runner"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my manager for submitting my expense report late.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "manager",
+   "managers",
+   "expense",
+   "expenses",
+   "report",
+   "reports",
+   "submitted",
+   "submitting",
+   "submission"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my piano teacher for her patience this year.",
+  "topic": [
+   "thank",
+   "thanks",
+   "teacher",
+   "teachers",
+   "piano",
+   "pianos",
+   "music",
+   "musical",
+   "patience",
+   "patient",
+   "patiently",
+   "lessons",
+   "lesson"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my neighbours for a summer garden party.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "neighbours",
+   "neighbour",
+   "garden",
+   "gardens",
+   "summer",
+   "party",
+   "parties",
+   "outdoors",
+   "sunshine",
+   "food"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my kids that they need to pack their swimming bags tonight.",
+  "topic": [
+   "remind",
+   "reminder",
+   "kids",
+   "children",
+   "pack",
+   "packing",
+   "packed",
+   "swimming",
+   "swim",
+   "swimmers",
+   "bags",
+   "bag",
+   "tonight"
+  ]
+ },
+ {
+  "prompt": "Write a message to my best friend congratulating her on buying her first home.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "friend",
+   "friends",
+   "buying",
+   "bought",
+   "buy",
+   "home",
+   "house",
+   "first",
+   "new",
+   "proud"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you email to a recruiter for meeting with me about the job.",
+  "topic": [
+   "thank",
+   "thanks",
+   "recruiter",
+   "recruiters",
+   "meeting",
+   "met",
+   "meet",
+   "meetings",
+   "job",
+   "jobs",
+   "position",
+   "role",
+   "interview"
+  ]
+ },
+ {
+  "prompt": "Write a note apologizing to my coworker for taking the last cup of coffee.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "coworker",
+   "coworkers",
+   "coffee",
+   "cup",
+   "cups",
+   "taking",
+   "last",
+   "replace",
+   "buy"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my sister's wedding for an old friend I have not seen in years.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "wedding",
+   "weddings",
+   "sister",
+   "friend",
+   "friends",
+   "years",
+   "seen",
+   "see",
+   "reunion",
+   "celebrate"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to a client that the contract needs to be signed by Monday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "client",
+   "clients",
+   "contract",
+   "contracts",
+   "signed",
+   "sign",
+   "signing",
+   "signature",
+   "monday",
+   "deadline",
+   "due"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my classmate on winning the science prize.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "classmate",
+   "classmates",
+   "science",
+   "scientist",
+   "prize",
+   "prizes",
+   "won",
+   "winning",
+   "win",
+   "winner"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to the librarian who found a rare book for my project.",
+  "topic": [
+   "thank",
+   "thanks",
+   "librarian",
+   "librarians",
+   "library",
+   "libraries",
+   "book",
+   "books",
+   "rare",
+   "found",
+   "find",
+   "finding",
+   "project"
+  ]
+ },
+ {
+  "prompt": "Write a note to my upstairs neighbour asking them to keep the noise down after ten.",
+  "topic": [
+   "neighbour",
+   "neighbours",
+   "upstairs",
+   "noise",
+   "noisy",
+   "quiet",
+   "quieter",
+   "down",
+   "ten",
+   "night",
+   "nights",
+   "please",
+   "kindly"
+  ]
+ },
+ {
+  "prompt": "Write a message inviting my classmates to a study group before the midterm.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "classmates",
+   "classmate",
+   "study",
+   "studying",
+   "studies",
+   "group",
+   "groups",
+   "midterm",
+   "exam",
+   "exams"
+  ]
+ },
+ {
+  "prompt": "Write a birthday message for my grandfather who is turning ninety.",
+  "topic": [
+   "birthday",
+   "birthdays",
+   "grandfather",
+   "grandpa",
+   "ninety",
+   "turning",
+   "turn",
+   "turned",
+   "years",
+   "age",
+   "old",
+   "celebrate",
+   "celebration"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my friend that our train leaves at seven in the morning.",
+  "topic": [
+   "remind",
+   "reminder",
+   "friend",
+   "friends",
+   "train",
+   "trains",
+   "leaves",
+   "leave",
+   "leaving",
+   "left",
+   "seven",
+   "morning",
+   "station"
+  ]
+ },
+ {
+  "prompt": "Write a welcome message to a new family moving onto our street.",
+  "topic": [
+   "welcome",
+   "welcomed",
+   "welcoming",
+   "family",
+   "families",
+   "street",
+   "moving",
+   "moved",
+   "neighbours",
+   "neighbour",
+   "new",
+   "home",
+   "hello"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my dog walker for cancelling our walk at the last minute.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "dog",
+   "dogs",
+   "walker",
+   "walkers",
+   "walk",
+   "walking",
+   "walks",
+   "cancel",
+   "cancelled",
+   "cancellation"
+  ]
+ },
+ {
+  "prompt": "Write a note to the school asking for a meeting about my daughter's transport.",
+  "topic": [
+   "school",
+   "schools",
+   "meeting",
+   "meetings",
+   "daughter",
+   "transport",
+   "transportation",
+   "bus",
+   "buses",
+   "ride",
+   "rides",
+   "arrange",
+   "arranged"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my in-laws for hosting us over the holidays.",
+  "topic": [
+   "thank",
+   "thanks",
+   "hosting",
+   "hosted",
+   "host",
+   "hosts",
+   "holidays",
+   "holiday",
+   "stay",
+   "stayed",
+   "staying",
+   "generous",
+   "hospitality"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my colleague on completing her doctorate.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "colleague",
+   "colleagues",
+   "doctorate",
+   "doctoral",
+   "degree",
+   "degrees",
+   "completed",
+   "completing",
+   "complete",
+   "completion"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my sister's graduation dinner next Friday.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "graduation",
+   "graduate",
+   "graduated",
+   "graduates",
+   "dinner",
+   "dinners",
+   "friday",
+   "sister",
+   "celebrate",
+   "celebration"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my neighbour that the parking permit expires at the end of the month.",
+  "topic": [
+   "remind",
+   "reminder",
+   "neighbour",
+   "neighbours",
+   "parking",
+   "permit",
+   "permits",
+   "expires",
+   "expire",
+   "expiry",
+   "expired",
+   "end",
+   "month"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my swimming coach for her encouragement this season.",
+  "topic": [
+   "thank",
+   "thanks",
+   "coach",
+   "coaches",
+   "coaching",
+   "swimming",
+   "swim",
+   "swimmer",
+   "swimmers",
+   "pool",
+   "encouragement",
+   "encourage",
+   "encouraged"
+  ]
+ },
+ {
+  "prompt": "Write a message to my grandmother apologizing for missing her ninetieth celebration.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "grandmother",
+   "grandma",
+   "missed",
+   "missing",
+   "miss",
+   "celebration",
+   "celebrations",
+   "celebrate",
+   "birthday"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to a book launch for my friend's first novel.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "book",
+   "books",
+   "launch",
+   "launching",
+   "novel",
+   "novels",
+   "author",
+   "writer",
+   "writing",
+   "wrote"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my children that tomorrow is a school holiday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "children",
+   "kids",
+   "child",
+   "school",
+   "schools",
+   "holiday",
+   "holidays",
+   "tomorrow",
+   "day",
+   "days",
+   "no"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to my landlord for fixing the leaking tap quickly.",
+  "topic": [
+   "thank",
+   "thanks",
+   "landlord",
+   "landlords",
+   "fixing",
+   "fixed",
+   "fix",
+   "repair",
+   "repaired",
+   "leak",
+   "leaking",
+   "leaks",
+   "tap"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my coworker on his retirement from the company.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "coworker",
+   "coworkers",
+   "colleague",
+   "retirement",
+   "retired",
+   "retire",
+   "retiring",
+   "company",
+   "years",
+   "career"
+  ]
+ },
+ {
+  "prompt": "Write a note to my teenage daughter reminding her to be home before midnight.",
+  "topic": [
+   "remind",
+   "reminder",
+   "reminding",
+   "daughter",
+   "teen",
+   "teenager",
+   "home",
+   "midnight",
+   "before",
+   "curfew",
+   "late",
+   "time",
+   "safe"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my gym buddy that our class starts earlier this week.",
+  "topic": [
+   "remind",
+   "reminder",
+   "gym",
+   "buddy",
+   "buddies",
+   "friend",
+   "class",
+   "classes",
+   "starts",
+   "start",
+   "starting",
+   "started",
+   "earlier"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my host family for breaking their favourite vase.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "host",
+   "hosts",
+   "family",
+   "families",
+   "breaking",
+   "broke",
+   "broken",
+   "break",
+   "vase"
+  ]
+ },
+ {
+  "prompt": "Write a message inviting my neighbours to a movie night in our garden.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "neighbours",
+   "neighbour",
+   "movie",
+   "movies",
+   "film",
+   "films",
+   "night",
+   "nights",
+   "garden",
+   "gardens"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my friend's parents for hosting my visit.",
+  "topic": [
+   "thank",
+   "thanks",
+   "parents",
+   "hosting",
+   "hosted",
+   "host",
+   "hosts",
+   "visit",
+   "visited",
+   "visiting",
+   "stay",
+   "stayed",
+   "staying"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my cousin on his engagement and upcoming wedding.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "cousin",
+   "engagement",
+   "engaged",
+   "engage",
+   "wedding",
+   "weddings",
+   "marriage",
+   "married",
+   "marry",
+   "couple"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my staff that the fire drill is scheduled for Wednesday at noon.",
+  "topic": [
+   "remind",
+   "reminder",
+   "staff",
+   "employees",
+   "fire",
+   "drill",
+   "drills",
+   "safety",
+   "evacuate",
+   "evacuation",
+   "wednesday",
+   "noon",
+   "midday"
+  ]
+ },
+ {
+  "prompt": "Write a note to my pen pal describing what my week has been like.",
+  "topic": [
+   "pen",
+   "pal",
+   "pals",
+   "letter",
+   "letters",
+   "week",
+   "weeks",
+   "describe",
+   "describing",
+   "described",
+   "news",
+   "updates",
+   "update"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to a christening for my nephew next Sunday.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "christening",
+   "baptism",
+   "church",
+   "churches",
+   "nephew",
+   "sunday",
+   "celebrate",
+   "celebration",
+   "family",
+   "ceremony"
+  ]
+ },
+ {
+  "prompt": "Write a message thanking my friend for lending me her camping gear.",
+  "topic": [
+   "thank",
+   "thanks",
+   "friend",
+   "friends",
+   "lending",
+   "lent",
+   "lend",
+   "camping",
+   "camp",
+   "camped",
+   "gear",
+   "equipment",
+   "tent"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my dentist for missing my last appointment.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "dentist",
+   "dentists",
+   "appointment",
+   "appointments",
+   "missed",
+   "missing",
+   "miss",
+   "last",
+   "cancel"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my neighbour that the package was delivered to my porch.",
+  "topic": [
+   "remind",
+   "reminder",
+   "neighbour",
+   "neighbours",
+   "package",
+   "packages",
+   "parcel",
+   "parcels",
+   "delivered",
+   "delivery",
+   "deliveries",
+   "porch",
+   "door"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations note to a friend on the arrival of her new puppy.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "friend",
+   "friends",
+   "puppy",
+   "puppies",
+   "dog",
+   "dogs",
+   "arrival",
+   "arrived",
+   "arrive",
+   "new"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my team for a potluck lunch on the last Friday of the month.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "team",
+   "teams",
+   "potluck",
+   "lunch",
+   "lunches",
+   "friday",
+   "fridays",
+   "month",
+   "dish",
+   "dishes"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to a volunteer who helped at our school fair.",
+  "topic": [
+   "thank",
+   "thanks",
+   "volunteer",
+   "volunteers",
+   "volunteered",
+   "volunteering",
+   "school",
+   "schools",
+   "fair",
+   "fairs",
+   "helped",
+   "help",
+   "helping"
+  ]
+ },
+ {
+  "prompt": "Write a note to my colleague apologizing for interrupting her presentation.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "colleague",
+   "colleagues",
+   "interrupted",
+   "interrupting",
+   "interruption",
+   "interrupt",
+   "presentation",
+   "presentations",
+   "present"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my students that their essays are due next Wednesday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "students",
+   "student",
+   "essays",
+   "essay",
+   "due",
+   "wednesday",
+   "deadline",
+   "deadlines",
+   "submit",
+   "submitted",
+   "submission"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my uncle on his election as chairman of the club.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "uncle",
+   "chairman",
+   "chair",
+   "elected",
+   "election",
+   "elections",
+   "club",
+   "clubs",
+   "leader",
+   "leadership"
+  ]
+ },
+ {
+  "prompt": "Write a message to my roommate thanking him for cleaning the bathroom this week.",
+  "topic": [
+   "thank",
+   "thanks",
+   "roommate",
+   "roommates",
+   "cleaning",
+   "cleaned",
+   "clean",
+   "cleaner",
+   "bathroom",
+   "bathrooms",
+   "week",
+   "weeks",
+   "helped"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my neighbours to celebrate the opening of my new bakery.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "neighbours",
+   "neighbour",
+   "celebrate",
+   "celebration",
+   "opening",
+   "opened",
+   "open",
+   "bakery",
+   "bakeries",
+   "bread"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my elderly father that his flu shot is booked for Monday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "father",
+   "dad",
+   "elderly",
+   "flu",
+   "vaccine",
+   "vaccination",
+   "shot",
+   "shots",
+   "booked",
+   "booking",
+   "book"
+  ]
+ },
+ {
+  "prompt": "Write an apology to the landlord for letting the rent arrive late.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "landlord",
+   "landlords",
+   "rent",
+   "late",
+   "lateness",
+   "payment",
+   "payments",
+   "paid",
+   "pay"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my piano accompanist for playing at my recital.",
+  "topic": [
+   "thank",
+   "thanks",
+   "accompanist",
+   "accompanists",
+   "pianist",
+   "piano",
+   "recital",
+   "recitals",
+   "concert",
+   "concerts",
+   "playing",
+   "played",
+   "play"
+  ]
+ },
+ {
+  "prompt": "Write a message congratulating my friend on running her first half marathon.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "friend",
+   "friends",
+   "half",
+   "marathon",
+   "marathons",
+   "running",
+   "run",
+   "runs",
+   "ran",
+   "runner"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to a retirement party for my manager at the end of June.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "retirement",
+   "retire",
+   "retired",
+   "party",
+   "parties",
+   "manager",
+   "managers",
+   "june",
+   "end",
+   "celebrate"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my sister that she promised to bring the cake on Saturday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "sister",
+   "sisters",
+   "promised",
+   "promise",
+   "promises",
+   "bring",
+   "bringing",
+   "brought",
+   "cake",
+   "cakes",
+   "baking"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to my neighbour's son for clearing our driveway after the snow.",
+  "topic": [
+   "thank",
+   "thanks",
+   "neighbour",
+   "neighbours",
+   "son",
+   "sons",
+   "snow",
+   "snowy",
+   "winter",
+   "driveway",
+   "driveways",
+   "shovel",
+   "clearing"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my friend on her new job at the hospital.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "friend",
+   "friends",
+   "job",
+   "jobs",
+   "hospital",
+   "hospitals",
+   "nurse",
+   "nurses",
+   "nursing",
+   "doctor"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my book club members for missing the last two meetings.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "members",
+   "member",
+   "book",
+   "books",
+   "club",
+   "clubs",
+   "missed",
+   "missing",
+   "miss"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my tenants that the water will be off on Thursday morning.",
+  "topic": [
+   "remind",
+   "reminder",
+   "tenants",
+   "tenant",
+   "water",
+   "off",
+   "thursday",
+   "morning",
+   "shut",
+   "supply",
+   "pipes",
+   "plumbing",
+   "repairs"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to a wine tasting for my colleagues on Thursday evening.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "colleagues",
+   "colleague",
+   "wine",
+   "wines",
+   "tasting",
+   "taste",
+   "tasted",
+   "thursday",
+   "evening",
+   "evenings"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my grandfather for teaching me how to fish.",
+  "topic": [
+   "thank",
+   "thanks",
+   "grandfather",
+   "grandpa",
+   "grandad",
+   "teaching",
+   "taught",
+   "teach",
+   "teacher",
+   "fish",
+   "fishing",
+   "fisherman",
+   "lake"
+  ]
+ },
+ {
+  "prompt": "Write a message congratulating my younger brother on his acceptance to university.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "brother",
+   "brothers",
+   "university",
+   "universities",
+   "accepted",
+   "acceptance",
+   "accept",
+   "admitted",
+   "admission",
+   "studies"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my book club that next month's book is the new mystery novel.",
+  "topic": [
+   "remind",
+   "reminder",
+   "book",
+   "books",
+   "club",
+   "clubs",
+   "month",
+   "next",
+   "mystery",
+   "mysteries",
+   "novel",
+   "novels",
+   "read"
+  ]
+ },
+ {
+  "prompt": "Write an apology to a guest for the noise from the building works next door.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "guest",
+   "guests",
+   "noise",
+   "noisy",
+   "building",
+   "buildings",
+   "works",
+   "work",
+   "worked"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my classmates for a farewell party before we graduate.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "classmates",
+   "classmate",
+   "farewell",
+   "goodbye",
+   "party",
+   "parties",
+   "graduate",
+   "graduating",
+   "graduation",
+   "graduated"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you message to my landlady for returning my deposit so promptly.",
+  "topic": [
+   "thank",
+   "thanks",
+   "landlady",
+   "landlord",
+   "landlords",
+   "deposit",
+   "deposits",
+   "returned",
+   "return",
+   "returning",
+   "refund",
+   "refunded",
+   "money"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my neighbour on the birth of her twins.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "neighbour",
+   "neighbours",
+   "twins",
+   "twin",
+   "birth",
+   "born",
+   "babies",
+   "baby",
+   "newborn",
+   "newborns"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my dad that the car service is due next Tuesday.",
+  "topic": [
+   "remind",
+   "reminder",
+   "dad",
+   "father",
+   "car",
+   "cars",
+   "service",
+   "services",
+   "serviced",
+   "servicing",
+   "due",
+   "tuesday",
+   "garage"
+  ]
+ },
+ {
+  "prompt": "Write a message to my grandmother thanking her for the letters she sent during my illness.",
+  "topic": [
+   "thank",
+   "thanks",
+   "grandmother",
+   "grandma",
+   "letters",
+   "letter",
+   "sent",
+   "send",
+   "sending",
+   "illness",
+   "ill",
+   "sick",
+   "sickness"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my friends for a board game evening at my flat.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "friends",
+   "friend",
+   "board",
+   "game",
+   "games",
+   "gaming",
+   "play",
+   "played",
+   "playing",
+   "evening"
+  ]
+ },
+ {
+  "prompt": "Write an apology to my tennis partner for cancelling our game at the last minute.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "partner",
+   "partners",
+   "tennis",
+   "game",
+   "games",
+   "cancel",
+   "cancelled",
+   "cancelling",
+   "cancellation"
+  ]
+ },
+ {
+  "prompt": "Write a congratulations message to my neighbour's daughter on her acceptance into the national orchestra.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "daughter",
+   "daughters",
+   "orchestra",
+   "orchestras",
+   "national",
+   "accepted",
+   "acceptance",
+   "accept",
+   "music",
+   "musical"
+  ]
+ },
+ {
+  "prompt": "Write a reminder to my workmates that the printer on the third floor is being replaced.",
+  "topic": [
+   "remind",
+   "reminder",
+   "workmates",
+   "colleagues",
+   "coworkers",
+   "printer",
+   "printers",
+   "replaced",
+   "replace",
+   "replacement",
+   "replacing",
+   "floor",
+   "floors"
+  ]
+ },
+ {
+  "prompt": "Write a thank-you note to my dog trainer for her patience with our puppy.",
+  "topic": [
+   "thank",
+   "thanks",
+   "trainer",
+   "trainers",
+   "training",
+   "trained",
+   "trains",
+   "patience",
+   "patient",
+   "patiently",
+   "dog",
+   "dogs",
+   "puppy"
+  ]
+ },
+ {
+  "prompt": "Write an invitation to my cousins for a family reunion at the lake house this summer.",
+  "topic": [
+   "invite",
+   "invitation",
+   "invited",
+   "cousins",
+   "cousin",
+   "family",
+   "reunion",
+   "reunions",
+   "lake",
+   "lakes",
+   "house",
+   "houses",
+   "summer"
+  ]
+ },
+ {
+  "prompt": "Write a message to my coworker congratulating him on finishing the big project.",
+  "topic": [
+   "congratulate",
+   "congratulations",
+   "congrats",
+   "coworker",
+   "coworkers",
+   "colleague",
+   "project",
+   "projects",
+   "finished",
+   "finishing",
+   "finish",
+   "finishes",
+   "launch"
+  ]
+ },
+ {
+  "prompt": "Write a note to my neighbours apologizing for the mess left after our party last weekend.",
+  "topic": [
+   "apologize",
+   "apologise",
+   "apology",
+   "sorry",
+   "neighbours",
+   "neighbour",
+   "mess",
+   "messy",
+   "clean",
+   "cleaned",
+   "cleaning",
+   "cleanup",
+   "party"
+  ]
+ }
+]

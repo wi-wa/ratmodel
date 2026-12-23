@@ -1,0 +1,1262 @@
+[
+ {
+  "text": "Mara Oyelaran kept a farm near the village of Tellbrook. On Tuesday she counted 14 hens and 3 goats in the north barn. The goats were named Pim, Dove and Sorrel. Her red tractor cost 4200 coins when she bought it, and it still starts on cold mornings. Every Friday she sold eggs at the market square for 6 coins a dozen.",
+  "qa": [
+   {
+    "q": "Which day did Mara count her hens?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "How many hens did she count?",
+    "a": "14 hens"
+   },
+   {
+    "q": "What colour was her tractor?",
+    "a": "red"
+   },
+   {
+    "q": "On which day did she sell eggs?",
+    "a": "Friday"
+   }
+  ]
+ },
+ {
+  "text": "At Brindle Creek Farm, Tomas Vell grew 320 carrots and 80 cabbages last summer. The field was watered each morning at 6 o'clock by a blue pump. His dog, Juno, slept under the apple tree, and the orchard had 25 trees in total. In October the farm sent 12 crates of apples to the town of Harrowgate, a trip of 18 miles.",
+  "qa": [
+   {
+    "q": "How many cabbages did Tomas grow?",
+    "a": "80 cabbages"
+   },
+   {
+    "q": "What colour was the pump?",
+    "a": "blue"
+   },
+   {
+    "q": "What was the dog's name?",
+    "a": "Juno"
+   },
+   {
+    "q": "How far is the town of Harrowgate?",
+    "a": "18 miles"
+   }
+  ]
+ },
+ {
+  "text": "The Okafor family garden in Lunmere had three beds of beans, one bed of leeks and a small glasshouse. Nell Okafor planted the seeds on Saturday, 9 March, and the first shoots came up after 11 days. Her brother Dayo built a fence of grey willow to keep out the rabbits. The garden is open to visitors every Sunday between 2 and 4 pm.",
+  "qa": [
+   {
+    "q": "On which day did Nell plant the seeds?",
+    "a": "Saturday"
+   },
+   {
+    "q": "What was the fence made of?",
+    "a": "grey willow"
+   },
+   {
+    "q": "How many days later did the shoots come up?",
+    "a": "11 days"
+   },
+   {
+    "q": "How many beds of beans were there?",
+    "a": "three beds"
+   }
+  ]
+ },
+ {
+  "text": "Hillcrest Dairy had 41 cows, and each one was milked twice a day at dawn and dusk. The head milker, Priya Sandhu, wrote the yields in a green notebook. Last Thursday the herd gave 1,900 litres, the best total of the year. The calves were kept in a warm pen called Lantern Shed, where a radio played old folk songs.",
+  "qa": [
+   {
+    "q": "How many cows does the dairy have?",
+    "a": "41 cows"
+   },
+   {
+    "q": "What colour was the notebook?",
+    "a": "green"
+   },
+   {
+    "q": "Which day did the herd give its best total?",
+    "a": "Thursday"
+   },
+   {
+    "q": "What was the warm pen called?",
+    "a": "Lantern Shed"
+   }
+  ]
+ },
+ {
+  "text": "On the island of Sorva, the beekeeper Ilse Brandt kept 18 hives on a hill above the harbour. In June she harvested 62 jars of heather honey, each one labelled with a small brass tag. Her hives were painted yellow and white. A storm on the 3rd of July knocked over two hives, but the bees rebuilt them within four days.",
+  "qa": [
+   {
+    "q": "How many hives did Ilse keep?",
+    "a": "18 hives"
+   },
+   {
+    "q": "What was the honey called?",
+    "a": "heather honey"
+   },
+   {
+    "q": "What metal was each tag made from?",
+    "a": "brass"
+   },
+   {
+    "q": "How long did the bees take to rebuild?",
+    "a": "four days"
+   }
+  ]
+ },
+ {
+  "text": "Old Wren Farm sits at the end of Gallow Lane, two miles past the mill. The farmer, Bertram Quill, keeps eight black sheep and a donkey named Pudding. Every spring the sheep are shorn on a Wednesday, and their wool is sold in bundles of ten fleeces. Last year the wool brought in 540 pounds, enough to pay for a new gate.",
+  "qa": [
+   {
+    "q": "On which lane does the farm sit?",
+    "a": "Gallow Lane"
+   },
+   {
+    "q": "What is the donkey called?",
+    "a": "Pudding"
+   },
+   {
+    "q": "On which day are the sheep shorn?",
+    "a": "Wednesday"
+   },
+   {
+    "q": "How many pounds did the wool bring in?",
+    "a": "540 pounds"
+   }
+  ]
+ },
+ {
+  "text": "The orchard at Cressmoor has pear trees, plum trees and a row of cherry trees along the wall. Hana Rostova pruned them in February, cutting away 27 dead branches with a saw that had a red handle. The cherries ripened in late July. She sold the first basket for 3 coins to a boy named Felix who lived at the end of the road.",
+  "qa": [
+   {
+    "q": "How many dead branches were cut away?",
+    "a": "27 dead branches"
+   },
+   {
+    "q": "What colour was the saw handle?",
+    "a": "red"
+   },
+   {
+    "q": "In which month were the trees pruned?",
+    "a": "February"
+   },
+   {
+    "q": "What was the boy's name?",
+    "a": "Felix"
+   }
+  ]
+ },
+ {
+  "text": "Tuli Brook is a small farm where a flock of 120 geese guards the gate. Every morning the geese are let out at seven, and they march in a line to the pond. The farmer, Gideon Marsh, says the loudest goose is named Admiral. Last Sunday a fox was seen near the pond, so Gideon moved the flock to the lower field.",
+  "qa": [
+   {
+    "q": "How many geese are in the flock?",
+    "a": "120 geese"
+   },
+   {
+    "q": "What time are the geese let out?",
+    "a": "seven"
+   },
+   {
+    "q": "What is the loudest goose called?",
+    "a": "Admiral"
+   },
+   {
+    "q": "Which day was the fox seen?",
+    "a": "Sunday"
+   }
+  ]
+ },
+ {
+  "text": "At Pellow Hill Vineyard, the owner Ruth Anand picked 2,300 grapes by hand on a cool Monday in September. The vines were planted in 1987 and grow in rows of forty. Ruth kept a logbook with a silver pen. The barrels were stored in a cellar cut into the chalk, where the air stayed at 11 degrees all year.",
+  "qa": [
+   {
+    "q": "Which day did Ruth pick the grapes?",
+    "a": "Monday"
+   },
+   {
+    "q": "What year were the vines planted?",
+    "a": "1987"
+   },
+   {
+    "q": "What kind of pen did Ruth use?",
+    "a": "silver pen"
+   },
+   {
+    "q": "What temperature did the cellar stay at?",
+    "a": "11 degrees"
+   }
+  ]
+ },
+ {
+  "text": "Chalk Lane Stables holds nine horses, the oldest of which is a grey mare called Ember. The groom, Kofi Mensah, rises at five to feed them oats and hay. In the spring the stable roof was repaired with 200 new tiles bought from Dunmore for 85 coins. The horses now sleep warm through the cold nights.",
+  "qa": [
+   {
+    "q": "How many horses does the stable hold?",
+    "a": "nine horses"
+   },
+   {
+    "q": "What is the grey mare called?",
+    "a": "Ember"
+   },
+   {
+    "q": "What time does the groom rise?",
+    "a": "five"
+   },
+   {
+    "q": "How many new tiles were bought?",
+    "a": "200 new tiles"
+   }
+  ]
+ },
+ {
+  "text": "Farmer Dunstan Greer's pig, Biscuit, won first prize at the Harvest Fair in Oakhollow. She weighed 310 kilograms and had 14 piglets that spring. The fair was held on the 12th of October, and the judges wore green hats. Biscuit was given a blue ribbon and a sack of pears.",
+  "qa": [
+   {
+    "q": "How heavy was Biscuit?",
+    "a": "310 kilograms"
+   },
+   {
+    "q": "How many piglets did she have?",
+    "a": "14 piglets"
+   },
+   {
+    "q": "Where was the Harvest Fair held?",
+    "a": "Oakhollow"
+   },
+   {
+    "q": "What colour ribbon did Biscuit receive?",
+    "a": "blue"
+   }
+  ]
+ },
+ {
+  "text": "Sela and Nico Varga ran a small herb garden behind the bakery in Ferrin Square. They grew basil, thyme, dill and 9 kinds of mint. Every Thursday at noon, the bakers picked a bunch for the bread. The garden is watered from a rain barrel that holds 150 litres. Nico painted the gate a deep purple last April.",
+  "qa": [
+   {
+    "q": "How many kinds of mint grew there?",
+    "a": "9 kinds"
+   },
+   {
+    "q": "Which day did the bakers pick herbs?",
+    "a": "Thursday"
+   },
+   {
+    "q": "Where is the herb garden?",
+    "a": "Ferrin Square"
+   },
+   {
+    "q": "What colour was the gate painted?",
+    "a": "deep purple"
+   }
+  ]
+ },
+ {
+  "text": "Gardens at Thornwick House were laid out in 1850 by a gardener named Ambrose Lowe. He planted 36 roses along the south path and a row of yews on the east side. Each June the roses bloom in pale pink. A stone bench sits at the centre, and visitors can rest there for free between nine and five.",
+  "qa": [
+   {
+    "q": "What year were the gardens laid out?",
+    "a": "1850"
+   },
+   {
+    "q": "How many roses were planted?",
+    "a": "36 roses"
+   },
+   {
+    "q": "What colour do the roses bloom?",
+    "a": "pale pink"
+   },
+   {
+    "q": "Who laid out the gardens?",
+    "a": "Ambrose Lowe"
+   }
+  ]
+ },
+ {
+  "text": "The hens of Stillwater Farm lay brown eggs, but the ducks lay green ones. Last winter the farm kept 22 ducks and 40 hens in two sheds. Farmer Odile Berk collected about 300 eggs on a typical day, and she sold them in a yellow basket for 4 coins each. The eggs were carried to town on a cart pulled by a grey pony named Crumb.",
+  "qa": [
+   {
+    "q": "What colour are the duck eggs?",
+    "a": "green"
+   },
+   {
+    "q": "How many ducks did the farm keep?",
+    "a": "22 ducks"
+   },
+   {
+    "q": "What colour was the basket?",
+    "a": "yellow"
+   },
+   {
+    "q": "What was the pony named?",
+    "a": "Crumb"
+   }
+  ]
+ },
+ {
+  "text": "Lumen Farm grows lavender on eleven terraces above the river Asker. In July the purple rows are cut at dawn, then dried for a week in a shed that smells sweet. The farm's manager, Yusuf Idris, says the crop fills about 260 small bags. The nearest shop is in Boveton, which is 7 kilometres away.",
+  "qa": [
+   {
+    "q": "How many terraces does the farm have?",
+    "a": "eleven terraces"
+   },
+   {
+    "q": "Which river runs past the farm?",
+    "a": "Asker"
+   },
+   {
+    "q": "How many bags does the crop fill?",
+    "a": "260 small bags"
+   },
+   {
+    "q": "How far away is the nearest shop?",
+    "a": "7 kilometres"
+   }
+  ]
+ },
+ {
+  "text": "On Mill Farm, the cowherd Lena Brisk trained a young dog named Scout to move sheep. Scout learned 12 commands in six weeks, and her favourite was the command return. Lena practised each morning on the hill called Crow Rise. By autumn Scout could bring a flock of 48 sheep through the gate without a single bark.",
+  "qa": [
+   {
+    "q": "How many commands did Scout learn?",
+    "a": "12 commands"
+   },
+   {
+    "q": "What is the hill called?",
+    "a": "Crow Rise"
+   },
+   {
+    "q": "How many sheep could Scout bring through the gate?",
+    "a": "48 sheep"
+   },
+   {
+    "q": "How long did the training take?",
+    "a": "six weeks"
+   }
+  ]
+ },
+ {
+  "text": "Ferncombe Allotments has 30 plots, and the busiest one belongs to Imelda Sato. She grows runner beans, marrows and a single enormous pumpkin that weighed 45 kilograms last October. The allotment committee meets on the first Tuesday of each month in the old schoolhouse, where tea is served from a copper kettle.",
+  "qa": [
+   {
+    "q": "How many plots are there?",
+    "a": "30 plots"
+   },
+   {
+    "q": "Who grows the busiest plot?",
+    "a": "Imelda Sato"
+   },
+   {
+    "q": "How heavy was the pumpkin?",
+    "a": "45 kilograms"
+   },
+   {
+    "q": "Where does the committee meet?",
+    "a": "old schoolhouse"
+   }
+  ]
+ },
+ {
+  "text": "Pauline Esker raised 5 llamas on her farm outside Tarrow. The llamas wear red wool scarves in winter and eat clover from the south meadow. Pauline shears them each April, collecting roughly 8 kilograms of fleece per animal. She knits the fleece into gloves that she sells at the Saturday fair for 18 coins a pair.",
+  "qa": [
+   {
+    "q": "How many llamas does Pauline raise?",
+    "a": "5 llamas"
+   },
+   {
+    "q": "What colour are the scarves?",
+    "a": "red"
+   },
+   {
+    "q": "Which town is the farm near?",
+    "a": "Tarrow"
+   },
+   {
+    "q": "On which day is the fair?",
+    "a": "Saturday"
+   }
+  ]
+ },
+ {
+  "text": "Hollin Meadow Farm once had a pond full of frogs, and the children of Rookby loved to count them. In May, Otto Finch counted 73 frogs in a single evening. His daughter Bea wrote the numbers on a chalkboard by the barn door. The pond is now fenced, and the frogs have moved to a new home near the willows.",
+  "qa": [
+   {
+    "q": "How many frogs were counted?",
+    "a": "73 frogs"
+   },
+   {
+    "q": "Who wrote the numbers?",
+    "a": "Bea"
+   },
+   {
+    "q": "In which month were the frogs counted?",
+    "a": "May"
+   },
+   {
+    "q": "Where have the frogs moved?",
+    "a": "near the willows"
+   }
+  ]
+ },
+ {
+  "text": "The tortoise named Gravy lived in the garden of the Pim family for forty years. Every summer on a Sunday, the family set her outside on the lawn to eat dandelions. Gravy weighed 9 kilograms and had a shell painted with a white star. When the family moved to Dorset, the tortoise travelled in a wooden box lined with straw.",
+  "qa": [
+   {
+    "q": "How many years did Gravy live in the garden?",
+    "a": "forty years"
+   },
+   {
+    "q": "What did the tortoise eat?",
+    "a": "dandelions"
+   },
+   {
+    "q": "What colour was the star?",
+    "a": "white"
+   },
+   {
+    "q": "Where did the family move?",
+    "a": "Dorset"
+   }
+  ]
+ },
+ {
+  "text": "Carpenter Henrik Soll replaced the roof of the chapel in Vellen over nine weeks. He used 640 oak shingles, each cut to a width of 15 centimetres. The work crew started on a Monday in April and finished on a Friday in June. The new bell tower was painted a pale blue to match the sky.",
+  "qa": [
+   {
+    "q": "How many weeks did the roof work take?",
+    "a": "nine weeks"
+   },
+   {
+    "q": "How many shingles were used?",
+    "a": "640 oak shingles"
+   },
+   {
+    "q": "Which day did the crew start?",
+    "a": "Monday"
+   },
+   {
+    "q": "What colour was the bell tower painted?",
+    "a": "pale blue"
+   }
+  ]
+ },
+ {
+  "text": "The bridge over Ashby Gorge was repaired by a team of five masons led by Ruth Okonedo. They replaced 14 cracked stones and filled the gaps with mortar mixed from lime and sand. The repairs cost 3,200 coins and took 22 days. The bridge reopened on a foggy Wednesday in November.",
+  "qa": [
+   {
+    "q": "How many cracked stones were replaced?",
+    "a": "14 cracked stones"
+   },
+   {
+    "q": "How much did the repairs cost?",
+    "a": "3,200 coins"
+   },
+   {
+    "q": "Who led the team of masons?",
+    "a": "Ruth Okonedo"
+   },
+   {
+    "q": "How many days did the repairs take?",
+    "a": "22 days"
+   }
+  ]
+ },
+ {
+  "text": "Tobias Henley built a shed for his bicycles at the back of 12 Orchard Row. He used pine planks, three hinges and a door that was 2 metres tall. The roof was covered with grey slate that he bought from a yard in Cobbe for 60 coins. Tobias finished the shed in one long weekend, with only one thumb injured.",
+  "qa": [
+   {
+    "q": "What material were the planks?",
+    "a": "pine"
+   },
+   {
+    "q": "How many hinges did he use?",
+    "a": "three hinges"
+   },
+   {
+    "q": "What colour was the slate?",
+    "a": "grey"
+   },
+   {
+    "q": "Which town was the slate yard in?",
+    "a": "Cobbe"
+   }
+  ]
+ },
+ {
+  "text": "Repairs to the mill wheel at Corran began on the 3rd of August. Engineer Mina Dulac fitted 48 new wooden paddles, each marked with a small iron number. The wheel turns at four revolutions per minute. The mill can now grind 900 kilos of barley every afternoon, which the bakers nearby say is the best flour in the valley.",
+  "qa": [
+   {
+    "q": "Which village has the mill?",
+    "a": "Corran"
+   },
+   {
+    "q": "How many new paddles were fitted?",
+    "a": "48"
+   },
+   {
+    "q": "How many kilos of barley can it grind?",
+    "a": "900 kilos"
+   },
+   {
+    "q": "When did the repairs begin?",
+    "a": "3rd of August"
+   }
+  ]
+ },
+ {
+  "text": "Ivo Radstone repaired the church clock in Brenley by hand. The clock had 3 gears, two broken springs and an hour hand made from tin. Ivo spent 11 evenings on the work and charged only 25 coins. When he finished, the bell rang at exactly half past six, startling the cat on the window ledge.",
+  "qa": [
+   {
+    "q": "Where is the church?",
+    "a": "Brenley"
+   },
+   {
+    "q": "How many broken springs were there?",
+    "a": "two broken springs"
+   },
+   {
+    "q": "How many evenings did the work take?",
+    "a": "11 evenings"
+   },
+   {
+    "q": "What metal was the hour hand made from?",
+    "a": "tin"
+   }
+  ]
+ },
+ {
+  "text": "The school roof in Pellmouth leaked for three winters before anyone fixed it. Builder Yasmin Holt finally arrived on a Tuesday in February with 15 bundles of felt and a pot of black tar. She spent 6 days on the flat section above the library. Her crew was paid 1,450 coins in total.",
+  "qa": [
+   {
+    "q": "How many winters did the roof leak?",
+    "a": "three winters"
+   },
+   {
+    "q": "Which day did the builder arrive?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "How many days did she spend on the flat section?",
+    "a": "6 days"
+   },
+   {
+    "q": "How much was the crew paid?",
+    "a": "1,450 coins"
+   }
+  ]
+ },
+ {
+  "text": "Our kitchen door at Bramley Cottage stuck every time it rained, so my uncle Casimir planed the bottom edge by half a centimetre. He used a blue handled plane he had owned since 1979. The hinges were oiled, and a new brass latch cost 7 coins. The door now closes with a soft click that the whole house can hear.",
+  "qa": [
+   {
+    "q": "How much was planed off the door?",
+    "a": "half a centimetre"
+   },
+   {
+    "q": "Who planed the door?",
+    "a": "Casimir"
+   },
+   {
+    "q": "What year did he get the plane?",
+    "a": "1979"
+   },
+   {
+    "q": "What did the new latch cost?",
+    "a": "7 coins"
+   }
+  ]
+ },
+ {
+  "text": "Workers at the Glasshouse Works spent two weeks repairing the greenhouse roof panels. They removed 83 cracked panes, cleaned the frames with vinegar and fitted new glass from the factory in Hallow Dene. The job began on Monday, 2 June, and cost the council 4,600 coins. The team's foreman, Rafe Dunning, sang old work songs all day.",
+  "qa": [
+   {
+    "q": "How many panes were removed?",
+    "a": "83 cracked panes"
+   },
+   {
+    "q": "What was used to clean the frames?",
+    "a": "vinegar"
+   },
+   {
+    "q": "What was the foreman's name?",
+    "a": "Rafe Dunning"
+   },
+   {
+    "q": "How much did the job cost?",
+    "a": "4,600 coins"
+   }
+  ]
+ },
+ {
+  "text": "Lorna Benedek rebuilt a stone wall along the boundary of Fenwick Park, moving 1,200 stones by hand over 18 days. Each stone was numbered in chalk so the pattern could be restored. The wall is 3 metres high at its tallest point near the gatehouse, which was built in 1602.",
+  "qa": [
+   {
+    "q": "How many stones were moved?",
+    "a": "1,200 stones"
+   },
+   {
+    "q": "How many days did the rebuild take?",
+    "a": "18 days"
+   },
+   {
+    "q": "How tall is the wall at its tallest point?",
+    "a": "3 metres"
+   },
+   {
+    "q": "In what year was the gatehouse built?",
+    "a": "1602"
+   }
+  ]
+ },
+ {
+  "text": "Dacre Plumbing fixed 7 leaking pipes in the Harlow Hostel last week. The job took a single Friday afternoon. The water heater was replaced with a model that holds 90 litres and costs 400 coins. The new taps have a chrome finish, and the hostel manager, Josie Carrow, says the showers now run hot in under a minute.",
+  "qa": [
+   {
+    "q": "How many leaking pipes were fixed?",
+    "a": "7 leaking pipes"
+   },
+   {
+    "q": "Which afternoon was the job done?",
+    "a": "Friday"
+   },
+   {
+    "q": "How many litres does the new heater hold?",
+    "a": "90 litres"
+   },
+   {
+    "q": "Who is the hostel manager?",
+    "a": "Josie Carrow"
+   }
+  ]
+ },
+ {
+  "text": "Repairs to the lighthouse at Gannet Point took 4 months. Workers replaced the old iron stairs with 96 steel steps, each painted white. The lamp was moved 2 metres upward and polished every week by the keeper, Amara Lind. On clear nights the beam can now be seen from 22 kilometres out to sea.",
+  "qa": [
+   {
+    "q": "How many months did the repairs take?",
+    "a": "4 months"
+   },
+   {
+    "q": "How many steel steps were fitted?",
+    "a": "96 steel steps"
+   },
+   {
+    "q": "Who polished the lamp each week?",
+    "a": "Amara Lind"
+   },
+   {
+    "q": "How far out to sea can the beam be seen?",
+    "a": "22 kilometres"
+   }
+  ]
+ },
+ {
+  "text": "Wilhelmina Patch built a treehouse in the oak above her parents' vegetable patch. It has a rope ladder, a round window and a floor of 6 pine boards. She finished it on a windy Sunday in May and named it the Crow's Nest. Her younger brother Teddy is allowed inside only on alternate Saturdays.",
+  "qa": [
+   {
+    "q": "What kind of ladder does it have?",
+    "a": "rope ladder"
+   },
+   {
+    "q": "How many boards form the floor?",
+    "a": "6 pine boards"
+   },
+   {
+    "q": "What is the treehouse named?",
+    "a": "Crow's Nest"
+   },
+   {
+    "q": "What is the younger brother's name?",
+    "a": "Teddy"
+   }
+  ]
+ },
+ {
+  "text": "The old footbridge at Nettlecombe had rotted through in two places, so council worker Pim Adler replaced its planks in one long afternoon. He used 24 planks of larch, each 4 metres long. The handrail was painted green so walkers could see it at dusk. The footbridge crosses the stream at a depth of 1 metre.",
+  "qa": [
+   {
+    "q": "What wood was used for the planks?",
+    "a": "larch"
+   },
+   {
+    "q": "What colour was the handrail?",
+    "a": "green"
+   },
+   {
+    "q": "Where is the footbridge?",
+    "a": "Nettlecombe"
+   },
+   {
+    "q": "How many places had rotted through?",
+    "a": "two places"
+   }
+  ]
+ },
+ {
+  "text": "Cosmo Yarrow fixed a broken garden gate with a length of copper pipe and two hinges from a scrapyard in Mossby. The job cost 3 coins and took 40 minutes. He painted the gate sky blue, which made his neighbour Greta laugh for an entire week. Now the gate swings shut without a sound each evening.",
+  "qa": [
+   {
+    "q": "What was the gate fixed with?",
+    "a": "copper pipe"
+   },
+   {
+    "q": "How long did the job take?",
+    "a": "40 minutes"
+   },
+   {
+    "q": "What colour was the gate painted?",
+    "a": "sky blue"
+   },
+   {
+    "q": "Who laughed for an entire week?",
+    "a": "Greta"
+   }
+  ]
+ },
+ {
+  "text": "The chimney of Holm Cottage was rebuilt by a mason named Abel Thorne in the spring of 1994. He used 1,100 red bricks and a mortar that dries quickly. The chimney stands 7 metres high. Abel charged 150 coins and was paid on a Thursday, which he said was his favourite day for work.",
+  "qa": [
+   {
+    "q": "What year was the chimney rebuilt?",
+    "a": "1994"
+   },
+   {
+    "q": "How many bricks were used?",
+    "a": "1,100 red bricks"
+   },
+   {
+    "q": "How tall is the chimney?",
+    "a": "7 metres"
+   },
+   {
+    "q": "What was the mason's name?",
+    "a": "Abel Thorne"
+   }
+  ]
+ },
+ {
+  "text": "Engineer Dagny Holm rebuilt the rail bridge at Sallow in twelve nights, working only after the last train. She fitted 36 steel braces and painted each one silver. The bridge is 88 metres long. Trains cross it at 40 kilometres per hour, and the first one arrived punctually on a Saturday morning.",
+  "qa": [
+   {
+    "q": "How many nights did the rebuild take?",
+    "a": "twelve nights"
+   },
+   {
+    "q": "How many steel braces were fitted?",
+    "a": "36"
+   },
+   {
+    "q": "How long is the bridge?",
+    "a": "88 metres"
+   },
+   {
+    "q": "Which day did the first train arrive?",
+    "a": "Saturday"
+   }
+  ]
+ },
+ {
+  "text": "A small roof collapsed on the Pennick barn during the storm. Farmer Oswin Pratt hired two helpers, Lila and Ben Carr, and they reroofed it with 210 tin sheets in three days. The barn holds 14 bales of straw and one old tractor. Oswin paid the helpers in apples and a crate of cider.",
+  "qa": [
+   {
+    "q": "How many tin sheets were used?",
+    "a": "210 tin sheets"
+   },
+   {
+    "q": "How many days did the reroofing take?",
+    "a": "three days"
+   },
+   {
+    "q": "What was one helper's name?",
+    "a": "Lila"
+   },
+   {
+    "q": "What were the helpers paid in?",
+    "a": "apples"
+   }
+  ]
+ },
+ {
+  "text": "The plasterers at Mount Vale worked from dawn until the light faded. They covered 310 square metres of ceiling in pale cream plaster, using buckets of water from the stream. Their leader, Hugo Marr, said the job would be finished by the 20th of March. It was finished 2 days early.",
+  "qa": [
+   {
+    "q": "How many square metres were covered?",
+    "a": "310 square metres"
+   },
+   {
+    "q": "What colour was the plaster?",
+    "a": "pale cream"
+   },
+   {
+    "q": "Who led the plasterers?",
+    "a": "Hugo Marr"
+   },
+   {
+    "q": "How many days early was the job finished?",
+    "a": "2 days"
+   }
+  ]
+ },
+ {
+  "text": "Gerta Lund wanted a new shelf in her shop, so she built one from walnut and fixed it with 16 brass screws. The shelf is 120 centimetres wide and holds 40 jars of pickles. Gerta opened the shop on a Monday in 2008 and still uses the same screwdriver. Her customers often admire the grain of the wood.",
+  "qa": [
+   {
+    "q": "What wood was the shelf built from?",
+    "a": "walnut"
+   },
+   {
+    "q": "How many screws were used?",
+    "a": "16 brass screws"
+   },
+   {
+    "q": "How wide is the shelf?",
+    "a": "120 centimetres"
+   },
+   {
+    "q": "How many jars does the shelf hold?",
+    "a": "40 jars"
+   }
+  ]
+ },
+ {
+  "text": "Hector Vance spent a month installing windows in the old post office at Dellow. He fitted 9 windows, each with four panes of green glass. The frames had rotted, so he cut new ones from larch. The building reopened on a Friday with a new sign above the door, and local families came to see the windows open.",
+  "qa": [
+   {
+    "q": "How many windows were fitted?",
+    "a": "9 windows"
+   },
+   {
+    "q": "What colour is the glass?",
+    "a": "green"
+   },
+   {
+    "q": "What wood were the new frames cut from?",
+    "a": "larch"
+   },
+   {
+    "q": "On which day did the building reopen?",
+    "a": "Friday"
+   }
+  ]
+ },
+ {
+  "text": "A sudden hailstorm struck Corbel Valley on the afternoon of 14 July. Stones as big as plums fell for 25 minutes, breaking 40 windows in the village school. The local weather station, run by Pia Varnell, recorded 3 centimetres of hail. By evening the streets were white, and children built a snow fort from the leftover ice.",
+  "qa": [
+   {
+    "q": "On which date did the hailstorm strike?",
+    "a": "14 July"
+   },
+   {
+    "q": "How many minutes did the hail fall?",
+    "a": "25 minutes"
+   },
+   {
+    "q": "How many windows broke?",
+    "a": "40 windows"
+   },
+   {
+    "q": "Who ran the weather station?",
+    "a": "Pia Varnell"
+   }
+  ]
+ },
+ {
+  "text": "The river at Stennick rose 4 metres during the three-day flood. Farmers moved 90 sheep to higher ground, and the postman, Lewis Gray, rowed a small blue boat between the houses. The flood peaked on a Wednesday night and began to fall by dawn on Thursday. Nobody was hurt, though the bridge lost two railings.",
+  "qa": [
+   {
+    "q": "How far did the river rise?",
+    "a": "4 metres"
+   },
+   {
+    "q": "How many sheep were moved?",
+    "a": "90 sheep"
+   },
+   {
+    "q": "What colour was the boat?",
+    "a": "blue"
+   },
+   {
+    "q": "Who rowed the boat?",
+    "a": "Lewis Gray"
+   }
+  ]
+ },
+ {
+  "text": "A thick fog covered the coast of Peverell for six days in late October. Ships waited in the bay while the harbour bell rang every 30 seconds. The fog lifted when a warm wind arrived from the south-west, blowing at 25 miles an hour. The harbourmaster, Edith Coyle, wrote the date in her log: 29 October.",
+  "qa": [
+   {
+    "q": "How many days did the fog last?",
+    "a": "six days"
+   },
+   {
+    "q": "How often did the bell ring?",
+    "a": "30 seconds"
+   },
+   {
+    "q": "Which direction did the wind come from?",
+    "a": "south-west"
+   },
+   {
+    "q": "Who wrote in the log?",
+    "a": "Edith Coyle"
+   }
+  ]
+ },
+ {
+  "text": "Snow fell on the hills of Brackenfold for two nights, leaving drifts taller than a man. The school bus could not pass until Monday. A team of 7 volunteers dug a path using shovels painted orange. The village shop gave out 300 cups of cocoa, and the baker, Nadia Felt, sent warm rolls to every door.",
+  "qa": [
+   {
+    "q": "How many volunteers dug the path?",
+    "a": "7 volunteers"
+   },
+   {
+    "q": "What colour were the shovels?",
+    "a": "orange"
+   },
+   {
+    "q": "How many cups of cocoa were given out?",
+    "a": "300 cups"
+   },
+   {
+    "q": "Who sent warm rolls to every door?",
+    "a": "Nadia Felt"
+   }
+  ]
+ },
+ {
+  "text": "A heatwave in Sundry Bay pushed the thermometer to 39 degrees on a Sunday in August. The lifeguard, Jonas Pike, raised the red flag and closed the beach at noon. Ice cream vendors had sold out of mint flavour by two o'clock. The heat broke after three nights of thunder over the hills.",
+  "qa": [
+   {
+    "q": "How hot did the thermometer reach?",
+    "a": "39 degrees"
+   },
+   {
+    "q": "What colour was the flag?",
+    "a": "red"
+   },
+   {
+    "q": "Who closed the beach?",
+    "a": "Jonas Pike"
+   },
+   {
+    "q": "What flavour sold out first?",
+    "a": "mint"
+   }
+  ]
+ },
+ {
+  "text": "Clara Bisset invented a hand-cranked washing machine in the town of Quarry Hill. Its drum is made from 12 wooden slats, and a crank turns 60 times a minute. She tested it on 4 shirts, 2 towels and a rug. The machine cost 75 coins to build and was sold at the autumn market.",
+  "qa": [
+   {
+    "q": "Where did Clara build her machine?",
+    "a": "Quarry Hill"
+   },
+   {
+    "q": "How many slats does the drum have?",
+    "a": "12 wooden slats"
+   },
+   {
+    "q": "How many times a minute does the crank turn?",
+    "a": "60 times"
+   },
+   {
+    "q": "How much did it cost to build?",
+    "a": "75 coins"
+   }
+  ]
+ },
+ {
+  "text": "The Tidewell Flying Kite was designed by inventor Rosalind Mott, who wanted a way to send letters across the bay. The kite is made of silk the colour of rust and carries a tin box weighing 2 pounds. In its first trial, on a breezy Tuesday, it flew 800 metres before the string snapped.",
+  "qa": [
+   {
+    "q": "What is the kite made of?",
+    "a": "silk"
+   },
+   {
+    "q": "How far did the kite fly in its first trial?",
+    "a": "800 metres"
+   },
+   {
+    "q": "What day was the first trial?",
+    "a": "Tuesday"
+   },
+   {
+    "q": "Who designed the kite?",
+    "a": "Rosalind Mott"
+   }
+  ]
+ },
+ {
+  "text": "Piet Ormond built a clock that tells the time using water drops. Every 10 minutes, one drop falls onto a copper plate with a soft ting. The clock stands in the library of Wendle and has 12 small glass bowls. Visitors often come on Saturdays to hear the chimes, which the librarian, Greta Foss, says are cheerful.",
+  "qa": [
+   {
+    "q": "How often does a drop fall?",
+    "a": "10 minutes"
+   },
+   {
+    "q": "What is the plate made of?",
+    "a": "copper"
+   },
+   {
+    "q": "In which town is the clock?",
+    "a": "Wendle"
+   },
+   {
+    "q": "Who is the librarian?",
+    "a": "Greta Foss"
+   }
+  ]
+ },
+ {
+  "text": "The Lantern Rover is a small robot made by students at Haddley school. It moves on four rubber wheels and carries a lamp that glows green at night. In its test run it rolled 150 metres across the playground in 9 minutes. The student leader, Oscar Pembe, named it after his grandmother's dog.",
+  "qa": [
+   {
+    "q": "How many wheels does the robot have?",
+    "a": "four rubber wheels"
+   },
+   {
+    "q": "What colour is the lamp?",
+    "a": "green"
+   },
+   {
+    "q": "How far did the robot roll in its test run?",
+    "a": "150 metres"
+   },
+   {
+    "q": "Who named the robot?",
+    "a": "Oscar Pembe"
+   }
+  ]
+ },
+ {
+  "text": "In 1912 the baker Marta Quist designed a toaster with a spring-loaded rack, which she showed to the mayor of Lindow. It could brown 8 slices of bread in under 5 minutes. The toaster was painted cream and shipped in a crate marked with the number 17. Marta sold 40 of them in her first year.",
+  "qa": [
+   {
+    "q": "What year did Marta design the toaster?",
+    "a": "1912"
+   },
+   {
+    "q": "How many slices could it brown at once?",
+    "a": "8 slices"
+   },
+   {
+    "q": "What colour was the toaster painted?",
+    "a": "cream"
+   },
+   {
+    "q": "Which town's mayor saw the toaster?",
+    "a": "Lindow"
+   }
+  ]
+ },
+ {
+  "text": "Daniel Renner invented a pair of folding stilts that let shepherds reach high ledges. The stilts are made from ash wood and weigh only 3 kilograms each. He tested them on the cliffs of Harrow Point on a cloudy Thursday. He called the design the Skylark and sold 25 pairs for 90 coins each.",
+  "qa": [
+   {
+    "q": "What wood are the stilts made from?",
+    "a": "ash wood"
+   },
+   {
+    "q": "How much does each stilt weigh?",
+    "a": "3 kilograms"
+   },
+   {
+    "q": "Where were the stilts tested?",
+    "a": "Harrow Point"
+   },
+   {
+    "q": "What was the design called?",
+    "a": "Skylark"
+   }
+  ]
+ },
+ {
+  "text": "The Cobalt Whistle is a kettle attachment created by the engineer Hanne Pruitt. When the water boils, the whistle sounds a tune of three notes. It was tested in a kitchen in Adderley on 6 December. Hanne says the whistle costs 12 coins to make and weighs only 40 grams.",
+  "qa": [
+   {
+    "q": "Who created the whistle?",
+    "a": "Hanne Pruitt"
+   },
+   {
+    "q": "How many notes does the tune have?",
+    "a": "three notes"
+   },
+   {
+    "q": "Where was the whistle tested?",
+    "a": "Adderley"
+   },
+   {
+    "q": "How much does the whistle weigh?",
+    "a": "40 grams"
+   }
+  ]
+ },
+ {
+  "text": "A dust storm rolled over the plains of Verrit during the dry summer. It lasted 2 hours and turned the sky the colour of rust. The farm of Jorah Kell lost 11 fence posts, and his roof was stripped of 20 tiles. The storm arrived at 4 o'clock and left just before supper.",
+  "qa": [
+   {
+    "q": "How long did the dust storm last?",
+    "a": "2 hours"
+   },
+   {
+    "q": "How many fence posts were lost?",
+    "a": "11 fence posts"
+   },
+   {
+    "q": "What time did the storm arrive?",
+    "a": "4 o'clock"
+   },
+   {
+    "q": "Whose farm was hit?",
+    "a": "Jorah Kell"
+   }
+  ]
+ },
+ {
+  "text": "Lightning struck the old oak in Wexcombe three times on a stormy Friday night. The tree split down its trunk and its branches scattered across the lane. The village council paid 800 coins to remove the wood. Nobody was hurt, but the local rabbits were very frightened for several days.",
+  "qa": [
+   {
+    "q": "How many times did lightning strike the oak?",
+    "a": "three times"
+   },
+   {
+    "q": "Which village was it?",
+    "a": "Wexcombe"
+   },
+   {
+    "q": "How much did the council pay?",
+    "a": "800 coins"
+   },
+   {
+    "q": "Which day was the storm?",
+    "a": "Friday"
+   }
+  ]
+ },
+ {
+  "text": "A gentle snowfall in the town of Ormsby lasted from dusk to midnight. Each flake measured about 2 centimetres across, according to the teacher, Louisa Chard, who measured them on a black card. The children counted 430 flakes on the sleeve of one coat. By morning the snow had turned to slush.",
+  "qa": [
+   {
+    "q": "What is the town called?",
+    "a": "Ormsby"
+   },
+   {
+    "q": "How wide was each flake?",
+    "a": "2 centimetres"
+   },
+   {
+    "q": "Who measured the flakes?",
+    "a": "Louisa Chard"
+   },
+   {
+    "q": "What colour was the card?",
+    "a": "black"
+   }
+  ]
+ },
+ {
+  "text": "The new footbridge over the Pell river was built by a crew of six students from Dunwold college. They spent their summer holidays cutting oak beams and fitting 30 railings. The bridge is 18 metres long and has a bench painted orange at its midpoint. It opened to the public on the 5th of September.",
+  "qa": [
+   {
+    "q": "How many students built it?",
+    "a": "six students"
+   },
+   {
+    "q": "How long is the bridge?",
+    "a": "18 metres"
+   },
+   {
+    "q": "What colour is the bench?",
+    "a": "orange"
+   },
+   {
+    "q": "When did the bridge open?",
+    "a": "5th of September"
+   }
+  ]
+ },
+ {
+  "text": "The Nimbus Lamp was designed by Otis Greer as a lamp that runs on rainwater. A small glass tank above the base feeds 2 cups of water into a battery each evening. The lamp burns for 6 hours and gives off a pale yellow light. Otis showed the lamp at the spring fair in Millbrook, where it won a bronze medal.",
+  "qa": [
+   {
+    "q": "Who designed the lamp?",
+    "a": "Otis Greer"
+   },
+   {
+    "q": "What does the lamp run on?",
+    "a": "rainwater"
+   },
+   {
+    "q": "How many hours does the lamp burn?",
+    "a": "6 hours"
+   },
+   {
+    "q": "What prize did the lamp win?",
+    "a": "bronze medal"
+   }
+  ]
+ },
+ {
+  "text": "Bricklayer Sanjay Roy built a garden wall of 2,400 bricks in only nine days. The wall stands 1.5 metres tall and runs along the eastern edge of the orchard in Nettle Hollow. He painted the top course with a thin coat of white lime. Sanjay said the wall would last at least 100 years.",
+  "qa": [
+   {
+    "q": "How many bricks did he use?",
+    "a": "2,400 bricks"
+   },
+   {
+    "q": "How many days did the wall take?",
+    "a": "nine days"
+   },
+   {
+    "q": "Where is the wall?",
+    "a": "Nettle Hollow"
+   },
+   {
+    "q": "What was the top course painted with?",
+    "a": "white lime"
+   }
+  ]
+ },
+ {
+  "text": "A cart with three wheels and a sail was built by the sailors of Port Haddow to carry fish up the hill. The sail is patched with yellow cloth, and the cart can carry 300 kilograms of cod. The inventor, Mabel Tierney, rode it up the hill on a gusty Monday and reached the top in 4 minutes.",
+  "qa": [
+   {
+    "q": "How many wheels does the cart have?",
+    "a": "three wheels"
+   },
+   {
+    "q": "What colour is the cloth on the sail?",
+    "a": "yellow"
+   },
+   {
+    "q": "How much cod can the cart carry?",
+    "a": "300 kilograms"
+   },
+   {
+    "q": "Who invented the cart?",
+    "a": "Mabel Tierney"
+   }
+  ]
+ },
+ {
+  "text": "Frost gripped the valley of Greyholt on the night of 2 February. The thermometer at the mill fell to minus 12 degrees, and the ponds froze hard enough for skating. The miller, Otto Brandt, said it was the coldest night in 30 years. The school opened late, at a quarter past nine.",
+  "qa": [
+   {
+    "q": "What date was the frost?",
+    "a": "2 February"
+   },
+   {
+    "q": "How cold did the thermometer fall?",
+    "a": "minus 12 degrees"
+   },
+   {
+    "q": "Which valley was frosted?",
+    "a": "Greyholt"
+   },
+   {
+    "q": "What time did the school open?",
+    "a": "quarter past nine"
+   }
+  ]
+ }
+]

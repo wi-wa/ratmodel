@@ -1,0 +1,2019 @@
+[
+ {
+  "prompt": "Describe the smell and sounds of a bakery early on a winter morning.",
+  "topic": [
+   "describe",
+   "smell",
+   "smells",
+   "sounds",
+   "bakery",
+   "bread",
+   "baking",
+   "baked",
+   "morning",
+   "winter",
+   "warm",
+   "fresh",
+   "flour",
+   "ovens"
+  ]
+ },
+ {
+  "prompt": "Describe a small library on a rainy afternoon.",
+  "topic": [
+   "describe",
+   "library",
+   "libraries",
+   "books",
+   "shelves",
+   "rain",
+   "rainy",
+   "quiet",
+   "reading",
+   "readers",
+   "pages",
+   "reader"
+  ]
+ },
+ {
+  "prompt": "Describe a sandy beach just after sunrise.",
+  "topic": [
+   "describe",
+   "beach",
+   "sand",
+   "sandy",
+   "sunrise",
+   "waves",
+   "water",
+   "calm",
+   "quiet",
+   "shells",
+   "morning"
+  ]
+ },
+ {
+  "prompt": "Describe a village market on a busy Saturday.",
+  "topic": [
+   "describe",
+   "village",
+   "market",
+   "markets",
+   "stalls",
+   "vendors",
+   "fruit",
+   "busy",
+   "crowd",
+   "shoppers",
+   "saturday"
+  ]
+ },
+ {
+  "prompt": "Describe a train station platform at night.",
+  "topic": [
+   "describe",
+   "station",
+   "platform",
+   "trains",
+   "train",
+   "night",
+   "lights",
+   "quiet",
+   "waiting",
+   "passengers"
+  ]
+ },
+ {
+  "prompt": "Describe a wooden cabin in the mountains covered in snow.",
+  "topic": [
+   "describe",
+   "cabin",
+   "cabins",
+   "wooden",
+   "mountains",
+   "mountain",
+   "snow",
+   "snowy",
+   "fireplace",
+   "warm",
+   "quiet"
+  ]
+ },
+ {
+  "prompt": "Describe a harbour at dawn when the fishing boats return.",
+  "topic": [
+   "describe",
+   "harbour",
+   "boats",
+   "boat",
+   "fishing",
+   "fishermen",
+   "dawn",
+   "morning",
+   "water",
+   "nets",
+   "catch"
+  ]
+ },
+ {
+  "prompt": "Describe a kitchen after a big family dinner.",
+  "topic": [
+   "describe",
+   "kitchen",
+   "dishes",
+   "plates",
+   "family",
+   "dinner",
+   "table",
+   "food",
+   "cleaning",
+   "leftovers"
+  ]
+ },
+ {
+  "prompt": "Describe an attic full of old family belongings.",
+  "topic": [
+   "describe",
+   "attic",
+   "dusty",
+   "boxes",
+   "old",
+   "family",
+   "memories",
+   "stored",
+   "furniture",
+   "dust"
+  ]
+ },
+ {
+  "prompt": "Describe a forest path in early autumn.",
+  "topic": [
+   "describe",
+   "forest",
+   "path",
+   "trees",
+   "leaves",
+   "autumn",
+   "colors",
+   "walk",
+   "walking",
+   "quiet"
+  ]
+ },
+ {
+  "prompt": "Describe a city square where people gather in the evening.",
+  "topic": [
+   "describe",
+   "square",
+   "city",
+   "people",
+   "gather",
+   "gathering",
+   "evening",
+   "lights",
+   "fountain",
+   "benches"
+  ]
+ },
+ {
+  "prompt": "Describe a lighthouse on a rocky coast during a storm.",
+  "topic": [
+   "describe",
+   "lighthouse",
+   "coast",
+   "rocky",
+   "storm",
+   "waves",
+   "light",
+   "sea",
+   "keeper",
+   "ships"
+  ]
+ },
+ {
+  "prompt": "Describe a farm in the early spring when the lambs arrive.",
+  "topic": [
+   "describe",
+   "farm",
+   "farms",
+   "spring",
+   "lambs",
+   "animals",
+   "fields",
+   "barn",
+   "new",
+   "fresh"
+  ]
+ },
+ {
+  "prompt": "Describe a swimming pool on a hot summer afternoon.",
+  "topic": [
+   "describe",
+   "pool",
+   "swimming",
+   "swim",
+   "swimmers",
+   "summer",
+   "hot",
+   "water",
+   "cool",
+   "splash"
+  ]
+ },
+ {
+  "prompt": "Describe a bus stop in the rain while you wait for the bus.",
+  "topic": [
+   "describe",
+   "bus",
+   "stop",
+   "wait",
+   "waiting",
+   "rain",
+   "umbrella",
+   "shelter",
+   "timetable",
+   "buses",
+   "commute"
+  ]
+ },
+ {
+  "prompt": "Describe a campsite by a lake at dusk.",
+  "topic": [
+   "describe",
+   "campsite",
+   "camping",
+   "tents",
+   "lake",
+   "dusk",
+   "evening",
+   "fire",
+   "campers",
+   "water",
+   "quiet"
+  ]
+ },
+ {
+  "prompt": "Describe a garden shed full of tools and old flower pots.",
+  "topic": [
+   "describe",
+   "garden",
+   "shed",
+   "tools",
+   "pots",
+   "flower",
+   "gardening",
+   "dusty",
+   "organized",
+   "gardener",
+   "storage"
+  ]
+ },
+ {
+  "prompt": "Describe a laundromat on a Sunday morning.",
+  "topic": [
+   "describe",
+   "laundromat",
+   "laundry",
+   "washing",
+   "machines",
+   "dryers",
+   "folding",
+   "clothes",
+   "sunday",
+   "coins",
+   "washers"
+  ]
+ },
+ {
+  "prompt": "Describe a museum gallery with paintings from the nineteenth century.",
+  "topic": [
+   "describe",
+   "museum",
+   "gallery",
+   "paintings",
+   "paint",
+   "art",
+   "artists",
+   "visitors",
+   "frames",
+   "exhibit",
+   "artwork"
+  ]
+ },
+ {
+  "prompt": "Describe a playground in the park after school ends.",
+  "topic": [
+   "describe",
+   "playground",
+   "children",
+   "play",
+   "playing",
+   "swings",
+   "slide",
+   "park",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "prompt": "Describe a quiet church garden in the morning.",
+  "topic": [
+   "describe",
+   "church",
+   "garden",
+   "gardens",
+   "quiet",
+   "morning",
+   "flowers",
+   "stone",
+   "benches",
+   "calm"
+  ]
+ },
+ {
+  "prompt": "Describe a hospital waiting room late in the evening.",
+  "topic": [
+   "describe",
+   "hospital",
+   "waiting",
+   "room",
+   "chairs",
+   "patients",
+   "nurses",
+   "quiet",
+   "calm",
+   "doctor",
+   "appointment"
+  ]
+ },
+ {
+  "prompt": "Describe an old kettle that whistles when the water boils.",
+  "topic": [
+   "describe",
+   "kettle",
+   "kettles",
+   "whistle",
+   "whistling",
+   "boil",
+   "boiling",
+   "water",
+   "tea",
+   "steam",
+   "hot"
+  ]
+ },
+ {
+  "prompt": "Describe a bicycle with a basket on the front.",
+  "topic": [
+   "describe",
+   "bicycle",
+   "bicycles",
+   "bike",
+   "basket",
+   "wheels",
+   "ride",
+   "riding",
+   "pedal",
+   "pedals",
+   "street"
+  ]
+ },
+ {
+  "prompt": "Describe a wool sweater that has been worn for many winters.",
+  "topic": [
+   "describe",
+   "wool",
+   "sweater",
+   "sweaters",
+   "warm",
+   "winter",
+   "worn",
+   "soft",
+   "knit",
+   "knitted",
+   "cozy"
+  ]
+ },
+ {
+  "prompt": "Describe a fountain pen and why people enjoy writing with one.",
+  "topic": [
+   "describe",
+   "pen",
+   "pens",
+   "fountain",
+   "ink",
+   "writing",
+   "write",
+   "written",
+   "paper",
+   "smooth"
+  ]
+ },
+ {
+  "prompt": "Describe a cast iron pan and how it changes with use.",
+  "topic": [
+   "describe",
+   "cast",
+   "iron",
+   "pan",
+   "pans",
+   "cooking",
+   "seasoned",
+   "heat",
+   "metal",
+   "use"
+  ]
+ },
+ {
+  "prompt": "Describe a wristwatch with a leather strap.",
+  "topic": [
+   "describe",
+   "watch",
+   "wristwatch",
+   "strap",
+   "leather",
+   "time",
+   "ticking",
+   "hands",
+   "wear",
+   "watches",
+   "gold"
+  ]
+ },
+ {
+  "prompt": "Describe a canvas backpack with many pockets.",
+  "topic": [
+   "describe",
+   "backpack",
+   "canvas",
+   "pockets",
+   "zipper",
+   "carry",
+   "carrying",
+   "straps",
+   "hiking",
+   "bags",
+   "hikers"
+  ]
+ },
+ {
+  "prompt": "Describe a flashlight that runs on batteries.",
+  "topic": [
+   "describe",
+   "flashlight",
+   "light",
+   "lights",
+   "battery",
+   "batteries",
+   "beam",
+   "dark",
+   "bright",
+   "torch",
+   "torches"
+  ]
+ },
+ {
+  "prompt": "Describe a hand coffee grinder and how it smells in the morning.",
+  "topic": [
+   "describe",
+   "grinder",
+   "coffee",
+   "beans",
+   "ground",
+   "grinding",
+   "smell",
+   "morning",
+   "grinders",
+   "kitchen"
+  ]
+ },
+ {
+  "prompt": "Describe a paper map folded many times in a glovebox.",
+  "topic": [
+   "describe",
+   "map",
+   "maps",
+   "paper",
+   "folded",
+   "folds",
+   "roads",
+   "route",
+   "travel",
+   "directions"
+  ]
+ },
+ {
+  "prompt": "Describe a wooden spoon worn smooth from years of stirring.",
+  "topic": [
+   "describe",
+   "wooden",
+   "spoon",
+   "spoons",
+   "wood",
+   "smooth",
+   "stirring",
+   "stirred",
+   "cooking",
+   "kitchen",
+   "utensil"
+  ]
+ },
+ {
+  "prompt": "Describe a ceramic mug with a chipped handle.",
+  "topic": [
+   "describe",
+   "ceramic",
+   "mug",
+   "mugs",
+   "handle",
+   "chipped",
+   "coffee",
+   "tea",
+   "glaze",
+   "hold"
+  ]
+ },
+ {
+  "prompt": "Describe a thermos that keeps soup hot all day.",
+  "topic": [
+   "describe",
+   "thermos",
+   "soup",
+   "hot",
+   "heat",
+   "keeps",
+   "keeping",
+   "insulated",
+   "flask",
+   "lunch"
+  ]
+ },
+ {
+  "prompt": "Describe a sewing machine sitting on a kitchen table.",
+  "topic": [
+   "describe",
+   "sewing",
+   "machine",
+   "machines",
+   "thread",
+   "needle",
+   "fabric",
+   "stitching",
+   "stitch",
+   "sew",
+   "threads"
+  ]
+ },
+ {
+  "prompt": "Describe a bookshelf that is full of paperbacks.",
+  "topic": [
+   "describe",
+   "bookshelf",
+   "shelves",
+   "shelf",
+   "books",
+   "paperbacks",
+   "reading",
+   "stacked",
+   "full",
+   "bookcase",
+   "bookcases"
+  ]
+ },
+ {
+  "prompt": "Describe a reading lamp with a warm yellow light.",
+  "topic": [
+   "describe",
+   "lamp",
+   "lamps",
+   "reading",
+   "light",
+   "warm",
+   "yellow",
+   "bulb",
+   "desk",
+   "read"
+  ]
+ },
+ {
+  "prompt": "Describe a leather notebook that you fill slowly over a year.",
+  "topic": [
+   "describe",
+   "notebook",
+   "notebooks",
+   "leather",
+   "pages",
+   "write",
+   "writing",
+   "filled",
+   "year",
+   "journal"
+  ]
+ },
+ {
+  "prompt": "Describe a hammock strung between two trees.",
+  "topic": [
+   "describe",
+   "hammock",
+   "hammocks",
+   "trees",
+   "tree",
+   "strung",
+   "swing",
+   "relax",
+   "resting",
+   "garden",
+   "summer"
+  ]
+ },
+ {
+  "prompt": "Describe a rain boot that has been left by the door.",
+  "topic": [
+   "describe",
+   "boots",
+   "boot",
+   "rain",
+   "rainy",
+   "door",
+   "puddles",
+   "wet",
+   "mud",
+   "waterproof"
+  ]
+ },
+ {
+  "prompt": "Describe a ladder leaning against the side of a barn.",
+  "topic": [
+   "describe",
+   "ladder",
+   "ladders",
+   "barn",
+   "leaning",
+   "climb",
+   "climbing",
+   "wood",
+   "step",
+   "rungs",
+   "height"
+  ]
+ },
+ {
+  "prompt": "Describe a candle burning in a glass jar.",
+  "topic": [
+   "describe",
+   "candle",
+   "candles",
+   "burning",
+   "flame",
+   "wax",
+   "glass",
+   "jar",
+   "light",
+   "glow"
+  ]
+ },
+ {
+  "prompt": "Describe an old toaster that makes the bread crisp.",
+  "topic": [
+   "describe",
+   "toaster",
+   "toast",
+   "bread",
+   "crisp",
+   "crispy",
+   "breakfast",
+   "heat",
+   "golden",
+   "toasted",
+   "toasting"
+  ]
+ },
+ {
+  "prompt": "Describe a compass and how a hiker uses it.",
+  "topic": [
+   "describe",
+   "compass",
+   "compasses",
+   "hiker",
+   "hikers",
+   "direction",
+   "north",
+   "needle",
+   "hiking",
+   "navigate"
+  ]
+ },
+ {
+  "prompt": "Describe a wooden rocking chair on a porch.",
+  "topic": [
+   "describe",
+   "rocking",
+   "chair",
+   "chairs",
+   "porch",
+   "wood",
+   "rock",
+   "rocks",
+   "sitting",
+   "evening"
+  ]
+ },
+ {
+  "prompt": "Describe a thick towel fresh out of the dryer.",
+  "topic": [
+   "describe",
+   "towel",
+   "towels",
+   "fresh",
+   "dryer",
+   "soft",
+   "warm",
+   "clean",
+   "fluffy",
+   "laundry"
+  ]
+ },
+ {
+  "prompt": "Describe a doorbell that plays a little tune.",
+  "topic": [
+   "describe",
+   "doorbell",
+   "doorbells",
+   "tune",
+   "rings",
+   "ringing",
+   "door",
+   "visitors",
+   "chime",
+   "sound"
+  ]
+ },
+ {
+  "prompt": "Describe a honeybee visiting flowers on a warm afternoon.",
+  "topic": [
+   "describe",
+   "honeybee",
+   "bee",
+   "bees",
+   "flower",
+   "flowers",
+   "pollen",
+   "nectar",
+   "buzzing",
+   "warm",
+   "afternoon",
+   "hive"
+  ]
+ },
+ {
+  "prompt": "Describe an owl hunting in the dark.",
+  "topic": [
+   "describe",
+   "owl",
+   "owls",
+   "hunting",
+   "hunt",
+   "night",
+   "dark",
+   "silent",
+   "wings",
+   "feathers",
+   "prey"
+  ]
+ },
+ {
+  "prompt": "Describe an octopus hiding in a rock crevice.",
+  "topic": [
+   "describe",
+   "octopus",
+   "octopuses",
+   "hiding",
+   "hide",
+   "rock",
+   "crevice",
+   "arms",
+   "tentacles",
+   "ocean",
+   "sea",
+   "camouflage"
+  ]
+ },
+ {
+  "prompt": "Describe a hedgehog curling into a ball.",
+  "topic": [
+   "describe",
+   "hedgehog",
+   "hedgehogs",
+   "curl",
+   "curling",
+   "ball",
+   "spines",
+   "prickly",
+   "garden",
+   "night"
+  ]
+ },
+ {
+  "prompt": "Describe a horse grazing in a green meadow.",
+  "topic": [
+   "describe",
+   "horse",
+   "horses",
+   "grazing",
+   "graze",
+   "meadow",
+   "grass",
+   "green",
+   "field",
+   "pasture",
+   "farm"
+  ]
+ },
+ {
+  "prompt": "Describe a penguin standing on the ice.",
+  "topic": [
+   "describe",
+   "penguin",
+   "penguins",
+   "ice",
+   "cold",
+   "standing",
+   "waddle",
+   "colony",
+   "birds",
+   "ocean",
+   "waters"
+  ]
+ },
+ {
+  "prompt": "Describe a goldfish swimming in a round bowl.",
+  "topic": [
+   "describe",
+   "goldfish",
+   "fish",
+   "bowl",
+   "swimming",
+   "swim",
+   "water",
+   "tank",
+   "orange",
+   "fins"
+  ]
+ },
+ {
+  "prompt": "Describe a beaver building a dam in a stream.",
+  "topic": [
+   "describe",
+   "beaver",
+   "beavers",
+   "dam",
+   "damming",
+   "stream",
+   "logs",
+   "wood",
+   "water",
+   "build",
+   "building"
+  ]
+ },
+ {
+  "prompt": "Describe a sparrow picking up crumbs from a sidewalk.",
+  "topic": [
+   "describe",
+   "sparrow",
+   "sparrows",
+   "crumbs",
+   "bird",
+   "birds",
+   "sidewalk",
+   "picking",
+   "feathers",
+   "hungry"
+  ]
+ },
+ {
+  "prompt": "Describe a tortoise walking slowly across a garden path.",
+  "topic": [
+   "describe",
+   "tortoise",
+   "tortoises",
+   "slow",
+   "slowly",
+   "walk",
+   "walking",
+   "shell",
+   "garden",
+   "path"
+  ]
+ },
+ {
+  "prompt": "Describe a dolphin jumping beside a ship.",
+  "topic": [
+   "describe",
+   "dolphin",
+   "dolphins",
+   "jumping",
+   "jump",
+   "ship",
+   "water",
+   "sea",
+   "leaping",
+   "splash"
+  ]
+ },
+ {
+  "prompt": "Describe a sleepy cat stretching in a sunny window.",
+  "topic": [
+   "describe",
+   "cat",
+   "cats",
+   "sleepy",
+   "stretching",
+   "stretch",
+   "sunny",
+   "window",
+   "sun",
+   "sunlight"
+  ]
+ },
+ {
+  "prompt": "Describe a dog waiting by the door for its owner.",
+  "topic": [
+   "describe",
+   "dog",
+   "dogs",
+   "waiting",
+   "wait",
+   "door",
+   "owner",
+   "tail",
+   "happy",
+   "bark",
+   "wagging"
+  ]
+ },
+ {
+  "prompt": "Describe an ant carrying a crumb back to its nest.",
+  "topic": [
+   "describe",
+   "ant",
+   "ants",
+   "carrying",
+   "carry",
+   "crumb",
+   "nest",
+   "colony",
+   "work",
+   "worker"
+  ]
+ },
+ {
+  "prompt": "Describe a squirrel burying nuts in autumn.",
+  "topic": [
+   "describe",
+   "squirrel",
+   "squirrels",
+   "nuts",
+   "burying",
+   "buried",
+   "autumn",
+   "acorns",
+   "stored",
+   "winter"
+  ]
+ },
+ {
+  "prompt": "Describe the first snowfall of winter in a small town.",
+  "topic": [
+   "describe",
+   "snow",
+   "snowfall",
+   "snowy",
+   "winter",
+   "town",
+   "falling",
+   "white",
+   "cold",
+   "quiet"
+  ]
+ },
+ {
+  "prompt": "Describe spring when the trees begin to bloom.",
+  "topic": [
+   "describe",
+   "spring",
+   "trees",
+   "tree",
+   "bloom",
+   "blooming",
+   "blossoms",
+   "flowers",
+   "buds",
+   "new",
+   "green"
+  ]
+ },
+ {
+  "prompt": "Describe a summer evening when the days are still long.",
+  "topic": [
+   "describe",
+   "summer",
+   "evening",
+   "evenings",
+   "long",
+   "longer",
+   "days",
+   "light",
+   "warm",
+   "heat"
+  ]
+ },
+ {
+  "prompt": "Describe autumn in a city park when the leaves fall.",
+  "topic": [
+   "describe",
+   "autumn",
+   "leaves",
+   "leaf",
+   "falling",
+   "fall",
+   "fallen",
+   "park",
+   "colors",
+   "orange"
+  ]
+ },
+ {
+  "prompt": "Describe the harvest season on a farm.",
+  "topic": [
+   "describe",
+   "harvest",
+   "harvesting",
+   "farm",
+   "farmers",
+   "crops",
+   "fields",
+   "grain",
+   "season",
+   "gather"
+  ]
+ },
+ {
+  "prompt": "Describe the feeling of the first warm day after a cold winter.",
+  "topic": [
+   "describe",
+   "warm",
+   "warmth",
+   "winter",
+   "cold",
+   "spring",
+   "sun",
+   "feeling",
+   "first",
+   "relief"
+  ]
+ },
+ {
+  "prompt": "Describe the start of a new school year in September.",
+  "topic": [
+   "describe",
+   "september",
+   "school",
+   "schools",
+   "year",
+   "autumn",
+   "students",
+   "classroom",
+   "start",
+   "new"
+  ]
+ },
+ {
+  "prompt": "Describe a frosty morning in late October.",
+  "topic": [
+   "describe",
+   "frost",
+   "frosty",
+   "october",
+   "morning",
+   "cold",
+   "breath",
+   "grass",
+   "mist",
+   "frozen",
+   "icy"
+  ]
+ },
+ {
+  "prompt": "Describe what it feels like to finish a knitted scarf.",
+  "topic": [
+   "describe",
+   "knit",
+   "knitting",
+   "knitted",
+   "scarf",
+   "yarn",
+   "needles",
+   "finish",
+   "finished",
+   "wool"
+  ]
+ },
+ {
+  "prompt": "Describe the joy of planting seeds in a backyard garden.",
+  "topic": [
+   "describe",
+   "plant",
+   "planting",
+   "seeds",
+   "seed",
+   "garden",
+   "gardening",
+   "gardens",
+   "backyard",
+   "grow",
+   "growing",
+   "soil"
+  ]
+ },
+ {
+  "prompt": "Explain the basic moves of chess to a complete beginner.",
+  "topic": [
+   "explain",
+   "chess",
+   "game",
+   "games",
+   "moves",
+   "pieces",
+   "board",
+   "king",
+   "queen",
+   "rules",
+   "players"
+  ]
+ },
+ {
+  "prompt": "Describe what makes a photograph of a sunset look good.",
+  "topic": [
+   "describe",
+   "photograph",
+   "photo",
+   "photos",
+   "photography",
+   "sunset",
+   "light",
+   "colors",
+   "composition",
+   "camera"
+  ]
+ },
+ {
+  "prompt": "Describe how birdwatchers spend a quiet morning in a marsh.",
+  "topic": [
+   "describe",
+   "birdwatching",
+   "birdwatchers",
+   "bird",
+   "birds",
+   "watching",
+   "marsh",
+   "quiet",
+   "morning",
+   "binoculars"
+  ]
+ },
+ {
+  "prompt": "Describe the pleasure of painting with watercolors.",
+  "topic": [
+   "describe",
+   "paint",
+   "painting",
+   "painted",
+   "watercolor",
+   "watercolors",
+   "brush",
+   "brushes",
+   "colors",
+   "water"
+  ]
+ },
+ {
+  "prompt": "Describe a day of hiking up a steep trail.",
+  "topic": [
+   "describe",
+   "hike",
+   "hiking",
+   "hiker",
+   "hikers",
+   "trail",
+   "steep",
+   "climb",
+   "climbing",
+   "view",
+   "tired"
+  ]
+ },
+ {
+  "prompt": "Describe how bread dough changes as it rises overnight.",
+  "topic": [
+   "describe",
+   "bread",
+   "dough",
+   "rise",
+   "rises",
+   "rising",
+   "overnight",
+   "baking",
+   "flour",
+   "yeast"
+  ]
+ },
+ {
+  "prompt": "Describe the thrill of juggling three balls for the first time.",
+  "topic": [
+   "describe",
+   "juggle",
+   "juggling",
+   "juggler",
+   "balls",
+   "thrill",
+   "first",
+   "practice",
+   "drop",
+   "practiced",
+   "practicing"
+  ]
+ },
+ {
+  "prompt": "Describe the satisfaction of sanding a piece of wood by hand.",
+  "topic": [
+   "describe",
+   "sand",
+   "sanding",
+   "sanded",
+   "wood",
+   "woodworking",
+   "smooth",
+   "grain",
+   "tools",
+   "satisfaction"
+  ]
+ },
+ {
+  "prompt": "Describe a board game night with old friends.",
+  "topic": [
+   "describe",
+   "board",
+   "game",
+   "games",
+   "night",
+   "friends",
+   "players",
+   "playing",
+   "laughing",
+   "winning"
+  ]
+ },
+ {
+  "prompt": "Describe what cycling through the countryside feels like.",
+  "topic": [
+   "describe",
+   "cycling",
+   "cycle",
+   "cyclist",
+   "bike",
+   "ride",
+   "riding",
+   "countryside",
+   "wind",
+   "roads"
+  ]
+ },
+ {
+  "prompt": "Explain how to iron a cotton shirt so it looks smart.",
+  "topic": [
+   "explain",
+   "iron",
+   "ironing",
+   "ironed",
+   "shirt",
+   "cotton",
+   "smart",
+   "collar",
+   "steam",
+   "heat"
+  ]
+ },
+ {
+  "prompt": "Explain how to clean a window without leaving streaks.",
+  "topic": [
+   "explain",
+   "clean",
+   "cleaning",
+   "window",
+   "windows",
+   "streaks",
+   "glass",
+   "cloth",
+   "dry",
+   "wipe"
+  ]
+ },
+ {
+  "prompt": "Explain how to descale a kettle with vinegar.",
+  "topic": [
+   "explain",
+   "descale",
+   "descaling",
+   "kettle",
+   "vinegar",
+   "water",
+   "limescale",
+   "boil",
+   "rinse",
+   "descaled",
+   "descales"
+  ]
+ },
+ {
+  "prompt": "Explain how to clear a slow kitchen drain.",
+  "topic": [
+   "explain",
+   "clear",
+   "drain",
+   "drains",
+   "slow",
+   "kitchen",
+   "water",
+   "blocked",
+   "plunger",
+   "clean"
+  ]
+ },
+ {
+  "prompt": "Explain how to make a bed with neat hospital corners.",
+  "topic": [
+   "explain",
+   "make",
+   "making",
+   "bed",
+   "beds",
+   "corners",
+   "sheets",
+   "neat",
+   "tucked",
+   "pillow"
+  ]
+ },
+ {
+  "prompt": "Explain how to fold a fitted sheet neatly.",
+  "topic": [
+   "explain",
+   "fold",
+   "folding",
+   "folded",
+   "fitted",
+   "sheet",
+   "sheets",
+   "neatly",
+   "corners",
+   "laundry"
+  ]
+ },
+ {
+  "prompt": "Explain how to organize a pantry so food does not go to waste.",
+  "topic": [
+   "explain",
+   "organize",
+   "organizing",
+   "pantry",
+   "food",
+   "waste",
+   "shelves",
+   "labels",
+   "stock",
+   "pantries",
+   "leftovers"
+  ]
+ },
+ {
+  "prompt": "Explain how to defrost a freezer.",
+  "topic": [
+   "explain",
+   "defrost",
+   "defrosting",
+   "freezer",
+   "ice",
+   "frozen",
+   "water",
+   "melt",
+   "towels",
+   "defrosted",
+   "frost"
+  ]
+ },
+ {
+  "prompt": "Explain how to wash dishes by hand efficiently.",
+  "topic": [
+   "explain",
+   "wash",
+   "washing",
+   "washed",
+   "dishes",
+   "sink",
+   "soap",
+   "water",
+   "rinse",
+   "dry",
+   "drying"
+  ]
+ },
+ {
+  "prompt": "Explain how to sharpen a kitchen knife with a whetstone.",
+  "topic": [
+   "explain",
+   "sharpen",
+   "sharpening",
+   "knife",
+   "knives",
+   "whetstone",
+   "blade",
+   "edge",
+   "angle",
+   "water"
+  ]
+ },
+ {
+  "prompt": "Explain how to polish silver cutlery at home.",
+  "topic": [
+   "explain",
+   "polish",
+   "polishing",
+   "silver",
+   "cutlery",
+   "spoons",
+   "forks",
+   "cloth",
+   "tarnish",
+   "shine"
+  ]
+ },
+ {
+  "prompt": "Explain how to change a light bulb safely.",
+  "topic": [
+   "explain",
+   "change",
+   "changing",
+   "bulb",
+   "bulbs",
+   "light",
+   "lights",
+   "switch",
+   "safely",
+   "ladder",
+   "turn"
+  ]
+ },
+ {
+  "prompt": "Give advice to an adult who is learning to swim for the first time.",
+  "topic": [
+   "give",
+   "advice",
+   "learn",
+   "learning",
+   "learner",
+   "swim",
+   "swimming",
+   "swimmer",
+   "water",
+   "breathe",
+   "beginner"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone starting to run every morning.",
+  "topic": [
+   "give",
+   "advice",
+   "start",
+   "starting",
+   "run",
+   "running",
+   "runner",
+   "morning",
+   "habit",
+   "pace",
+   "rest"
+  ]
+ },
+ {
+  "prompt": "Give advice to a first-time camper packing for a weekend trip.",
+  "topic": [
+   "give",
+   "advice",
+   "camp",
+   "camping",
+   "camper",
+   "packing",
+   "pack",
+   "trip",
+   "tent",
+   "supplies",
+   "weekend"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone learning the guitar.",
+  "topic": [
+   "give",
+   "advice",
+   "learn",
+   "learning",
+   "guitar",
+   "guitars",
+   "strings",
+   "practice",
+   "chords",
+   "fingers",
+   "beginner"
+  ]
+ },
+ {
+  "prompt": "Give advice to a person starting to meditate.",
+  "topic": [
+   "give",
+   "advice",
+   "meditate",
+   "meditating",
+   "meditation",
+   "breathe",
+   "breathing",
+   "calm",
+   "practice",
+   "mind"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone renting their first apartment.",
+  "topic": [
+   "give",
+   "advice",
+   "rent",
+   "renting",
+   "apartment",
+   "first",
+   "budget",
+   "deposit",
+   "neighbors",
+   "lease"
+  ]
+ },
+ {
+  "prompt": "Give advice to a person learning a new language as an adult.",
+  "topic": [
+   "give",
+   "advice",
+   "learn",
+   "learning",
+   "language",
+   "languages",
+   "practice",
+   "words",
+   "speak",
+   "speaking"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone planting their first vegetable garden.",
+  "topic": [
+   "give",
+   "advice",
+   "plant",
+   "planting",
+   "vegetable",
+   "vegetables",
+   "garden",
+   "gardener",
+   "water",
+   "sunlight"
+  ]
+ },
+ {
+  "prompt": "Give advice to a nervous person before a first job interview.",
+  "topic": [
+   "give",
+   "advice",
+   "job",
+   "interview",
+   "interviews",
+   "prepare",
+   "preparing",
+   "nervous",
+   "confident",
+   "questions",
+   "answers"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone who wants to start keeping a journal.",
+  "topic": [
+   "give",
+   "advice",
+   "journal",
+   "journaling",
+   "write",
+   "writing",
+   "daily",
+   "habit",
+   "notes",
+   "thoughts"
+  ]
+ },
+ {
+  "prompt": "Give advice to someone buying their first bicycle.",
+  "topic": [
+   "give",
+   "advice",
+   "buy",
+   "buying",
+   "bicycle",
+   "bicycles",
+   "bike",
+   "budget",
+   "ride",
+   "size",
+   "helmet"
+  ]
+ },
+ {
+  "prompt": "Give advice to a beginner who wants to cook rice properly.",
+  "topic": [
+   "give",
+   "advice",
+   "cook",
+   "cooking",
+   "rice",
+   "grains",
+   "water",
+   "boil",
+   "simmer",
+   "pot",
+   "fluffy"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a double walled stainless steel water bottle.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "bottle",
+   "bottles",
+   "stainless",
+   "steel",
+   "drinks",
+   "cold",
+   "hot",
+   "keeps"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a soft wool blanket.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "blanket",
+   "blankets",
+   "wool",
+   "soft",
+   "warm",
+   "bed",
+   "comfortable"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a dimmable reading lamp.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "lamp",
+   "lamps",
+   "dimmable",
+   "reading",
+   "light",
+   "bright",
+   "desk"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a memory foam travel pillow.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "pillow",
+   "pillows",
+   "travel",
+   "memory",
+   "foam",
+   "neck",
+   "comfortable",
+   "sleep"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a cast iron skillet.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "skillet",
+   "skillets",
+   "cast",
+   "iron",
+   "pan",
+   "cooking",
+   "heat"
+  ]
+ },
+ {
+  "prompt": "Write a product description for wireless noise cancelling earbuds.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "earbuds",
+   "noise",
+   "cancelling",
+   "wireless",
+   "music",
+   "sound",
+   "listening"
+  ]
+ },
+ {
+  "prompt": "Write a product description for an oak cutting board.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "cutting",
+   "board",
+   "boards",
+   "oak",
+   "wood",
+   "kitchen",
+   "knife",
+   "chopping"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a solar powered garden light.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "solar",
+   "light",
+   "lights",
+   "garden",
+   "powered",
+   "sunlight",
+   "evening"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a rechargeable headlamp for hiking.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "headlamp",
+   "headlamps",
+   "rechargeable",
+   "hiking",
+   "light",
+   "night",
+   "lights",
+   "outdoor"
+  ]
+ },
+ {
+  "prompt": "Write a product description for a canvas tote bag.",
+  "topic": [
+   "write",
+   "product",
+   "description",
+   "tote",
+   "bag",
+   "bags",
+   "canvas",
+   "shopping",
+   "carry",
+   "reusable",
+   "strong"
+  ]
+ },
+ {
+  "prompt": "Write an announcement that the library will close early on Friday.",
+  "topic": [
+   "write",
+   "announcement",
+   "library",
+   "libraries",
+   "close",
+   "closing",
+   "early",
+   "friday",
+   "hours",
+   "closed",
+   "opening"
+  ]
+ },
+ {
+  "prompt": "Write an announcement for a bake sale at the school gate.",
+  "topic": [
+   "write",
+   "announcement",
+   "bake",
+   "sale",
+   "baking",
+   "cakes",
+   "school",
+   "gate",
+   "proceeds",
+   "bakes",
+   "bakers"
+  ]
+ },
+ {
+  "prompt": "Write an announcement inviting neighbors to a street cleanup on Saturday.",
+  "topic": [
+   "write",
+   "announcement",
+   "neighbors",
+   "neighbours",
+   "street",
+   "cleanup",
+   "clean",
+   "saturday",
+   "invite",
+   "volunteers",
+   "litter"
+  ]
+ },
+ {
+  "prompt": "Write an announcement about a new bus timetable starting next month.",
+  "topic": [
+   "write",
+   "announcement",
+   "bus",
+   "buses",
+   "timetable",
+   "schedule",
+   "starting",
+   "month",
+   "timetables",
+   "routes"
+  ]
+ },
+ {
+  "prompt": "Write an announcement for the office holiday party.",
+  "topic": [
+   "write",
+   "announcement",
+   "office",
+   "holiday",
+   "party",
+   "celebrate",
+   "team",
+   "food",
+   "parties",
+   "celebrations"
+  ]
+ },
+ {
+  "prompt": "Write an announcement about a school trip to the science museum.",
+  "topic": [
+   "write",
+   "announcement",
+   "school",
+   "trip",
+   "museum",
+   "students",
+   "science",
+   "parents",
+   "permission",
+   "trips",
+   "visit"
+  ]
+ },
+ {
+  "prompt": "Write an announcement for a new community choir that is looking for singers.",
+  "topic": [
+   "write",
+   "announcement",
+   "community",
+   "choir",
+   "singers",
+   "sing",
+   "singing",
+   "join",
+   "chorus",
+   "voices"
+  ]
+ },
+ {
+  "prompt": "Write an announcement that the farmers market opens for the season.",
+  "topic": [
+   "write",
+   "announcement",
+   "farmers",
+   "market",
+   "opening",
+   "season",
+   "vendors",
+   "fresh",
+   "produce",
+   "seasonal"
+  ]
+ },
+ {
+  "prompt": "Write an announcement about road works that will close a main street.",
+  "topic": [
+   "write",
+   "announcement",
+   "road",
+   "works",
+   "street",
+   "closed",
+   "closure",
+   "traffic",
+   "detour",
+   "roadworks",
+   "roads"
+  ]
+ },
+ {
+  "prompt": "Write an announcement for the first meeting of a book club.",
+  "topic": [
+   "write",
+   "announcement",
+   "book",
+   "club",
+   "meeting",
+   "books",
+   "reading",
+   "readers",
+   "join",
+   "clubs",
+   "members"
+  ]
+ },
+ {
+  "prompt": "Write an announcement that a lost cat has been found.",
+  "topic": [
+   "write",
+   "announcement",
+   "lost",
+   "cat",
+   "found",
+   "owner",
+   "call",
+   "return",
+   "pets",
+   "missing"
+  ]
+ },
+ {
+  "prompt": "Write an announcement about a new recycling collection day.",
+  "topic": [
+   "write",
+   "announcement",
+   "recycling",
+   "collection",
+   "day",
+   "bins",
+   "waste",
+   "collect",
+   "recycled",
+   "recycle"
+  ]
+ },
+ {
+  "prompt": "Write an announcement that the swimming pool will reopen after repairs.",
+  "topic": [
+   "write",
+   "announcement",
+   "swimming",
+   "pool",
+   "reopen",
+   "repairs",
+   "open",
+   "swimmers",
+   "pools",
+   "repaired"
+  ]
+ }
+]

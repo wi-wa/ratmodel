@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sweeps_ablations_plots</title>
+<style>
+:root { --bg:#fbfbfa; --card:#ffffff; --ink:#1c1e21; --ink2:#555b63; --mute:#8a9099; --grid:#e6e8eb; --line:#d5d8dd; --other:#b4bac3;
+        --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#131416; --card:#1b1d20; --ink:#eceef1; --ink2:#b3b9c2; --mute:#7d848e; --grid:#2a2d32; --line:#383c42; --other:#565c66;
+          --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 14px 48px; }
+h2 { font-size: 16px; margin: 26px 0 8px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 10px 8px; margin-top:10px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin: 4px 2px 8px; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+.seg button { font:inherit; font-size:13px; color:var(--ink2); background:transparent; border:0; padding:5px 11px; cursor:pointer; }
+.seg button.on { background:var(--s1); color:#fff; }
+.ctl { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); white-space:nowrap; }
+svg { display:block; width:100%; height:auto; touch-action: pan-y; }
+svg text { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.axhit { fill: transparent; cursor: pointer; }
+.axhit:hover { fill: var(--grid); }
+.lim .ctl { flex-wrap: wrap; white-space: normal; }
+.lim input { font: inherit; font-size: 13px; width: 66px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.lim label { display: inline-flex; align-items: center; gap: 5px; }
+.lim .lnk { font: inherit; font-size: 12.5px; color: var(--s1); background: none; border: 0; padding: 2px 0; cursor: pointer; }
+.lim .lnk:hover { text-decoration: underline; }
+.ttl { font-weight:600; font-size:13.5px; margin: 2px 2px 0; color:var(--ink); }
+.tip { position:absolute; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:7px; padding:7px 9px;
+       font-size:12.5px; box-shadow:0 3px 12px rgba(0,0,0,.18); max-width:300px; display:none; z-index:5; }
+.tip b { font-variant-numeric: tabular-nums; }
+.tip .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; }
+.wrap { position:relative; }
+table { border-collapse:collapse; width:100%; min-width:700px; font-size:13.5px; }
+th, td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--grid); font-variant-numeric: tabular-nums; white-space:nowrap; vertical-align:top; }
+th:first-child, td:first-child { text-align:left; white-space:normal; }
+th { color:var(--ink2); font-weight:600; font-size:12.5px; cursor:pointer; user-select:none; }
+th.sorted::after { content:" ↑"; } th.sorted.desc::after { content:" ↓"; }
+tr.hidden td { opacity:.45; }
+.warn { color:#d9822b; }
+tr.moe .name { font-weight:600; }
+.st { color:var(--mute); font-weight:400; font-size:12px; margin-left:7px; }
+.filters { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font-size:13px; color:var(--ink2); margin:0 2px 8px; }
+.filters select { font:inherit; font-size:13px; padding:3px 6px; margin-left:5px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); max-width:62vw; }
+.swb { width:14px; height:14px; border-radius:3px; border:1.5px solid var(--other); background:transparent; padding:0; margin:3px 8px 0 0; cursor:pointer; float:left; }
+.rowbody { overflow:hidden; }
+.acts { margin-top:2px; }
+.acts button, .tools button { font:inherit; font-size:12.5px; color:var(--s1); background:none; border:0; padding:2px 0; margin-right:12px; cursor:pointer; }
+.acts button:hover, .tools button:hover { text-decoration:underline; }
+.tools { font-size:13px; color:var(--ink2); margin: 0 2px 8px; }
+.name input { font:inherit; width:100%; max-width:340px; padding:2px 5px; border:1px solid var(--s1); border-radius:5px; background:var(--bg); color:var(--ink); }
+.scroll { overflow-x:auto; }
+dialog { border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); padding:0; width:min(780px, calc(100vw - 20px)); max-height:calc(100vh - 40px); }
+dialog::backdrop { background:rgba(0,0,0,.45); }
+.dlg { display:flex; flex-direction:column; max-height:calc(100vh - 42px); }
+.dlg header { display:flex; align-items:flex-start; gap:10px; padding:12px 14px 9px; border-bottom:1px solid var(--grid); }
+.dlg header div { flex:1; min-width:0; }
+.dlg header b { display:block; font-size:15px; }
+.dlg header small { color:var(--mute); font-size:12.5px; }
+.dlg .x { font:inherit; font-size:21px; line-height:1; background:none; border:0; color:var(--ink2); cursor:pointer; padding:2px 6px; }
+.dlg .body { padding:10px 14px 16px; overflow:auto; }
+.dlg h3 { font-size:12.5px; color:var(--ink2); margin:14px 0 5px; font-weight:600; }
+.dlg p { margin:8px 0; color:var(--ink2); font-size:13.5px; }
+.dlg pre { margin:0; padding:9px 10px; background:var(--bg); border:1px solid var(--grid); border-radius:6px; font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.dlg pre .p { color:var(--mute); }
+.dlg .pick { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:2px 0 4px; }
+.dlg .pick input[type=range] { width:min(260px, 46vw); accent-color:var(--s1); }
+.dlg table.mx { min-width:0; font-size:12.5px; }
+.dlg table.mx th, .dlg table.mx td { padding:4px 7px; cursor:default; }
+.dlg table.mx td.e { color:var(--mute); }
+.dlg .key { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; color:var(--ink2); margin:2px 0; }
+.dlg .key i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+.dlg svg { cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+<div class="tools" style="text-align:right;margin-bottom:6px"><a href="sft/" style="color:var(--s1)">SFT runs →</a></div>
+<div class="card" style="margin-top:0">
+  <div class="bar">
+    <div class="seg" id="xsel">
+      <button data-x="t" class="on">Job time</button><button data-x="tok">Tokens</button><button data-x="step">Steps</button>
+    </div>
+    <div class="ctl" title="Each point is the mean of 10 steps. The line shows the average of this many points, ending at the point drawn.">
+      <span id="malbl">Moving average</span>
+      <div class="seg" id="masel" role="group" aria-labelledby="malbl">
+        <button data-ma="1">1</button><button data-ma="2">2</button><button data-ma="4">4</button><button data-ma="8">8</button><button data-ma="16">16</button>
+      </div>
+      <span>× 10 steps</span>
+    </div>
+  </div>
+  <div class="bar lim">
+    <div class="ctl"><span id="xsclbl">X axis</span>
+      <div class="seg" id="xsc" role="group" aria-labelledby="xsclbl"><button data-log="0">Linear</button><button data-log="1">Log</button></div>
+      <label>from <input id="limx0" type="number" step="any" inputmode="decimal" aria-label="X axis from"></label>
+      <label>to <input id="limx1" type="number" step="any" inputmode="decimal" aria-label="X axis to"></label>
+    </div>
+    <div class="ctl"><span id="ysclbl">Y axis</span>
+      <div class="seg" id="ysc" role="group" aria-labelledby="ysclbl"><button data-log="0">Linear</button><button data-log="1">Log</button></div>
+      <label>from <input id="limy0" type="number" step="any" inputmode="decimal" aria-label="Y axis from"></label>
+      <label>to <input id="limy1" type="number" step="any" inputmode="decimal" aria-label="Y axis to"></label>
+    </div>
+    <button class="lnk" id="limauto">Automatic limits</button>
+  </div>
+  <div class="ttl" id="c1ttl">Training loss, bits per byte</div>
+  <div class="wrap"><svg id="c1"></svg><div class="tip"></div></div>
+</div>
+
+<h2>All runs</h2>
+<div class="filters" id="filters">Loading runs…</div>
+<div class="tools" id="tools"></div>
+<div class="card scroll"><table id="tbl"></table></div>
+
+<dialog id="dlg"><div class="dlg">
+  <header><div><b id="dlgT"></b><small id="dlgS"></small></div><button class="x" data-act="close" aria-label="Close">×</button></header>
+  <div class="body" id="dlgB"></div>
+</div></dialog>
+
+</main>
+<script>
+let D = { runs: [] };
+const $ = s => document.querySelector(s);
+const f = (v, n) => v == null || !isFinite(v) ? "–" : v.toFixed(n);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const X = { t: { get: r => r.t.map(v => v / 60), label: "minutes since the job started", fmt: v => f(v, 1) + " min" },
+            tok: { get: r => r.tok.map(v => v / 1e6), label: "million tokens trained on", fmt: v => f(v, 0) + "M tokens" },
+            step: { get: r => r.step, label: "optimizer steps", fmt: v => "step " + f(v, 0) } };
+let xmode = "t", sortKey = "final", sortDesc = false, editing = false;
+let ma = 1;
+try { ma = [1, 2, 4, 8, 16].includes(+localStorage.getItem("moe14min.ma")) ? +localStorage.getItem("moe14min.ma") : 1; } catch (e) {}
+// trailing moving average over n points
+function smooth(ys, n) {
+  if (n <= 1) return ys;
+  const out = new Array(ys.length); let acc = 0;
+  for (let i = 0; i < ys.length; i++) { acc += ys[i]; if (i >= n) acc -= ys[i - n]; out[i] = acc / Math.min(i + 1, n); }
+  return out;
+}
+
+// ---- what the reader changed: row names, hidden and deleted rows, row colours. Kept in one file on the VPS by
+//      scripts/page_state.py, so every device shows the same list. The copy inside data.json is shown until that
+//      server answers; a change is sent as one action and the server answers with the whole list.
+const SYNC = location.protocol + "//" + location.hostname + ":8446/state";
+const blankU = () => ({ rev: 0, names: {}, hidden: {}, deleted: {}, hl: {} });
+let U = blankU();
+let syncOk = null, flushing = false;        // syncOk: null before the first answer, false after a failed call
+const pending = [];                         // changes the server has not confirmed yet, oldest first
+const takeState = s => { U = Object.assign(blankU(), s); };
+async function flush() {                    // send the waiting changes in order; the last answer is the whole list
+  if (flushing) return;
+  flushing = true;
+  while (pending.length) {
+    try {
+      const r = await fetch(SYNC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pending[0]), cache: "no-store" });
+      if (r.status === 400) { pending.shift(); continue; }       // a change the server refuses: drop it
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      pending.shift();
+      syncOk = true;
+      if (!pending.length) takeState(j.state);
+    } catch (e) { syncOk = false; break; }
+  }
+  flushing = false;
+  render();
+}
+const push = op => { pending.push(op); return flush(); };
+async function pull() {
+  if (editing) return;
+  if (pending.length) return flush();
+  try {
+    const r = await fetch(SYNC + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const s = await r.json(), was = syncOk;
+    syncOk = true;
+    if (pending.length || editing) return;
+    if (s.rev !== U.rev) { takeState(s); render(); } else if (was === false) table();
+  } catch (e) { if (syncOk !== false) { syncOk = false; table(); } }
+}
+const nameOf = r => U.names[r.id] || r.name;
+const slotOf = r => (r.id in U.hl ? U.hl[r.id] : r.slot) || 0;
+// ---- filters of the table and the charts: the corpus a run trained on and the length it was set for. Per device.
+let F = { source: "", minutes: "" };
+try { F = Object.assign(F, JSON.parse(localStorage.getItem("moe.filters") || "{}")); } catch (e) {}
+const passes = r => (!F.source || r.source === F.source || r.from_source === F.source)       // (a continued run: its predecessor's too)
+  && (!F.minutes || String(r.minutes) === F.minutes || String(r.from_minutes) === F.minutes);
+const rows = () => D.runs.filter(r => !U.deleted[r.id] && passes(r));
+let filterKey = null;
+function filters() {
+  const live = D.runs.filter(r => !U.deleted[r.id]);
+  const count = k => { const c = new Map(); live.forEach(r => { if (r[k] != null) c.set(String(r[k]), (c.get(String(r[k])) || 0) + 1); }); return c; };
+  const src = [...count("source")].sort(), min = [...count("minutes")].sort((a, b) => a[0] - b[0]);
+  if (F.source && !src.some(o => o[0] === F.source)) F.source = "";         // a value that no run has any more
+  if (F.minutes && !min.some(o => o[0] === F.minutes)) F.minutes = "";
+  const key = JSON.stringify([src, min, F, live.length]);
+  if (key === filterKey) return;                                             // unchanged: an open list is left alone
+  filterKey = key;
+  const opts = (list, cur, unit) => `<option value="">All (${live.length})</option>` +
+    list.map(([v, n]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(v)}${unit} (${n})</option>`).join("");
+  $("#filters").innerHTML = `<label>Training data<select id="fsrc">${opts(src, F.source, "")}</select></label>` +
+    `<label>Run length<select id="fmin">${opts(min, F.minutes, " min")}</select></label>` +
+    (F.source || F.minutes ? `<span>${rows().length} of ${live.length} runs</span>` : "");
+}
+function setFilter(k, v) {
+  F[k] = v;
+  try { localStorage.setItem("moe.filters", JSON.stringify(F)); } catch (e) {}
+  render();
+}
+const shown = () => rows().filter(r => !U.hidden[r.id] && r.step.length);
+const color = r => slotOf(r) ? `var(--s${slotOf(r)})` : "var(--other)";
+
+function interp(xs, ys, x) {
+  if (!xs.length || x < xs[0] || x > xs[xs.length - 1]) return null;
+  let lo = 0, hi = xs.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+  if (hi === lo) return ys[lo];
+  const w = (x - xs[lo]) / (xs[hi] - xs[lo] || 1);
+  return ys[lo] + w * (ys[hi] - ys[lo]);
+}
+
+// ---- axes: each one linear or log (click the axis, or the buttons above the chart), with limits that are
+//      automatic unless the reader fills them in. Kept in this browser; the x limits are kept per x unit.
+const AXKEY = "moe14min.axes.v1";
+let AX = { xlog: false, ylog: true, lim: {} };       // lim: { t | tok | step | y: [from, to] }, null = automatic
+try { AX = Object.assign(AX, JSON.parse(localStorage.getItem(AXKEY) || "{}")); if (!AX.lim || typeof AX.lim !== "object") AX.lim = {}; } catch (e) {}
+const saveAx = () => { try { localStorage.setItem(AXKEY, JSON.stringify(AX)); } catch (e) {} };
+const limOf = k => Array.isArray(AX.lim[k]) ? AX.lim[k] : [null, null];
+const num = v => String(+(+v).toPrecision(4));
+function ticksFor(lo, hi, log, want) {
+  if (!(hi > lo)) return [];
+  if (log) {                                           // the set of round values whose count is nearest to `want`
+    let best = null;
+    for (const set of [[1], [1, 3], [1, 2, 5], [1, 1.5, 2, 3, 5, 7], [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8]]) {
+      const out = [];
+      for (let k = Math.floor(Math.log10(lo)) - 1; k <= Math.ceil(Math.log10(hi)); k++)
+        set.forEach(q => { const v = q * Math.pow(10, k); if (v >= lo * (1 - 1e-9) && v <= hi * (1 + 1e-9)) out.push(v); });
+      if (out.length >= 3 && (!best || Math.abs(out.length - want) < Math.abs(best.length - want))) best = out;
+    }
+    if (best) return best;                             // a range too narrow for round values gets evenly spaced ones
+  }
+  const raw = (hi - lo) / want, p10 = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= raw), out = [];
+  for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-9; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
+  return out;
+}
+
+function chart(svg, opt) {
+  const W = Math.max(300, Math.round(svg.parentNode.clientWidth)), H = W < 560 ? 250 : opt.h, m = { l: 46, r: 12, t: 10, b: 36 };
+  const xm = X[xmode], xlog = !!AX.xlog, ylog = !!AX.ylog;
+  $("#c1ttl").textContent = "Training loss, bits per byte" + (ylog ? " (log scale)" : "");
+  const series = shown().map(r => ({ r, xs: xm.get(r), ys: smooth(r.bpb, ma), hl: slotOf(r) > 0 }));
+  if (!series.length) { svg.setAttribute("viewBox", `0 0 ${W} 60`); svg.innerHTML = `<text x="${W / 2}" y="34" text-anchor="middle">No rows to draw</text>`; svg.onclick = svg.onpointermove = svg.onpointerdown = svg.onpointerleave = null; return; }
+  // automatic limits. x: from 0 (log: from where step 20 is, so that the first steps do not take half the axis) to the
+  // largest value of the shown runs. y: from 0 (log: from the lowest loss in view) to the highest loss in view.
+  let xmax = Math.max(...series.map(s => s.xs[s.xs.length - 1]));
+  if (xmode === "step") series.forEach(s => { if (s.r.state === "running" && s.r.total_steps) xmax = Math.max(xmax, s.r.total_steps); });
+  const x20 = Math.min(...series.map(s => { const i = s.r.step.findIndex(v => v >= 20); return s.xs[i < 0 ? 0 : i]; }));
+  const ok = (v, log) => v != null && isFinite(v) && (!log || v > 0);
+  const [ux0, ux1] = limOf(xmode), [uy0, uy1] = limOf("y");
+  const ax0 = xlog ? x20 : 0, ax1 = xmax * 1.01;
+  let x0 = ok(ux0, xlog) ? ux0 : ax0, x1 = ok(ux1, xlog) ? ux1 : ax1;
+  if (!(x1 > x0)) { x0 = ax0; x1 = ax1; }
+  let lo = Infinity, hi = -Infinity;
+  series.forEach(s => s.xs.forEach((x, i) => { const y = s.ys[i]; if (x >= x0 && x <= x1 && y > 0) { if (y < lo) lo = y; if (y > hi) hi = y; } }));
+  if (!(hi > 0)) { lo = 0.5; hi = 4; }
+  const ay0 = ylog ? lo * 0.98 : 0, ay1 = ylog ? hi * 1.02 : hi;
+  let y0 = ok(uy0, ylog) ? uy0 : ay0, y1 = ok(uy1, ylog) ? uy1 : ay1;
+  if (!(y1 > y0)) { y0 = ay0; y1 = ay1; }
+  [["#limx0", ax0], ["#limx1", ax1], ["#limy0", ay0], ["#limy1", ay1]].forEach(([id, v]) => { $(id).placeholder = String(+(+v).toPrecision(3)); });
+  const tx = xlog ? Math.log : v => v, ty = ylog ? Math.log : v => v;
+  const sx = x => m.l + (tx(x) - tx(x0)) / (tx(x1) - tx(x0)) * (W - m.l - m.r);
+  const sy = y => m.t + (ty(y1) - ty(y)) / (ty(y1) - ty(y0)) * (H - m.t - m.b);
+  let g = `<rect class="axhit" x="0" y="0" width="${m.l}" height="${H - m.b}"><title>Click to make the loss axis ${ylog ? "linear" : "logarithmic"}</title></rect>` +
+          `<rect class="axhit" x="${m.l}" y="${H - m.b}" width="${W - m.l}" height="${m.b}"><title>Click to make this axis ${xlog ? "linear" : "logarithmic"}</title></rect>`;
+  ticksFor(y0, y1, ylog, 5).forEach(v => {
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${css("--grid")}"/><text x="${m.l - 7}" y="${sy(v) + 4}" text-anchor="end">${num(v)}</text>`;
+  });
+  ticksFor(x0, x1, xlog, W < 560 ? 4 : 7).forEach(v => {
+    g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="${css("--line")}"/><text x="${sx(v)}" y="${H - m.b + 18}" text-anchor="middle">${num(v)}</text>`;
+  });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="${css("--line")}"/>`;
+  g += `<text x="${W - m.r}" y="${H - 3}" text-anchor="end">${xm.label}${xlog ? " (log scale)" : ""}</text>`;
+  g += `<defs><clipPath id="cp${opt.id}"><rect x="${m.l}" y="${m.t - 2}" width="${W - m.l - m.r}" height="${H - m.t - m.b + 2}"/></clipPath></defs>`;
+  series.slice().sort((a, b) => a.hl - b.hl).forEach(s => {
+    const pts = s.xs.map((x, i) => [x, s.ys[i]]).filter(p => (!xlog || p[0] > 0) && (!ylog || p[1] > 0));
+    if (!pts.length) return;
+    const d = pts.map((p, i) => (i ? "L" : "M") + sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1)).join("");
+    g += `<path d="${d}" fill="none" clip-path="url(#cp${opt.id})" stroke="${color(s.r)}" stroke-width="${s.hl ? 2 : 1.1}" stroke-linejoin="round" opacity="${s.hl ? 1 : 0.85}"/>`;
+    const e = pts[pts.length - 1];
+    if (s.r.state === "running" && e[1] <= y1 && e[1] >= y0 && e[0] <= x1 && e[0] >= x0) g += `<circle cx="${sx(e[0])}" cy="${sy(e[1])}" r="4" fill="${color(s.r)}" stroke="${css("--card")}" stroke-width="2"/>`;
+  });
+  g += `<line id="ch${opt.id}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--mute")}" stroke-dasharray="3 3" visibility="hidden"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+  const tip = svg.parentNode.querySelector(".tip"), ch = svg.querySelector("#ch" + opt.id);
+  const leave = () => { tip.style.display = "none"; ch.setAttribute("visibility", "hidden"); };
+  const where = ev => { const bb = svg.getBoundingClientRect(); return [(ev.clientX - bb.left) / bb.width * W, (ev.clientY - bb.top) / bb.height * H]; };
+  const move = ev => {
+    const [px, py] = where(ev);
+    if (px < m.l || px > W - m.r || py > H - m.b) return leave();
+    const fr = (px - m.l) / (W - m.l - m.r), x = xlog ? Math.exp(tx(x0) + fr * (tx(x1) - tx(x0))) : x0 + fr * (x1 - x0);
+    ch.setAttribute("x1", px); ch.setAttribute("x2", px); ch.setAttribute("visibility", "visible");
+    let near = null; const top = [];
+    series.forEach(s => {
+      const v = interp(s.xs, s.ys, x); if (v == null) return;
+      if (s.hl) top.push({ s, v }); else { const dd = Math.abs(sy(v) - py); if (!near || dd < near.d) near = { d: dd, s, v }; }
+    });
+    top.sort((a, b) => a.v - b.v); if (near) top.push(near);
+    tip.innerHTML = `<div style="color:var(--mute)">${xm.fmt(x)}</div>` + top.map(o => `<div><span class="sw" style="background:${color(o.s.r)}"></span>${esc(nameOf(o.s.r))} <b>${f(o.v, 3)}</b></div>`).join("");
+    tip.style.display = "block";
+    const wr = svg.parentNode.getBoundingClientRect(), tx2 = ev.clientX - wr.left;
+    tip.style.left = Math.max(4, Math.min(wr.width - tip.offsetWidth - 4, tx2 + (tx2 > wr.width / 2 ? -tip.offsetWidth - 14 : 14))) + "px";
+    tip.style.top = Math.max(4, ev.clientY - wr.top - tip.offsetHeight - 10) + "px";
+  };
+  svg.onpointermove = move; svg.onpointerdown = move; svg.onpointerleave = leave;
+  svg.onclick = ev => { const [px, py] = where(ev); if (py > H - m.b) setLog("x", !xlog); else if (px < m.l) setLog("y", !ylog); };
+}
+
+function draw() {
+  chart($("#c1"), { id: 1, h: 380 });
+}
+// the buttons and fields above the chart show the state; a field the reader is typing in is left alone
+function axUI() {
+  document.querySelectorAll("#xsc button").forEach(b => b.classList.toggle("on", (b.dataset.log === "1") === !!AX.xlog));
+  document.querySelectorAll("#ysc button").forEach(b => b.classList.toggle("on", (b.dataset.log === "1") === !!AX.ylog));
+  const [a, b] = limOf(xmode), [c, d] = limOf("y");
+  [["#limx0", a], ["#limx1", b], ["#limy0", c], ["#limy1", d]].forEach(([id, v]) => { const el = $(id); if (document.activeElement !== el) el.value = v == null ? "" : v; });
+}
+function setLog(axis, on) { AX[axis + "log"] = !!on; saveAx(); axUI(); draw(); }
+document.querySelectorAll("#xsc button").forEach(b => b.onclick = () => setLog("x", b.dataset.log === "1"));
+document.querySelectorAll("#ysc button").forEach(b => b.onclick = () => setLog("y", b.dataset.log === "1"));
+[["#limx0", 0, false], ["#limx1", 1, false], ["#limy0", 0, true], ["#limy1", 1, true]].forEach(([id, i, isY]) => {
+  $(id).addEventListener("change", e => {
+    const k = isY ? "y" : xmode, cur = limOf(k).slice(), t = e.target.value.trim();
+    cur[i] = t === "" || !isFinite(+t) ? null : +t;
+    AX.lim[k] = cur; saveAx(); draw();
+  });
+});
+$("#limauto").onclick = () => { AX.lim = {}; saveAx(); axUI(); draw(); };
+
+const COLS = [["name", "Run"], ["final", "Loss, last 100 steps"], ["held", "Held-out loss, final"], ["tok", "Tokens"],
+              ["steps", "Steps"], ["time", "Job time"], ["when", "Submitted"]];
+const val = { name: r => nameOf(r).toLowerCase(), final: r => r.final, held: r => r.val_bpb, tok: r => r.tok.length ? r.tok[r.tok.length - 1] : null,
+              steps: r => r.steps_done, time: r => r.job_s, when: r => r.when };
+const p2 = n => String(n).padStart(2, "0");
+const stamp = s => { if (!s) return "–"; const d = new Date(s * 1000); return `${p2(d.getMonth() + 1)}:${p2(d.getDate())}:${p2(d.getHours())}:${p2(d.getMinutes())}`; };   // in this device's time zone
+function table() {
+  if (editing) return;
+  const rs = rows().slice().sort((a, b) => {
+    const va = val[sortKey](a), vb = val[sortKey](b);
+    if (va == null || vb == null) return (va == null) - (vb == null);
+    return (va < vb ? -1 : va > vb ? 1 : 0) * (sortDesc ? -1 : 1);
+  });
+  const nDel = Object.keys(U.deleted).length, nHid = rows().filter(r => U.hidden[r.id]).length;
+  const changed = nDel || nHid || Object.keys(U.names).length || Object.keys(U.hl).length;
+  $("#tools").innerHTML = "" +
+    (nHid ? `<button data-act="showall">Show ${nHid} hidden</button>` : "") +
+    (nDel ? `<button data-act="restore">Restore ${nDel} deleted</button>` : "") +
+    (changed ? `<button data-act="reset">Reset all changes</button>` : "") +
+    (syncOk === false ? ` <span class="warn">The saved list cannot be reached. Changes stay on this page and are sent when it answers again.</span>` : "");
+  $("#tbl").innerHTML = "<tr>" + COLS.map(c => `<th data-k="${c[0]}" class="${sortKey === c[0] ? "sorted" + (sortDesc ? " desc" : "") : ""}">${c[1]}</th>`).join("") + "</tr>" +
+    rs.map(r => {
+      const s = slotOf(r), tk = val.tok(r), run = r.state === "running" && r.total_steps;
+      return `<tr data-id="${esc(r.id)}" class="${r.kind}${U.hidden[r.id] ? " hidden" : ""}"><td>` +
+        `<button class="swb" data-act="hl" title="Colour this run in the charts" aria-label="Colour this run in the charts" style="${s ? `background:var(--s${s});border-color:var(--s${s})` : ""}"></button>` +
+        `<div class="rowbody"><span class="name">${esc(nameOf(r))}</span>${r.state !== "finished" ? `<span class="st">${esc(r.state)}</span>` : ""}` +
+        `<div class="acts"><button data-act="rename">Rename</button><button data-act="hide">${U.hidden[r.id] ? "Show" : "Hide"}</button><button data-act="delete">Delete</button><button data-act="config">Config</button><button data-act="samples">Samples</button>${r.mix ? `<button data-act="mix">Attnres</button>` : ""}</div></div></td>` +
+        `<td>${f(r.final, 4)}</td><td>${f(r.val_bpb, 4)}${r.val_sets ? `<div style="font-size:.78em;color:var(--mute);white-space:nowrap">${Object.entries(r.val_sets).map(([k, v]) => esc(k) + " " + f(v, 3)).join(" · ")}</div>` : ""}</td><td>${tk == null ? "–" : f(tk / 1e6, 0) + "M"}</td><td>${r.steps_done || "–"}${run ? " / " + r.total_steps : ""}</td>` +
+        `<td>${r.job_s ? f(r.job_s / 60, 1) + " min" + (r.gpus > 1 ? " × " + r.gpus + " GPUs" : "") : "–"}</td><td>${stamp(r.when)}</td></tr>`;
+    }).join("");
+}
+
+// ---- the windows of a row: the config that produced the run, the completions of its samples, and (runs that
+//      tracked them) its block attention residuals
+let win = null;                          // { kind: "config" | "samples" | "mix", id } while a window is open
+let pick = { sample: 0, point: -1, mix: -1, q: "alpha" };   // which sample; which point of the run (-1: the latest one); mix: point and quantity
+const dlg = $("#dlg");
+const lines = o => Object.entries(o).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join("\n");
+// ---- block attention residuals: mix/<id>.json holds, per tracked step and per mix, one value per source
+const mixCache = {};                     // id -> { n: points when fetched, data, failed }
+const MIXQ = { alpha: "Weight", alpha_std: "Weight, spread over tokens", share: "Share of the input", logit: "Logit", logit_std: "Logit, spread over tokens" };
+const MIXNOTE = {
+  alpha: "Mean softmax weight of each source over the tokens of one micro-batch. An even mix (the start, and what a plain residual stream does) gives every source the value in the last column.",
+  alpha_std: "Standard deviation of the weight over tokens: 0 means every token gets the same mix.",
+  share: "Weight times the size of the source, normalised: how much of the mixed vector comes from each source.",
+  logit: "Mean logit of each source, dot(Dq, v / rms(v)). All logits are 0 at the start.",
+  logit_std: "Standard deviation of the logit over tokens." };
+function loadMix(r) {
+  const c = mixCache[r.id];
+  if (c && c.n === r.mix) return c;
+  const e = mixCache[r.id] = { n: r.mix, data: c && c.data };
+  const again = () => { if (win && win.kind === "mix" && win.id === r.id) showWin(); };
+  fetch("mix/" + encodeURIComponent(r.id) + ".json?t=" + Date.now(), { cache: "no-store" }).then(q => q.ok ? q.json() : Promise.reject())
+    .then(d => { e.data = d; again(); }).catch(() => { e.failed = true; again(); });
+  return e;
+}
+const mixName = (d, i) => i === d.cur.length - 1 ? "Output" : `L${(i >> 1) + 1} ${i % 2 ? "mlp" : "attn"}`;
+// per tracked step: how far the mean weights are from an even mix (half the summed absolute difference), and how much
+// a weight varies over tokens; both averaged over the mixes that have more than one source
+function mixSeries(d) {
+  if (d._s) return d._s;
+  const tv = [], sp = [], worst = [];
+  d.alpha.forEach((mixes, p) => {
+    let a = 0, b = 0, n = 0, w = [0, 0];
+    mixes.forEach((v, i) => {
+      if (v.length < 2) return;
+      const t = v.reduce((q, x) => q + Math.abs(x - 1 / v.length), 0) / 2;
+      a += t; b += d.alpha_std[p][i].reduce((q, x) => q + x, 0) / v.length; n++;
+      if (t > w[0]) w = [t, i];
+    });
+    tv.push(a / n); sp.push(b / n); worst.push(w);
+  });
+  return d._s = { tv, sp, worst };
+}
+const MC = { W: 720, H: 190, l: 40, r: 14, t: 10, b: 30 };
+function mixChart(d, pi) {
+  const { tv, sp } = mixSeries(d), { W, H, l, r, t, b } = MC;
+  const x1 = Math.max(1, d.steps[d.steps.length - 1]), y1 = Math.max(0.02, ...tv, ...sp) * 1.12;
+  const sx = v => l + v / x1 * (W - l - r), sy = v => t + (1 - v / y1) * (H - t - b);
+  let g = "";
+  const st = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.25].find(k => y1 / k <= 5) || 0.25;
+  for (let v = 0; v <= y1 + 1e-9; v += st) g += `<line x1="${l}" x2="${W - r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${css("--grid")}"/><text x="${l - 6}" y="${sy(v) + 4}" text-anchor="end">${+v.toFixed(3)}</text>`;
+  const raw = x1 / 6, p10 = Math.pow(10, Math.floor(Math.log10(raw))), sxp = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= raw);
+  for (let v = 0; v <= x1; v += sxp) g += `<text x="${sx(v)}" y="${H - b + 16}" text-anchor="middle">${Math.round(v)}</text>`;
+  g += `<text x="${W - r}" y="${H - 2}" text-anchor="end">optimizer steps</text>`;
+  [[tv, "--s1"], [sp, "--s2"]].forEach(([ys, c]) => {
+    g += `<path d="${ys.map((y, i) => (i ? "L" : "M") + sx(d.steps[i]).toFixed(1) + " " + sy(y).toFixed(1)).join("")}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round"/>`;
+    g += `<circle cx="${sx(d.steps[pi])}" cy="${sy(ys[pi])}" r="4" fill="var(${c})" stroke="${css("--card")}" stroke-width="2"/>`;
+  });
+  g += `<line id="mixX" x1="${sx(d.steps[pi])}" x2="${sx(d.steps[pi])}" y1="${t}" y2="${H - b}" stroke="${css("--mute")}" stroke-dasharray="3 3"/>`;
+  return `<div class="wrap"><svg id="mixC" viewBox="0 0 ${W} ${H}">${g}</svg><div class="tip"></div></div>`;
+}
+function mixTable(d, pi, q) {
+  const nE = d.emb || 1;                 // embedding tables: the token itself, then the tokens 1, 2, .. back
+  const rowsV = d[q][pi], nP = rowsV[rowsV.length - 1].length - nE, even = q === "alpha" || q === "share";
+  const top = q === "alpha" || q === "share" ? 1 : Math.max(1e-9, ...rowsV.map(v => Math.max(...v.map(Math.abs))));
+  const cell = v => v == null ? "<td></td>" : `<td style="background:color-mix(in srgb, var(${v < 0 ? "--s2" : "--s1"}) ${Math.min(55, Math.abs(v) / top * 55).toFixed(0)}%, transparent)">${f(v, 3)}</td>`;
+  let h = `<tr><th>Mix for</th>` + Array.from({ length: nE }, (_, k) => `<th>Emb${k ? " −" + k : ""}</th>`).join("") + Array.from({ length: nP }, (_, k) => `<th>Pair ${k + 1}</th>`).join("") + `<th>Current</th>${even ? "<th>Even mix</th>" : ""}</tr>`;
+  rowsV.forEach((v, i) => {
+    const done = v.length - nE - (d.cur[i] ? 1 : 0);
+    h += `<tr><td>${mixName(d, i)}</td>` + v.slice(0, nE).map(cell).join("") + Array.from({ length: nP }, (_, k) => cell(k < done ? v[k + nE] : null)).join("") +
+      cell(d.cur[i] ? v[v.length - 1] : null) + (even ? `<td class="e">${f(1 / v.length, 3)}</td>` : "") + `</tr>`;
+  });
+  return h;
+}
+function mixQk(d, pi) {
+  return `<tr><th>Layer</th><th>Lowest head</th><th>Mean</th><th>Highest head</th></tr>` +
+    d.qk[pi].map((v, l) => `<tr><td>${d.qk_layers ? d.qk_layers[l] : l + 1}</td><td>${f(v[0], 1)}</td><td>${f(v[1], 1)}</td><td>${f(v[2], 1)}</td></tr>`).join("");
+}
+// KDA layers: per layer the lowest, mean and highest head of the write strength, the decay per token and the output gate
+function mixKda(d, pi) {
+  const g = v => v == null ? "NaN" : f(v, 3);       // NaN: the layer's weights are NaN, it writes nothing any more
+  const three = v => `<td>${g(v[0])}</td><td>${g(v[1])}</td><td>${g(v[2])}</td>`;
+  return `<tr><th rowspan="2">Layer</th><th colspan="3">Write strength</th><th colspan="3">Decay per token</th><th colspan="3">Output gate</th></tr>` +
+    `<tr>` + `<th>Lowest head</th><th>Mean</th><th>Highest head</th>`.repeat(3) + `</tr>` +
+    d.kda.layers.map((l, i) => `<tr><td>${l}</td>${three(d.kda.beta[pi][i])}${three(d.kda.decay[pi][i])}${three(d.kda.ogate[pi][i])}</tr>`).join("");
+}
+function mixHead(r, d, pi) {
+  const s = mixSeries(d), w = s.worst[pi];
+  return `After step ${d.steps[pi]}${r.total_steps ? " of " + r.total_steps : ""}: the mean weights are <b>${f(100 * s.tv[pi], 1)}%</b> away from an even mix on average` +
+    (w[0] > 0 ? ` (most at ${mixName(d, w[1])}: ${f(100 * w[0], 1)}%)` : "") + `, and a weight varies by <b>${f(100 * s.sp[pi], 1)}</b> points from token to token.`;
+}
+function mixBody(r) {
+  const c = loadMix(r), d = c.data;
+  $("#dlgS").textContent = "How each sublayer's input is mixed from the embedding and the earlier pairs of layers, tracked during the run";
+  if (!d) return `<p>${c.failed ? "The tracking data could not be loaded." : "Loading…"}</p>`;
+  const P = d.steps.length, pi = pick.mix < 0 || pick.mix >= P ? P - 1 : pick.mix, q = MIXQ[pick.q] ? pick.q : "alpha";
+  return `<p id="mixH">${mixHead(r, d, pi)}</p>` +
+    `<div class="key"><span><i style="background:var(--s1)"></i>Distance of the mean weights from an even mix (0 = even, 1 = everything moved)</span><span><i style="background:var(--s2)"></i>Spread of a weight over tokens</span></div>` +
+    mixChart(d, pi) +
+    `<div class="pick" style="margin-top:10px"><span class="ctl">Show <span class="seg">` + Object.entries(MIXQ).map(([k, v]) => `<button data-act="mix-q" data-q="${k}" class="${k === q ? "on" : ""}">${v}</button>`).join("") + `</span></span></div>` +
+    `<div class="pick"><span class="ctl">Step <input type="range" id="mixR" min="0" max="${P - 1}" value="${pi}" aria-label="Tracked step"> <b id="mixL">${d.steps[pi]}</b></span><span class="ctl">Click the chart or use the arrow keys.</span></div>` +
+    `<p>${MIXNOTE[q]} Rows: the mix that feeds each sublayer. Columns: its sources; "Current" is what the pair of layers being computed has produced so far.</p>` +
+    `<div class="scroll"><table class="mx" id="mixT">${mixTable(d, pi, q)}</table></div>` +
+    (d.qk && d.qk[pi] && d.qk[pi].length ? `<h3>Attention scale: the largest logit a head can produce (its learned scale × √head width)</h3><div class="scroll"><table class="mx" id="mixK">${mixQk(d, pi)}</table></div>` : "") +
+    (d.kda ? `<h3>KDA layers: write strength, decay of the state per token (1 = nothing forgotten) and output gate, means over tokens</h3><div class="scroll"><table class="mx" id="mixD">${mixKda(d, pi)}</table></div>` : "");
+}
+// move to another tracked step without rebuilding the window (the slider keeps the pointer)
+function mixStep(pi) {
+  const r = win && D.runs.find(q => q.id === win.id), c = r && mixCache[r.id], d = c && c.data; if (!d) return;
+  pick.mix = Math.max(0, Math.min(d.steps.length - 1, pi));
+  const q = MIXQ[pick.q] ? pick.q : "alpha", sld = $("#mixR");
+  $("#mixH").innerHTML = mixHead(r, d, pick.mix); $("#mixL").textContent = d.steps[pick.mix];
+  $("#mixT").innerHTML = mixTable(d, pick.mix, q); if ($("#mixK")) $("#mixK").innerHTML = mixQk(d, pick.mix);
+  if ($("#mixD")) $("#mixD").innerHTML = mixKda(d, pick.mix);
+  if (sld && +sld.value !== pick.mix) sld.value = pick.mix;
+  const old = $("#mixC").parentNode; old.outerHTML = mixChart(d, pick.mix); mixWire();
+}
+function mixWire() {
+  const svg = $("#mixC"); if (!svg) return;
+  const r = D.runs.find(q => q.id === win.id), d = mixCache[r.id].data, tip = svg.parentNode.querySelector(".tip"), s = mixSeries(d);
+  const at = ev => { const bb = svg.getBoundingClientRect(), x = ((ev.clientX - bb.left) / bb.width * MC.W - MC.l) / (MC.W - MC.l - MC.r) * d.steps[d.steps.length - 1];
+    let best = 0; d.steps.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(d.steps[best] - x)) best = i; }); return best; };
+  svg.onpointermove = ev => {
+    const i = at(ev), wr = svg.parentNode.getBoundingClientRect(), tx = ev.clientX - wr.left;
+    tip.innerHTML = `<div style="color:var(--mute)">step ${d.steps[i]}</div><div><span class="sw" style="background:var(--s1)"></span>from an even mix <b>${f(100 * s.tv[i], 1)}%</b></div><div><span class="sw" style="background:var(--s2)"></span>spread over tokens <b>${f(100 * s.sp[i], 1)}</b></div>`;
+    tip.style.display = "block";
+    tip.style.left = Math.max(4, Math.min(wr.width - tip.offsetWidth - 4, tx + (tx > wr.width / 2 ? -tip.offsetWidth - 14 : 14))) + "px";
+    tip.style.top = Math.max(4, ev.clientY - wr.top - tip.offsetHeight - 10) + "px";
+  };
+  svg.onpointerleave = () => { tip.style.display = "none"; };
+  svg.onclick = ev => mixStep(at(ev));
+}
+
+function windowBody(r) {
+  if (win.kind === "mix") return mixBody(r);
+  if (win.kind === "config") {
+    const c = r.config || {};
+    const dataPart = c.data && c.data.train ? `<h3>Data</h3><pre>${esc("training  " + c.data.train + "\nheld-out  " + c.data.val)}</pre>` : "";
+    if (c.earlier) { $("#dlgS").textContent = "Earlier run: the settings its log recorded"; return dataPart + `<pre>${esc(JSON.stringify(c.earlier, null, 2))}</pre>`; }
+    const on = { olivia: "Olivia (GH200)", birget: "birget (A100)", modal: "Modal (H200)" }[c.where];
+    $("#dlgS").textContent = "Job " + (c.job || "?") + (on ? " on " + on : "") + (c.submitted ? " · submitted " + new Date(c.submitted * 1000).toLocaleString() : "");
+    const ov = c.overrides && c.overrides.length;
+    return dataPart + (ov ? `<h3>Changed on the command line for this run</h3><pre>${esc(c.overrides.join("\n"))}</pre>` : "") +
+      (c.file ? `<h3>Config file as this run read it${ov ? " (with the changes above)" : ""}</h3><pre>${esc(JSON.stringify(c.file, null, 2))}</pre>` : `<p>No config file was kept for this run.</p>`) +
+      (c.derived ? `<h3>Derived from n_layer</h3><pre>${esc(lines(c.derived))}</pre>` : "") +
+      (c.fixed ? `<h3>Fixed values (src/config.py)</h3><pre>${esc(lines(c.fixed))}</pre>` : "");
+  }
+  const s = r.samples;
+  $("#dlgS").textContent = s ? `Completions of up to ${s.new_tokens} tokens, written during the run` : "";
+  if (!s) return `<p>This run recorded no samples.</p>`;
+  if (!s.points.length) return `<p>No completions yet. The first ones come after the first of the run's sample points.</p>`;
+  const si = Math.min(pick.sample, s.prompts.length - 1), pi = pick.point < 0 || pick.point >= s.points.length ? s.points.length - 1 : pick.point;
+  const pt = s.points[pi], o = pt.out[si], text = v => `<pre><span class="p">${esc(s.prompts[si])}</span>${esc(v)}</pre>`;
+  return `<div class="pick"><span class="ctl">Sample <span class="seg">` + s.numbers.map((n, i) => `<button data-act="pick-sample" data-i="${i}" class="${i === si ? "on" : ""}">${n}</button>`).join("") + `</span></span>` +
+    `<span class="ctl">After step <span class="seg">` + s.points.map((p, i) => `<button data-act="pick-point" data-i="${i}" class="${i === pi ? "on" : ""}">${p.step}</button>`).join("") + `</span></span></div>` +
+    `<p>Point ${pt.k} of ${pt.of}: after step ${pt.step}${r.total_steps ? " of " + r.total_steps : ""}. The prompt is grey. The arrow keys change the step.</p>` +
+    `<h3>Greedy: always the most likely next token</h3>${text(o.greedy)}` +
+    `<h3>Sampled at temperature ${s.temperature}, with the same random numbers at every step and in every run</h3>${text(o.sampled)}`;
+}
+function showWin() {
+  const r = win && D.runs.find(q => q.id === win.id);
+  if (!r) { if (dlg.open) dlg.close(); return; }
+  $("#dlgT").textContent = nameOf(r) + ({ config: ": config", mix: ": block attention residuals" }[win.kind] || ": samples");
+  $("#dlgB").innerHTML = windowBody(r);
+  if (win.kind === "mix") mixWire();
+  if (!dlg.open) dlg.showModal();
+}
+dlg.addEventListener("close", () => { win = null; });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("input", e => { if (e.target.id === "mixR") mixStep(+e.target.value); });
+addEventListener("keydown", e => {
+  if (!win || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  if (win.kind === "mix") {
+    const c = mixCache[win.id], n = c && c.data ? c.data.steps.length : 0; if (!n) return;
+    e.preventDefault(); return mixStep((pick.mix < 0 || pick.mix >= n ? n - 1 : pick.mix) + (e.key === "ArrowRight" ? 1 : -1));
+  }
+  if (win.kind !== "samples") return;
+  const r = D.runs.find(q => q.id === win.id), n = r && r.samples ? r.samples.points.length : 0; if (!n) return;
+  const cur = pick.point < 0 || pick.point >= n ? n - 1 : pick.point;
+  pick.point = Math.max(0, Math.min(n - 1, cur + (e.key === "ArrowRight" ? 1 : -1))); e.preventDefault(); showWin();
+});
+
+function freeSlot() { const used = new Set(rows().map(slotOf)); for (let s = 1; s <= 8; s++) if (!used.has(s)) return s; return 0; }
+function act(a, id, el) {
+  if (a === "close") return dlg.close();
+  if (a === "pick-sample") { pick.sample = +el.dataset.i; return showWin(); }
+  if (a === "pick-point") { pick.point = +el.dataset.i; return showWin(); }
+  if (a === "mix-q") { pick.q = el.dataset.q; return showWin(); }
+  if (a === "config" || a === "samples" || a === "mix") { win = { kind: a, id }; pick.point = pick.mix = -1; return showWin(); }
+  const r = D.runs.find(q => q.id === id);
+  let op = null;                           // the change, as sent to the server; shown here at once
+  if (a === "hide") { const on = !U.hidden[id]; if (on) U.hidden[id] = 1; else delete U.hidden[id]; op = { op: "hide", id, on }; }
+  else if (a === "delete") { U.deleted[id] = 1; op = { op: "delete", id }; }
+  else if (a === "restore") { U.deleted = {}; op = { op: "restore" }; }
+  else if (a === "showall") { U.hidden = {}; op = { op: "showall" }; }
+  else if (a === "reset") {
+    if (!confirm("Reset the names, colours, hidden and deleted rows? This applies to all your devices.")) return;
+    U = Object.assign(blankU(), { rev: U.rev }); op = { op: "reset" };
+  }
+  else if (a === "hl") {
+    let s = 0;
+    if (!slotOf(r)) { s = freeSlot(); if (!s) return alert("All eight colours are in use. Uncolour a row first."); }
+    U.hl[id] = s; op = { op: "hl", id, slot: s };
+  }
+  else if (a === "rename") {
+    const span = el.closest("tr").querySelector(".name");
+    editing = true;
+    span.innerHTML = `<input value="${esc(nameOf(r))}" aria-label="Row name">`;
+    const inp = span.querySelector("input"); inp.focus(); inp.select();
+    const done = ok => {
+      if (!editing) return;
+      editing = false;
+      let ren = null;
+      if (ok) {
+        const v = inp.value.trim(), name = v && v !== r.name ? v : "";      // empty: back to the run's own name
+        if ((U.names[id] || "") !== name) { if (name) U.names[id] = name; else delete U.names[id]; ren = { op: "rename", id, name }; }
+      }
+      render();
+      if (ren) push(ren);
+    };
+    inp.onkeydown = e => { if (e.key === "Enter") done(true); else if (e.key === "Escape") done(false); };
+    inp.onblur = () => done(true);
+    return;
+  }
+  render();
+  if (op) push(op);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (b) { const tr = b.closest("tr"); return act(b.dataset.act, tr ? tr.dataset.id : null, b); }
+  const th = e.target.closest("th[data-k]"); if (th) { if (sortKey === th.dataset.k) sortDesc = !sortDesc; else { sortKey = th.dataset.k; sortDesc = false; } table(); }
+});
+
+document.addEventListener("change", e => {
+  if (e.target.id === "fsrc") setFilter("source", e.target.value); else if (e.target.id === "fmin") setFilter("minutes", e.target.value);
+});
+
+function render() {
+  filters(); table(); draw();
+  if (win) showWin();
+}
+document.querySelectorAll("#xsel button").forEach(b => b.onclick = () => {
+  xmode = b.dataset.x; document.querySelectorAll("#xsel button").forEach(o => o.classList.toggle("on", o === b)); axUI(); draw();
+});
+const maBtns = document.querySelectorAll("#masel button");
+const maShow = () => maBtns.forEach(o => o.classList.toggle("on", +o.dataset.ma === ma));
+maBtns.forEach(b => b.onclick = () => { ma = +b.dataset.ma; try { localStorage.setItem("moe14min.ma", ma); } catch (e) {} maShow(); draw(); });
+maShow();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
+async function poll() {
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.statusText);
+    const n = await r.json();
+    const first = !D.updated;
+    if (first) takeState(n.rows || {});
+    if (first || n.updated !== D.updated) { D = n; render(); }
+    if (first) {
+      pull();
+      setInterval(pull, 15000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+    }
+  } catch (e) {
+    if (!D.updated) $("#filters").textContent = "Couldn’t load runs. Retrying…";
+  }
+  setTimeout(poll, D.status === "finished" ? 60000 : 20000);
+}
+axUI();
+poll();
+</script>
+</body>
+</html>

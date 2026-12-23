@@ -1,0 +1,49 @@
+{
+  "_about": "Main config: the settings of the 14-minute runs with one micro-batch per step (64 rows of 2,048 tokens). Run with: scripts/train.py --config configs/main.json (command-line values win). Anything not listed falls back to src/config.py. Keys starting with _ are ignored.",
+  "architecture": {
+    "n_layer": 12,
+    "d_model": 768,
+    "head_dim": 64,
+    "n_head": 12,
+    "n_expert": 256,
+    "top_k": 8,
+    "d_expert": 384,
+    "vocab": 32768,
+    "ctx": 2048,
+    "block_sublayers": 4,
+    "norm_eps": 1e-06,
+    "rope_base": 10000.0,
+    "init_std": 0.02,
+    "zero_init_out": true
+  },
+  "batch": {
+    "batch_seqs": 64,
+    "micro_seqs": 64
+  },
+  "optimizer": {
+    "_lr": "The one learning rate: it multiplies every group's step (Muon, Adam, weight decay), so it is the main knob.",
+    "lr": 0.0006,
+    "warmup_steps": 100,
+    "decay_frac": 0.2,
+    "weight_decay": 0.1,
+    "muon_momentum": 0.95,
+    "ns_steps": 5,
+    "adam_betas": [
+      0.9,
+      0.95
+    ],
+    "adam_eps": 1e-08,
+    "qk_clip_tau": 100.0,
+    "bias_rate": 0.001,
+    "bias_off_frac": 0.05
+  },
+  "run": {
+    "_budget_minutes": "Job time for the whole run, start-up included. The step count is fixed from the measured step time after 12 steps; 'steps' is only the first guess. Set budget_minutes to 0 to run exactly 'steps' steps (then also set total_steps under optimizer).",
+    "budget_minutes": 14,
+    "steps": 1580,
+    "packed": true,
+    "seed": 0,
+    "eval_every": 0,
+    "eval_seqs": 64
+  }
+}

@@ -1,0 +1,3 @@
+{{task}}
+
+When you are done, reply \boxed{done}.
