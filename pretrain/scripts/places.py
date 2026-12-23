@@ -28,7 +28,7 @@ PLACES = {
     "birget": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="A100", max_gpus=8,
                    ckpt="/data/students/wiwal2741/experiments/ratmodel/train/ckpt"),
     "modal": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="H200", max_gpus=8,
-                  python="/data/students/wiwal2741/venvs/mwdf-py311/bin/python"),      # the venv that has the modal package
+                  python="/data/students/wiwal2741/system/venvs/mwdf-py311/bin/python"),      # the venv that has the modal package
 }
 DOWN = ("If this says 'Permission denied' or names a control socket, the shared ssh connection is down: "
         "reconnect the uib session, then run this again.")

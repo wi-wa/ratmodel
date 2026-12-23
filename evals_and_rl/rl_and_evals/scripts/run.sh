@@ -23,5 +23,5 @@ mkdir -p "$cache"
 exec env OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD" XDG_CACHE_HOME="$cache" \
     RL_CKPT=/data/students/wiwal2741/experiments/ratmodel/rl_and_evals/ckpt/step_33208.pt \
     RL_TOKENIZER=/data/students/wiwal2741/experiments/ratmodel/train/data/sft_v1_t32768/tokenizer.json \
-    CUDA_VISIBLE_DEVICES="${GPU:-3}" PATH="/data/students/wiwal2741/venvs/sglang/bin:/usr/local/cuda-13.0/bin:$PATH" \
+    CUDA_VISIBLE_DEVICES="${GPU:-3}" PATH="/data/students/wiwal2741/system/venvs/sglang/bin:/usr/local/cuda-13.0/bin:$PATH" \
     LD_LIBRARY_PATH="/usr/local/cuda-13.0/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" "$@"

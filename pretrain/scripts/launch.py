@@ -38,7 +38,7 @@ sys.path.insert(0, L)
 from places import DOWN, PLACES, RES, code, sync
 from src.config import DATA, data_tag, from_file
 
-MODAL = "/data/students/wiwal2741/venvs/mwdf-py311/bin/modal"
+MODAL = "/data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal"
 PAGE = "https://mainframe.tail61570b.ts.net:8443/v/projects/ratmodel/pretrain/sweeps_ablations_plots/index.html"
 MAN = os.path.join(RES, "live_runs.json")
 

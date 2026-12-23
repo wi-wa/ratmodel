@@ -35,7 +35,7 @@ elif [ -d /data/students/wiwal2741 ]; then
         fi
         echo "run.sh: GPU $CUDA_VISIBLE_DEVICES of birget"
     fi
-    exec env "${vars[@]}" CUDA_VISIBLE_DEVICES="$CUDA_VISIBLE_DEVICES" PATH="/data/students/wiwal2741/venvs/sglang/bin:/usr/local/cuda-13.0/bin:$PATH" \
+    exec env "${vars[@]}" CUDA_VISIBLE_DEVICES="$CUDA_VISIBLE_DEVICES" PATH="/data/students/wiwal2741/system/venvs/sglang/bin:/usr/local/cuda-13.0/bin:$PATH" \
         LD_LIBRARY_PATH="/usr/local/cuda-13.0/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" "$@"
 else
     exec env "${vars[@]}" "$@"
