@@ -171,7 +171,7 @@ def metrics(z, y, wt):
 # 127.0.0.1:8387 on this VPS to its port on birget through the existing ssh master; "shut down" stops it.
 AGENT = "projects/ratmodel/traces_collect_and_filter"
 BIRGET_DIR = "/data/students/wiwal2741/experiments/ratmodel/traces"
-WORKER_PY = "/data/students/wiwal2741/venvs/k2horizon/bin/python"
+WORKER_PY = "/data/students/wiwal2741/system/venvs/k2horizon/bin/python"
 FWD_PORT, RESERVE_GB = 8387, 20
 WSTATE = os.path.join(ROOT, "labeler", "worker.json")              # {port, token, gpus, since} of the running worker
 GRID_KEYS = ("h", "lr", "wd", "drop_in", "drop_hid", "val_frac", "balance", "ctx", "layers", "layer")

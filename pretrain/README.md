@@ -602,7 +602,7 @@ scripts/oj <jobname> <minutes> python3 scripts/train.py --config configs/main.js
 # on birget the same without a queue
 python3 scripts/places.py sync birget
 arun start <name> -d /data/students/wiwal2741/experiments/ratmodel/train/claude -- 'scripts/run.sh python3 scripts/check.py small'
-# on Modal (from birget's copy; <modal> is /data/students/wiwal2741/venvs/mwdf-py311/bin/modal)
+# on Modal (from birget's copy; <modal> is /data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal)
 ssh birget 'cd /data/students/wiwal2741/experiments/ratmodel/train/claude && MOE_GPU=H200:1 <modal> run scripts/modal_app.py --run-id test1 --corpus mix_v2_tok32k --train-args "--config configs/main.json total_steps=40 warmup_steps=4" --wait'
 ```
 
