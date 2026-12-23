@@ -45,8 +45,14 @@ Under `/data/students/wiwal2741/experiments/ratmodel/`:
 - `train/ckpt/m1130_005049` (steps 18000 and 20000): the only copy of that run's checkpoints (read-only, with checksums).
 - `traces/stage_tables/m1209_073133`: which training stage used each trace; read by the trace export.
 
-Known duplicates on birget: byte-identical copies of the three older tokenised corpora, and three copies of
-Olivia checkpoints.
+Second copies on birget, kept on purpose: the three older tokenised corpora (`train/data/`), and the checkpoints
+`step_31308.pt` (cooldown end) and `step_33208.pt` (final SFT model) of the last run.
+
+Only on Olivia, in the work area that is not backed up: `m1207_145816/step_2940.pt` (birget's copy was deleted on
+23 Dec 2026) and every other checkpoint of the last run.
+
+Deleted on birget on 23 Dec 2026: the obsolete raw-corpus builds `corpus_v2/20261218` and `corpus_v2/preview`, and
+the training files of `train/data/mix_v3_tok32k` (its tokenizer and held-out files stay; `mix3_build.py` can rebuild it).
 
 ## Logs, results and pages: VPS
 
