@@ -16,8 +16,10 @@ This repository holds all the code. It holds no data: see [DATA.md](DATA.md) for
 | `sft/` | Supervised fine-tuning after the cooldown: data build and launch. Uses the model in `pretrain/`. |
 | `evals_and_rl/` | Evaluations and the reinforcement-learning stage (`rl_and_evals/`), and the LessWrong benchmark environment (`lesswrongbench/`). |
 
-`datacollection/` and `sft/` are being filled in during the December 2026 integration: the data collection code is
-coming from birget, and the SFT scripts are still inside `pretrain/scripts/`.
+`sft/` is still to be filled in: the SFT scripts are inside `pretrain/scripts/` until the December 2026 run's main
+phase is under way.
+
+There is one branch, `main`, and all code on it is current. Pull with rebase before pushing; never force-push.
 
 ## Rules
 
