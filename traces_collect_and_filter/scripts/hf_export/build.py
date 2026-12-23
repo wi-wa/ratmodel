@@ -2,7 +2,7 @@ from pathlib import Path
 import csv, os, re, hashlib, orjson as j, sys, time
 from collections import Counter, defaultdict
 T=Path('outputs/hf-ratmodel-traces-20261223')
-R=Path('/data/students/wiwal2741/system/tmp/ratmodel_m1209_073133_q9lqpezn')
+R=Path('../traces/stage_tables/m1209_073133')
 H=Path('outputs/hf-ratmodel-20261221')
 A=Path('../traces/agentic_cleaned_traces_sft/agentic_cleaned_traces_sft.jsonl')
 K=sorted(Path('../traces/cleaned_kimi_sft').glob('*.jsonl'))
