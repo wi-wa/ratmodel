@@ -876,6 +876,56 @@ of 320. No corpus was built and no run started; benchmark steps only (scripts/be
   forward 13.1), depth-mix backward 8.6%, expert products ~25%, MTP head 4.3%. The recurrence is latency-bound: a pass costs
   ~5 ms whether it has 40 chains (4 rows x 10 heads) or 64, so more rows per micro-batch is what would lower its share.
 
+## The December run (23 Dec 2026): 20 layers, 288 GPU-hours (plans/run_dec23.md)
+
+The user approved the plan of master/claude on 23 Dec ("Ok to start now"). Model: 20 layers, width 1,280, layers 5-14 run
+3 times (40 passes), 256 experts of 320 (top 8, one always on), 10 query heads on 2 key/value heads (`kv_ratio=5`), MTP
+head; 666.5M flop parameters, 6.43B in all.
+
+**Code.** The Codex agent's fast path for this model at 8k (`../cdx_pretrain_and_sft`, FAST20.md / TUNE.md; 23.1% MFU at
+128 rows) is merged (`fast20=1`, needs `--shard 2`, micro-batch 4, `kda_segments=-1`; its checks in scripts/tune/). fast20
+refuses document masking (it has no document-reset attention or KDA resets), so the main phase runs without it, with
+RoPE base 1e6 from step 0; the cooldown and SFT use the original path (`fast20=0`, `--shard 3`, micro-batch 2,
+`recompute_qkv=1 recompute_moe=14`, `doc_mask=1`), 13.35% MFU at 32k in the Codex agent's study. New in this folder for the
+run: `train_repeats.npy` (a document's passes in one corpus; src/packing.py `spread_order` puts copy j of a document with k
+passes at a random point of the j-th k-th of the phase, so every source is spread over the whole phase and copies lie
+apart), a packing cache (`<corpus>/pack_cache/`), `--ckpt_keep` / `--ckpt_protect`, `--phase_continues`, config
+`lr_start` (SFT goes on from 0.1 to 0.01 of the peak), scripts/run23/ (corpus build, phase runner, launcher, page).
+
+**Corpora** (scripts/run23/build.py, on an Olivia CPU node from the Hugging Face dataset `Ambulare/ratmodel`, downloaded by
+scripts/run23/hf_fetch.sh with sha256 checks; mix_v3's tokenizer):
+
+| Corpus | Rows | Content | Tokens | Steps |
+|---|---|---|---:|---:|
+| `r23_main_t8192` | 128 x 8,192 | articles 6.995B x3, raw 0.807B x4, code/maths 3.975B x2, Kimi 1.460B x2, agentic 1.834B x2 | 15.07B unique, 38.75B with passes | 36,943 |
+| `r23_cool_t32768` | 32 x 32,768 | articles 2.5B (high-priority sources, at most N per source), all raw, code/maths top 0.65B by score (per set, in proportion), Kimi 0.45B, agentic 1.4B | 5.81B | 5,554 |
+| `r23_sft_t32768` | 32 x 32,768 | successful agentic traces 1.3B (loss on assistant turns), replay on all tokens: articles 0.2B, raw 0.15B, code 0.05B, Kimi 0.1B | 1.80B | 1,719 |
+
+Formats as in the last run: articles and code `<bos>text<eos>`; raw title, body, "Comments", comments depth-first; Kimi in
+mwdf's chat template with every turn's reasoning; agentic traces in the cooldown's tool format. Left out of all three:
+the 2,885 held-out raw documents and the 27,404 articles written from them; the 661 raw documents sharing a 13-word
+sequence with mix_v2's held-out LessWrong / Scott and their articles; mix_v3's 561 held-out articles (all found in the
+export) with every article and raw document of their sources (54,983 articles left out in all). The Hugging Face Kimi and
+agentic exports already exclude the last run's held-out conversations and traces (no hash matches). Held-out sets,
+identical in all three corpora: articles (first), kimi, lesswrong, scott, web, traces (mix_v3's), agentic and
+agentic_asst (cool_v1's / sft_v1's), raw (new: 670 held-out raw documents of at most 16,384 tokens, 1.5M tokens) and code
+(new: 1.0M tokens). The headline weighs articles, kimi, raw, code and agentic (SFT: agentic_asst) by their share of the
+phase's trained tokens. Raw renders to 837M tokens (the plan's 819M counts without our comment headers). The 22,738
+dialogues were not on Hugging Face when the corpora were built: if they come before the cooldown starts, the cooldown
+corpus is rebuilt with them (3 passes).
+
+**Schedule.** Peak lr 1.50e-3 by the batch rule (`lr=0.0026390` at 128 rows of 8,192 = 256 rows of 4,096, steps_horizon
+over the 42,497 steps of main + cooldown), 100 warm-up steps, constant to step 31,402 (85% of the main phase), then linear
+to 0.1 of the peak at step 42,497 (0.55 at the switch to 32k). SFT (prepared, not started): 0.1 -> 0.01 over 1,719 steps,
+optimizer state carried over. Weight decay 0.3, bias_rate 3e-3, MTP weight 0.3.
+
+**Mechanics.** scripts/run23/launch_run.py: the code frozen at a commit (Olivia `pretrain/run23_code_<commit>`), the
+phases in `<ckpt dir>/phases.json`, a chain of 4-hour Slurm jobs (singleton) each running scripts/run23/phase.py, which
+resumes from the newest checkpoint and runs the main or the cooldown phase (and goes on into the cooldown in the same
+job when the main phase ends inside it). Checkpoints about every 790 steps (newest 3 kept, plus the main phase's last),
+evaluations and samples (the last run's 8 prompts) about every 1,570 steps, a record every step. Page: aviz `run_dec23`
+(scripts/run23/page.py, rebuilt by track.py about every 20 s; GPU-hours from sacct every 5 minutes).
+
 ## Where the logs are, and what must not be deleted
 
 The step logs and the page are the record of every run. They are kept in these places:

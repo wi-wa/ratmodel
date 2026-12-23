@@ -65,6 +65,10 @@ on Olivia from Hugging Face. Exact counts with our tokenizer (from birget):
 - Dialogues: the user wants the 22,738 generated dialogues "in pretrain and cooldown" but not in SFT. They are
   not on Hugging Face yet (birget has to upload them to `data/dialogues/`). If they are there when you build the
   main corpus, include them (3 passes); if not, build without them and put them into the cooldown only.
+  Facts from birget (23 Dec): one file `data/dialogues/dialogues-00000.jsonl`, 22,738 rows, 27,107,954 content
+  tokens (28,245,099 with the 9 Dec chat template; 371,469 turns). Rows have `source_id`, `token_count`, `category`
+  and `messages` (a list of role / content, user first). Apply the same held-out filter by `source_id`: 447
+  dialogues go, 22,291 stay (26.6M tokens). 1,331 dialogues end on a user turn.
 
 ### The mix
 
