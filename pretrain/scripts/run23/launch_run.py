@@ -101,6 +101,9 @@ for i in range(a.jobs):
     jobs.append(out.strip().splitlines()[-1])
 print("jobs:", ",".join(jobs))
 MAN = os.path.join(RES, "live_runs.json")
+sys.path.insert(0, L)
+from src.config import from_file
+cfg_json = json.loads(from_file(json.load(open(os.path.join(L, "configs", "main.json"))), [o for o in main if "=" in o and not o.startswith("--")])[0].to_json())
 import fcntl
 with open(os.path.join(RES, ".live_runs.lock"), "w") as lk:
     fcntl.flock(lk, fcntl.LOCK_EX)
@@ -110,7 +113,7 @@ with open(os.path.join(RES, ".live_runs.lock"), "w") as lk:
                     slot=next((s for s in range(1, 9) if s not in used), 0), lr=lr, config=f"results/{rid}.config.json",
                     overrides=main, cool_overrides=cool, data={"train": "r23_main_t8192/train_tokens.bin", "val": "r23_main_t8192/val_tokens.bin"},
                     where="olivia", gpus=4, submitted=int(time.time()), commit=commit, code=CODE, ckpt=CK,
-                    page="run_dec23", page_title="December run (20 layers)", tests_gpuh=a.tests_gpuh))
+                    page="run_dec23", page_title="December run (20 layers)", tests_gpuh=a.tests_gpuh, cfg=cfg_json))
     open(MAN + ".tmp", "w").write("[\n" + ",\n".join(" " + json.dumps(m) for m in man) + "\n]\n")
     os.replace(MAN + ".tmp", MAN)
 print(f"run {rid}: first job {jobs[0]} queued, {len(jobs) - 1} held (scontrol release {','.join(jobs[1:])} after the stability check)")
