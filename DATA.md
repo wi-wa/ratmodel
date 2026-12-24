@@ -73,8 +73,9 @@ environments and no trace data are left:
 - `data_collection/corpus_v2` (9.5 GiB): the raw corpus build. Its `sources/` are identical, record for record, to
   `data/raw_data` on Hugging Face (238,075 records, checked 24 Dec); `inputs/`, the indexes and `history.sqlite`
   exist only here.
-- `data_collection/raw_data` (1.6 GiB): the first version of the raw corpus. Every record links to a Hugging Face
-  record; the exact first-version text of about 5,600 records (later merged into another edition) exists only here.
+- `data_collection/raw_data` (1.6 GiB): the first version of the raw corpus. It is fully on Hugging Face: all 53,359 records
+  read back exactly (title, body, comments with ids and parents) through the version-1 overrides stored with the
+  published records (5,573 body, 380 title, 35,644 comment overrides; checked by birget_master, 24 Dec).
 - `data_collection/sites` (0.65 GiB): the source of the source-explorer site (local git repositories without a
   remote; the built site is live and does not need birget) and browser tools.
 - `synthetic_articles/outputs` (0.1 GiB): the four input files of the site publisher and the upload receipts.
