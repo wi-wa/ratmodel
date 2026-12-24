@@ -385,5 +385,7 @@ The exact launch files are in `m1223_204517_launch/`.
 - `birget_dev/` (added by birget_master, 24 Dec): 37 logs and one-off scripts that existed only in birget's code
   copies (SFT v1-v5 checks and smoke tests, the 7 Dec code tests, the cooldown and SFT tests of 8-9 Dec); its README
   lists them. Those copies, and birget's `logs/` (all 264 files contained here), were deleted on 24 Dec.
+  `birget_dev/job_logs/` (also 24 Dec): what 98 jobs on birget printed between 25 Nov and 9 Dec (tokenizer and corpus
+  builds, checks and profiles of the model code, evaluations, everything the SFT runs v1 to v5 printed).
 - Not here yet: the December run's own step log (it is still running). Add it with `scripts/pack_logs.py pack
   --skip none` when it ends.

@@ -23,3 +23,26 @@ rate and its factor, rows per step, warm-up and decay.
 
 Private details were replaced on 24 Dec 2026 (nothing else changed): the user's folder on birget's `/data` -> `$BIRGET_DATA`,
 its `experiments/ratmodel` -> `$BIRGET_ROOT` (the pretrain README, "Local values").
+
+## `job_logs/`: what 98 jobs on birget printed (25 Nov to 9 Dec), added on 24 Dec 2026
+
+Each file is the output of one job as birget's job runner saved it: the first and the last line are the runner's
+(start time and folder, end time and exit code), the rest is what the job printed. These 98 had no copy in this
+repository. Not repeated here: the outputs of the m-runs (`../logs/<run>.out.xz` holds the same text). For the SFT runs
+v1 to v5 the step logs are in `../results/sft/`; `job_logs/` adds everything else those runs printed, with their samples.
+The files are packed with xz; `job_logs/SHA256SUMS` lists them as they are after unpacking.
+
+| date (2026) | folder on birget | names | what |
+| --- | --- | --- | --- |
+| 25 Nov | `pretrain_nemotron` | `nemo-*`, `tok-train*`, `tok2-prep*`, `modal-upload` | downloading and cutting the Nemotron-CC web corpus (10B tokens), training its two tokenizers, uploading the result to Modal |
+| 25 and 26 Nov | `pretrain_modal`, `pretrain` | `modal-test*`, `modal-smoke`, `ckpt-fetch`, `mix-modal-put`, `bigram-put` | first test runs on Modal and the uploads for them |
+| 26 Nov | `pretrain_eval` | `bpb-*`, `away-eval`, `ours-eval`, `del-eval` | bits per byte of public models (GPT-2, SmolLM2, Pythia, Qwen3.5-2B-Base and others) and of our checkpoint of step 18,600 on the same rows |
+| 26 Nov | `pretrain_mix`, `pretrain/claude` | `mix-*`, `bigram-count` | building `mix_v1_tok32k` and counting its bigrams |
+| 26 and 27 Nov | `pretrain/claude` | `*-check`, `*-diag*`, `*-prof`, `kda-ck` | checks, diagnostics and speed profiles of the model code while the architecture was tuned; the name is the variant under test |
+| 30 Nov to 2 Dec | `pretrain/claude_sft` to `claude_sft5` | `sft_lr0*`, `sft_test_lr0*`, `sft2b_lr01`, `sft3_lw`, `sft4_lw`, `sft5_lw` | everything the SFT runs v1 to v5 printed |
+| 30 Nov to 2 Dec | the same | `gsm_*`, `v?_gsm_*`, `fastdec_check`, `v*_samples`, `v?_on_mix?`, `v5_mid_eval`, `sft?_prep` | GSM8K with the last and with averaged checkpoints, decoder checks, samples, evaluation on the other SFT mixes, data preparation |
+| 6 to 9 Dec | `pretrain/stats`, `pretrain/mix3`, `pretrain/cool` | `article_stats`, `mix3_*`, `cool_*`, `sft_build` | building `mix_v3`, the cooldown corpus and the SFT corpus |
+| 7 to 9 Dec | `pretrain/claude_dev6` and others | `dev_*`, `chaintest`, `sampletest`, `samples2940`, `sft_test`, `sft_test2`, `ckpt_copy` | the code tests before the run m1209_073133 (their step logs are in `claude_dev6/` and `claude_sftdev/` above) |
+
+Private details were replaced in these files as well (nothing else changed): the user's folder on birget's `/data` ->
+`$BIRGET_DATA`, links to Modal apps -> `<Modal app link>`.

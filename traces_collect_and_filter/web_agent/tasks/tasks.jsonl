@@ -1,0 +1,1024 @@
+{"prompt": "Which IP rating does the Garmin Fenix 8 carry in its official specifications?"}
+{"prompt": "For the sudo vulnerability CVE-2021-3156 (Baron Samedit), compare the fixed versions Debian and Red Hat list, and note where either still marks older releases as unfixed or end-of-life."}
+{"prompt": "I'm curious about Paris's Nuit Blanche. Look at the most recent edition's official programme and tell me which arrondissement hosted the largest number of official installations."}
+{"prompt": "On Windows behind our company proxy, git gives 'SSL certificate problem: unable to get local issuer certificate'. Which git config option in the docs points git at a custom CA bundle?"}
+{"prompt": "Pick the fifth-longest river on a reference list of the world's longest rivers, find the countries its basin covers, and report the population of the most populous of those countries in the latest UN estimate."}
+{"prompt": "What is Kenya's official population according to its latest census? Give the census year and the agency that published it."}
+{"prompt": "Look up the Stripe API reference for creating a PaymentIntent, find what the docs say about `automatic_payment_methods`, and check the changelog for when it was introduced."}
+{"prompt": "Trace the Swiss government's e-ID information page through archived snapshots and produce a CSV of each snapshot date with its main headline. Save it as swiss_eid_history.csv."}
+{"prompt": "Next.js on my M1 Mac throws 'Cannot find module sharp' after I added image dependencies. Check the sharp docs and GitHub issues for the reported causes and write sharp_m1_fix.md."}
+{"prompt": "Find the Argentina–Chile border crossing with the highest annual traffic, then name the national route that links it to the nearest city on the Argentine side and the one on the Chilean side."}
+{"prompt": "Create mesh_wifi_prices.csv comparing four Wi-Fi 6E mesh systems across US retailers and manufacturer sites, with price, number of nodes and listed coverage area."}
+{"prompt": "Find an open dataset of Canadian federal grant recipients, take the most recent year, and total the awards per province. Save the result as grants_by_province.csv with a note listing the dataset's licence."}
+{"prompt": "Verify the statement that Spain has more tourist arrivals per year than it has residents. Use UN Tourism or INE figures and compare the two numbers."}
+{"prompt": "How many daily sailings does the Color Line ferry from Oslo to Kiel offer in summer 2027, if the schedule is published yet?"}
+{"prompt": "Check whether the Netherlands exports more agricultural goods by value than the United States, using Eurostat or FAO trade data."}
+{"prompt": "Find the Hugging Face page of the most-downloaded speech recognition model released in 2026, then report its parameter count and the language list from its model card."}
+{"prompt": "Using archived copies from 2016 and 2023 of a government tax calculator, compare the input fields and note what changed."}
+{"prompt": "Find the newest Kindle model Amazon sells, check its screen size, and see whether a third-party case for it has more than 1,000 ratings on Amazon with an average above 4.5 stars."}
+{"prompt": "Create a CSV of the largest rail freight operators in Australia, Canada and Brazil, with tonne-kilometres in the latest year and each operator's owner. Save it as rail_freight_ops.csv."}
+{"prompt": "Find the total land area of Bhutan in square kilometres as reported by the World Bank, and tell me which year that figure refers to."}
+{"prompt": "I'm planning to be in Edinburgh next August. Can you find the official opening and closing dates for the 2027 Edinburgh Festival Fringe, according to the Fringe's own website?"}
+{"prompt": "Compare the Mastodon, Lemmy and PeerTube repositories on license, main language and contributor count, and say which has the most active development this year."}
+{"prompt": "Write a 700-word policy note comparing how Denmark, Estonia and Finland approach digital identity for government services, using their official agency sites. Save it as nordic_digital_id.md."}
+{"prompt": "Using ECB data, compare how much the euro moved against the Swiss franc and against the Swedish krona over the last twelve months. Which moved more, and by how many percentage points?"}
+{"prompt": "Compile the upcoming results dates for Equinor, Novo Nordisk and Maersk over the next month into a CSV called earnings_calendar_dec2026.csv."}
+{"prompt": "Build ev_vs_petrol_insurance.csv comparing average annual car insurance premiums for an electric and a petrol car in the UK, Germany and the United States, with a source for each figure."}
+{"prompt": "Find the Greenlandic settlement with the largest population according to Statistics Greenland, then estimate the flight distance from Copenhagen to it."}
+{"prompt": "Make a CSV of the top 15 models on the Artificial Analysis intelligence leaderboard with columns for model name, lab, intelligence score, blended price per million tokens and output speed. Save it as ai_leaderboard_snapshot.csv."}
+{"prompt": "Who is the NRL's top point scorer this season? Tell me which club they play for and what year that club joined the competition."}
+{"prompt": "Compare three 1 TB portable SSDs (Samsung T7 Shield, SanDisk Extreme Pro and Crucial X9 Pro) on current UK price, rated read and write speeds and warranty length, and recommend one for video editing."}
+{"prompt": "Track down the official building-permit contact for Zagreb, then check what documents the permit page lists for a garden shed under 15 square metres."}
+{"prompt": "How many stores does IKEA currently operate in Vietnam, according to its latest annual review?"}
+{"prompt": "Write a short Bash script that uses jq to print the name and version of each dependency in a package.json, checking the jq manual for the filter syntax. Save it as npm_deps.sh."}
+{"prompt": "How many stars does the llama.cpp repository on GitHub have right now, and what license does it use?"}
+{"prompt": "How many students are enrolled at the Technical University of Munich in the most recent winter semester, per its own statistics page?"}
+{"prompt": "Check the International Committee of the Red Cross's website for its headquarters address and tell me the city it lists."}
+{"prompt": "Compare the first-season critical reception of three Scandinavian crime dramas released in the last five years, using Rotten Tomatoes or Metacritic, and recommend one for someone who likes Nordic noir."}
+{"prompt": "Find 27-inch 4K monitors with at least 90 W USB-C power delivery that Dell currently lists, compare their prices, and check RTINGS reviews for each panel's uniformity results."}
+{"prompt": "Compile a comparison table of the five largest water electrolyser makers by announced GW capacity, with the location of their main manufacturing. Save it as electrolysers.md."}
+{"prompt": "Benchmark the air quality readings in Delhi, Lagos and Mexico City over the most recent winter using official monitoring data. Note the data source for each city."}
+{"prompt": "A Windows 11 cumulative update fails with error 0x800f0922. Find Microsoft's support article for this code and its listed steps, then check the Windows Update forum for a common cause people report."}
+{"prompt": "Compare the seat pitch and seat count of the Ryanair 737-800 and the easyJet A320neo from each airline's own site, and describe which is roomier for a passenger six feet tall."}
+{"prompt": "Write a buyer's guide in markdown for choosing a mirrorless camera under $1,500, with current prices and sensor sizes for at least four models. Save it as mirrorless_buyers_guide.md."}
+{"prompt": "Create bangkok_chiangmai_options.csv with columns mode, operator, duration, price range and departures per day."}
+{"prompt": "Compare average studio rents in São Paulo, Buenos Aires and Bogotá using recent listing data or official indices, and recommend which city a freelance designer earning 3,000 USD a month could afford most comfortably."}
+{"prompt": "Compare how Maersk, MSC and CMA CGM describe fleet expansion in their latest reports. Which plans to add the most new capacity relative to its current fleet?"}
+{"prompt": "Helm says 'Error: UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress'. Look at the Helm docs and issue tracker for the pending-upgrade state and the recommended recovery steps."}
+{"prompt": "Compile a CSV of the ten busiest airports in Africa by passengers in the latest ACI Africa data, with country, passenger count and runway count. Save it as africa_airports.csv."}
+{"prompt": "How much protein is in 100 g of dried red lentils according to the Swiss Food Composition Database?"}
+{"prompt": "Summarise the latest WMO or UNEP assessment of how the Antarctic ozone hole is recovering, in a one-page markdown note with the key numbers. Save it as ozone_recovery.md."}
+{"prompt": "What engine displacement does the 2026 Honda CB650R list on Honda's official site?"}
+{"prompt": "Compare the Moon programmes of NASA's Artemis, China's ILRS and India's Chandrayaan by number of partner countries and their stated crewed landing timelines."}
+{"prompt": "Find the UK ONS figure for the latest annual growth in average weekly earnings, then check whether the Bank of England's most recent Monetary Policy Report mentions it."}
+{"prompt": "Write a markdown report named minwage_comparison_2026.md comparing the statutory minimum wages of ten countries across at least three continents, with a table of each country's current rate, currency and effective date."}
+{"prompt": "Find the yen to dollar rate on the day Sony announced its most recent quarterly results, then convert Sony's reported quarterly net profit into US dollars."}
+{"prompt": "What is the name and website domain of the body that accredits engineering programmes in South Africa?"}
+{"prompt": "Compare the latest quarterly market share of TSMC, Samsung Foundry, SMIC, GlobalFoundries and UMC by revenue. Which one is gaining share fastest?"}
+{"prompt": "Write a markdown file listing the open-source projects that the Rust Foundation's website names as members, with each project's GitHub link and license. Save it as rust_foundation_projects.md."}
+{"prompt": "Compare the open-data portals of Singapore, Estonia and Taiwan on dataset count and whether they offer machine-readable APIs. Which would be easiest for a researcher to use?"}
+{"prompt": "Compare Spain's and Italy's household electricity tariff rules, including the names of the regulated tariffs, and say which is cheaper per kWh according to each country's regulator."}
+{"prompt": "Which repository is at the top of GitHub's trending page for Rust today, and what license does it carry?"}
+{"prompt": "Find the Met Office's latest UK monthly rainfall summary, then identify the county with the highest total rainfall that month."}
+{"prompt": "How many days passed between the public disclosure of CVE-2023-34362 (the MOVEit Transfer SQL injection) and its addition to CISA's Known Exploited Vulnerabilities catalog, and what due date did CISA set for federal agencies?"}
+{"prompt": "What is the current Rotten Tomatoes critics score for Season 3 of the Korean drama Squid Game, as of today?"}
+{"prompt": "What was the highest temperature recorded at Oslo Blindern in July 2026 according to the Norwegian Meteorological Institute?"}
+{"prompt": "Build a CSV of the environment variables the official Docker docs describe for the Docker CLI, with the purpose of each. Save it as docker_env_vars.csv."}
+{"prompt": "Start from the Wikipedia article on the Hubble Space Telescope, follow its official NASA reference link, and report the date of the most recent status update on that NASA page."}
+{"prompt": "Compare JWST, Euclid and the Vera Rubin Observatory for studying dark energy: wavelengths, field of view and survey plans. Give a short ranking for a PhD student starting a dark energy project."}
+{"prompt": "Look at the OpenSSL advisories for CVE-2024-5535 and CVE-2024-4603. For a server that only accepts TLS 1.3 with the default cipher list, which one matters more according to the advisories?"}
+{"prompt": "Draft moveit_summary.md, a plain-English note for non-technical staff about CVE-2023-34362: its CVSS score, who needs to act, the vendor's recommended steps, and links to three sources."}
+{"prompt": "Start with a Wikipedia list of the world's fastest commercial ferries, take the top entry, then find the builder's yard location and the registry port of the vessel."}
+{"prompt": "I'm a first-time buyer in Leeds. Research the current house price trend and typical deposit requirements, then write a markdown checklist named leeds_first_home_plan.md with cost estimates for stamp duty, legal fees and surveys."}
+{"prompt": "Compare how Finland, Chile and Nigeria charge tuition to citizens and to international students, using government education sites."}
+{"prompt": "DeepSeek's latest technical report: what training compute or GPU-hours figure does it give for the main model, and what hardware did they say they trained on?"}
+{"prompt": "How many bird species are in the IOC World Bird List in its most recent update? Give the version date."}
+{"prompt": "Produce a markdown table in a file named aged_care_wages.md covering the minimum wage for aged-care workers in Australia, Japan and Germany, with currency, the latest figure and the date each figure refers to."}
+{"prompt": "Look at the release notes for Django 4.2 and 5.0 and count the backwards-incompatible changes each one announces. Which release announced more?"}
+{"prompt": "A claim says Denmark has a higher share of renewable electricity than Sweden. Compare the latest Eurostat or national energy agency figures and say whether it holds."}
+{"prompt": "Compare daily car rental prices at Faro, Ponta Delgada and Funchal airports for a week in May 2027 using the operators' public listings."}
+{"prompt": "Make toronto_hhw_depots.csv listing Toronto's household hazardous waste depots with address, opening hours, and whether each one accepts paint and batteries."}
+{"prompt": "Compare how the Anthropic Messages API, the OpenAI Chat Completions API and the Google Gemini API document streamed responses, focusing on the event format."}
+{"prompt": "Build a markdown report named ireland_house_prices_2026.md summarising the latest annual change in house prices across Irish counties, with a table of the five strongest and five weakest counties."}
+{"prompt": "Write a markdown buying guide, amateur_telescope_lagos.md, for a student in Lagos on a small budget. Compare three telescope models that are sold in Nigeria, with their prices in Naira and where to buy them."}
+{"prompt": "I'm organising a film club in Accra. Build a CSV named african_cinema_picks.csv with 12 films by African directors released since 2015, with year, country, director and where to watch legally in the UK."}
+{"prompt": "Find the official list price of the Logitech G Pro X Superlight 2 in the UK store, and the price one major UK retailer shows for it today."}
+{"prompt": "Compare VIA Rail's The Canadian and the Rocky Mountaineer for Toronto to Vancouver: route, duration and price."}
+{"prompt": "Compare the voyages of Zheng He with Columbus's four voyages: number of expeditions, ship counts, years, and recorded routes. Put it in a table."}
+{"prompt": "Compare Greenpeace International and WWF International on latest reported revenue and on how much detail each gives about spending, then say which discloses more."}
+{"prompt": "What is the euro to Norwegian krone reference rate published by the European Central Bank most recently, and on what date was it set?"}
+{"prompt": "What does the WHO's most recent global tuberculosis report estimate for the number of people who fell ill with TB in a year? Give the year it refers to."}
+{"prompt": "As a trivia fan I want to know the administrative centre of Mongolia's Dornogovi aimag, according to an official Mongolian government or statistics site."}
+{"prompt": "What was Arctic sea ice extent in November 2026 according to the NSIDC Sea Ice Index?"}
+{"prompt": "Make a table comparing the length and fees of one-year data science master's programmes at three UK universities and three German universities."}
+{"prompt": "Compare the open timetable data published by Deutsche Bahn and SNCF: which one offers a standard format such as GTFS or NeTEx, and what reuse licence terms apply to each?"}
+{"prompt": "Compare the recommended daily vitamin D intake given by the UK NHS, the US NIH Office of Dietary Supplements and EFSA. Put the figures in a table with units."}
+{"prompt": "Begin at the Nordic Council's website, open its members page, follow a link to one member parliament's site, and find the year that parliament first convened."}
+{"prompt": "Compare the exoplanet counts in the NASA Exoplanet Archive and the Encyclopaedia of Exoplanetary Systems. Explain why the numbers differ, if they do."}
+{"prompt": "Compare Zotero, Mendeley and EndNote on current pricing for a university student. Which would you recommend for a PhD in ecology, and why?"}
+{"prompt": "Which of PostgreSQL 15 and PostgreSQL 16 lists more new SQL features in its official release notes?"}
+{"prompt": "Find the Redis docs for the SET command, list its expiry options in milliseconds, and find which option makes the command fail when the key already exists."}
+{"prompt": "Using the Debian security tracker entry for CVE-2024-3094, determine which Debian stable and testing releases shipped the backdoored xz package and which fixed version Debian names for each of them."}
+{"prompt": "Weigh up the Gaia, Hipparcos and Kepler space telescopes by launch year, mission length, and number of catalogued stars or exoplanets. Recommend which dataset an amateur astronomer should explore first."}
+{"prompt": "Look at the GitHub Actions docs for `concurrency`, find what happens to a queued job when a newer run starts, and check whether `cancel-in-progress` is documented for pull request workflows."}
+{"prompt": "Which number should I call for non-emergency police help in Seoul, and what hours does the English-language service of the city's 120 call centre run?"}
+{"prompt": "How many grams of added sugar per day does the American Heart Association recommend for women?"}
+{"prompt": "How many tourists visited Iceland in the latest full year? Find the figure from Statistics Iceland or the tourist board, then find what share came from the United States."}
+{"prompt": "Check the claim that Thailand's rice exports fell in 2026 compared with 2025, using Thai government trade data. Save a table of monthly exports for both years as thai_rice_exports.csv."}
+{"prompt": "What is the scheduled Shinkansen travel time from Kyoto to Hiroshima according to JR West's timetable?"}
+{"prompt": "Find the director of the highest-grossing Korean film of 2026 so far, then check which other films that director made and which of them were shot in Busan."}
+{"prompt": "How many battery gigafactories does CATL currently list as operating in Europe, and in which countries are they?"}
+{"prompt": "Create ireland_housing_prices.csv with quarterly average new dwelling prices from the CSO for the last eight quarters."}
+{"prompt": "Starting from Japan's 2018 work-style reform law, what overtime ceiling did it set per month, and what is the annual limit?"}
+{"prompt": "Begin with the South African National Credit Act. Which regulator administers it, and what does the current regulation say about the maximum interest rate for personal loans?"}
+{"prompt": "My partner and I are considering moving from Lisbon to Porto for work. Find Portugal's national minimum wage for 2026 and the median monthly gross pay INE reports for the Porto metropolitan area, then say how much higher the median is than the minimum wage in percentage terms."}
+{"prompt": "Start from the BurntSushi/ripgrep repository, find its latest release, and check the changelog for any mention of a change to regex engine behaviour."}
+{"prompt": "Compare average hourly earnings growth in the United States, Canada and the UK over the most recent 12 months, and say which country's workers gained the most in real terms."}
+{"prompt": "Compare the 2026 Atlantic hurricane season so far with the 1991–2020 average, using NOAA's numbers. Is it above or below normal?"}
+{"prompt": "Find the Nature paper that describes the NumPy array programming library (2020). What journal volume is it in, and how many authors does Crossref list for it?"}
+{"prompt": "Make a markdown watchlist of five AI model releases that companies have officially announced for early 2027, with source links and a confidence level for each. Save it as ai_2027_watchlist.md."}
+{"prompt": "Compare the latest public-debt-to-GDP ratios for Italy, Japan and the United States from official or IMF sources. Which changed most in the past year?"}
+{"prompt": "On Rocky Linux 9, Docker fails with 'failed to load storage driver' after starting. Research the cause and write rocky_docker_storage.md as a fix write-up with cited steps."}
+{"prompt": "Find the Apple Watch Ultra model Apple currently sells, check its listed water resistance depth, and see whether Apple's support page lists it as compatible with the newest iOS."}
+{"prompt": "What was Toyota's reported operating profit for its most recent fiscal quarter in the official earnings release? Give the yen figure and the quarter end date."}
+{"prompt": "Compare Japan, South Korea and Finland's municipal recycling rates from their latest official statistics, and explain how each country defines the figure."}
+{"prompt": "Write a markdown industry overview of the global cocoa grinding sector as of 2026, covering the top five grinders by volume and their latest reported figures. Save it as cocoa_grinders_2026.md."}
+{"prompt": "Compare public toilet availability in central Prague, Vienna and Budapest using each city's own maps or open data. Say which one publishes the most usable data."}
+{"prompt": "Build a CSV of the ten largest UN specialised agencies by annual expenditure, with headquarters city, year founded and a link to the latest audited accounts. Save it as un_agencies.csv."}
+{"prompt": "Compare the cost-of-living-adjusted average wages of qualified electricians in Poland, Germany and Romania using recent national or Eurostat data, and summarise which country a qualified electrician would gain most from."}
+{"prompt": "Build iss_crew_rotations_2026_2027.csv listing the crew rotation flights to the International Space Station planned for 2026 and 2027, with spacecraft, agency, scheduled date and crew nationalities."}
+{"prompt": "Is there a Piraeus to Santorini ferry schedule for June 2027 yet? If so, what is the fastest crossing?"}
+{"prompt": "Find the current average asking rent for a one-bedroom flat in central Lisbon in the most recent listings report from a major Portuguese property portal."}
+{"prompt": "Start with the University of Cape Town's international fee page. What is the fee for a master's in data science for a non-South African student, and what is that in US dollars at a central bank rate for a stated date?"}
+{"prompt": "Starting from the Stockholm Convention on persistent organic pollutants, find the year it entered into force and the most recent chemical the Conference of the Parties added to its lists."}
+{"prompt": "Make a CSV of the ten largest hydropower dams by installed capacity, with country, river and capacity in MW, using the most recent published list. Save it as hydro_dams.csv."}
+{"prompt": "Write a matplotlib script named co2_mauna_loa.py that plots NOAA's monthly CO2 series for the last five years, with the data source URL in a comment."}
+{"prompt": "Who is Mercado Libre's CFO according to its most recent SEC filing, and what were the company's total net revenues for that quarter?"}
+{"prompt": "Make greenland_melt_2026.md, a markdown table summarising the 2026 surface melt season from the Polar Portal or NSIDC updates."}
+{"prompt": "What is Sydney's price-to-income ratio in the latest Demographia International Housing Affordability report, and which year's data does it use?"}
+{"prompt": "I'm choosing between a hospital pharmacist job in Dublin and one in Melbourne. Pull the typical salary ranges for each city, the rent for a one-bedroom flat in the central area of each, and write a short recommendation on which gives better take-home value."}
+{"prompt": "Compare the Steam concurrent player peaks of three survival games released in 2024 and 2025, and recommend which one to play if you want co-op."}
+{"prompt": "Which processor does the Samsung Galaxy Tab S10 Ultra use, and how big is its display in inches according to Samsung?"}
+{"prompt": "Put together a timeline of the UK Online Safety Act, from its passage to the start dates of its main duties, with a source for each entry. Save it as osa_timeline.md."}
+{"prompt": "Find the average rent for a two-bedroom flat in Nairobi in the latest property market report, compare it with Kenya's median household monthly income from the latest KNBS household survey, and state the rent as a share of income."}
+{"prompt": "I'm a PhD student in Edinburgh looking at climate-science postdocs in the UK and the Netherlands. Research typical pay grades for each country's postdoc roles and produce a CSV named postdoc_pay.csv with the columns country, institution_type, grade_or_scale, annual_salary_local, currency and source_url."}
+{"prompt": "Write a step-by-step markdown summary of how a bill becomes law in the Philippines, naming the chamber and stage at each step and citing the constitution. Save it as ph_bill_process.md."}
+{"prompt": "How many goals did Erling Haaland score across all competitions for Manchester City in the 2024-25 season? Use the club's or the league's official numbers."}
+{"prompt": "Gather the latest annual revenue, net profit and employee count for five Japanese electronics companies, and save them as jp_electronics_financials.csv with a source URL column."}
+{"prompt": "Create a markdown reference of the main Caddyfile directives from Caddy's official docs, grouped by category with one-line descriptions. Save it as caddyfile_reference.md."}
+{"prompt": "Build aus_rainfall_monthly.csv with monthly rainfall totals for Perth, Adelaide and Hobart over the past twelve months from the Bureau of Meteorology."}
+{"prompt": "What time does the last metro leave Stockholm Central station on a Saturday, according to SL's timetable?"}
+{"prompt": "What is the sensor size of the main camera in the Fujifilm X-E5, per Fujifilm's spec sheet?"}
+{"prompt": "Create a short Python script that reads a CSV of charity names and registration numbers and prints every row with a missing number. Test it on a sample file you build from three UK charities, and save the script as check_charity_ids.py."}
+{"prompt": "Compare the official Docker and Podman guidance on rootless containers and summarise the main setup differences on Linux."}
+{"prompt": "Compare the plastic bag restrictions in Kenya, Rwanda and Canada: scope, penalties and the year each took effect."}
+{"prompt": "Compare the peak extent and dates of the medieval West African kingdoms of Ghana, Mali and Songhai, using historical atlases or encyclopedic sources, and note where estimates disagree."}
+{"prompt": "Which Mexican city had the largest year-on-year rise in residential rent in the latest index from a major property site? Then find that city's average monthly wage from INEGI and work out how many months' pay a 12-month lease would cost."}
+{"prompt": "Check the Palo Alto Networks advisory for CVE-2024-3400 and tell me which fixed PAN-OS releases it lists for the 10.2 and 11.1 branches."}
+{"prompt": "Write a markdown guide named newcomers_nairobi_services.md listing the government services a new resident of Nairobi usually needs (national ID, driving licence, business permit). For each, give the office, the official website and the documents required."}
+{"prompt": "Collect the context window, maximum output length and stated knowledge cutoff for the current model lineup of three major labs into a CSV. Save it as context_windows.csv."}
+{"prompt": "Research the postgraduate scholarships offered through the Commonwealth Scholarship Commission this year, and list each scheme with its eligibility rules. Save it as commonwealth_schemes.md."}
+{"prompt": "Build a short Python script that takes pairs of city names, looks up their coordinates from a public source, and computes great-circle distance. Test it on Tokyo to Osaka, Nairobi to Mombasa and Lima to Cusco, and save it as distances.py with the results in comments."}
+{"prompt": "Make a table comparing the current input, output and cached-input prices of the four hosted coding models with the highest SWE-bench scores. Save it as coding_model_pricing.md."}
+{"prompt": "Compare the telecom metadata retention periods in the UK, Germany and France under their current legal frameworks, including any recent court rulings that changed them."}
+{"prompt": "Stack up the city bike schemes in Dublin, Lisbon and Buenos Aires on day-pass price, number of stations, and how a rider reports a damaged bike. Which would be easiest for a tourist to use?"}
+{"prompt": "Identify the body that administers the Chinese Government Scholarship, then find the age limit for applicants to the master's category in the most recent official notice."}
+{"prompt": "Find Kenya's university accreditation body, its current name, and the number of universities listed as chartered on its website."}
+{"prompt": "Compare the official pytest, unittest and nose2 docs on how fixtures or setup code are shared between tests, and recommend a starting point for a small Flask project."}
+{"prompt": "Check Nintendo's Denmark price for the Switch 2, then see whether a Danish retailer lists a bundle with Mario Kart and what that bundle costs."}
+{"prompt": "Make a markdown report comparing the high-speed rail operators in Spain, France, Germany and China by route length, top operating speed and number of trains. Save it as hsr_operators.md."}
+{"prompt": "Check whether Finland has the most saunas per capita, using official or peer-reviewed statistics. Write a short markdown note with verdict and sources and save it as finland_saunas.md."}
+{"prompt": "Compare mortgage approval volumes in the US, UK and Australia for the latest month each reports, and explain which country's housing lending looks strongest."}
+{"prompt": "Make a table of the ten highest-ranked African universities in the most recent ranking that publishes one, with country and rank. Save it as africa_universities.csv."}
+{"prompt": "Make a markdown report named bangkok_condo_market.md on Bangkok's condominium market, covering the current average price per square metre, the recent supply trend and the rules on foreign ownership, with sources."}
+{"prompt": "By how much did UK average house prices rise in the most recent ONS monthly release, and what was the average price?"}
+{"prompt": "Write a markdown report on the maintenance health of five popular Python command-line libraries on GitHub, covering latest release date, open issues and license. Save it as python_cli_health.md."}
+{"prompt": "Write ffmpeg_libx265.md explaining 'Unknown encoder libx265' on a Homebrew ffmpeg install on an Apple Silicon Mac. Cite the official docs and issue tracker, and include commands to verify and fix it."}
+{"prompt": "Create cubesat_rideshare_prices.csv comparing the advertised price per kilogram for rideshare launches on SpaceX Transporter, Rocket Lab Electron and ISRO's PSLV, with a source column for each row."}
+{"prompt": "I'm tracing the history of shortest-path algorithms. Find Dijkstra's 1959 paper as cited on the Wikipedia article for the algorithm and give me its journal, volume and page numbers."}
+{"prompt": "How many residential building permits did Japan's Ministry of Land, Infrastructure, Transport and Tourism report for the most recent month?"}
+{"prompt": "Get Wikidata's list of sovereign states with capitals in South America, then verify the population of two of those capitals using their national statistics office websites and report any mismatches."}
+{"prompt": "In what year did MSF España open, according to the About page on its website?"}
+{"prompt": "Compare the public EV charging networks in Norway, Germany and South Korea using each country's official statistics, and recommend which source has the most usable data for a researcher."}
+{"prompt": "Create a markdown spec sheet for the three most recent Framework laptops, listing processor, RAM options, battery capacity and ports. Save it as framework_specs.md."}
+{"prompt": "Write a markdown report on the Kingdom of Kush: its capitals in order, its key rulers, and the period when it ruled Egypt. Save it as kush_report.md."}
+{"prompt": "Under Brazil's LGPD, what is the largest fine that can be imposed per violation, and which authority enforces it?"}
+{"prompt": "Produce oslo_airport_options.md comparing Flytoget, the airport bus and a taxi to central Oslo on price and time."}
+{"prompt": "What does the `--depth` flag do for `git clone`, according to the official git documentation?"}
+{"prompt": "Write nordic_snowpack.md comparing current snow depth at three Nordic stations from national met services."}
+{"prompt": "If I park in Amsterdam, what is the official annual fee for a residents' parking permit in the most recent published tariff table?"}
+{"prompt": "Which Alibaba Qwen release from 2026 has the most downloads on Hugging Face at the moment, and what license is it published under?"}
+{"prompt": "Identify the three healthcare occupations in NHS Scotland with the highest number of current vacancies, and compare their starting pay bands and vacancy counts."}
+{"prompt": "Make a markdown briefing on how Ghana's ten regions changed between the last two censuses, including a table of absolute and percentage change. Save it as ghana_regions.md."}
+{"prompt": "Using the latest 10-K filings, compare Lululemon and Nike on gross margin, inventory levels and store count. Which company looks healthier on those numbers?"}
+{"prompt": "Compare Fuji Rock, Summer Sonic and Rock in Japan by 2026 lineup size, typical ticket price, and how easy each is to reach from Tokyo. Which is the best pick for an English-speaking first-timer?"}
+{"prompt": "Create projector_compare.md comparing three portable 1080p projectors under 400 USD on current price, lumen rating and fan noise reviews, and recommend one for a bedroom."}
+{"prompt": "Ubuntu 22.04 is on our build servers. Which Ubuntu Security Notice first fixed CVE-2023-4911 (Looney Tunables in glibc), and what package version number does it give for jammy?"}
+{"prompt": "Compare Eurail 5-day and 10-day second-class passes for a two-week trip in spring 2027. Which makes more sense for a student?"}
+{"prompt": "Compare the year-to-date share price performance of ASML, TSMC and Samsung Electronics as of the end of November 2026, both in local currency and in US dollars. Which did best?"}
+{"prompt": "Write a timeline of Bologna Process milestones from the 1999 declaration to the 2020 ministerial meeting in Rome, each entry with a year and a source. Save it as bologna_timeline.md."}
+{"prompt": "I'm a nurse in Ontario thinking about relocating. What is the most recent published median hourly wage for registered nurses in Ontario, and which year does it cover?"}
+{"prompt": "Compare the independence years and first heads of government of Ghana, Kenya and Senegal, and rank the three first leaders by how long they held office."}
+{"prompt": "Compare three robot vacuums under $300 on suction rating, mapping features and whether they need a subscription, and recommend one for a home with a lot of pet hair."}
+{"prompt": "Compare internet penetration for Nigeria, Vietnam and Argentina as reported by the ITU and by each country's statistics office. Where do they disagree?"}
+{"prompt": "Find the average annual salary for a civil engineer in Norway in the most recent Statistics Norway wage survey."}
+{"prompt": "Which Polish defence company had the highest revenue last year? Then name its main export market according to its annual report."}
+{"prompt": "Which Indian Supreme Court judgment recognised privacy as a fundamental right, in what year was it decided, and how many judges sat on the bench?"}
+{"prompt": "What is the most recent published UK grid carbon intensity figure from the National Energy System Operator, and what time does that figure refer to?"}
+{"prompt": "A student in France wants a refurbished MacBook Air M2 with 16 GB RAM. Compare Apple's refurbished store, Back Market and Dell Outlet on price and return policy, without buying anything."}
+{"prompt": "A parent in Toronto wants to know how much sugar is in a 200 g serving of plain Canadian yoghurt. Find the figure, then check the WHO free-sugars guideline for a child aged 7 and say whether one serving fits within it."}
+{"prompt": "I'm new in Utrecht. Find the public swimming pool nearest Utrecht Centraal, its weekday lane-swimming hours, and its adult entry price from the municipality or pool operator site."}
+{"prompt": "Find the busiest port in Africa by container throughput in the latest annual statistics. Who operates it, and which country owns it?"}
+{"prompt": "Write a small Go program that demonstrates errors.Join and errors.Is, using the official Go docs as the reference. Save it as errors_join_demo.go."}
+{"prompt": "Compare CVPR, ICCV and ECCV by acceptance rate in their most recent completed cycle. Which one is most selective?"}
+{"prompt": "Which article of Kenya's Constitution sets the minimum age for presidential candidates, and what is that age?"}
+{"prompt": "Compare the European battery production announcements of Lyten and ACC. Which has more capacity actually under construction rather than just announced?"}
+{"prompt": "For the 2026 Winter Olympics in Milan Cortina, which nation topped the gold medal table and how many golds did they win in total?"}
+{"prompt": "Start from the Next.js docs on Server Actions, find what the docs say about calling redirect inside one, and then find the source file in the Next.js repo where that behaviour is implemented."}
+{"prompt": "Using a recent peer-reviewed or Our World in Data source, compare the carbon footprint per kilogram of beef, pork, chicken and lentils and summarise the ranking."}
+{"prompt": "Create kpop_arena_tours_asia_2027.csv listing the arena concert tours announced for 2027 in Seoul, Tokyo, Bangkok and Jakarta, with venue, date, promoter and ticketing platform named on the official pages."}
+{"prompt": "Make a reading list named translated_fiction_2026.md of ten novels translated into English from other languages that were longlisted or shortlisted for a major prize in 2026, with each translator's name."}
+{"prompt": "Look at the top scorers in Norway's Eliteserien and Sweden's Allsvenskan so far in the 2026 season. Compare their goals per game and tell me which league has the more prolific leader."}
+{"prompt": "On the Python.org release history page, find the release date of the first Python 3.13 release candidate and note the release manager listed for it."}
+{"prompt": "How many exhibitors did the GSMA report for the most recent Mobile World Congress in Barcelona? Please give the number and the year it refers to."}
+{"prompt": "I need the EU directive that sets the 2030 renewable energy target, then look up the revised headline target figure agreed in its latest recast."}
+{"prompt": "On Hugging Face Datasets, locate the imdb dataset and report how many rows its train split and its test split each contain."}
+{"prompt": "Find which Lenovo ThinkPad T14 Gen 5 configurations with 32 GB RAM Lenovo's US site currently lists, then find the price of the same configuration at one reseller and note the gap."}
+{"prompt": "Compare the latest life expectancy at birth for Portugal, Greece and Poland using Eurostat. Rank them and note the year each figure refers to."}
+{"prompt": "Build a CSV of battery capacity, claimed range and kerb weight for ten electric SUVs sold in Norway, with a source for each figure. Save it as norway_evs.csv."}
+{"prompt": "Verify this claim: Mongolia has more horses than people. Use the latest national statistics and give me the figure for each."}
+{"prompt": "Compare the speech-to-text rankings on Hugging Face's Open ASR leaderboard with one other public speech recognition ranking, and say where they disagree on the top models."}
+{"prompt": "Research the five most visited national parks in Chile and in Argentina and produce a markdown report giving each park's area, year established and nearest major airport. Save it as patagonia_parks.md."}
+{"prompt": "Prometheus scrapes fail with 'context deadline exceeded'. Compare how the Prometheus docs and the Grafana community describe the cause, and list which configuration changes are most often suggested and which get dismissed."}
+{"prompt": "Find Germany's record solar generation day in 2026 as reported by Fraunhofer ISE or the Federal Network Agency. Then find the average wholesale power price on that day."}
+{"prompt": "Write a short Python script that reads a CSV of quarterly revenue and computes year-over-year growth. Test it on Samsung's last eight reported quarters, and save the script as yoy_growth.py and the data as samsung_quarters.csv."}
+{"prompt": "Who is the CEO of Adyen as named in its latest annual report, and what was the company's reported net revenue for the most recent full year?"}
+{"prompt": "The Terraform AWS provider gives 'no valid credential sources' with SSO profiles. Find the provider issue behind it and write sso_creds_fix.md with the config snippet the official docs recommend."}
+{"prompt": "Find the Brazilian federal institution responsible for national statistics, then report the population total from its most recent census publication."}
+{"prompt": "Find the Swiss canton with the highest population density in the Federal Statistical Office's latest figures, then find that canton's highest peak and its elevation."}
+{"prompt": "Vanuatu's national statistics office publishes census results. How many of the country's islands does the latest census publication describe as inhabited?"}
+{"prompt": "Starting from the Qutb Minar in Delhi, find who began its construction, who completed its upper storeys, and the year UNESCO inscribed the site."}
+{"prompt": "What are the current list prices per million input and output tokens for Anthropic's most capable Claude model, according to their pricing page?"}
+{"prompt": "Starting from the Fortinet PSIRT page for CVE-2024-21762 (FortiOS SSL VPN), identify the fixed FortiOS versions for the 7.4 and 7.2 branches and say whether the advisory notes exploitation in the wild."}
+{"prompt": "Find the GitHub repository for Hugging Face's transformers library, count the open pull requests carrying a bug label, and note the date of its latest release."}
+{"prompt": "Using the journal's own homepage, what impact-factor figure does IEEE Transactions on Pattern Analysis and Machine Intelligence list for its latest year, and which year is that?"}
+{"prompt": "Start with the Kanem-Bornu Empire. Which dynasty was it closely tied to in its early period, which capital did it use for a long stretch, and in which modern country is that capital now?"}
+{"prompt": "How many calories are in one medium Hass avocado according to the USDA FoodData Central entry?"}
+{"prompt": "Find the number of residential building permits Turkey issued in the latest TurkStat release and the change from the same month a year earlier, then find the same measure for Spain from INE."}
+{"prompt": "Find the federal minimum monthly wage in Brazil for 2026 and the date the decree setting it took effect."}
+{"prompt": "Find an open dataset of Finnish weather station observations, pick one station in Helsinki, compute its monthly mean temperature for 2023, and save the table as helsinki_monthly_2023.csv."}
+{"prompt": "Make a timeline of the Amazon rubber boom from 1870 to 1920, with the country, the event and a source for each entry. Save it as rubber_timeline.md."}
+{"prompt": "Compare the driving distance and typical drive time for Lisbon to Porto, Porto to Madrid, and Lisbon to Seville, then say which leg would suit a two-day trip with stops."}
+{"prompt": "A news story says UK consumer price inflation for October 2026 was above the Bank of England's 2% target. Verify this against the ONS release."}
+{"prompt": "Create vienna_museum_free_days.csv listing the free-entry days and times for Vienna's municipal museums in 2027, with a source URL for each row."}
+{"prompt": "Find the Canadian territory with the smallest population in Statistics Canada's latest estimate, then report the elevation of its capital city and that city's straight-line distance from Ottawa."}
+{"prompt": "Find the ONS dataset of annual mid-year population estimates for England and Wales and give the population figure for the most recent year in its headline table."}
+{"prompt": "On the SWE-bench Verified leaderboard, what is the top resolved percentage today, and which lab or team submitted that entry?"}
+{"prompt": "Write a markdown summary of Norway's sovereign wealth fund's latest half-year return and its five largest equity holdings. Save it as nbim_summary.md."}
+{"prompt": "Compare the Der Spiegel nonfiction bestseller list and France's Le Monde list for a recent week, and summarise the common titles and the national differences."}
+{"prompt": "Find the Postgres docs page for `CREATE INDEX CONCURRENTLY`, then check whether it can run inside a transaction block and what the docs say happens if it fails."}
+{"prompt": "Compare the Garmin Forerunner 265, Coros Pace 3 and Polar Pacer on GPS accuracy as reported by independent reviewers, and recommend one for half-marathon training."}
+{"prompt": "A renter in Warsaw wants to know what share of the average wage goes on rent. Find a current Warsaw average rent from a listing site, the national average gross monthly wage from GUS, and work out the percentage."}
+{"prompt": "Figure out the name of the Christmas market in Strasbourg as the city calls it for 2026, the year the city says it was first held, and the number of stalls it reported for last year."}
+{"prompt": "Compare the statutory minimum wages of Portugal, Poland and Chile from their government sources, and convert each to US dollars using a rate from a stated date."}
+{"prompt": "Someone asserts that the average age of Tour de France winners has risen over the last 30 years. Check the official race records and assess whether the data supports this."}
+{"prompt": "Contrast the Edinburgh Fringe, the Adelaide Fringe and Montreal's Festival International de Jazz by number of shows, dates, and whether each publishes its own attendance figures. Put the result in a short table."}
+{"prompt": "A tweet claims India overtook Japan as the third largest economy by nominal GDP in the IMF's latest World Economic Outlook. Verify it against the IMF data."}
+{"prompt": "Pick three diffusion-model papers from 2020 to 2022 and compare their citation counts and how often they were cited in 2026. Which should a grad student read first for a survey?"}
+{"prompt": "Starting from the Wikipedia article on Lake Titicaca, identify the two countries that share it, then compare their most recent census counts and say which grew faster between the last two censuses."}
+{"prompt": "Write a short Python script that reads a CSV of claimed statistics alongside official values and flags any with a difference above 5 percent. Test it on five Nordic population or GDP claims, saving the script as flag_claims.py and the data as nordic_claims.csv."}
+{"prompt": "Start with Chile's constitutional process of 2022–2023. What were the dates of the two plebiscites, what did each produce, and what came of the drafting effort?"}
+{"prompt": "Write a one-page brief on the three most talked-about AI safety evaluations published in 2026, with a link and a one-sentence takeaway for each. Save it as ai_safety_evals_brief.md."}
+{"prompt": "Compare the most recent release dates and release note sizes of the Deno, Bun and Node.js repositories on GitHub, and say which shipped more fixes in the last three months."}
+{"prompt": "Compare home win percentages in the Bundesliga and Serie A for the 2025-26 season. Does home advantage look bigger in one than the other?"}
+{"prompt": "Compare the dividend payout ratios of Rio Tinto, BHP and Glencore for their latest fiscal year. Which pays out the highest share of profit?"}
+{"prompt": "Using Petrobras' most recent quarterly filing, what net debt figure does it report? Then say what the share price did in the 30 days after that filing date."}
+{"prompt": "People report 'Sync failed: Invalid vault' in Obsidian Sync. Compare the fixes suggested on the official forum and on Reddit, say which fix comes up most often, and note whether any staff member endorsed it."}
+{"prompt": "Compare how the official Prisma, Drizzle and Kysely docs explain interactive transactions in Node.js, focusing on the syntax each one uses."}
+{"prompt": "Put together oktoberfest_history.csv with year, official attendance and number of beer tents for the last five Oktoberfests in Munich. Cite where each number came from in a source column."}
+{"prompt": "For a school project on Munich's Oktoberfest, I need the official attendance figure the organisers published for their most recent festival. What number did they report, and which year does it cover?"}
+{"prompt": "Dig up the current NASA Administrator's stated priorities for the Moon-to-Mars architecture, then find the Artemis line in the proposed FY2027 budget request."}
+{"prompt": "Compare the Carnival of Barranquilla, Notting Hill Carnival and Trinidad Carnival. For each, give the 2027 dates if announced and the visitor estimate the organiser has published most recently."}
+{"prompt": "Compare transit passes for Berlin, Vienna and Copenhagen for a three-day visit. Which offers the best value?"}
+{"prompt": "Work out the opening hours and the list of accepted items for household hazardous waste at the Oslo recycling station Haraldrud, per the Oslo municipality site."}
+{"prompt": "Compare the 2027 production volume targets in the strategy statements of Mowi, Salmar and Lerøy. Which is most ambitious, and why do you think so?"}
+{"prompt": "Make a made-up inventory of five hostnames with OpenSSH versions, then check them against the regreSSHion advisory and save a triage note in openssh_triage.md listing which hosts look affected and which need checking."}
+{"prompt": "Write a short Python script named festival_distance.py that takes a home city and a list of festival cities and computes the great-circle distance to each. Research ten European music festivals, run the script on them, and save the output as festival_distances.csv."}
+{"prompt": "Compare the latest annual crime statistics for Scotland and for England and Wales. Note the different agencies and how each defines violent crime."}
+{"prompt": "On kernel.org's release listings, find the date of the final point release of Linux 6.1."}
+{"prompt": "How many mobile money agents did Safaricom report in its most recent annual report?"}
+{"prompt": "Using the WHO's Essential Medicines List as your starting point, find the year the list was first published and how many editions have been issued since."}
+{"prompt": "Look into the Anglo-Zanzibar War. How long did it last, which sultan was deposed, and which British official delivered the ultimatum?"}
+{"prompt": "Look up the status of JAXA's next H3 launch of the HTV-X cargo spacecraft, including the scheduled date if one has been announced."}
+{"prompt": "How many volunteers did the Royal National Lifeboat Institution report in its latest annual report?"}
+{"prompt": "Find the 2027 Edinburgh International Festival's opening concert, then find the artistic director named for that year and the address of the venue hosting the concert."}
+{"prompt": "Write air_quality_seoul_tokyo.md comparing last month's PM2.5 averages for Seoul and Tokyo from each city's official monitoring network."}
+{"prompt": "Which company produces the most lithium carbonate in Chile by the latest official figures? Tell me that company's largest shareholder and its stake."}
+{"prompt": "How many seats does the Alstom Citadis X05 tram have in its standard configuration, per Alstom's product documentation?"}
+{"prompt": "My question starts with Bryggen in Bergen. What year did UNESCO inscribe it, and when is the Hanseatic kontor there generally said to have closed?"}
+{"prompt": "Docker on my Ubuntu 24.04 box fails with 'Error response from daemon: failed to set up container networking: driver failed programming external connectivity'. Which GitHub issue matches this, and what workaround did people confirm?"}
+{"prompt": "Make a BibTeX file named sparse_attention_refs.bib with ten real papers on sparse attention from 2019 to 2025, checking each entry against its publisher or arXiv page."}
+{"prompt": "What is the annual nickel production capacity of the smelter that Tsingshan operates at the IMIP industrial park in Indonesia, according to company disclosures?"}
+{"prompt": "Bluetooth pairing keeps failing on Ubuntu 24.04 and on Fedora 41. Compare the official guides and forum threads for each distro, list the steps that differ, and say which distro has better documented fixes."}
+{"prompt": "Take the Kenya National Bureau of Statistics consumer price index from the national open data portal, download the latest series, and compare its latest annual inflation figure with the World Bank indicator for Kenya."}
+{"prompt": "Which studio produced the most recent Pixar film, and what is its runtime?"}
+{"prompt": "Tell me the 2027 Cannes Lions dates and the official hotel partner listed on the festival website, then estimate the walking distance from that hotel to the Palais des Festivals."}
+{"prompt": "Make a CSV named street_food_calories.csv listing at least 15 street foods from Bangkok, Mexico City and Istanbul, with calories per typical serving and the source for each."}
+{"prompt": "I'm choosing between Tasmania and the Northern Territory for a remote-work move. Compare their population, land area, median age and population per square kilometre using Australian Bureau of Statistics data, then recommend one with reasons."}
+{"prompt": "Write a markdown report on the five largest airlines in Latin America by passengers carried in 2025, including fleet size and main hub. Save it as latam_airlines_2025.md."}
+{"prompt": "Make a seven-day Peru itinerary using only public transport, saved as peru_transit_week.md."}
+{"prompt": "Work out the arrival date of ESA's Hera spacecraft at the Didymos binary asteroid, then find the launch date and the rocket that carried it."}
+{"prompt": "Compare the Red Cross national societies of Japan, India and Brazil on volunteer count and annual income, using their published annual reports."}
+{"prompt": "Compare the average price of a three-bedroom house in Perth, Brisbane and Adelaide using the latest quarterly reports, and recommend which offers the best growth over the past five years."}
+{"prompt": "Write a markdown comparison of three self-hosted web analytics tools on GitHub (Plausible, Umami and Matomo), covering license, language, stars and last release date. Save it as analytics_repos.md."}
+{"prompt": "Compare the Maya, Zapotec and Mixtec writing systems on script type, earliest dated inscriptions, and how far each has been deciphered today."}
+{"prompt": "I run a small events company in Nairobi. Compare the Africa Tech Summit in Nairobi, AfricaCom in Cape Town and GITEX Africa in Marrakech on dates, reported exhibitor numbers, and whether a Kenyan firm can exhibit affordably. Recommend one."}
+{"prompt": "Compare median house prices in Oslo, Stockholm and Copenhagen using the latest official statistics for each, converted to euros at today's rate, and note the date each figure refers to."}
+{"prompt": "Compare the protein and fat content of salmon, mackerel and sardines, cooked or canned, using a national nutrient database, and recommend which has the best omega-3 profile per gram."}
+{"prompt": "Identify the Google DeepMind model that most recently topped the Chatbot Arena vision leaderboard, and find the date that ranking was first published."}
+{"prompt": "Ansible reports 'UNREACHABLE! Permission denied (publickey)'. Compare the fixes in the Ansible docs, the Red Hat knowledge base and forum posts, and recommend the order to try them in."}
+{"prompt": "Make a table of the ten most populous democracies, with their voting age and the year that age was last changed if that is known. Save it as voting_ages.md."}
+{"prompt": "Find the price of a Garmin Forerunner 265 on Garmin's site and at one Swedish retailer, and check whether Garmin's page mentions a current promotion or discount code."}
+{"prompt": "Compare the labour markets for software developers in Ireland and Portugal over the past year: vacancy trends, median pay, and remote-work share where it's reported. Which looks better for a mid-career developer, and why?"}
+{"prompt": "Compare the three largest Vietnamese furniture exporters by 2025 export value and their main destinations. Which one depends most heavily on the United States?"}
+{"prompt": "Compare the transparency obligations for AI-generated content in the EU AI Act with China's rules on labelling generative AI output. Summarise the main duties on providers in each."}
+{"prompt": "Make a table named canada_pr_by_province_2025.md showing permanent residents by province from Statistics Canada for the latest year."}
+{"prompt": "What unemployment rate has Statistics Canada reported for October 2026 in the Labour Force Survey? If it isn't out yet, give the latest month available."}
+{"prompt": "Does the Australian National University offer an undergraduate scholarship for students from Papua New Guinea? If so, what is its value?"}
+{"prompt": "Write renewables_growth.py that downloads Our World in Data's renewable generation CSV, computes the 2015 to 2024 compound annual growth rate of solar output for Chile and Greece, and saves the results to solar_cagr.csv."}
+{"prompt": "Compare the reasoning models from OpenAI, Anthropic and Google released in 2026 on ARC-AGI results: which lab has the highest verified score, and what does a task cost it?"}
+{"prompt": "Compare the Ollama, llama.cpp and vLLM repositories on license, main language and release frequency, and recommend one for a Linux inference server."}
+{"prompt": "Find which Dutch municipality has the most heat pumps per household according to Statistics Netherlands, then look up that municipality's heat pump subsidy on its own website."}
+{"prompt": "What is the most goals scored by a single player in one Premier League season, and which season was that?"}
+{"prompt": "How many motor vehicles were registered in South Korea in 2025? Find the figure from the national statistics service and cite the table."}
+{"prompt": "Survey the most active European robotics groups and write a markdown report named eu_robotics_groups.md with a table of group, university, country and 2026 publication count."}
+{"prompt": "Compare the highest points of Uganda, Rwanda and Burundi by elevation, and note whether any of those peaks sits inside a national park or protected area."}
+{"prompt": "Find the top goalscorer of the most recently completed Bundesliga season, then tell me the stadium of the club they played for and that stadium's listed capacity."}
+{"prompt": "Produce hydrogen_projects_australia.csv listing Australian green hydrogen projects with their final investment decision status, planned capacity and lead developer."}
+{"prompt": "Locate an official open dataset of fuel prices in Spain or Italy, download a recent snapshot, and write fuel_summary.py that prints the median price by region. Save the script output in fuel_output.txt."}
+{"prompt": "Trace the Estonian tax board's VAT rate notices from 2009, 2013 and 2024 and create a CSV of the standard rate each year with sources. Save it as ee_vat.csv."}
+{"prompt": "Create an ICS calendar file called film_festivals_2027.ics with the confirmed 2027 dates for at least eight major film festivals (Berlin, Cannes, Venice, Toronto, Sundance, Locarno, Busan, Karlovy Vary). Make each an all-day event with the city in the location field."}
+{"prompt": "Weigh up the Sapporo Snow Festival and the Harbin International Ice and Snow Sculpture Festival on dates, visitor numbers in the latest year reported, and how easy each is to reach from Seoul."}
+{"prompt": "Who is currently the highest-rated men's chess player on the FIDE live list, and what was that player's peak rating across their career?"}
+{"prompt": "Begin with the Mauna Loa CO2 record. What was the annual mean for the most recent full year, and how far is that above the first year of the record?"}
+{"prompt": "Create a CSV named eu_mortgage_rates.csv listing the latest average new mortgage interest rate for at least ten EU countries, with the reference period and source for each row."}
+{"prompt": "Look up the average home price in Auckland in the latest REINZ monthly release, then find the Reserve Bank of New Zealand's official cash rate from its most recent decision, and summarise whether the rate changes have shown up in prices."}
+{"prompt": "Find the newest Pixel Watch on Google's site, note the battery life and case size it reports, and compare the battery life with that of the previous model."}
+{"prompt": "Look up the median weekly earnings for full-time workers in Australia in the ABS's most recent Employee Earnings release and give me the reference period."}
+{"prompt": "Compare the strike rates of the top five T20 international opening batters in 2026, using a minimum runs cut-off you choose and explain. Which one looks most explosive and which looks most consistent?"}
+{"prompt": "What is the maximum refresh rate of the Steam Deck OLED screen, according to Valve's specs page?"}
+{"prompt": "Starting in Cusco, check the PeruRail schedule to Aguas Calientes, then the bus up to Machu Picchu. What's the total travel time for the day?"}
+{"prompt": "Make a timeline of the Partition of India, from the 1905 Partition of Bengal through to August 1947. Each entry needs a date, a one-line description and a source link. Save it as partition_timeline.md."}
+{"prompt": "Find the largest island in the Azores by area, then look up its resident population in the most recent census published by Portugal's INE."}
+{"prompt": "Compare housing affordability in Vancouver, Toronto and Calgary using the most recent price-to-income ratios and estimated mortgage payments. Which is most affordable, and why?"}
+{"prompt": "I need the official name of ISRO's planned Venus orbiter, then its expected launch year and the mission objective on ISRO's website."}
+{"prompt": "Someone says the EU's average unemployment rate hit a record low in the latest Eurostat release. Verify this, and tell me which country had the highest rate in that same release."}
+{"prompt": "Start from Statistics Canada's census profile for Toronto and note the population density it reports. Then compare that figure with the value in the Wikidata entry for Toronto and explain any difference."}
+{"prompt": "Find the largest battery storage project commissioned in South Australia by 2026, its power rating in MW and energy in MWh, and the operator named in the press release."}
+{"prompt": "Make a CSV of all EU member states with the name of their national data protection authority and its website domain. Save it as eu_dpas.csv."}
+{"prompt": "Compare the 2017 and 2024 versions of the Estonian e-Residency page, noting any changes in fees and eligibility."}
+{"prompt": "Compare the Go release notes for 1.20 and 1.22 on new standard library packages, and recommend which release a systems developer should care about more."}
+{"prompt": "What orbit does ESA's Euclid spacecraft operate in, and what is its nominal altitude or orbital location according to ESA's mission page?"}
+{"prompt": "Compare Jupiter and Saturn's visibility in the 2027 evening sky from London and Johannesburg, using an astronomy almanac. Recommend which planet a beginner should observe first."}
+{"prompt": "Maven fails with 'PKIX path building failed' on our corporate network. Compare the fixes in the Maven docs, Stack Overflow answers and JDK release notes, and say which approach is the most durable."}
+{"prompt": "Compare Japan's E233, 215 and 209 commuter train series on seating capacity and maximum speed, and say which suits a 60 km suburban line best."}
+{"prompt": "Find the registration body for Doctors Without Borders' Canadian branch, then report its registered charity number and the year it was registered."}
+{"prompt": "Compare the Fairphone 5 and the Samsung Galaxy A55 on current prices in the Netherlands, length of software update promises, and repairability scores from iFixit."}
+{"prompt": "Put together a table named kenya_census_summary.md with population, households and urban share from Kenya's latest census."}
+{"prompt": "Git over HTTPS to an Azure DevOps repo returns 'The requested URL returned error: 403'. Using Microsoft's docs on credentials and personal access tokens, write azure_git_403.md with the fix steps."}
+{"prompt": "Build a markdown briefing named brazil_inflation_brief.md on Brazil's IPCA inflation over the past twelve months, with a table of monthly values from IBGE."}
+{"prompt": "How much is the Oyster card deposit in London as of today? Confirm it from Transport for London."}
+{"prompt": "How many job openings did the US Bureau of Labor Statistics report in the latest JOLTS release, and what was the figure for the month before?"}
+{"prompt": "Make solar_tender_results.csv listing recent solar auction results from India's SECI, with project name, capacity in MW and tariff. Add similar state-run results from Brazil or South Africa if you can find them."}
+{"prompt": "For a bibliometric study of Norwegian-language humanities journals, how do Semantic Scholar, OpenAlex and Google Scholar compare on coverage? Recommend one and explain why."}
+{"prompt": "My daughter's geography homework asks for the height of Batian, the highest summit of Mount Kenya. What height does the most recent survey give, and which survey is it?"}
+{"prompt": "Go to the Swiss Federal Archives press releases, open the most recent one, follow a link inside it to the source document, and report that document's title and page count."}
+{"prompt": "Create route_times.py that takes three cities and prints estimated train times. Keep the data as a dictionary sourced from official timetables and note where each figure came from."}
+{"prompt": "Compare the annual PM2.5 means for Santiago, Lima and Bogotá using the latest WHO ambient air quality database. Rank them."}
+{"prompt": "What is the usable battery capacity of the Kia EV3 in Kia's Korean or European spec sheet, and is it the same for every trim?"}
+{"prompt": "A buyer in Singapore wants the median resale price of a four-room HDB flat in the most recent quarter, plus the current CPF housing interest rate, and then an estimate of the monthly payment on a 500,000 SGD loan over 25 years."}
+{"prompt": "Build kettles_norway.csv listing at least six electric kettles sold by major Norwegian retailers, with model, current price in NOK, wattage, warranty and the retailer URL. This is research only, so do not buy anything."}
+{"prompt": "Summarise how the International Court of Justice and the International Criminal Court differ in judge numbers, judge terms and seat locations, in a markdown file named icj_vs_icc.md with a comparison table."}
+{"prompt": "Write tallinn_transit_fares.md comparing the single ticket, monthly pass and youth pass prices on Tallinn's public transport, with a source link for each figure."}
+{"prompt": "What does the Kobo Clara BW cost in the US on the Kobo website today?"}
+{"prompt": "Find the MVP of Japan's NPB Central League last season. What is his career home run total, and which team did he start his professional career with?"}
+{"prompt": "Write a Python script named fetch_eurostat_gdp.py that would pull annual GDP per capita for ten EU countries from Eurostat's API. Include a docstring explaining the dataset code you chose."}
+{"prompt": "Gather the latest deliveries and average selling prices of the five largest Indian two-wheeler makers, then write a short Python script that computes each maker's market share. Save the script as two_wheeler_share.py and the data as two_wheelers.csv."}
+{"prompt": "Compare parking fees in the city centres of Zürich, Graz and Ljubljana for a two-hour weekday visit. Put the results in a table with each price converted into euros at today's rate."}
+{"prompt": "Rank the five largest economies in Asia-Pacific by youth unemployment rate in their most recent official releases. Give the year of each figure next to its country."}
+{"prompt": "Begin with the city where the Peace of Westphalia talks took place in Münster. Find the founding year of that city's university and work out how many years after 1648 it was founded."}
+{"prompt": "Compare the recent output on quantum error correction from Google Quantum AI, IBM Quantum and a leading Chinese group over the past two years, using arXiv counts. Who leads?"}
+{"prompt": "Start with the EU AI Act. When did it enter into force, when did the prohibitions on certain AI practices begin to apply, and how many months separate the two dates?"}
+{"prompt": "Make a CSV of ten Canadian universities with the most international students, using the latest figures from Statistics Canada or the universities themselves. Save it as canada_intl_students.csv."}
+{"prompt": "Find the wheelbase of the Toyota Land Cruiser 250 on the Japanese market specification sheet on Toyota's Japanese site."}
+{"prompt": "Write a 600-word explainer on the Maritime Silk Road, with a short bibliography at the end. Save it as maritime_silk_road.md."}
+{"prompt": "List 2026 arXiv papers on retrieval-augmented generation and save a CSV named rag_2026_papers.csv with title, first author, date and arXiv link."}
+{"prompt": "Verify whether Germany's federal defence budget exceeded its education budget in 2026, using the latest official budget documents."}
+{"prompt": "Who is the chief executive of Hyundai Motor Group, as named in the company's latest annual report?"}
+{"prompt": "What does Sony's official product page list as the weight of the WH-1000XM6 headphones?"}
+{"prompt": "Under the UK's routine childhood immunisation schedule, at what ages are the measles-containing vaccine doses given? Use NHS or UKHSA pages."}
+{"prompt": "Identify the five most-downloaded Python packages for scientific computing and produce a markdown table named sci_packages.md with download counts and last release dates."}
+{"prompt": "Compare the half-lives, main uses and typical production routes of three medical radioisotopes: technetium-99m, fluorine-18 and iodine-131, using NIH or national radiation authority pages."}
+{"prompt": "Compare three archived versions of the Sydney Opera House visitor FAQ from different years and summarise which ticket policies changed."}
+{"prompt": "Summarise the organ donation consent rules in Spain, Austria and the UK in a markdown table, including whether each uses opt-in or opt-out and the name of the governing law. Save it as organ_consent.md."}
+{"prompt": "Compile a CSV of the 15 largest islands in the Mediterranean by area, listing country, population and highest point for each. Save it as med_islands.csv."}
+{"prompt": "Look up the official 2027 dates for Vivid Sydney and tell me whether the organisers have said anything about free public admission to the light installations."}
+{"prompt": "Create a CSV of ten non-profits that work on refugee resettlement in Europe, with country of registration, registration number where published and latest reported income. Save it as refugee_ngos.csv."}
+{"prompt": "Using the most recent Eurostat tenure data, compare the homeownership and renting shares in Germany, Spain and Italy, and explain which of the three housing systems looks most stable."}
+{"prompt": "Compare the European Central Bank's interest rate announcements from 2014 and 2022 and report the main policy rate in each."}
+{"prompt": "Compare three ferries on the Helsinki to Tallinn crossing for capacity, crossing time and fleet age, and recommend the best one for a foot passenger."}
+{"prompt": "On the Mohs hardness scale, what is quartz rated, and which mineral sits just above it?"}
+{"prompt": "Build lyon_night_pharmacies.csv with at least ten pharmacies in Lyon that the official on-duty pharmacy listing shows as open late. Include name, address and opening hours."}
+{"prompt": "Build fortios_2024_kev.md, a table of 2024 FortiOS CVEs that the vendor marks as exploited in the wild, with CVE ID, affected branches, fixed version and a link to each vendor advisory."}
+{"prompt": "Put together a table of every Ashes series since 2010-11 with the venue, the winner and the scoreline. Save it as ashes_since_2010.csv."}
+{"prompt": "Identify the processor in the newest Framework Laptop 13 mainboard, then check whether Framework sells a replacement mainboard with that chip and at what price."}
+{"prompt": "Write a markdown report named tech_conferences_q1_2027.md covering conferences planned for January to March 2027 in Asia-Pacific. Include dates, venue, city, registration status and a source link for each."}
+{"prompt": "What is the most recent WHO figure for global malaria deaths in a single year, and which year does it cover?"}
+{"prompt": "Figure out the official Shinjuku ward rules for sorting plastic bottles, then find where the ward publishes its plastic waste collection calendar."}
+{"prompt": "Write a Python script called co2_intensity_plot.py that reads a CSV of carbon intensity values for five countries (compile the values from Ember data) and draws a bar chart saved as co2_intensity.png. Save the CSV you used beside it."}
+{"prompt": "Write a one-page summary of the e-bike models the top three brands sell for under $2,000 in the US, including motor wattage and claimed range. Save it as ebike_under_2000.md."}
+{"prompt": "Find Hungary's average gross annual wage for 2025 from the national statistics office, then look up the same measure for Czechia and Slovakia for the same year and say which of the three is highest."}
+{"prompt": "What CVSS v3.1 base score does NVD currently list for CVE-2024-3094, the xz-utils backdoor, and which upstream xz versions does the advisory say were affected?"}
+{"prompt": "Find India's government target for installed non-fossil power capacity by 2030, the year it was set, and the latest progress figure from the Ministry of New and Renewable Energy."}
+{"prompt": "Redis logs 'MISCONF Redis is configured to save RDB snapshots, but it currently cannot persist on disk'. Find the Redis docs page that explains it and the config option that avoids it, then check any issues linked from that page."}
+{"prompt": "Compare how the top five entries on the current SWE-bench Verified leaderboard were verified, and say which scores are self-reported and which were independently checked."}
+{"prompt": "A tweet says the Premier League's average attendance in 2025-26 was a record. Check the league's official statistics and the earlier seasons' figures to verify it."}
+{"prompt": "Write a markdown table of the ten largest cities in Brazil by 2022 census population, with state, population and the elevation of city hall. Save it as brazil_top10.md."}
+{"prompt": "Compare three Japanese anime series that streamed on Crunchyroll in 2025 using their MyAnimeList scores and episode counts, and say which is the best starting point for a newcomer."}
+{"prompt": "What is the scheduled launch date for ESA's PLATO exoplanet mission as listed on ESA's website, and which rocket is it going on?"}
+{"prompt": "Check Microsoft's MSRC entry for the Windows CLFS privilege escalation CVE-2025-29824, then confirm whether Microsoft's page names the Windows 11 24H2 update that contains the fix."}
+{"prompt": "Contrast the snow-clearing rules in Oslo, Stockholm and Helsinki, and summarise who is responsible for clearing pavements in each city according to the city websites."}
+{"prompt": "What license does the ollama/ollama repository on GitHub use, and has the license file changed in the last two years?"}
+{"prompt": "Starting from the 2017 transformer paper, find three papers from 2025 or later that cite it, and for each give the lead author's institution."}
+{"prompt": "Trace Samarkand through history: which present-day country is it in, which dynasty ruled it in the 14th century, and who founded that dynasty?"}
+{"prompt": "Find Vale's most recent quarterly iron ore production figure in its earnings release, then compare it with the same quarter a year earlier. What is the percentage change?"}
+{"prompt": "Compare the nutrition of quinoa, farro and bulgur per 100 g cooked using the USDA database, and recommend the best option for someone who wants more protein and fewer carbohydrates."}
+{"prompt": "How many countries have signed the Artemis Accords according to NASA's latest public list?"}
+{"prompt": "We run Windows Server 2019, 2022 and 2025. For CVE-2025-29824 in CLFS, compare how Microsoft describes fix availability for each of those versions and recommend which ones to patch first."}
+{"prompt": "Identify the operator of the Tokyo Metro Hibiya Line, then find how many trains its fleet has and the year that fleet series was introduced."}
+{"prompt": "Compare the Sony WH-1000XM6, Bose QuietComfort Ultra and Apple AirPods Max on noise cancelling, using reviews from at least two independent sites, and recommend one for a daily train commute."}
+{"prompt": "When does the 2027 Bayreuth Festival open? Find the date listed on the festival's website."}
+{"prompt": "Find the price of a Philips Hue White and Color Ambiance starter kit at two Norwegian shops, then check Philips Hue's own site for the official price and note any difference."}
+{"prompt": "For Atlassian Confluence Data Center, what CVE number covers the unauthenticated remote code execution from the 2023 template injection advisory, and what first fixed version does Atlassian list?"}
+{"prompt": "Produce a JSON file listing the latest release tag, release date and license of ten open-source password managers. Save it as password_managers.json."}
+{"prompt": "Track down the host city of the next Eurovision Song Contest after 2026, then look up the official name of the arena and its seating capacity."}
+{"prompt": "Does the University of Oslo have a research centre focused on machine learning? If so, what is its official name and founding year?"}
+{"prompt": "Look at the European Drought Observatory's latest map summary for Spain and list the regions it flags."}
+{"prompt": "Compare the CSC scholarship for China and the ICCR scholarship for India in a table, covering eligibility for African students, what each covers, and the application deadline."}
+{"prompt": "Which is the southernmost municipality on mainland Chile with more than 5,000 residents in the most recent INE census figures? I need the exact population count."}
+{"prompt": "Compare 2025 birth rates in Hungary, France and Sweden from their national statistics offices and point out any definitional differences."}
+{"prompt": "Compare how Melbourne, Vancouver and Auckland publish their waste collection calendars, including whether they offer an iCal feed or only PDFs, and rank them for everyday usability."}
+{"prompt": "Find how many nurses Canada graduated in 2025 according to CIHI, identify the province with the largest share of graduates, and then find that province's licence fee for an internationally educated nurse."}
+{"prompt": "After our EKS cluster CA was rotated, kubectl prints 'x509: certificate signed by unknown authority'. What command does the AWS documentation give for updating the kubeconfig?"}
+{"prompt": "Find the Japan Meteorological Agency's official record for the earliest cherry blossom in Tokyo and compare it with the earliest date on record for the city."}
+{"prompt": "Compare average attendance in MLS and Liga MX for the 2026 regular season. Which league draws more fans per match, and what is the percentage difference?"}
+{"prompt": "Write a short worked example in Python showing an async httpx client with a timeout and retries, based on the official httpx docs. Save it as httpx_async_example.py."}
+{"prompt": "For the Next.js middleware bypass CVE-2025-29927, compare what the vendor advisory recommends for self-hosted deployments versus apps hosted on Vercel, and suggest which mitigation a small startup should pick."}
+{"prompt": "Compare the Mercedes-Benz eCitaro and the Solaris Urbino electric on battery capacity and range from manufacturer data, then say which a Polish city transport authority would likely buy based on public procurement notices."}
+{"prompt": "Find out whether the 2027 Dakar Rally route has been announced. If it has, identify the starting country, then find that country's currency and today's exchange rate against the euro."}
+{"prompt": "How much caffeine is in a 250 ml can of Red Bull according to the label data the manufacturer publishes for German or Dutch markets?"}
+{"prompt": "According to the Kubernetes docs, what is the default value of `terminationGracePeriodSeconds` in a Pod spec?"}
+{"prompt": "Put together noise_cancelling_compare.md comparing three over-ear ANC headphones sold in Japan by current price in yen, battery claim and warranty, with a recommendation for a frequent flyer."}
+{"prompt": "Take the ImageNet dataset paper, check its current citation count, and then identify the most-cited 2026 paper that cites it. What is that paper's title?"}
+{"prompt": "Put together a month-long watch plan named nordic_thrillers.md with twelve Swedish, Danish, Norwegian or Icelandic thriller films or series, their release years, streaming availability in the UK and US, and a one-sentence note on each."}
+{"prompt": "For a trivia night I need the exact date the Berlin Wall fell, as given in official German government historical materials."}
+{"prompt": "Create a CSV of the capitals of all Australian states and territories with coordinates, elevation and the distance from each to Canberra. Save it as au_capitals.csv."}
+{"prompt": "Find the master's programmes in computer science taught in English at the University of Helsinki. How many are there, and when is the next application deadline?"}
+{"prompt": "Compare Tallinn, Riga and Vilnius on city population and land area using each country's statistics office. Rank them and say which has the highest population density."}
+{"prompt": "Research Japan's 2025 census headline figures and write a one-page summary named japan_census_2025.md with each key number and its source."}
+{"prompt": "For a class project, what was Germany's unemployment rate in the latest monthly release from the Federal Employment Agency, and on what date was that release published?"}
+{"prompt": "Compare the star counts, last commit dates and open issue counts of the Rust command-line tools ripgrep, fd and bat, and say which looks most actively maintained."}
+{"prompt": "Look up the elevation of the Gotthard Pass as listed by the Swiss Federal Office of Topography (swisstopo) and note the year of the figure if one is given."}
+{"prompt": "Make a CSV of the 20 most-starred GitHub repositories with the machine-learning topic, with columns for name, stars, license and primary language. Save it as ml_topic_repos.csv."}
+{"prompt": "Work out which Ethiopian region reported the largest share of the country's most recent census population, then find that region's capital and its elevation."}
+{"prompt": "Start from the latest Global Burden of Disease study. What is its estimate for global deaths linked to air pollution, and in which journal was it published?"}
+{"prompt": "Take the Formula 1 driver with the most career podium finishes among those racing in the 2026 season. How many career wins do they have, and which team did they drive for in their first season?"}
+{"prompt": "Verify whether Ireland has more pubs per capita than any other EU country, using the latest national or Eurostat data and at least three comparison countries."}
+{"prompt": "Using NREL's best research-cell efficiency chart, compare the reported record efficiencies of silicon, perovskite and CdTe thin-film solar cells, and summarise the gaps."}
+{"prompt": "Find Portugal's share of electricity from renewables in REN's most recent annual report, then compare it with Spain's figure for the same year from Red Eléctrica."}
+{"prompt": "Make a markdown table of the ten oldest Hudson's Bay Company trading posts in northern Canada, with the founding year and the present-day location of each. Save it as hbc_posts.md."}
+{"prompt": "Look at the top-scoring entry on the SWE-bench Verified leaderboard, find which agent scaffold or product it is built on, and tell me that product's current pricing tiers."}
+{"prompt": "Claim: the Tour de France has never been won by a rider from Australia. Check the official Tour de France records and say whether this is right."}
+{"prompt": "What is the listed price of the Sony WH-1000XM5 headphones on Sony's UK store today, and what return window does the store state?"}
+{"prompt": "Compare the national ombudsman offices of Peru and Chile on complaints received per year and staffing, using their latest reports."}
+{"prompt": "Look into the DAAD doctoral scholarship programme for candidates from developing countries. What is its age limit and the monthly amount it pays a PhD candidate?"}
+{"prompt": "Find a major operator's bus from Buenos Aires to Mendoza and check its scheduled travel time."}
+{"prompt": "What is the tuition fee for an international undergraduate in Engineering at the University of Toronto for the upcoming year, from the official fee schedule?"}
+{"prompt": "Make an iCal file called bristol_bins_2027_q1.ics with the rubbish and recycling collection days for January to March 2027 for a sample street, based on the council's published collection rules."}
+{"prompt": "What is the installed capacity of Vattenfall's offshore wind farms in Denmark, according to the company's own website?"}
+{"prompt": "Find Statistics Norway's official table for the monthly consumer price index and tell me the most recent month it covers and the headline annual change reported in that release."}
+{"prompt": "Using their most recent published figures, compare the electoral commissions of Ghana and Kenya on budget and number of registered voters."}
+{"prompt": "Research how Australia, Canada and Singapore define tax-deductible or tax-exempt status for non-profits, and write a markdown comparison linking each regulator's page. Save it as npo_status.md."}
+{"prompt": "Compile the Wimbledon men's and women's singles champions since 2000, with their nationality and the final score of each. Save it as wimbledon_champions_2000.md."}
+{"prompt": "Find the intercity train type that SBB runs most often on the Gotthard line, then find its manufacturer and the year the first unit entered service."}
+{"prompt": "Compare the LLM fine-tuning repositories Axolotl, LLaMA-Factory and Unsloth on license, stars and last release, and say which suits a hobbyist with one GPU."}
+{"prompt": "What half-life figure is used for carbon-14 in radiocarbon dating, and where does that value come from?"}
+{"prompt": "Find Chile's official renewable share target for its energy matrix, the year it is set for, and whether the government has reported progress toward it this year."}
+{"prompt": "Compare the lunar landing attempts of Chandrayaan-3, Japan's SLIM and Intuitive Machines' IM-2: landing sites, outcomes, and the technical lessons each team has published."}
+{"prompt": "Look up the Anker power bank with the highest listed capacity on Anker's US site, then find its maximum total output wattage."}
+{"prompt": "Compare the official residence certificate procedures in Madrid, Milan and Lisbon for a non-EU citizen: stated processing time, fees and how the appointment system works."}
+{"prompt": "In the Firefox release notes archive, find the version whose notes first mention Picture-in-Picture, and give its release date."}
+{"prompt": "Write a markdown report named europe_heatwaves_2026.md summarising this year's heatwaves in three European countries, with dates and official sources."}
+{"prompt": "Which AI startup announced the largest funding round in November 2026, and what post-money valuation did press coverage report for it?"}
+{"prompt": "Compare heatwave days in Seville, Lyon and Milan in summer 2026 using each national service's records. Which had the most?"}
+{"prompt": "I'm a renter moving to Tallinn next spring. Research current average rents by district and produce a CSV named tallinn_rent_by_district.csv with the columns district, average_rent_eur, bedrooms, date_of_data and source."}
+{"prompt": "Pull the World Bank population series for Norway and tell me the value for the latest year the series contains."}
+{"prompt": "Produce a markdown cheat sheet of the kubectl commands the official docs suggest for debugging a crashing pod, with a source link for each command. Save it as kubectl_debug_cheatsheet.md."}
+{"prompt": "What is the UV index forecast for Cape Town tomorrow according to the South African Weather Service?"}
+{"prompt": "Find the Australian Bureau of Statistics table of employed persons by industry, use the most recent quarter, and say which industry has the largest share and how that share changed from the previous quarter."}
+{"prompt": "Find the Korean public institution that runs the national gene bank, then report its annual research budget and the number of samples it says it holds."}
+{"prompt": "How much rain fell at Chennai in October 2026 according to India's IMD? Give the figure against the normal."}
+{"prompt": "Compare the last three Ballon d'Or winners' league goals and assists in the season before they won it. Which one had the most productive season, and what does that tell us?"}
+{"prompt": "How many companies are registered in the state of Pernambuco, Brazil, according to the most recent official count? Give the figure and its source."}
+{"prompt": "Compare the vendor-stated patch timelines for CVE-2024-21762 on FortiOS and CVE-2024-3400 on PAN-OS. Which firewall vendor published a fix sooner after disclosure, and what interim mitigation did each recommend?"}
+{"prompt": "Our fleet has Ubuntu 22.04 hosts running an OpenSSH server package. Trace which Ubuntu Security Notice covers CVE-2024-6387, what package version it gives for jammy, and whether that version is newer than the upstream fix."}
+{"prompt": "What daily sodium limit for adults does the World Health Organization recommend?"}
+{"prompt": "Find the latest FAO figure for global rice production, then compare India's and China's shares, and say which country exported more rice by volume in the latest USDA figures."}
+{"prompt": "Which team won the most recent AFL premiership, and who was their coach that year? How many premierships has that coach won as a player or coach in total?"}
+{"prompt": "What is Singapore's NEA PSI reading today, and how has the 24-hour average trended over the past week?"}
+{"prompt": "Compare published lifecycle emissions of beef, chicken and lentils per kilogram of protein, using at least two sources such as Our World in Data and a peer-reviewed study. Summarise where they agree and where they differ."}
+{"prompt": "Make a table comparing the minimum age for marriage without parental consent in five countries from different regions, using legislation or UN sources."}
+{"prompt": "Benchmark the public library systems in Copenhagen, Helsinki and Reykjavik for a new resident: weekend opening hours, membership cost, and whether they lend English-language e-books. Make a recommendation."}
+{"prompt": "What is the recommended daily vitamin D intake for adults over 70 in the UK's official NHS or Public Health England guidance?"}
+{"prompt": "Android Studio says 'Unsupported class file major version 65' while syncing Gradle. Find the Android docs on the required JDK and the Gradle plugin release that fixed this, citing the release notes."}
+{"prompt": "What is the application deadline for the Fulbright Foreign Student Program in Norway for the next cycle, as listed on the official Fulbright page?"}
+{"prompt": "How many member states does the International Renewable Energy Agency list on its website today?"}
+{"prompt": "A claim going around says Japan's population fell for the 16th consecutive year in 2025. Is that true? Check the Statistics Bureau of Japan figures."}
+{"prompt": "How many tagged releases does the simonw/sqlite-utils repository have, and what is the newest tag?"}
+{"prompt": "How many megawatts is the first planned Rolls-Royce SMR project in the UK expected to deliver, according to official announcements?"}
+{"prompt": "Locate New Zealand's public body that runs the national census, open its most recent annual report, and give the number of census forms it says were processed in the last count."}
+{"prompt": "Which MeteoSwiss station recorded the highest annual precipitation in 2025, and what is its altitude?"}
+{"prompt": "Compare Norwegian-language text datasets on Hugging Face (such as NorQuAD or other Norwegian corpora) by licence, size and task type, and recommend one for a small fine-tuning experiment."}
+{"prompt": "Check the current US price of the Raspberry Pi 5 8GB on Raspberry Pi's own store, and note any stock notice shown on the page."}
+{"prompt": "A friend in Auckland wants to know whether the New Zealand living wage has risen faster than the adult minimum wage over the last three years. Find both current rates and their rates from three years earlier, and calculate the percentage increase for each."}
+{"prompt": "Compile ten international climate treaties with the year adopted, the year they entered into force and the number of parties, taken from the UN treaty collection. Save it as climate_treaties.csv."}
+{"prompt": "Compare Japan's MEXT undergraduate scholarship with Korea's Global Korea Scholarship for international students: eligibility, duration and monthly stipend, from official sources."}
+{"prompt": "How many UNESCO World Heritage Sites does Peru have inscribed right now? Check the UNESCO list itself and give the exact count plus the year of the newest addition."}
+{"prompt": "Compare three mid-range robot vacuums sold in Germany (Roborock, Dreame and Eufy) on current price, mapping features and reported repair costs, and recommend one for a 90 m2 apartment with pets."}
+{"prompt": "Where is the planned landing site for India's Gaganyaan crewed mission, per ISRO, and what year is the first crewed flight targeted for?"}
+{"prompt": "I'm making tonkotsu ramen at home. Find a Japanese recipe source for the pork-bone broth cooking time, then look up the sodium per 100 g of instant ramen in Japan's food composition tables and estimate the sodium in one bowl."}
+{"prompt": "Create a CSV of the ferry routes in the Scottish Hebrides, listing vessel name, build year, passenger capacity and operator for each. Save it as hebrides_ferries.csv."}
+{"prompt": "Compare Statistics Netherlands, Statistics Denmark and Statistics Finland on staff count and annual budget, and say which looks most efficient per head of population."}
+{"prompt": "Work out the affected range of regreSSHion by reading the Qualys write-up next to the OpenSSH release notes, then state which OpenSSH versions the researchers say are not vulnerable."}
+{"prompt": "In the official Python docs, what does `pathlib.Path.walk()` yield on each iteration, and which Python version added it?"}
+{"prompt": "What is the current Spotify monthly listener count for the Brazilian singer Anitta on her public Spotify artist page?"}
+{"prompt": "Make a markdown report named gluten_free_labelling.md covering the rules for 'gluten-free' labels in the EU, the US and Australia, with a short table comparing the thresholds."}
+{"prompt": "Find the average retail price of beef and pork per kilogram in Brazil from the latest national statistics or FAO data, and say which meat costs more per kilo."}
+{"prompt": "What was the average price per square metre of new-build apartments in Madrid in the most recent quarter reported by Spain's Ministry of Transport and Sustainable Mobility?"}
+{"prompt": "Look at three open-access public health journals and compare their article processing charges and average time to first decision."}
+{"prompt": "Compare Eurostat and OECD figures for tertiary education enrolment in Finland, Sweden and Denmark for the latest year both cover, and note where the two sources disagree."}
+{"prompt": "Which country has won the most Rugby World Cup titles in men's history, and how many times have they won it? Please name the source you used."}
+{"prompt": "Find Porto's official list of licensed e-scooter operators, pick one of them, and check its per-minute price and whether it offers any student discount."}
+{"prompt": "Find an Indian Railways train from Delhi to Varanasi, its approximate sleeper fare, and whether it passes through Lucknow."}
+{"prompt": "Produce a markdown table in ev_fastcharge_eu.md comparing the station counts and maximum advertised charging power of three fast-charging networks active in Germany, France and the Netherlands, with sources noted."}
+{"prompt": "Can you check what time the last metro train leaves Slussen on a Sunday, based on the SL timetable for Stockholm?"}
+{"prompt": "Find the current price per kilo of Kalamata olives at a large Greek supermarket chain, then find the price per kilo at a large German chain and convert both to euros."}
+{"prompt": "I'm picking where to live in Germany for a new job. Compare Leipzig, Freiburg and Bremen on the student monthly public transport ticket, the cost of a Kita place as the city publishes it, and how often household recycling is collected."}
+{"prompt": "Find the share of households in Greece overburdened by housing costs in the most recent EU-SILC data, then say where Greece ranks among EU countries on that measure."}
+{"prompt": "Look at the EU Cyber Resilience Act. When did it enter into force, when do the main obligations for manufacturers apply, and which kinds of products does it cover?"}
+{"prompt": "How many days did Melbourne exceed 35°C in summer 2025–26, according to the Bureau of Meteorology?"}
+{"prompt": "Compare the calorie density of five popular Korean banchan (side dishes) using the Korean food composition database, and say which two are the lightest."}
+{"prompt": "Produce a CSV named nigerian_albums_streaming.csv of the most-streamed Nigerian albums released in 2025 and 2026 so far, with artist, release date, label and the source for the streaming figure."}
+{"prompt": "Look into Erasmus+ for the 2021–2027 period. What is its official name in EU sources, and what budget figure is stated for that programme period?"}
+{"prompt": "Produce ssa_drought_status.md listing current drought declarations by country across southern Africa, with official sources."}
+{"prompt": "Build a CSV named anime_seasons_2026.csv listing the 2026 anime that rank highest on MyAnimeList, with the studio and streaming availability for each."}
+{"prompt": "In the Kenya Revenue Authority's archive of public notices, find one from 2019 that gives a tax rate, follow it, and report that rate."}
+{"prompt": "Build a table of current prices for the PlayStation 5, Xbox Series X and Nintendo Switch 2 in the US, UK and Germany, with stock notes where the store shows them. Save it as console_prices.md."}
+{"prompt": "Make a CSV of ten public universities in Scandinavia, Germany and the Netherlands with founding year, enrolment and annual budget from each one's latest report. Save it as eu_universities.csv."}
+{"prompt": "Download the UCI Adult census dataset and report how many rows remain after dropping rows with missing values, plus the number of rows labelled as income above 50K."}
+{"prompt": "Start with the 1840 Treaty of Waitangi. Which chief is recorded as the first to sign at Waitangi on 6 February 1840, and which iwi did he belong to?"}
+{"prompt": "Compare official tourist arrivals for Thailand, Egypt and Morocco over the last two years. Which grew fastest?"}
+{"prompt": "Compare purpose-built rental vacancy rates in Dublin, Edinburgh and Manchester from the most recent reports and say which market is tightest."}
+{"prompt": "According to the Node.js docs, what does the `--max-old-space-size` flag control, and what units does it take?"}
+{"prompt": "Using the Charity Commission for England and Wales register, find the registered charity number of Save the Children UK, then report the latest income it lists."}
+{"prompt": "Compare Starlink, OneWeb and Amazon's Kuiper constellations on the number of satellites launched by the most recent public tracking data, their orbital altitudes, and their current service availability."}
+{"prompt": "Compare the training data disclosures of three recent open-weights model releases from different labs. Which publish their data mix, and which only release the weights?"}
+{"prompt": "Create a markdown table of the licenses used by the top 20 GitHub repositories tagged with the vector-database topic. Save it as vector_db_licenses.md."}
+{"prompt": "I need to renew a parking permit in Ghent. Find the city page that lists the required documents, then the counter's opening hours and whether an appointment is needed."}
+{"prompt": "What peak brightness rating in nits does the Samsung Odyssey G9 monitor list on Samsung's US site?"}
+{"prompt": "Write a 500-word plain-language explainer of how mRNA vaccines work, drawing on WHO or NIH materials. Save it as mrna_explainer.md."}
+{"prompt": "How many seats does Japan's House of Representatives have under the current electoral law, and when was the total last changed?"}
+{"prompt": "Which Chinese EV maker shipped the most vehicles in Europe in the first half of 2026, according to the latest registry data? Where is its main European factory?"}
+{"prompt": "Make a markdown report named gig_economy_summary.md on the latest figures for gig or platform work in the EU, Japan and Brazil, citing each source with its publication year."}
+{"prompt": "Compare Open-Meteo's and Windy's forecasts for Auckland tomorrow with MetService's official forecast. Where do they agree and where do they differ?"}
+{"prompt": "Find the repository for the KeePassXC password manager, and check its latest release notes for any mention of a security fix."}
+{"prompt": "Create launch_sites_world.csv listing at least 12 active orbital launch sites in at least eight countries, with latitude, longitude, operator, and the number of orbital launches from each site in the most recent year."}
+{"prompt": "Find NVIDIA's newest data-center GPU announced this year, look up its memory bandwidth, and check whether AWS or Azure have announced cloud instances built on it."}
+{"prompt": "What target year has Kenya set for 100 percent clean electricity in its national energy plan, according to the Ministry of Energy?"}
+{"prompt": "Which South African novel by an author born after 1980 has won a major prize in 2026? Find the author's publisher and say how many languages the book has been translated into, according to the publisher."}
+{"prompt": "What is South Africa's latest official unemployment rate from Stats SA, and what is the rate for people aged 15 to 24 in the same release?"}
+{"prompt": "Which would a rail researcher study first for driverless operation: the Oslo or the Copenhagen metro? Compare both networks on route kilometres, stations and fleet."}
+{"prompt": "Create sg_public_libraries.csv for the main public library branches in Singapore, with address, weekday hours, weekend hours and the public holiday policy."}
+{"prompt": "What is the most recent published count of Starlink satellites in orbit from a reputable tracking source? Note the date that count refers to."}
+{"prompt": "Make a markdown food-cost memo named ramadan_iftar_budget.md for a family in Cairo: estimate the cost of a week of iftar dishes using current local price data and list the nutrition highlights of each dish."}
+{"prompt": "Make a CSV of all 27 EU member states with capital, population from Eurostat's most recent January figure, and land area in square kilometres. Save it as eu_states_2026.csv and note the source for each column."}
+{"prompt": "Write a small Python script named kev_due_dates.py that reads a CSV of CVE IDs, checks each against the CISA KEV JSON feed, and prints the due date for each match. Test it on at least three IDs and explain the results in kev_notes.md."}
+{"prompt": "Compare the range, charging speed and German list price of the VW ID.3, Renault Megane E-Tech and Hyundai Kona Electric, using each maker's German website."}
+{"prompt": "Contrast the e-scooter sharing schemes in Paris, Bogotá and Berlin on fleet size, fee structure, and any published estimate of emissions avoided."}
+{"prompt": "For the Melbourne Cup, who holds the record for most wins by a jockey, and what year did they win their last one?"}
+{"prompt": "Research the 1755 Lisbon earthquake and set out the date, the magnitude estimates, the death toll estimates and the name of the architect of the rebuilding plan in a table. Save it as lisbon_1755.md."}
+{"prompt": "Compare the most recent guidance changes issued by Infosys and Tata Consultancy Services. Which one raised or cut guidance, and by how much?"}
+{"prompt": "Write a day-by-day rail plan through Switzerland saved as swiss_rail_plan.md, with each connection and a buffer time noted."}
+{"prompt": "Find INPE's DETER deforestation alerts for the Brazilian Amazon for the 12 months to July 2026, and compare with the prior 12 months."}
+{"prompt": "Compare Wi-Fi 7 routers from TP-Link, ASUS and Netgear on port speeds and price, and recommend one for a flat with thick concrete walls."}
+{"prompt": "I'm writing a related-work section and need the DOI of the original ResNet paper ('Deep Residual Learning for Image Recognition'). Find it and confirm which conference it appeared at."}
+{"prompt": "Compare how Zepto, Blinkit and Swiggy Instamart describe their growth drivers in India in 2026, using their latest public disclosures. Which one leans most on new cities versus existing ones?"}
+{"prompt": "How much does a Kobo Clara BW cost on the Kobo website for Norway right now, in NOK, and does the product page state a warranty length?"}
+{"prompt": "Starting from the European Parliament homepage, follow links into its press archive and write a markdown index of five press releases from 2019 with their dates. Save it as ep_2019_press.md."}
+{"prompt": "Which of the AI inference providers Together, Fireworks, Groq and Cerebras offers the lowest price for Llama 3.3 70B per million tokens today? Rank them and note any catches."}
+{"prompt": "I'm a journalist covering tech events. Compare CES in Las Vegas, Slush in Helsinki and VivaTech in Paris using their most recent reported visitor and speaker numbers, then write a short note on which is most cost-effective for a small newsroom to cover."}
+{"prompt": "Start at the EU's Official Journal site, find a 2014 regulation about drones, follow its link to the EUR-Lex record, and report the date it entered into force."}
+{"prompt": "Verify the claim that the Amazon River discharges more water than the next seven largest rivers combined. Write a markdown summary with the figures and sources and save it as amazon_discharge.md."}
+{"prompt": "Track down the size of the asteroid Dimorphos as NASA's DART mission page gives it, then find the change in its orbital period that was measured after impact and the year the result was published."}
+{"prompt": "Download the Stats NZ census table of median age by region and make a bar chart saved as median_age_nz.png, with the source and publication date in the title."}
+{"prompt": "Find the calories and protein in one serving of Mexican tamales from a Mexican nutrition database, then compare with a USDA entry for a similar dish and note the difference."}
+{"prompt": "Begin with Australia's Online Safety Act 2021. Which regulator enforces the under-16 social media minimum age rules, and on what date did those rules take effect?"}
+{"prompt": "What is the registered address of the head office of Mercedes-Benz Group AG, according to its most recent filing?"}
+{"prompt": "Write a markdown note checking three claims about Swedish inflation in 2026 against Statistics Sweden and the Riksbank, with a verdict for each. Save it as swedish_inflation_check.md."}
+{"prompt": "Claim: Brazil's Amazon deforestation fell in the most recent annual period compared with the year before. Verify this using INPE's official PRODES or DETER figures."}
+{"prompt": "Who won the 2025 Ballon d'Or, and what club were they at when they won it? How many goals had they scored for that club in the 2024-25 season?"}
+{"prompt": "Check NOAA's latest ENSO update to see whether El Niño or La Niña is active. Then find one documented rainfall impact on Peru from a Peruvian government source."}
+{"prompt": "Find the open thesis repository run by the University of Tokyo, then locate one 2026 machine translation thesis and report its title and supervising lab."}
+{"prompt": "What amount did the Asian Development Bank report disbursing for South Asia in its most recent annual report?"}
+{"prompt": "Weigh the security response practices of Mozilla Firefox and Chrome for out-of-band zero-day fixes: compare how each publishes advisories, its release channels, and how quickly typical users receive updates."}
+{"prompt": "What is the legal blood alcohol limit for driving in Norway, and which regulation sets it out?"}
+{"prompt": "Which Nobel Prize in Chemistry recognised the development of CRISPR-Cas9? Find the year of the original 2012 paper and the names of the two scientists who led it."}
+{"prompt": "Which environment variable does the AWS CLI v2 documentation give for setting the default output format?"}
+{"prompt": "Produce patch_matrix.csv tracking CVE-2023-4911 across Debian 12, Ubuntu 22.04, Rocky Linux 9 and Alpine 3.19, with columns distro, package, fixed_version, source_url and status."}
+{"prompt": "Compare the Excalidraw, tldraw and draw.io repositories on license and contributor count, and say which is easiest to embed in a React app."}
+{"prompt": "Our office still runs Citrix NetScaler ADC appliances. Find out which firmware build fixed CVE-2023-4966 (Citrix Bleed) according to Citrix's bulletin, and whether that bulletin mentions any end-of-life date for the affected branch."}
+{"prompt": "Compare the docs for Python's list.sort, Java's Collections.sort and JavaScript's Array.prototype.sort on what they guarantee about stability."}
+{"prompt": "Research bus rapid transit lines in Latin America and produce a CSV with city, line name, length in km, daily ridership and year opened. Save it as brt_latam.csv."}
+{"prompt": "We run a Java 17 service on Spring Framework. Find the CVE that covers the Spring4Shell issue, the Spring Framework versions that fixed it, and the Spring Boot release lines that picked up the fix."}
+{"prompt": "Make coffee_grinders.csv comparing five electric burr grinders sold in the UK, with current price, burr size, number of grind settings and the warranty length each manufacturer states."}
+{"prompt": "Find the arXiv paper behind the newest image generation model from Black Forest Labs, then check the paper's reported human preference win rate against its main competitor."}
+{"prompt": "Hannover Messe publishes a post-show report after each edition. What visitor count did the organisers give for their most recent one?"}
+{"prompt": "Find the landing site of China's Chang'e 6 mission, then find the mass of lunar samples returned as reported by CNSA."}
+{"prompt": "Can you pin down the year the Treaty of Nerchinsk was signed, and name the two states that were party to it?"}
+{"prompt": "WSL2 fails with 'Wsl/Service/CreateInstance/CreateVm/HCS_E_HYPERV_NOT_INSTALLED'. Compare Microsoft's guidance with recent community threads and say which fix threads report as working after a Windows update."}
+{"prompt": "Find the archived snapshot of the Norwegian Meteorological Institute homepage closest to January 2020 and tell me what headline it showed."}
+{"prompt": "Find the price of a Synology DS925+ on Synology's site, then check which European distributors list it with a five-year warranty."}
+{"prompt": "Of the last ten Tour de France winners, which one was youngest when they won their first Tour, and how old were they? Also tell me who the youngest winner of all time is."}
+{"prompt": "Compare what a 60 square metre flat costs to buy in Seoul, Tokyo and Osaka using recent price-per-square-metre data, and tell me which city gives the most floor space for the money."}
+{"prompt": "Someone says the area burned by Canadian wildfires in 2025 was larger than in any other year on record. Verify this against Canadian Interagency Forest Fire Centre data and compare with previous seasons."}
+{"prompt": "What is the highest individual score ever made in a men's Test match by an Indian batter, and who made it? I need the exact runs and the opposition."}
+{"prompt": "What launch window has ISRO given for the next Chandrayaan mission? Give the year and the stated scientific objective."}
+{"prompt": "What was the median sale price of a house in Dublin in the latest quarterly Residential Property Price Register release, and what was the year-on-year change?"}
+{"prompt": "Compare undergraduate fees, living costs and scholarships for international students at Trinity College Dublin, University College Dublin and the University of Galway, using their official pages."}
+{"prompt": "Research the current shortage occupation lists for Germany and the UK, then write a markdown reading list named shortage_occupations_reading.md with at least eight primary sources and a one-line note on what each covers."}
+{"prompt": "What was the opening-weekend gross in Japan for the most recent Studio Ghibli film, according to Box Office Mojo or Kogyo Tsushin?"}
+{"prompt": "Where can I find the arXiv identifier for the Mnih et al. 2013 paper 'Playing Atari with Deep Reinforcement Learning'? Give me the ID and the submission date."}
+{"prompt": "Summarise the load capacity, motor power and price of five cargo bikes sold in the Netherlands and Denmark in a markdown file named cargo_bikes_nl_dk.md, with source links."}
+{"prompt": "Find an open dataset of hospital locations in Germany, count the hospitals in each federal state, and write hospitals_by_state.md with a short table and a line on the data's publication date."}
+{"prompt": "A claim says Kenya's M-Pesa processes more transactions than all Visa transactions in Africa. Check the latest Safaricom and Visa disclosures and tell me whether the claim holds up."}
+{"prompt": "Compare the three highest-ranked hosted frontier models on the Artificial Analysis leaderboard right now on price, speed and intelligence index, and tell me which one I should pick for a cheap, high-volume summarisation job."}
+{"prompt": "Compare the Global Fund, Gavi and the Global Partnership for Education on current pledged funding, then recommend which one a small NGO could most realistically apply to, based on published eligibility rules."}
+{"prompt": "Find the organisation that runs the secretariat of the Global Polio Eradication Initiative, then identify the donor the secretariat lists as its largest for the most recent year."}
+{"prompt": "Compare solar irradiance for Riyadh, Sydney and Madrid using the Global Solar Atlas or NREL data. Rank them."}
+{"prompt": "Find how many electric cars are registered in Norway at the end of 2025 according to OFV, the Norwegian Road Federation, then find the share of new car sales that were fully electric that year."}
+{"prompt": "Our Spring Boot 2.7 service is still in production. Write spring_upgrade_decision.md saying whether we need to move to a newer line, using the Spring project's published support dates and the CVE fix information."}
+{"prompt": "Compare how the University of Sydney, the National University of Singapore and the University of Hong Kong publish graduate employment outcomes: which statistics each reports and where they are published."}
+{"prompt": "Write ssd_1tb_compare.md comparing three 1 TB portable SSDs on current UK price, sequential read speed and warranty, ending with a recommendation paragraph that cites the sources you used."}
+{"prompt": "After upgrading React to 19 I get 'npm ERR! code ERESOLVE unable to resolve dependency tree'. What do the official npm docs say about the --legacy-peer-deps and --force flags?"}
+{"prompt": "Choose three university robot-learning groups in Europe with active 2026 output and compare how many papers each has posted this year. Which is most productive?"}
+{"prompt": "Compare the public GTFS transit feeds for Stockholm, Helsinki and Copenhagen by calendar expiry date, number of stops and clarity of licence. Which feed is the most usable right now?"}
+{"prompt": "Using the manufacturers' own figures, compare the A220-300 and the E195-E2 on range, typical seats and fuel burn per seat-km, then recommend one for a regional airline flying 1,500 km sectors."}
+{"prompt": "Find the CVSS score and affected Exim versions for CVE-2023-42115, and say which Exim release from the project fixed it."}
+{"prompt": "Look into Masakhane: which languages does its most recent published paper cover, and what institutions are the first two authors affiliated with?"}
+{"prompt": "Tell me the year the Dutch East India Company (VOC) was formally dissolved, and the year its debts and assets passed to the Dutch state."}
+{"prompt": "Someone claims Finland reported a record low birth rate for 2025. Check Statistics Finland and confirm whether this is accurate."}
+{"prompt": "Rio de Janeiro's Carnival parade is always a big draw. Find the official 2027 parade dates, then identify which samba school won the Special Group title most recently and where that school is based."}
+{"prompt": "Compare open ship-traffic data from the Danish Maritime Authority and the Norwegian Coastal Administration by format, spatial coverage and licence terms, and say which one would suit a harbour-traffic study."}
+{"prompt": "As a visitor to Nairobi, what is the official fee in Kenyan shillings for a non-resident driving permit? Check the NTSA website for the figure."}
+{"prompt": "Find the lead singer of the Danish band most recently nominated for a Grammy, then check their Eurovision history and whether any of their entries reached the final."}
+{"prompt": "Research official road traffic death figures for Poland, Czechia and Greece and save a comparison named road_deaths_cee.md with per-capita rates."}
+{"prompt": "Did Guillermo del Toro's most recent film open in Mexico before it opened in the US? Find both release dates and the opening-weekend box office in each country."}
+{"prompt": "Compare the population density of Japan's four main islands (Honshu, Hokkaido, Kyushu and Shikoku) using Statistics Bureau of Japan figures. Which is densest and by how much?"}
+{"prompt": "Compare the current US, UK and Canadian prices of the Nintendo Switch 2 including local sales tax, and say which country is cheapest."}
+{"prompt": "A blog says the IUCN declared New Zealand's kiwi extinct in 2026. Check the IUCN Red List entry and the New Zealand Department of Conservation to confirm."}
+{"prompt": "Make a CSV fact-check log covering three claims: Japan's population decline, Iceland's Nobel laureates per capita, and the size of Norway's sovereign wealth fund. For each, record the verdict, source URL and date checked. Save it as factcheck_log.csv."}
+{"prompt": "I need a shortlist of three 14-inch laptops for programming under 1200 GBP. Save laptop_shortlist_uk.md with current UK prices, battery claims and a short justification for each."}
+{"prompt": "Compare the reviews and budgets of the two top-grossing Bollywood films and the two top-grossing Tollywood films of 2026 so far, and explain which industry got the better return."}
+{"prompt": "Begin at the homepage of the Icelandic Meteorological Office, follow its 'about' link to the history page, and report the year it first published forecasts online."}
+{"prompt": "Check this claim: Vietnam became the largest coffee exporter in Asia in 2025. Use customs or International Coffee Organization data and say what is actually true."}
+{"prompt": "What total income did the Norwegian Refugee Council report in its most recent annual report, and which year does that report cover?"}
+{"prompt": "Compare Amnesty International, Human Rights Watch and Transparency International on headcount and total revenue in their most recent fiscal years. Which has the largest budget?"}
+{"prompt": "I'm choosing between the latest Qwen, Llama and Gemma open releases for a self-hosted assistant on one 80GB GPU. Compare their benchmark scores, license terms and memory needs, and make a recommendation."}
+{"prompt": "Trace the Kubernetes changelogs from v1.25 to v1.28 and write a markdown summary of the deprecations each release lists. Save it as k8s_deprecations.md."}
+{"prompt": "Make space_budgets_2027.md comparing the proposed 2027 budgets of NASA, ESA, JAXA and ISRO. Convert each figure to US dollars at the exchange rate on the source's date and say which rate you used."}
+{"prompt": "Research the minimum age to marry in each Canadian province and territory and make a table with the jurisdiction, the age and the statute. Save it as canada_marriage_age.csv."}
+{"prompt": "Create water_stress_cities.md summarising which ten large cities a recent WRI Aqueduct analysis or similar report flags as highly water-stressed, with the indicator value for each."}
+{"prompt": "Research the best-selling PC games in Brazil and Argentina over the past year and write a markdown report named latam_gaming_bestsellers.md covering the top ten titles in each country, with sources."}
+{"prompt": "On Ubuntu 22.04, building psycopg2 fails with 'ERROR: Could not build wheels for psycopg2'. Write psycopg2_build_fix.md covering the official recommendation for psycopg2-binary versus building psycopg2 from source."}
+{"prompt": "How many open issues does the neovim/neovim repository currently show on GitHub?"}
+{"prompt": "Compare the nuclear share of electricity generation in France, South Korea and Canada for the latest year in IEA or national statistics, and note total TWh as well as percentages."}
+{"prompt": "What is Delhi's current air quality index on the CPCB dashboard?"}
+{"prompt": "Find the operator of the Bergen–Stavanger ferry route in Norway as it stands now, then list the vessel names on that route and their gross tonnage."}
+{"prompt": "Find the Australian Bureau of Statistics' latest population estimate for Western Australia, then find the state's median age from the same release."}
+{"prompt": "Compare the three main ways to travel between Hanoi and Ha Long Bay and recommend one for a family with a toddler."}
+{"prompt": "Using an archived copy of the Swiss Federal Railways timetable page from 2015, report how many daily Zürich to Milan trains it listed."}
+{"prompt": "Starting from the African Development Bank's official website, find who is currently its president, the country that person is from, and the year they took office."}
+{"prompt": "Compare the reMarkable, Kindle Scribe and Kobo Elipsa 2E e-ink tablets on screen size, storage, subscription costs and price, and say which suits note-taking best."}
+{"prompt": "What daily sodium limit does the WHO recommend for adults, and how does that compare with the figure in the US Dietary Guidelines?"}
+{"prompt": "In the Rust blog's archive, find the post announcing the 2018 edition, then report its publication date and author."}
+{"prompt": "What is the US dollar to Indian rupee reference rate published by the Reserve Bank of India for the last working day of November 2026?"}
+{"prompt": "Find the maximum refresh rate and the price of the ASUS ROG Swift PG27AQDM on ASUS's German store."}
+{"prompt": "Compare the main causes given for the fall of the Western Roman Empire by three historians, using review essays or an academic reference page as your guide."}
+{"prompt": "Which of the Magnificent Seven companies had the largest earnings beat in its most recent quarterly results? Give the actual and consensus EPS figures from the company's own release."}
+{"prompt": "Find a direct bus from Nairobi to Mombasa, name the operator and departure times, and check the operator's published luggage policy."}
+{"prompt": "What is Lake Mead's latest reported water level on the Bureau of Reclamation's site?"}
+{"prompt": "Using Chile's INE, find the most recent number of births in the Valparaíso region and compare it with the figure from five years earlier."}
+{"prompt": "Begin at the homepage of the Finnish Meteorological Institute, follow the link to its open data portal, and find the name and licence of the hourly observations dataset for Helsinki."}
+{"prompt": "I'm looking at buying in Hamburg. Find the latest average price per square metre for owner-occupied flats in Hamburg, the current 10-year fixed mortgage rate in Germany from the Bundesbank, and estimate the monthly repayment on a 400,000 euro loan with 20% down."}
+{"prompt": "Find the cheapest current price for a Logitech MX Master 3S across two European retailers, then check whether the stated manufacturer warranty differs between them."}
+{"prompt": "Compare OpenAQ, the European Environment Agency's air quality download service and the US EPA AQS API for free PM2.5 history for Oslo. Which gives the most complete record, and what access limits apply to each?"}
+{"prompt": "How many years passed between the Great Fire of London and the completion of St Paul's Cathedral? Give both dates and where you found them."}
+{"prompt": "Compare the weekly departures and typical journey times on the Ljubljana to Zagreb and Bratislava to Budapest rail links. Which is more practical?"}
+{"prompt": "Check whether Bergen Municipality publishes an open CSV of public library loans. If it does, compute the year with the highest annual total and cite the page where you found the file."}
+{"prompt": "What is the release date and original Japanese publisher of the most recent Nintendo Switch 2 exclusive game, according to Nintendo's Japanese site?"}
+{"prompt": "Identify the GitHub repository for the Bitwarden server, look at its tags page to estimate how many releases it made in the last year, and note the license it uses."}
+{"prompt": "What is the ISSN of the journal Nature Machine Intelligence? Check the publisher's own page rather than a database mirror."}
+{"prompt": "Kia's official site should have the EV3 spec sheet. What battery capacity and advertised range does it list, and what base price does the Netherlands page show?"}
+{"prompt": "Compare the current prices and specs of a Sonos Era 100 and a Sony SRS-XB100 for a small apartment, and say which gives better value."}
+{"prompt": "Write a markdown report on the five regional development banks (AfDB, ADB, IDB, EBRD and AIIB), with founding years, headquarters and current member counts. Save it as dev_banks.md."}
+{"prompt": "Build a CSV of 15 repositories listed on the awesome-selfhosted list that were pushed to most recently, with name, last push date and license. Save it as selfhosted_recent.csv."}
+{"prompt": "Find Sweden's electricity carbon intensity for 2025 from the Swedish Energy Agency, then check the figure the European Environment Agency lists for Sweden in its most recent dataset and compare the two."}
+{"prompt": "Figure out the launch date of Japan's most recent lunar lander mission, then the landing site it targeted and the result JAXA reported."}
+{"prompt": "Find the Garmin running watch that Garmin markets as its top model, check its GPS-only battery life, and compare it with the battery life listed for the Coros Pace 4."}
+{"prompt": "How many megawatts of geothermal capacity did Indonesia report in its most recent official energy statistics from the Ministry of Energy and Mineral Resources?"}
+{"prompt": "Build a markdown timeline of major open-weights model releases from January to November 2026, with date, lab, parameter count and license for each. Save it as open_weights_timeline_2026.md."}
+{"prompt": "Make a markdown table of Asia-Pacific national human rights institutions that hold A-status on the GANHRI chart, with year accredited and parent ministry. Save it as ganhri_apac.md."}
+{"prompt": "Which city is set to host ICML 2027, and what are the official conference dates? Go by the conference's own site."}
+{"prompt": "What casualty estimate is most often cited for the Battle of Solferino in 1859, and which historian or museum gives that number?"}
+{"prompt": "Work through the release notes for Ubuntu 20.04, 22.04 and 24.04 and write a markdown comparison of default Python and kernel versions. Save it as ubuntu_lts.md."}
+{"prompt": "What vacancy rate did the latest quarterly rental report for Melbourne give for the most recent quarter, and who published it?"}
+{"prompt": "Find the French city where Alstom builds its Coradia Polyvalent regional trains, then find the number of employees the local plant gives in the latest annual report."}
+{"prompt": "How many accepted papers does NeurIPS 2026 list so far, assuming the acceptance numbers have been posted anywhere official?"}
+{"prompt": "Compare how long it takes by train to reach three Alpine ski resorts, one each in Switzerland, Austria and Italy, from the nearest major city. Which is quickest?"}
+{"prompt": "Where does the Aji Amarillo chilli come from, and what is its usual dried name? Use a reliable botanical or culinary reference."}
+{"prompt": "A warehouse manager in Texas is considering a move to Ohio. Find each state's current minimum wage, the BLS mean annual wage for logisticians in both states, and each state's cost-of-living index, then say which job pays more after adjusting for living costs."}
+{"prompt": "Produce a markdown bus-factor report for three open-source projects of your choice, using their contributor graphs and commit history. Save it as bus_factor.md."}
+{"prompt": "What is the peak position on the Billboard Hot 100 of the most recent single by a Nigerian artist, according to Billboard's current chart?"}
+{"prompt": "How many full-time-equivalent staff does the Australian Taxation Office report in its latest annual report?"}
+{"prompt": "A colleague says Log4j CVE-2021-44228 was fixed in 2.15.0 but that a later release was needed. Work out which CVE forced the move to 2.17.1 and what the Apache Logging project says that CVE fixed."}
+{"prompt": "Using their own financial reports, compare the World Food Programme, UNHCR and UNICEF on total contributions received in the last full year."}
+{"prompt": "Start from the LMArena text leaderboard: identify the top-ranked open-weights model, then find the lab that trained it and the license it states for the weights."}
+{"prompt": "Check the vendor advisory for Next.js CVE-2025-29927, the middleware authorization bypass, and list the patched version the vendor names for each release line."}
+{"prompt": "A claim says Greenland's ice sheet lost more mass in 2025 than in 2024. Check the latest NSIDC or GRACE data and compare the two years."}
+{"prompt": "Compare the GPU-hour cost estimates published in the last three frontier model technical reports, and say how closely the numbers agree with each other."}
+{"prompt": "How do the Met Office in the UK, the JMA in Japan and the Bureau of Meteorology in Australia each define a heatwave? Give a short comparison table."}
+{"prompt": "How do WHO and the US FDA each review the safety of the sweetener aspartame? Give the date of each body's most recent review in a short table."}
+{"prompt": "What was the 2025 annual precipitation total at De Bilt in the KNMI record?"}
+{"prompt": "Find the country that hosts the headquarters of the UN Office for Project Services, then find the fiscal year and total expenditure in its most recent annual report."}
+{"prompt": "Start from the jqlang/jq repository, find out whether its README has a CI badge linked to GitHub Actions, and then check the latest workflow run to see which platforms it tested."}
+{"prompt": "Compare Nairobi and Mombasa rainfall over the last three years from the Kenya Meteorological Department. Which had the wetter year?"}
+{"prompt": "Look up the current EU carbon allowance (EUA) price on a reliable market source, and tell me the date that the figure refers to."}
+{"prompt": "For a developer who needs Linux support and 32 GB of RAM, compare the Framework Laptop 16, the ThinkPad X1 Carbon and the MacBook Air 13 on current official prices and Linux compatibility reports."}
+{"prompt": "My colleague says no Norwegian has ever won the Olympic marathon. Check the official Olympic results database and tell me whether that's right."}
+{"prompt": "I just moved to Lyon. What are the Saturday opening hours of the central municipal library, and do I need a membership card to borrow books? Use the city's official site."}
+{"prompt": "A claim says the WHO has declared the mpox outbreak over globally as of 2026. Check the WHO's official statements to see if that is correct."}
+{"prompt": "Compare the Caddy, Traefik and nginx-proxy-manager repositories on license, release cadence and open issue count, and recommend one for a home lab."}
+{"prompt": "Python on macOS throws 'SSL: CERTIFICATE_VERIFY_FAILED'. Compare the python.org installer's certificate step with the certifi bundle explanation, and say which the Python docs point to and which causes maintainers close as the answer."}
+{"prompt": "Find the year the Higgs boson discovery was announced at CERN, the two experiments that reported it, and the integrated luminosity each one quoted in its 2012 paper."}
+{"prompt": "What is the official hill record at Vikersundbakken ski flying hill, who set it, and on what date?"}
+{"prompt": "Compare the men's winning times at the 2025 London, Berlin, Boston, Chicago and New York marathons. Which was fastest, and which had the widest gap between the winner and third place?"}
+{"prompt": "Look up the GitHub organisation for the Caddy web server, find which repository holds the core server Go module, and tell me how many contributors that repository lists."}
+{"prompt": "Compare the 2026 national minimum wage in Colombia, Turkey and the Philippines using official government sources. Which is highest in purchasing-power terms?"}
+{"prompt": "Who won the most recent Turing Award as of today, and in what year was the award announced?"}
+{"prompt": "Compare the vitamin C in kiwi, orange and guava per 100 g using USDA and Australian Food Composition Database figures, and note where the two sources disagree."}
+{"prompt": "Who are the five NHL goaltenders with the best save percentage this season so far? Compare their games played and tell me whether the top save percentage is backed by a meaningful sample."}
+{"prompt": "Tell me the English-language Helsinki city page for registering a new address, list the steps it gives, and note the processing time it states."}
+{"prompt": "Compare DNB, Nordea and SEB on their most recent reported return on equity and cost-to-income ratio. Which is the most efficient?"}
+{"prompt": "Compare the government timelines for small modular reactors in Canada, the UK and Poland based on the latest official announcements. Which has the most concrete timeline?"}
+{"prompt": "Identify the largest pharmaceutical company in Denmark by revenue in its latest annual report. What is its top-selling product, and how much revenue did that product bring in?"}
+{"prompt": "PostgreSQL 16 logs 'FATAL: password authentication failed for user app' right after I edited pg_hba.conf. Which pg_hba method needs the password to be stored in a hashed form, according to the docs?"}
+{"prompt": "Build kubelet_errors.csv listing five common kubelet errors ('node not found', 'failed to find network', 'cgroup driver mismatch', 'PLEG is not healthy', 'certificate expired') with the official doc page for each and the usual fix."}
+{"prompt": "Make a CSV named book_fairs_2027.csv for the Frankfurt, London, Guadalajara and Tokyo international book fairs with their 2027 dates, the halls or venue, and whether each fair is trade-only or open to the public."}
+{"prompt": "Begin with the Nika riots in Constantinople. Identify the emperor who was ruling, then find the church he rebuilt in that city and its current status."}
+{"prompt": "Look up the glycaemic index of basmati rice in the University of Sydney GI database, then check whether an Indian dietitian's guide gives a different value and explain why it might."}
+{"prompt": "How many years of work experience does the Chevening Scholarship ask applicants to have, according to its official website?"}
+{"prompt": "Start with the most recent IPCC assessment report. Which working group covers the physical science basis, and what does that report's summary give as the expected warming at 1.5°C?"}
+{"prompt": "How would I get from Sydney airport to Byron Bay by public transport? List each leg and the approximate total time."}
+{"prompt": "Pull together the current MotoGP rider standings for the 2026 season: rider, team, points and race wins. Save it as motogp_2026_standings.csv."}
+{"prompt": "Compare the Steam Deck OLED, ASUS ROG Ally X and Lenovo Legion Go 2 on battery life, price and weight, and say which I should buy if I mostly play indie games in handheld mode."}
+{"prompt": "Produce astronomy_events_2027.ics listing the 2027 dates of the major meteor showers (Quadrantids, Perseids, Geminids), solar eclipses and lunar eclipses. Add a note in each event about where it is visible."}
+{"prompt": "Build a markdown table of the eight planets with mean distance from the Sun in AU, orbital period in Earth years and axial tilt, with each value taken from NASA's planetary fact sheet. Save it as planet_facts.md."}
+{"prompt": "Create a table of the largest contract pharmaceutical manufacturers in Europe by revenue, with headquarters country and latest fiscal year. Save it as cdmo_europe.csv."}
+{"prompt": "Find the open-source vector database Milvus on GitHub, open its most recent release notes, and report any breaking change it lists."}
+{"prompt": "Compare the CI setups in the Astro, SvelteKit and Remix repositories by reading their workflow files, and say which has the broadest test matrix."}
+{"prompt": "What is the gross tonnage of the Color Line ferry Color Magic, per a maritime registry or the operator's site?"}
+{"prompt": "Get the Eurostat monthly unemployment table by country and tell me the latest euro-area rate it reports, along with the reference month."}
+{"prompt": "In the React docs, what is the recommended replacement for `ReactDOM.render`, and what is the exact name of the new function?"}
+{"prompt": "I need the dates and curator of the next Venice Biennale art exhibition, then find who curated the previous edition so I can compare the two."}
+{"prompt": "Compare the medicine admissions processes at Oxford, the University of Melbourne and McGill from their official websites: admissions tests, deadlines and how interviews are used."}
+{"prompt": "Plan a semester-long reading schedule for the Goodfellow deep learning book, chapter by chapter with weekly targets. Save it as reading_plan.md with links to the free online chapter pages."}
+{"prompt": "Gradle fails with 'Could not resolve all files for configuration' after I moved to Java 21. What minimum Gradle version does the Gradle compatibility matrix list for Java 21?"}
+{"prompt": "I need the public holidays Berlin observes in 2027, then check which of those days BVG, the city's transport operator, publishes a reduced timetable for."}
+{"prompt": "Build a CSV of the current Premier League table with columns position, club, played, won, drawn, lost, goals for, goals against, goal difference and points. Save it as pl_table_dec2026.csv."}
+{"prompt": "Create cop_meetings_2027.ics with the dates of the UN climate conference and the Bonn intersessional sessions for 2027, as announced. Put the host country in the location field."}
+{"prompt": "On data.gov, how many datasets are tagged 'air quality' today? Report the count and the date you looked."}
+{"prompt": "Make a table of the last eight quarterly EPS figures for Adyen, Nordea and Telenor, with the reporting dates. Save it as nordic_eps.csv."}
+{"prompt": "Start with the Rhodes Trust. How many Rhodes Scholars did it announce for the most recent cycle, and which country had the most selected?"}
+{"prompt": "Put together a short table comparing the 1848 revolutions in France, the Habsburg lands and the German states: the trigger, the outcome by 1849, and how historians differ on the main reason they failed."}
+{"prompt": "What rated power output does Scania list for its R 500 engine on the current truck range pages, in both kW and hp?"}
+{"prompt": "Write a short Python script that downloads the Python.org release list page and prints the version numbers listed for 3.11. Save it as py311_releases.py and note any problems you hit in comments."}
+{"prompt": "Write new_zealand_intercity.md listing InterCity bus routes between Auckland, Wellington and Christchurch with frequencies."}
+{"prompt": "Make a CSV of every current Kindle model with its screen size, storage and list price. Save it as kindle_lineup.csv."}
+{"prompt": "What's the curb weight of the BYD K9 electric bus on BYD's own specifications page?"}
+{"prompt": "What is the current women's marathon world record, who holds it, and in which city and year was it set?"}
+{"prompt": "Verify the claim that a Big Mac costs more in Switzerland than anywhere else in the world, using The Economist's latest Big Mac index and its underlying data. Save a short note as bigmac_check.md."}
+{"prompt": "Find the registration of the Cessna 208 Caravan used by Canadian bush operators, then report its maximum takeoff weight from Textron Aviation's specification page."}
+{"prompt": "Compare the licence types held by fintech companies on the Central Bank of Kenya and Central Bank of Nigeria public registers. Which country has the more diverse mix of licence types?"}
+{"prompt": "Compile a markdown note named berlin_rent_cap.md explaining the current status of Berlin's rent-cap rules and what the most recent official rent index says about the city."}
+{"prompt": "Start on the Croatian national tourism board's English homepage, go to its statistics section, and report the tourist arrivals figure for the most recent full year."}
+{"prompt": "Find Samsung Electronics' most recent quarterly operating profit in won, then convert it into US dollars at the exchange rate on the release date."}
+{"prompt": "Check the Statistics Bureau of Japan for the latest monthly national CPI. What is the year-on-year change?"}
+{"prompt": "Check whether the organisers of FOSDEM 2027 in Brussels have published a speaker proposal deadline yet, and if so, tell me the exact date and time zone."}
+{"prompt": "Pull the month-end closing values of the Oslo Stock Exchange benchmark index for the past twelve months and save them to oslo_index_12m.csv with date and close columns."}
+{"prompt": "Compare the Garmin Edge 840, the Wahoo ELEMNT Bolt v3 and the Hammerhead Karoo 3 for a cyclist in Denmark, using current official prices and each maker's battery life claims."}
+{"prompt": "I'm a graduate weighing offers in Singapore and Hong Kong. Find the current median monthly salary for a software engineer in each city from a recent published survey, then convert both to US dollars at today's exchange rate."}
+{"prompt": "Create a CSV named eu_tech_salaries.csv listing median software engineer salaries for at least eight EU capitals from recent official or survey data, with the source and year for each row."}
+{"prompt": "How many copies did the top-selling album in the UK in 2026 so far sell, according to the Official Charts Company?"}
+{"prompt": "Compare the statutory pension ages in France and Italy, and say whether either country has scheduled changes that have been legislated."}
+{"prompt": "Draft a short markdown guide on choosing a 4K TV for a small apartment, citing current prices and panel types for five models. Save it as tv_small_room_guide.md."}
+{"prompt": "Which Estonian startup raised the largest funding round in 2026, according to recent reports? Give the round size, the lead investor and the country where it is registered."}
+{"prompt": "Write ebike_ca.md, a one-page buying research note on three commuter e-bikes sold in Canada for under 2500 CAD, covering current prices, motor type, claimed range and warranty."}
+{"prompt": "Compare the first women to become prime minister or head of state in Sri Lanka, Israel and Iceland: the year, the office, and how long each served."}
+{"prompt": "How long does the Eurostar take from London St Pancras to Paris Gare du Nord in the current published timetable?"}
+{"prompt": "Summarise the open-access mandates of three national research funders (for example in the UK, the Netherlands and Canada) in a short memo named open_access_policies.md."}
+{"prompt": "What are the Rijksmuseum's opening hours on 1 January 2027, if that date is listed?"}
+{"prompt": "Research the largest vertical farming companies in Japan and the Netherlands, and produce a table with company, facility area, crops grown and latest funding round. Save it as vertical_farms.csv."}
+{"prompt": "Collect the current EuroLeague top ten players by PIR this season, with their team and games played, and save them as euroleague_pir_top10.csv."}
+{"prompt": "Find India's open data portal dataset of monthly rainfall by state for 2022, load it, and identify which state recorded the highest total rainfall that year."}
+{"prompt": "What was New Zealand's GDP growth in the most recent quarter, according to Stats NZ?"}
+{"prompt": "Build a CSV of the Japanese prime ministers who served between 1945 and 1960, with columns for name, party, start date, end date and days in office. Save it as pm_1945_1960.csv."}
+{"prompt": "What is ASML's market capitalisation at its latest official closing price, and which exchange is its primary listing?"}
+{"prompt": "Build a markdown table of five UK universities' latest Teaching Excellence Framework outcomes as shown on their official pages or the government's TEF site. Save it as uk_teaching_table.md."}
+{"prompt": "Weigh up the heat pump grant schemes in Ireland (SEAI), the Netherlands (ISDE) and Austria for a homeowner replacing a gas boiler: maximum grant, eligibility, and whether renters can apply."}
+{"prompt": "How fast is the Hitachi Class 800 Intercity Express train rated to run in service, according to the manufacturer's brochure, and what is its power output?"}
+{"prompt": "Produce eu_renewable_shares_2024.csv with the renewable share of gross final energy consumption for all 27 EU member states from Eurostat, with a source link in a notes column."}
+{"prompt": "How do an Ottoman-era source and a modern academic overview each describe the millet system? Summarise the main differences in how they explain it."}
+{"prompt": "I'm a teacher in Kenya. Find the current gazetted salary scale for entry-level TSC teachers, then check the latest Kenya National Bureau of Statistics inflation figure and say whether the entry salary has kept up with inflation over the past year."}
+{"prompt": "Compare ERA5 reanalysis with station observations for Dublin temperatures. Which would you recommend for a school climate project, and why?"}
+{"prompt": "Find the lowest current price for an official Apple AirTag four-pack in Canada, then see whether a Tile or Chipolo four-pack is listed for less at a major Canadian retailer."}
+{"prompt": "From Cape Town, what's the public transport option to Simon's Town and how long does it typically take?"}
+{"prompt": "Research the latest housing starts in Canada, the US and Australia and create a CSV named housing_starts_compare.csv with one row per country and columns for latest month, figure, year-on-year change and source."}
+{"prompt": "Compare paid parental leave in Sweden, Japan and the United States: weeks available, pay rate and the legal source for each."}
+{"prompt": "As of today, how many days can a UK passport holder stay visa-free in Vietnam, according to the Vietnamese or UK government site?"}
+{"prompt": "I'm a high-protein cook on a budget in Madrid. Research the cheapest protein sources at major Spanish supermarkets and write a table file named cheap_protein_madrid.md with protein per euro for at least eight foods."}
+{"prompt": "Between the release notes for Chrome 120 and Chrome 125, which one lists more security fixes?"}
+{"prompt": "Who leads the Brazilian Série A in goals this season? Then tell me the year that player's club was founded."}
+{"prompt": "Make a markdown table of the status codes FastAPI's docs say it returns for request validation errors, with an example response body for each. Save it as fastapi_errors.md."}
+{"prompt": "What is the default branch of the vercel/next.js repository, and when was its most recent commit made?"}
+{"prompt": "Compare the net income trend over the last eight quarters for Hermès and LVMH from their official releases. Which one had steadier growth?"}
+{"prompt": "Which neutrino detector in a Canadian mine confirmed that neutrinos change flavour, and what year was its key result announced?"}
+{"prompt": "My supervisor asked how many papers the arXiv cs.CL category received in October 2026. Find the closest official figure and tell me where it came from."}
+{"prompt": "How much net sales did Novo Nordisk report for the first nine months of 2026 in its most recent interim report?"}
+{"prompt": "Start from the QS World University Rankings. Which university is ranked first in the latest edition, what country is it in, and how many international students does it report?"}
+{"prompt": "A colleague says the newest Mistral Large release beat the previous one on GPQA Diamond. Check whether the official announcement backs that up and give both scores with sources."}
+{"prompt": "I'm a Colombian film buff. Find the most recent Colombian film selected for the Berlin International Film Festival, then identify its production company and list other titles that company has released."}
+{"prompt": "Our GitHub Actions job fails with 'Error: Resource not accessible by integration' when it creates a release. Research the GitHub docs and issue tracker, then write gha_resource_access.md with the exact permissions block to add."}
+{"prompt": "What is the current adult single-journey fare on Vienna's U-Bahn, according to the Wiener Linien official price list?"}
+{"prompt": "Write a one-page brief named federated_reading_list.md recommending eight papers on federated learning, grouped by theme, with one sentence on why each matters."}
+{"prompt": "If the 2026 Asian Games have finished, compile the medal table by nation with gold, silver, bronze and total, and save it as asian_games_medals.csv."}
+{"prompt": "Find whether NASA has announced the launch date of the next Space Launch System mission, and if so find the mission name and the crew or payload it carries."}
+{"prompt": "What is the maximum fine under the EU Digital Services Act for very large online platforms, and which article sets it out?"}
+{"prompt": "Compare the lengths of the Danube, Rhine and Elbe using at least two sources for each river, and note where the sources disagree."}
+{"prompt": "Find the original Adam optimizer paper, identify which university its first author was at, and then tell me what that group's website lists as its three most recent publications."}
+{"prompt": "Has Meta released any new Llama-family open weights in the past six months? If so, give me the model name, the release date and the MMLU-Pro score listed in its announcement."}
+{"prompt": "Find the Indian state where Bajaj assembles its Chetak electric scooter according to Bajaj's site, then check whether that state publishes a per-scooter EV subsidy amount."}
+{"prompt": "Make a markdown one-pager on the main Indian metro systems by route length and fare structure. Save it as india_metros.md."}
+{"prompt": "Find who first introduced the BLEU metric, then check where that person works today and whether the university has a dedicated language technology lab."}
+{"prompt": "Compare the tuition position for international students in Norway, Germany and Austria, summarising any fee changes announced for recent intakes from government sources."}
+{"prompt": "Build a CSV of the ten most-cited papers on large language model evaluation from 2022 to 2025. Columns: title, authors, venue, year, citation count. Save it as llm_eval_top10.csv."}
+{"prompt": "What is the current price of a Dyson V15 Detect on Dyson's UK site, and what warranty period does the product page state?"}
+{"prompt": "In the Rust standard library docs, which method on `Option<&T>` gives back an `Option<T>` by cloning the value?"}
+{"prompt": "Compare the omega-3 intake recommendations from EFSA, the US NIH and the WHO, and summarise where they agree and where they differ."}
+{"prompt": "How many forks does the qdrant/qdrant repository have, and what primary language does GitHub report for it?"}
+{"prompt": "Find an open dataset of Paris street trees, count individuals per species, save the counts as trees_species.csv, and write a one-paragraph description in trees_readme.md."}
+{"prompt": "Compare getting from Seoul to Busan by KTX, express bus and domestic flight in time and cost. Which would you pick?"}
+{"prompt": "Find an open dataset of Brazilian municipal health indicators from IBGE or DATASUS, pick five municipalities, and write brazil_health_compare.md with a comparison table that cites the source URL for each indicator."}
+{"prompt": "Compile mars_missions_timeline.csv listing every Mars mission launched since 2010 by the United States, Europe, China, the UAE and India, with launch date, outcome and mission type."}
+{"prompt": "Find the studio behind the most recent Forza Horizon release and where its headquarters is, then check the company's latest annual report for its headcount."}
+{"prompt": "Create cape_to_knysna_trains.csv listing the train and bus options from Cape Town to Knysna with times and durations."}
+{"prompt": "Produce a markdown table of the twelve most populous countries with 2026 projected population from the UN World Population Prospects, median age and urban share. Save it as populous_countries.md."}
+{"prompt": "What is the EU-27 unemployment rate in the latest month Eurostat has published, and which month does it refer to?"}
+{"prompt": "Django raises 'DisallowedHost at /' behind a Gunicorn and load-balancer setup. Read the ALLOWED_HOSTS section of the Django docs and find the issue explaining how X-Forwarded-Host interacts with it."}
+{"prompt": "Write a markdown pantry guide named peruvian_pantry.md listing the core ingredients of Peruvian cooking with their nutrition facts, based on a national food composition source."}
+{"prompt": "Compare how the official Rust, Go and Zig docs describe handling allocation failures in standard library calls."}
+{"prompt": "Write a markdown report summarising the category winners at the most recent Dakar Rally, with stage wins and final times where available. Save it as dakar_winners_summary.md."}
+{"prompt": "After I swapped my Zigbee stick, Home Assistant logs errors from homeassistant.components.zha. Find the release notes that mention the stick firmware change, then the community forum thread that gives the flashing steps."}
+{"prompt": "What overall IELTS score does the University of Edinburgh list in its English requirements for a typical undergraduate programme?"}
+{"prompt": "Make a CSV listing the ten largest operating data centre campuses in the Nordic countries by announced capacity, with operator, country and status. Save it as nordic_datacentres.csv."}
+{"prompt": "Find the most-streamed song by a Turkish artist on Spotify worldwide in 2026 so far, then check its peak position on Turkey's chart and the label that released it."}
+{"prompt": "Find archived snapshots of the Dublin Airport arrivals page from three different years and make a CSV of each snapshot date with the number of flights listed. Save it as dub_snapshots.csv."}
+{"prompt": "Contrast the status of the Mars Sample Return plan with what Hayabusa2 and OSIRIS-REx have returned from asteroids. What lessons do the official reports draw for future sample return missions?"}
+{"prompt": "Find the largest private employer in Bergen by headcount in the latest public registry data, and tell me its parent company's country of incorporation."}
+{"prompt": "Track down the paper that introduced the most-cited reasoning benchmark of 2026, then list which labs have since reported scores on it in their model releases."}
+{"prompt": "I'm planning a vegetarian week for a family in Lisbon. Create a 7-day dinner plan saved as meal_plan_lisbon.md, with each dish's protein per serving and a source for the nutrition figures."}
+{"prompt": "Gather the Olympic 100m freestyle finals winners since 1992 and write a short Python script that computes the average winning time per decade. Save the script as freestyle_decades.py and the source data as freestyle_data.csv."}
+{"prompt": "Produce a markdown table named us_home_insurance_states.md listing the average annual homeowners insurance premium for ten US states, with the data year for each state."}
+{"prompt": "Find the OpenAI API reference for the Responses endpoint, look at how it documents streaming, and list the event type names it gives for text output."}
+{"prompt": "Build a markdown comparison named three_chicken_curries.md using well-regarded recipes for chicken curry from India, Thailand and Sri Lanka, tabulating ingredient count, cooking time and calories per serving."}
+{"prompt": "Write a short report on the AI funding rounds of Q4 2026: the five largest, with lead investors and reported valuations. Save it as q4_ai_funding_report.md."}
+{"prompt": "Produce a markdown reading list named ultra_processed_reading.md with ten credible sources on the evidence about ultra-processed foods, each with a one-line summary."}
+{"prompt": "Write a numbered markdown guide to adding OpenTelemetry tracing to a Flask app, based on the official OpenTelemetry Python docs. Save it as otel_flask_setup.md."}
+{"prompt": "On data.gov.uk, find an open dataset of UK road traffic accidents and tell me the number of records in the most recent annual CSV you can download from it."}
+{"prompt": "What is the first train from Bergen to Oslo on a Monday in January 2027, according to the official timetable?"}
+{"prompt": "Which Bluetooth version does the Bose QuietComfort Ultra Earbuds list in its specifications?"}
+{"prompt": "How many municipalities does Finland have in 2026 according to Statistics Finland? List the three largest by population."}
+{"prompt": "For a recruiter in Lagos: what is Nigeria's most recent official unemployment rate from the National Bureau of Statistics, and which quarter does it cover?"}
+{"prompt": "Compare Intersolar Europe, Renewable Energy World and the Global Offshore Wind conference: dates, host cities, and the attendance reported after the most recent edition of each. Then recommend which one a small solar installer in Italy should attend."}
+{"prompt": "Create a markdown glossary of ten climate terms used in IPCC reports, such as radiative forcing and equilibrium climate sensitivity. Give each term the IPCC's own definition and a page reference. Save it as ipcc_glossary.md."}
+{"prompt": "Build a CSV of the last four quarters of revenue, net income and EPS for Nvidia, AMD and Intel, taken from their SEC filings or earnings releases. Save it as chip_quarters.csv."}
+{"prompt": "Find the airline with the largest number of Airbus A321neo aircraft on its fleet page, then find that airline's home country and the seat count of its A321neo layout."}
+{"prompt": "Start with Rwanda's data protection law of 2021. Which regulator did it create, and when was that regulator formally established?"}
+{"prompt": "What's the population of Tromsø in the most recent Statistics Norway municipal figure, and which date does that figure refer to?"}
+{"prompt": "Find the Japan e-Stat table of 2020 census population by prefecture, then find the same figures on the Ministry of Internal Affairs site and say whether the totals match."}
+{"prompt": "Dig up the Hamburg Stadtbibliothek main branch's opening hours, and tell me whether it is closed on public holidays in Hamburg in 2027."}
+{"prompt": "Compare NeurIPS, ICLR and ICML by their most recent published acceptance rates and host locations, and tell me which one an early-career researcher from Seoul should aim at for a first submission."}
+{"prompt": "Build a three-day Kyoto itinerary named kyoto_3day.md using JR and subway timetables, with estimated transit times between sights."}
+{"prompt": "Find which of Sweden, Denmark or Finland had the highest youth unemployment rate in the latest Eurostat release, then check what that country's national statistics office says is the main sector behind it."}
+{"prompt": "Who is the most active contributor to the astral-sh/uv repository by commit count on GitHub, and roughly how many commits do they have?"}
+{"prompt": "What was the Brazilian real to US dollar selling rate published by the Central Bank of Brazil on 1 December 2026?"}
+{"prompt": "Write a markdown guide to master's scholarships in Australia open to students from Vietnam, with eligibility, deadlines and value for each. Save it as vietnam_australia_scholarships.md."}
+{"prompt": "Create a CSV named tech_layoffs_2026.csv summarising the tech-sector layoffs reported so far in 2026 for North America, Europe and Asia, naming the tracker or report behind each figure."}
+{"prompt": "I'm an Indian home cook curious about paneer. Find the protein per 100 g of paneer in the Indian Food Composition Tables and compare it with the tofu figure in the same table."}
+{"prompt": "Research how admission works for the IITs through JEE Advanced, and write a markdown summary of the steps with dates from the official calendar for the current cycle. Save it as jee_advanced_steps.md."}
+{"prompt": "Start from the Raspberry Pi 5 product page, find the listed price of the 16GB model, and check the official Raspberry Pi site for the Wi-Fi standard it supports."}
+{"prompt": "Verify the claim that Mexico's remittance inflows set a record in 2025, using Banco de México's published figures. Save a summary and the monthly series as remittances_mexico.csv."}
+{"prompt": "Create a CSV of daily US dollar exchange rates for the Indian rupee, Japanese yen and Korean won over the past 30 days, using official central bank data. Save it as asia_fx_30d.csv."}
+{"prompt": "When did the Kingdom of Aksum start minting gold coins, according to a museum or academic source? Give the date range scholars usually propose."}
+{"prompt": "What is the Metacritic score of the most recent FromSoftware game, and which platforms was it released on?"}
+{"prompt": "In the BBC Good Food recipe for a jammy soft-boiled egg, how long does the egg cook for?"}
+{"prompt": "Make a CSV comparing base storage, starting price and display size for five current Android flagship phones. Save it as flagship_phones.csv."}
+{"prompt": "Webpack 4 on Node 20 on Ubuntu fails with 'error:0308010C:digital envelope routines::unsupported'. Find the Node release note about OpenSSL 3, then the workaround most people use, and say which one maintainers recommend long term."}
+{"prompt": "Whats the newest Mistral model that's been released, and when did it come out? I need the exact release date, not just the month."}
+{"prompt": "Compare how the Terraform, Pulumi and AWS CDK docs explain state management, and recommend which one to read first if you are new to infrastructure as code."}
+{"prompt": "Look through the version history of the Dutch railway operator NS's timetable app and report the date of the last update listed before 2023."}
+{"prompt": "Rust reports 'cannot borrow *self as mutable because it is also borrowed as immutable' inside a closure. Check the error index entry for E0502 and a Rust forum thread that explains the usual fix for this pattern."}
+{"prompt": "Compare the audience and critic scores for the most-watched Turkish, Egyptian and Lebanese dramas on MBC or regional platforms in 2026, and say which had the strongest reception."}
+{"prompt": "Find India's latest official unemployment figure from the PLFS, then compare it with the World Bank's figure for the same year and note any difference."}
+{"prompt": "How many people work in renewable energy in Germany according to Destatis's latest figure? Compare it with the figure from the year before."}
+{"prompt": "Quick one: what does Samsung's own store list for a 1 TB 990 Pro NVMe drive, and how does that compare with the price at Komplett.no today?"}
+{"prompt": "Compare the sodium in three brands of Japanese instant miso soup using the manufacturers' published nutrition labels and recommend the lowest-sodium option."}
+{"prompt": "Compare the battery life claims for four current 14-inch laptops from Dell, Lenovo, HP and ASUS, and check how independent reviewers measured them."}
+{"prompt": "Find the Lisbon to Porto train and the airport shuttle connection in Porto. What is the last departure from Porto Campanhã that still works with it?"}
+{"prompt": "I'm a software tester in Bangalore. What's the latest official unemployment rate for urban youth aged 15 to 29 in India, from the PLFS monthly bulletin?"}
+{"prompt": "nginx says '[emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)'. What is the most upvoted answer on Stack Overflow for finding the process holding the port on Ubuntu?"}
+{"prompt": "Find Ørsted's most recent annual figure for capacity under construction, then identify its project in Taiwan and that project's expected commercial operation date."}
+{"prompt": "Find the best-selling Japanese light novel series of 2025 by sales according to Oricon, then find which anime adaptation aired most recently and where it streams outside Japan."}
+{"prompt": "Compare the COVID-19 vaccination datasets from Our World in Data, the WHO and the US CDC on coverage, update frequency and licence. Suggest which one a student should use for a country-level chart."}
+{"prompt": "Under UK Companies House rules, within how many days after the review period must a private company file its confirmation statement?"}
+{"prompt": "What year did the Battle of Plassey take place, and which British officer is usually credited with leading the East India Company side? I'd like a reference that gives both."}
+{"prompt": "Using the 2016 and 2022 censuses from the Central Statistics Office, compare the five largest cities in Ireland and rank them by percentage population growth."}
+{"prompt": "Compare how Debian 12, Rocky Linux 9 and Ubuntu 24.04 LTS shipped fixes for the glibc Looney Tunables bug (CVE-2023-4911), and summarise the differences in advisory timing and package versions."}
+{"prompt": "Go to the Apache Kafka docs, find the default value of the producer `acks` setting, and check the upgrade notes to see whether that default ever changed."}
+{"prompt": "Make a table of the main Hanseatic League towns on the Baltic and North Sea, with the country each is in today and the year it joined the League where that is known. Save it as hansa_towns.csv."}
+{"prompt": "Put together a timeline of exoplanet discoveries from 1992 to 2024, each with a year, the mission or observatory involved and a source. Save it as exoplanet_timeline.md."}
+{"prompt": "Compile a markdown comparison of five current NAS devices under $600, covering drive bays, CPU and included RAM. Save it as nas_compare.md."}
+{"prompt": "Which Mars rover landed in Jezero Crater in February 2021, and what is its current operating status according to NASA?"}
+{"prompt": "Stack up the cost per kilogram to low Earth orbit that Falcon 9, Ariane 6 and H3 operators have published, and note which figures are self-reported."}
+{"prompt": "Check Ivanti's advisory for CVE-2024-21887 in Connect Secure and give the fixed build number, then say whether the advisory tells customers to factory reset appliances after patching."}
+{"prompt": "What is the nameplate capacity of the Hornsea 3 offshore wind farm in the North Sea as its developer states it, and what commissioning year is expected?"}
+{"prompt": "PyTorch throws 'CUDA error: no kernel image is available for execution on the device' on an RTX 4090. Which PyTorch issue explains the required CUDA architecture build, and which release fixed the default wheels?"}
+{"prompt": "Put together a one-page markdown brief named chile_labour_snapshot.md summarising Chile's latest unemployment, informality and real average wage figures, citing the national statistics institute and central bank."}
+{"prompt": "Follow the revision history of the MDN page on the Fetch API, using archived versions where needed, and write a markdown timeline of its major edits. Save it as fetch_timeline.md."}
+{"prompt": "Make a CSV of the ten largest universities in Turkey by enrolment, using the Council of Higher Education's published data, with columns for name, city and enrolment. Save it as turkey_universities.csv."}
+{"prompt": "How much rooftop solar capacity does Australia report as installed nationally? Use the Clean Energy Regulator's most recent quarterly data."}
+{"prompt": "Make a markdown report, lunar_missions_2026_2027.md, summarising every lunar orbiter, lander or rover scheduled to launch in 2026 or 2027. Include the agency, launch vehicle and current status with dates."}
+{"prompt": "What is the first-light date for the Vera C. Rubin Observatory, and in which country is it located, according to the observatory's own site?"}
+{"prompt": "Using the 2006 census figures plus any newer official estimates you can find, compare the five most populous Nigerian states and describe which have grown the most."}
+{"prompt": "Find Nvidia's most recent 10-Q filed with the SEC. What is the quarter end date and the revenue reported for that quarter?"}
+{"prompt": "What was Denmark's wind share of electricity consumption in 2025, according to Energinet or the Danish Energy Agency?"}
+{"prompt": "In the Django docs, which setting controls the default primary key field type for new models, and what does a fresh project set it to?"}
+{"prompt": "A claim says South Korea's birth rate rose in 2025 for the first time in a decade. Verify this against Statistics Korea and compare with the preceding years."}
+{"prompt": "What dividend per share did Unilever declare in its latest results announcement, and what is the ex-dividend date?"}
+{"prompt": "Write a short Python script named bin_day_lookup.py that takes a start date and prints the next six collection dates for a fortnightly schedule. Use the pattern from a UK council's published 2027 bin calendar, run it, and save the output as bin_sample_output.txt."}
+{"prompt": "Make a chronological list of key milestones in the Human Genome Project from its start in 1984 to its completion, with a source for each date. Save it as genome_project.md."}
+{"prompt": "Using the public metadata catalogue of Landsat or Sentinel scenes, count the scenes covering Svalbard in June 2024 and save the list with dates and cloud cover as svalbard_scenes.csv."}
+{"prompt": "Compile jenkins_2025_advisories.csv of the Jenkins core security advisories published in 2025, with date, CVE IDs, severity and the minimum fixed LTS version, and add a short summary at the top of jenkins_summary.md."}
+{"prompt": "Using the Bun docs, find how to run a TypeScript file directly from the command line, then check whether the docs say it type-checks the file first."}
+{"prompt": "Find the dividend yield for Commonwealth Bank of Australia based on its most recent declared final dividend and the share price on the day before the declaration."}
+{"prompt": "Find an open dataset of Oslo bike-share trips, download one month, and work out which weekday had the most trips. Report the weekday, the count, and the licence the publisher lists."}
+{"prompt": "Find the htmx GitHub repository, check its license file, and see whether its package.json lists any runtime dependencies."}
+{"prompt": "Write a markdown report named eu_youth_unemployment.md comparing youth unemployment in five EU countries using Eurostat's latest data."}
+{"prompt": "How many people does Mexico's IMSS list as its staff in the latest transparency statistics it publishes?"}
+{"prompt": "Produce a JSON file listing the trending text-generation models on Hugging Face today, with author, download count and license for each. Save it as hf_trending_text.json."}
+{"prompt": "Tell me the next total solar eclipse visible from a major city in 2027. Identify the city, then find the maximum duration of totality and the local time zone."}
+{"prompt": "Look up the most recent median existing-home sale price in the United States from the National Association of Realtors and tell me which month it covers."}
+{"prompt": "Compare how the UK, Australia and Brazil restrict gambling advertising, summarising the rules in a short policy briefing."}
+{"prompt": "Make a comparison table of five household-scale water treatment methods (boiling, chlorination, UV, ceramic filters, solar disinfection), using WHO guidance for each. Keep it general and save it as water_treatment.csv."}
+{"prompt": "How many people were officially reported as dead in the 1906 San Francisco earthquake, and which source gives that figure? A city or state record would be better than a newspaper."}
+{"prompt": "I'm working in Kraków for a few months. Find the per-hour price of the city's bike rental, then look up how many kilometres of bike lanes the city reports on its open data portal."}
+{"prompt": "Compare the temperature rankings for the last five years reported by NASA GISS, NOAA and the UK Met Office, and point out any years where their rankings disagree."}
+{"prompt": "What is the current application fee for the Common Application, and does the amount change by school?"}
+{"prompt": "Research the 2027 science and maker fairs in Germany and the Netherlands and produce a planning calendar called maker_fairs_2027.ics, with dates and venue addresses for each event."}
+{"prompt": "Find CIFFC's latest total area burned by wildfires in Canada for 2026 and compare it with the 2025 figure."}
+{"prompt": "The Hong Kong Observatory has changed its typhoon signal pages over time. Find the oldest archived snapshot you can of that page and give its date."}
+{"prompt": "Create a markdown table named k_drama_ratings.md comparing MyDramaList ratings for the ten most recently finished Korean dramas, with the finish date and the network for each."}
+{"prompt": "Compare the official docs for Vite, webpack and esbuild on how each handles CSS modules out of the box, and note which ones need an extra plugin."}
+{"prompt": "Compare the advisories for Citrix Bleed (CVE-2023-4966) and the Cisco IOS XE web UI issue (CVE-2023-20198). Which one did its vendor frame as more urgent, and how did each describe the status of exploitation?"}
+{"prompt": "Compare PhD astronomy funding at three universities, one each in Australia, Canada and Japan. Give each one's stipend level and the deadline for the next intake."}
+{"prompt": "Compare three open electricity price sources: hourly day-ahead prices for Norway, Energy-Charts for Germany, and the Elexon data for the UK. Recommend which is easiest to download programmatically for hourly prices in 2024, and why."}
+{"prompt": "Create log4j_versions.csv listing every Log4j 2 release from 2.15.0 through 2.17.1 with its release date and which of CVE-2021-44228, CVE-2021-45046 and CVE-2021-45105 it addresses, citing the Apache Logging project pages."}
+{"prompt": "Compare spring 2026 rainfall across Murray-Darling Basin states using Bureau of Meteorology data. Which state was driest?"}
+{"prompt": "Pull the latest official unemployment rates for Chile, Colombia, Peru and Argentina and compare how each moved over the last 12 months. Which one improved the most?"}
+{"prompt": "Compare the most recent quarterly results of Spotify, Sea Limited and Shopify on revenue growth, operating margin and guidance. Which company looks strongest?"}
+{"prompt": "What is Germany's current statutory minimum wage per hour as set by the Mindestlohnkommission, and when is the next scheduled change due?"}
+{"prompt": "Compare the nuclear share of electricity in France, Sweden and Finland using the latest annual data from each national agency, and explain how their reporting differs."}
+{"prompt": "Compare the sales of the three best-selling video games of 2025 across PlayStation, Xbox and Nintendo platforms, and say which platform's leader sold the most."}
+{"prompt": "Create oslo_tmax_sep2026.csv with daily maximum temperatures for Oslo Blindern for September 2026 from the Norwegian Meteorological Institute."}
+{"prompt": "Compare how the Venice, Cannes and Berlin film festivals in 2025 treated first-time directors, using each festival's official award list, and count the first-time winners at each."}
+{"prompt": "Compare the Honda Super Cub and the Yamaha Ray ZR on displacement, dry weight and claimed fuel economy, then say which would suit a delivery rider in Vietnam."}
+{"prompt": "Find the retraction notice for the 2020 Lancet paper on hydroxychloroquine and tell me the date it was published."}
+{"prompt": "Produce pride_events_2027.md: a list of at least 12 major Pride festivals in cities across five continents, with 2027 dates where announced, and a note on whether each one is free to attend."}
+{"prompt": "Compare the starting salary for an accountant in Gdańsk with one in Barcelona, using current job-board data and national statistics, and say which offer is worth more in purchasing-power terms."}
+{"prompt": "What age does Canada's Old Age Security Act use for eligibility, and which section of the Act says so?"}
+{"prompt": "Compare the advice for Kafka's LEADER_NOT_AVAILABLE from the Apache Kafka docs, Confluent community posts and the kafka-python issue tracker. Which causes are most often confirmed, and what would you check first?"}
+{"prompt": "Compare three electric kettles sold in Norway (Bosch, Philips and Wilfa) on current price, wattage and stated warranty, and say which is the best value for a family of four."}
+{"prompt": "Make a markdown guide named podcasts_in_french.md listing eight French-language podcasts with host, language level and platform, based on current public listings."}
+{"prompt": "Compare the caffeine in a standard espresso, a Japanese-style drip coffee and a Vietnamese iced coffee using manufacturer or academic sources, and say which has the most per cup."}
+{"prompt": "Using the Open-Meteo historical archive, find the total precipitation for Bergen in January 2020 and name the upstream data source the archive credits."}
+{"prompt": "A headline says Norway's Government Pension Fund Global is the largest sovereign wealth fund in the world. Is that accurate according to the latest fund figures or the SWF Institute?"}
+{"prompt": "Find the lowest current US price for the Dyson V15 Detect vacuum across at least three major retailers, then check the warranty length on Dyson's own site."}
