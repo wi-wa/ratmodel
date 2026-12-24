@@ -2,7 +2,16 @@
 
 The hand-made token labels that the three probes in `..` were trained on, and the text of the assistant turns they
 point into (`../labeled_turns/`). Final state of the labeling page: 8 Dec 2026, revision 2,797. The label set of an
-earlier probe is the state of the click log at the time that probe was saved (see `../README.md` for the dates).
+earlier probe is the state of the click log when that probe was saved:
+
+| probe | revision |
+|---|---|
+| Kimi SFT probe | 2318 |
+| web-agent probe | 2544 |
+| agentic_mix probe | 2797 |
+
+`../README.md`, section "Rebuilding each probe's label set", gives the revisions with their counts and the retraining
+steps.
 
 ## Files here
 
@@ -40,9 +49,13 @@ tokenizer, no special tokens), `tokens` (the text piece of each token; joined, t
 - The text is model output from the Kimi traces, from our own web-agent pilot run, and from the five public agentic
   datasets of `agentic_mix`. The 64 pilot episodes themselves are not included; `token_traces_qwen.jsonl` holds the
   256 turns drawn from them.
-- The labeling page reads these files as `labels/` and `token_traces*.jsonl` next to the `labeler/` folder, together
-  with the layer-12 embeddings of every turn (`emb12/`, made by `extract_l12.py`; not stored here).
+- What the page and the trainer need:
+  - The page server (`labeler/server.py`) and the trainer read only `labels/` and the layer-12 embeddings,
+    `emb12/<src>/L12.npy` + `index.json`. `extract_l12.py` makes those from these files; they are not stored here.
+  - The page's own text view uses `viz/tokens.json`, which is not stored here either.
+  - On the labeling machine the mix files sat next to `labeler/` as `token_traces_<src>.jsonl`, with no `mix_squares/`
+    folder, and the Kimi and Qwen files were the compacted ones.
 
 ## Checksums
 
-`SHA256SUMS` here and in `../labeled_turns/` list the sha256 of every file of the folder.
+`SHA256SUMS` here and in `../labeled_turns/` list the sha256 of every data file of the folder (not the READMEs).

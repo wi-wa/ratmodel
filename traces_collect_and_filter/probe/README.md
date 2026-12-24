@@ -50,8 +50,49 @@ the Kimi probe.
   Several seeds are trained together and the best seed by validation balanced accuracy is saved.
 - Validation metrics are per token at threshold 0.5. "Balanced accuracy" is the mean of the accuracy on positives and
   the accuracy on negatives.
-- Reproducing the training needs the label sets (token positions in the labeled turns) and those turns' text. Neither
-  is published here.
+- Reproducing the training needs the label sets and the labeled turns' text. Both are published:
+  - `labels/`: the final labels and the full click log;
+  - `labeled_turns/`: every turn the labeling page showed, as token ids and text pieces.
+
+  The section below says how to rebuild each probe's label set.
+
+### Rebuilding each probe's label set
+Each probe was trained on the labels as they stood when it was saved. To get that set, replay `labels/labels.log.jsonl`
+in order up to the revision below. For each row and each position in `pos`:
+- `on: true` gives the token label `cls` and removes the other label;
+- `on: false` removes label `cls`.
+
+`cls` is 1 (positive) when absent. Replaying to rev 2797 gives `labels/labels.json` exactly. Each set's counts equal
+the train + validation totals in that probe's `meta`.
+
+| probe | saved (UTC) | label revision: last click before the save | labeled turns | positive / negative tokens |
+|---|---|---|---|---|
+| `kimi_sft_probe_20261206.npz` | 6 Dec, ~21:12 | 2318 (6 Dec 15:58:02; the next click is 7 Dec 13:56) | 137 (all Kimi) | 9,695 / 31,735 |
+| `web_agent_episodes_probe_20261208.npz` | 7 Dec, ~14:52 | 2544 (7 Dec 14:51:46; the next click is 8 Dec 11:48) | 184 (137 Kimi, 47 Qwen) | 12,643 / 58,777 |
+| `agentic_mix_probe_20261208.npz` | 8 Dec, 13:55 | 2797 (8 Dec 13:52:04, the final state) | 213 (+12 Open-SWE, 14 self-reference, 3 termgrade) | 15,265 / 78,677 |
+
+Retraining has no single command: training runs through the labeling page's backend. The steps:
+1. Write the replayed set as `labels/labels.json`, in the form `{"rev": R, "labels": {idx: [positions]}, "neg": {idx: [positions]}}`.
+2. Embed every token file on a GPU: `python scripts/extract_l12.py IFM/K2-Horizon-3.7B <token file> emb12/<src>`, for
+   each `src`:
+
+   | src | token file |
+   |---|---|
+   | kimi | `labeled_turns/token_traces.jsonl` |
+   | qwen | `labeled_turns/token_traces_qwen.jsonl` |
+   | open_swe, termgrade, nemotron, openresearcher, openthoughts, selfref | `labeled_turns/mix_squares/token_traces_<src>.jsonl` |
+
+3. With `labels/` and `emb12/` next to `labeler/`, start `python labeler/server.py`. It starts `labeler/worker.py` on a
+   GPU machine over ssh and `arun`; set `BIRGET_DIR`, `WORKER_PY` and the ssh host in `server.py` for your machines.
+4. Wake a worker, then `POST /train` with the probe's `meta["cfg"]` as the JSON body (or enter the same values in the
+   page's train view). The best seed is saved as `labels/probe.npz`.
+
+What carries over and what doesn't:
+- The validation split is fixed per turn: a turn is in validation iff `np.random.default_rng(1000 + idx).random() < val_frac`.
+  So a retrain uses the same validation turns.
+- Weights will not be bit-identical, because GPU training is nondeterministic.
+- The two older probes were trained with `labeler/worker.py` as it was on 6 and 7 Dec. They read layer 12 of a
+  36-layer fp16 store, which equals what `extract_l12.py` writes.
 
 ### Cleaning rule (the same for all three)
 1. **Tag.** Every token with p > 0.8 tags its whole sentence. A sentence runs from just after the previous boundary
