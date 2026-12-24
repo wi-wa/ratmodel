@@ -28,3 +28,10 @@ The corpora were built from the dataset `Ambulare/ratmodel` by `scripts/run23/hf
 Later commits (models/, `data/articles_unaudited/`, the dataset card) change none of the listed files: at `cc06ccf0e296`
 (24 Dec 12:31 UTC) all 291 are still equal. The corpora's `stats.json` and `SHA256SUMS` are in
 `../../results/corpora/r23_*/` (the build folder in `stats.json` written as `$WORK`).
+
+Hub head since 24 Dec 16:37 UTC: `7ca49cf75dc5` ("Add held-out validation sets (tokenized) and the RL benchmark data"). It
+added `heldout_tokenized/` (the six published held-out sets of the corpora, 12 files byte-identical to mix_v3_t8192's and
+the r23 corpora's, plus README.md and SHA256SUMS) and `data/rl/lwbench.jsonl` (16.5 MB), and changed only `README.md` and
+`.gitattributes` otherwise; the 291 files of the build are unchanged. The 14 `heldout_tokenized/` files are now in
+`scripts/run23/hf_files.tsv` (305 lines; the December download was the first 291). The agentic held-out sets are not on the Hub
+(3 traces hold the client IP address of the machine that ran the web-agent episodes); they stay with the corpora on Olivia.

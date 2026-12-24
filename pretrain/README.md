@@ -954,6 +954,15 @@ phase's trained tokens. Raw renders to 837M tokens (the plan's 819M counts witho
 dialogues came to Hugging Face after the main corpus was built: they are in the cooldown only (3 passes; 1,097 left out by
 the same source rule: 447 from held-out sources, 650 from the other dropped sources), not in SFT.
 
+Sources of a rebuild (24 Dec 2026): the tokenizer is `pretrain/tokenizer/tokenizer.json` (sha256 1077325f..., the
+corpora's own); the six published held-out sets (articles, kimi, web, lesswrong, scott, traces) come from the Hub's
+`heldout_tokenized/` (commit 7ca49cf7; in `hf_files.tsv`, so `hf_fetch.sh` downloads them; `build.py --heldout`). The two
+agentic sets are not published (3 of their 133 traces hold the client IP address of the machine that ran the web-agent
+episodes): `build.py` takes them from `cool_v1_t32768` / `sft_v1_t32768` on Olivia, or `--agentic_heldout <folder>` (any
+r23_* corpus holds both). `build.py heldout` only copies the held-out sets and prints their sha256; tested 24 Dec: all 17
+files equal to the r23 corpora's, and `ref` from these sources gives a `ref.npz` equal to the one the run's corpora were
+built with. The corpora's `stats.json` and `SHA256SUMS`: `results/corpora/r23_*/`.
+
 **Schedule.** Peak lr 1.50e-3 by the batch rule (`lr=0.0026390` at 128 rows of 8,192 = 256 rows of 4,096, steps_horizon
 over the 42,574 steps of main + cooldown), 100 warm-up steps, constant to step 31,402 (85% of the main phase), then linear
 to 0.1 of the peak at step 42,574 (0.55 at the switch to 32k). SFT (prepared, not started): 0.1 -> 0.01 over 1,719 steps,

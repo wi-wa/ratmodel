@@ -1,5 +1,15 @@
 """The corpora of the December run (23 Dec 2026, plans/run_dec23.md section 2), built on an Olivia CPU node from the
-Hugging Face dataset Ambulare/ratmodel (scripts/run23/hf_fetch.sh downloads it), with mix_v3's tokenizer (32,768 ids).
+Hugging Face dataset Ambulare/ratmodel (scripts/run23/hf_fetch.sh downloads it), with mix_v3's tokenizer (32,768 ids,
+pretrain/tokenizer/tokenizer.json in the repository).
+
+Where the held-out sets of the first run come from (24 Dec 2026; before, from the corpus folders mix_v3_t8192,
+cool_v1_t32768, sft_v1_t32768):
+  - articles (val_tokens.bin), kimi, web, lesswrong, scott, traces: the Hub's heldout_tokenized/ (--heldout; hf_fetch.sh
+    downloads it with data/, hf_files.tsv has their sha256), byte for byte the files of mix_v3_t8192;
+  - agentic, agentic_asst: NOT published (3 of their 133 traces hold the client IP address of the machine that ran the
+    web-agent episodes; the user: no IP addresses in anything uploaded). They exist only with the corpora on Olivia
+    (cool_v1_t32768: val_agentic, sft_v1_t32768: val_agentic_asst, and both in every r23_* corpus): the default, or
+    --agentic_heldout <a folder that holds both>.
 
   build.py ref        the held-out sets of the last run that stay comparable, and what must not leak into training:
                         mix_v3_t8192's val_articles (val_tokens.bin) and val_kimi, cool_v1's val_agentic: hashes of their
@@ -37,7 +47,7 @@ Hugging Face dataset Ambulare/ratmodel (scripts/run23/hf_fetch.sh downloads it),
                       share of the (trained) training tokens of that corpus.
 Every step can be run again: what is finished is kept.
 """
-import argparse, base64, collections, glob, hashlib, json, os, re, shutil, time
+import argparse, base64, collections, glob, hashlib, json, os, re, shutil, sys, time
 from multiprocessing import Pool
 import numpy as np
 import sys as _sys
@@ -45,11 +55,14 @@ _sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 ap = argparse.ArgumentParser()
-ap.add_argument("step", choices=["ref", "tok", "merge"])
+ap.add_argument("step", choices=["ref", "tok", "merge", "heldout"])
 ap.add_argument("kind", nargs="?", default="all")
 ap.add_argument("--hf", default="$WORK/run23/hf/data")
 ap.add_argument("--work", default="$WORK/run23/work")
 ap.add_argument("--data", default="$PROJECT/pretrain/data")
+ap.add_argument("--heldout", default="$WORK/run23/hf/heldout_tokenized", help="the Hub's heldout_tokenized/ (six held-out sets)")
+ap.add_argument("--agentic_heldout", default="", help="a folder with val_agentic_* and val_agentic_asst_* (default: "
+                "<data>/cool_v1_t32768 and <data>/sft_v1_t32768); these two sets are not published")
 ap.add_argument("--name", default="r23", help="merge: the corpora are <data>/<name>_main_t8192, _cool_t32768, _sft_t32768")
 ap.add_argument("--only", default="main,cool,sft", help="merge: which corpora")
 ap.add_argument("--workers", type=int, default=120)
@@ -59,10 +72,12 @@ args = ap.parse_args()
 for _k, _v in vars(args).items():
     if isinstance(_v, str):
         setattr(args, _k, expand(_v))
-OLD3 = os.path.join(args.data, "mix_v3_t8192")
-COOL1 = os.path.join(args.data, "cool_v1_t32768")
-SFT1 = os.path.join(args.data, "sft_v1_t32768")
-spec = json.load(open(os.path.join(OLD3, "tokenizer.json")))
+TOKENIZER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tokenizer", "tokenizer.json")   # pretrain/tokenizer/
+spec = json.load(open(TOKENIZER))
+PUBLIC_SETS = ["", "kimi", "web", "lesswrong", "scott", "traces"]     # held-out sets on the Hub ('' = articles, val_tokens.bin)
+AGENTIC_HELD = {"agentic": os.path.join(args.data, "cool_v1_t32768"), "agentic_asst": os.path.join(args.data, "sft_v1_t32768")}
+if args.agentic_heldout:
+    AGENTIC_HELD = {k: args.agentic_heldout for k in AGENTIC_HELD}
 SP = dict(spec["special"])
 BOS, EOS, ASSIST, EOT = spec["bos"], spec["eos"], SP["<assistant>"], SP["<end_of_turn>"]
 KINDS = ["articles", "raw", "code", "kimi", "agentic", "dialogues"]
@@ -141,21 +156,58 @@ def done_json(file, st):
     os.replace(file + ".tmp", file)
 
 
-def load_docs(folder, name):
-    """(tokens, offsets) of a held-out set of a corpus folder; name '' is the first set (val_tokens.bin)."""
-    p = os.path.join(folder, f"val_{name}_" if name else "val_")
+def held_folder(name):
+    """The folder that holds held-out set `name` ('' = articles); a clear stop when it is not there."""
+    if name in PUBLIC_SETS:
+        folder = args.heldout
+        if not os.path.exists(os.path.join(folder, (f"val_{name}_" if name else "val_") + "tokens.bin")):
+            sys.exit(f"held-out set '{name or 'articles'}' not found in {folder}: download the Hub's heldout_tokenized/ "
+                     f"(scripts/run23/hf_fetch.sh) or give --heldout")
+        return folder
+    folder = AGENTIC_HELD[name]
+    if not os.path.exists(os.path.join(folder, f"val_{name}_tokens.bin")):
+        sys.exit(f"val_{name}_tokens.bin not found in {folder}. The agentic held-out sets (val_agentic, val_agentic_asst) "
+                 "are not published: 3 of their 133 traces hold the client IP address of the machine that ran the web-agent "
+                 "episodes, and nothing with an IP address is uploaded. They are kept with the corpora on Olivia "
+                 "(cool_v1_t32768, sft_v1_t32768, every r23_* corpus): give --agentic_heldout <a folder with both>.")
+    return folder
+
+
+def load_docs(name):
+    """(tokens, offsets) of a held-out set; name '' is the first set (val_tokens.bin)."""
+    p = os.path.join(held_folder(name), f"val_{name}_" if name else "val_")
     tok = np.fromfile(p + "tokens.bin", dtype="<u2")
     off = np.load(p + "offsets.npy")
     return tok, off
+
+
+def copy_heldout():
+    """The held-out sets of the first run into <work>/heldout/ (from there into every corpus); returns that folder."""
+    hv = os.path.join(args.work, "heldout")
+    os.makedirs(hv, exist_ok=True)
+    for name in PUBLIC_SETS + list(AGENTIC_HELD):
+        folder = held_folder(name)
+        for suf in ("tokens.bin", "offsets.npy", "trained.bin"):
+            f = os.path.join(folder, (f"val_{name}_" if name else "val_") + suf)
+            if os.path.exists(f):
+                shutil.copy(f, os.path.join(hv, (f"val_{name}_" if name else "val_") + suf))
+    return hv
+
+
+def step_heldout():
+    """build.py heldout: only the copy above (merge does it too), with the sha256 of every file, to check the sources."""
+    hv = copy_heldout()
+    for f in sorted(os.listdir(hv)):
+        say(hashlib.sha256(open(os.path.join(hv, f), "rb").read()).hexdigest(), f)
 
 
 # ------------------------------------------------------------------------------------------------------------- ref
 def step_ref():
     os.makedirs(args.work, exist_ok=True)
     ref = {}
-    tok, off = load_docs(OLD3, "")
+    tok, off = load_docs("")
     ref["articles_hash"] = np.array([thash(tok[off[i]:off[i + 1]]) for i in range(len(off) - 1)], np.uint64)
-    tok, off = load_docs(OLD3, "kimi")
+    tok, off = load_docs("kimi")
     ref["kimi_hash"] = np.array([thash(tok[off[i]:off[i + 1]]) for i in range(len(off) - 1)], np.uint64)
     q = []
     for i in range(len(off) - 1):
@@ -165,11 +217,11 @@ def step_ref():
             b = a[0] + 1 + np.nonzero(d[a[0] + 1:] == EOT)[0][0]
             q.append(qhash(dec(d[a[0] + 1:b])))
     ref["kimi_q"] = np.array(q, np.uint64)
-    tok, off = load_docs(COOL1, "agentic")
+    tok, off = load_docs("agentic")
     ref["agentic_hash"] = np.array([thash(tok[off[i]:off[i + 1]]) for i in range(len(off) - 1)], np.uint64)
     g = set()
     for name in ("lesswrong", "scott"):
-        tok, off = load_docs(OLD3, name)
+        tok, off = load_docs(name)
         for i in range(len(off) - 1):
             g |= grams(dec(tok[off[i]:off[i + 1]]))
     ref["lw_grams"] = np.array(sorted(g), np.uint64)
@@ -486,16 +538,7 @@ def step_merge():
         keep["dialogues"] = np.nonzero(~d_drop)[0]
     say(json.dumps(info, indent=1))
     # --- held-out sets: written once, copied into every corpus
-    hv = os.path.join(args.work, "heldout")
-    os.makedirs(hv, exist_ok=True)
-    copies = {"": (OLD3, ""), "kimi": (OLD3, "kimi"), "lesswrong": (OLD3, "lesswrong"), "scott": (OLD3, "scott"),
-              "web": (OLD3, "web"), "traces": (OLD3, "traces"), "agentic": (COOL1, "agentic"),
-              "agentic_asst": (SFT1, "agentic_asst")}
-    for name, (folder, src) in copies.items():
-        for suf in ("tokens.bin", "offsets.npy", "trained.bin"):
-            f = os.path.join(folder, (f"val_{src}_" if src else "val_") + suf)
-            if os.path.exists(f):
-                shutil.copy(f, os.path.join(hv, (f"val_{name}_" if name else "val_") + suf))
+    hv = copy_heldout()
     hr = np.nonzero(raw_held & (R.lens <= 16384))[0]          # (a few threads of 100k+ tokens would make most of it)
     hr = pick_tokens(hr, R.lens, 1.5e6, np.random.default_rng(1))
     write_docs(os.path.join(hv, "val_raw_"), [(R, hr)])
@@ -503,7 +546,8 @@ def step_merge():
     hc = pick_tokens(hc, C.lens, 1.0e6, np.random.default_rng(2))
     write_docs(os.path.join(hv, "val_code_"), [(C, hc)])
     held_info = dict(raw=dict(documents=len(hr), tokens=int(R.lens[hr].sum())), code=dict(documents=len(hc), tokens=int(C.lens[hc].sum())),
-                     copied="articles (val_tokens.bin), kimi, lesswrong, scott, web, traces: mix_v3_t8192; agentic: cool_v1_t32768; agentic_asst: sft_v1_t32768")
+                     copied="articles (val_tokens.bin), kimi, lesswrong, scott, web, traces: the Hub's heldout_tokenized/ (= mix_v3_t8192's); "
+                          "agentic: cool_v1_t32768's, agentic_asst: sft_v1_t32768's (not published)")
     SETS = ["kimi", "raw", "code", "agentic", "agentic_asst", "lesswrong", "scott", "web", "traces"]
     say("held out:", held_info)
 
@@ -545,7 +589,7 @@ def step_merge():
             trn.tofile(os.path.join(out, "train_trained.bin"))
         for f in os.listdir(hv):
             shutil.copy(os.path.join(hv, f), os.path.join(out, f))
-        shutil.copy(os.path.join(OLD3, "tokenizer.json"), os.path.join(out, "tokenizer.json"))
+        shutil.copy(TOKENIZER, os.path.join(out, "tokenizer.json"))
         # the headline: sources by their share of the trained tokens (with passes)
         on = {"articles": "articles", "kimi": "kimi", "raw": "raw", "code": "code", "agentic": "agentic_asst" if sft else "agentic",
               "dialogues": "kimi"}
@@ -624,4 +668,4 @@ def step_merge():
     say("merge done")
 
 
-dict(ref=step_ref, tok=step_tok, merge=step_merge)[args.step]()
+dict(ref=step_ref, tok=step_tok, merge=step_merge, heldout=step_heldout)[args.step]()
