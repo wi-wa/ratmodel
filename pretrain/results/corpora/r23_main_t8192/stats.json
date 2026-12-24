@@ -1,0 +1,156 @@
+{
+ "what": "main phase of the December run (rows of 8,192; passes in train_repeats.npy)",
+ "rule": "The corpora of the December run (23 Dec 2026, plans/run_dec23.md section 2), built on an Olivia CPU node from the\nHugging Face dataset Ambulare/ratmodel (scripts/run23/hf_fetch.sh downloads it), with mix_v3's tokenizer (32,768 ids).\n\n  build.py ref        the held-out sets of the last run that stay comparable, and what must not leak into training:\n                        mix_v3_t8192's val_articles (val_tokens.bin) and val_kimi, cool_v1's val_agentic: hashes of their\n                        token sequences (and the Kimi sets' first user messages); mix_v2's held-out LessWrong / Scott\n                        documents: their 13-word sequences; GSM8K test and MATH-500: their 13-word sequences\n  build.py tok KIND   every document of one source tokenized, in 32 MB chunks (KIND: articles raw code kimi agentic\n                      dialogues, or all):\n                        articles   <bos>text<eos>\n                        raw        <bos>title, body, \"Comments\", the comments depth-first (\"Comment:\" / \"Reply:\")<eos>\n                                   (mix_v3's format)\n                        code       <bos>text<eos> (finemath-4plus, proof-pile, stack-edu)\n                        kimi       mwdf's chat template with every turn's reasoning (mix_v3's render)\n                        agentic    the cooldown's chat and tool format (cool_v1's render)\n                        dialogues  the chat template, no reasoning\n  build.py merge      the three corpora and their held-out sets:\n                        main  rows of 8,192: every training document once, train_repeats.npy gives its passes (articles 3,\n                              raw 4, code and maths 2, Kimi 2, agentic 2, dialogues 3); train.py spreads every copy over\n                              its part of the phase (src/packing.py spread_order)\n                        cool  rows of 32,768: articles from high-priority sources (a cap on articles per source, ~2.5B),\n                              all raw once, code and maths the top ~0.65B by score (within each of the three sets, in\n                              proportion), Kimi ~0.45B, agentic ~1.4B, dialogues (3 passes if the main phase did not have\n                              them, else 1)\n                        sft   rows of 32,768: successful agentic traces ~1.3B (loss on assistant turns only:\n                              train_trained.bin), replay on every token: articles 0.2B, raw 0.15B, code 0.05B, Kimi 0.1B\n                      Left out of all three: the held-out raw documents (metadata.held_out) and every article / dialogue\n                      written from them (source_id); raw documents sharing a 13-word sequence with mix_v2's held-out\n                      LessWrong / Scott and their articles; articles equal to one of mix_v3's held-out articles and all\n                      articles / raw of their source documents; Kimi conversations equal to a held-out one, with the same\n                      first user message, or sharing a 13-word sequence with GSM8K test / MATH-500 (as mix_v3); agentic\n                      traces of cool_v1's held-out rule (blake2b(id) % 1000 == 0).\n                      Held-out sets (the same files in all three corpora): articles (first; mix_v3's), kimi (mix_v3's),\n                      raw (new: ~1.5M tokens of the held-out raw documents of at most 16,384 tokens), code (new: ~1M tokens), agentic (cool_v1's),\n                      agentic_asst (the same traces, assistant tokens only), lesswrong, scott, web, traces (mix_v2's,\n                      weight 0). The headline weighs articles, kimi, raw, code and agentic (sft: agentic_asst) by their\n                      share of the (trained) training tokens of that corpus.\nEvery step can be run again: what is finished is kept.\n",
+ "row_tokens": 8192,
+ "vocab": 32768,
+ "special": {
+  "<bos>": 32759,
+  "<think>": 32760,
+  "</think>": 32761,
+  "<user>": 32762,
+  "<assistant>": 32763,
+  "<end_of_turn>": 32764,
+  "<tool>": 32765,
+  "</tool>": 32766
+ },
+ "bos": 32759,
+ "eos": 32767,
+ "train": {
+  "tokens": 15070219256,
+  "tokens_with_passes": 38748903040,
+  "trained_tokens_with_passes": 38748903040,
+  "documents": 8118215,
+  "sources": [
+   "articles",
+   "kimi",
+   "raw",
+   "agentic",
+   "code",
+   "dialogues"
+  ],
+  "articles": {
+   "documents": 4137514,
+   "tokens": 6995398874,
+   "passes": 3,
+   "tokens_with_passes": 20986196622,
+   "trained_tokens": 6995398874,
+   "trained_bytes": 38336237986
+  },
+  "raw": {
+   "documents": 233978,
+   "tokens": 806532827,
+   "passes": 4,
+   "tokens_with_passes": 3226131308,
+   "trained_tokens": 806532827,
+   "trained_bytes": 3712719424
+  },
+  "code": {
+   "documents": 2827965,
+   "tokens": 3974682542,
+   "passes": 2,
+   "tokens_with_passes": 7949365084,
+   "trained_tokens": 3974682542,
+   "trained_bytes": 12332111627
+  },
+  "kimi": {
+   "documents": 801576,
+   "tokens": 1460021300,
+   "passes": 2,
+   "tokens_with_passes": 2920042600,
+   "trained_tokens": 1460021300,
+   "trained_bytes": 4863054538
+  },
+  "agentic": {
+   "documents": 117182,
+   "tokens": 1833583713,
+   "passes": 2,
+   "tokens_with_passes": 3667167426,
+   "trained_tokens": 1833583713,
+   "trained_bytes": 5545440556
+  }
+ },
+ "held_out": {
+  "raw": {
+   "documents": 670,
+   "tokens": 1500061
+  },
+  "code": {
+   "documents": 718,
+   "tokens": 1000467
+  },
+  "copied": "articles (val_tokens.bin), kimi, lesswrong, scott, web, traces: mix_v3_t8192; agentic: cool_v1_t32768; agentic_asst: sft_v1_t32768"
+ },
+ "held_out_sets": [
+  "kimi",
+  "raw",
+  "code",
+  "agentic",
+  "agentic_asst",
+  "lesswrong",
+  "scott",
+  "web",
+  "traces"
+ ],
+ "held_out_first": "articles",
+ "held_out_weights": {
+  "articles": {
+   "tokens": 0.5415945994738539,
+   "bytes": 0.6559152839239681
+  },
+  "kimi": {
+   "tokens": 0.075358071349418,
+   "bytes": 0.055469741174479635
+  },
+  "raw": {
+   "tokens": 0.0832573583997902,
+   "bytes": 0.08469721402196749
+  },
+  "code": {
+   "tokens": 0.20515071293228537,
+   "bytes": 0.14066448046988383
+  },
+  "agentic": {
+   "tokens": 0.09463925784465252,
+   "bytes": 0.0632532804097009
+  },
+  "agentic_asst": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "lesswrong": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "scott": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "web": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  },
+  "traces": {
+   "tokens": 0.0,
+   "bytes": 0.0
+  }
+ },
+ "held_out_rule": "headline = articles, kimi (+ dialogues), raw, code and agentic weighted by their share of the trained training tokens with passes (bytes for bits per byte); lesswrong, scott, web, traces, agentic_asst weight 0",
+ "left_out": {
+  "articles equal to mix_v3 held-out articles": 561,
+  "mix_v3 held-out articles found": "561 of 561",
+  "raw held out (metadata.held_out)": 2885,
+  "raw left out: 13-word overlap with mix_v2 held-out LessWrong / Scott": 661,
+  "articles left out (from held-out / overlapping / mix_v3-held-out sources)": 54983,
+  "articles from held-out raw documents": 27404,
+  "kimi equal to mix_v3 held-out": 0,
+  "kimi same first user message as a held-out one": 0,
+  "kimi GSM8K / MATH-500 overlap": 0,
+  "agentic held out (cool_v1 rule)": 0,
+  "agentic held-out equal to cool_v1's val_agentic": 0,
+  "cool_v1 val_agentic traces": 133
+ },
+ "source": {
+  "hf": "Ambulare/ratmodel",
+  "folder": "$WORK/run23/hf/data"
+ }
+}

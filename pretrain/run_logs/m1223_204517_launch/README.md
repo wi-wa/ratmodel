@@ -13,3 +13,18 @@ Replaced strings (private details): the cluster project paths `/cluster/projects
 `/cluster/work/projects/<project id>/<user>` -> `$WORK`, the Slurm account (project id) -> `$ACCOUNT`, the user name ->
 `$USER`. Nothing else was changed. The same placeholders are used across the repository; the real values are in the git-ignored
 `scripts/local.env` (the pretrain README, "Local values").
+
+## The data: Hugging Face commit
+
+The corpora were built from the dataset `Ambulare/ratmodel` by `scripts/run23/hf_fetch.sh`, which downloads
+`resolve/main` and checks each file against `scripts/run23/hf_files.tsv` (path, size, sha256). Established on 24 Dec
+2026 by comparing the dataset's file trees (path, size, LFS sha256) with `hf_files.tsv`:
+- `r23_main_t8192` and `r23_sft_t32768` (download job 3410861, 23 Dec 18:01-18:12 UTC; merge 18:20-18:24 UTC): commit
+  `499ff64e14ef` ("Add four billion quality-selected code and math tokens", 23 Dec 15:23 UTC), the newest commit before
+  the download. Its tree holds all 289 files of the list except the two of `data/dialogues/`, every one equal in size and
+  sha256, and no other file under `data/`.
+- `r23_cool_t32768` (rebuilt with the dialogues, job 3412211, 23 Dec 19:59 UTC): commit `80cd6a8a41c1` ("Add
+  data/dialogues", 23 Dec 19:58 UTC): all 291 files equal, nothing else under `data/`.
+Later commits (models/, `data/articles_unaudited/`, the dataset card) change none of the listed files: at `cc06ccf0e296`
+(24 Dec 12:31 UTC) all 291 are still equal. The corpora's `stats.json` and `SHA256SUMS` are in
+`../../results/corpora/r23_*/` (the build folder in `stats.json` written as `$WORK`).
