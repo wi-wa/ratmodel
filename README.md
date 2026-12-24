@@ -29,7 +29,8 @@ There is one branch, `main`, and all code on it is current. Pull with rebase bef
 
 ## Machines
 
-- **Olivia** (Sigma2, GH200 GPUs): training. Code in `$PROJECT/`.
-- **birget** (University of Bergen, A100 GPUs): data collection, article generation and trace filtering.
-  Code and working data under `$BIRGET_ROOT/`.
+- **Olivia** (Sigma2, GH200 GPUs): training. Code and corpora in the project's folder of the project area
+  (`$PROJECT` in this repository's documents), checkpoints in the work area (`$WORK`).
+- **birget** (University of Bergen, A100 GPUs): was used for data collection, article generation and trace
+  filtering until 24 Dec 2026. No code copy is left there; `DATA.md` lists what data remains (`$BIRGET_ROOT`).
 - **VPS**: coordination, dashboards and this repository's working copy. No GPUs and no datasets.
