@@ -3,11 +3,12 @@
 Each dataset has one home. Other copies are either build inputs that can be deleted once the home copy is verified,
 or listed here as a known duplicate. Token counts use the project's 32,768-entry tokenizer (Mix v3).
 
-State on 23 December 2026.
+State on 24 December 2026.
 
 ## Text datasets: Hugging Face `Ambulare/ratmodel` (public)
 
-289 JSONL files, 74.92 GB, under `data/`. This is the source of truth for all training text.
+296 JSONL files, 75.8 GB, under `data/` (dataset head `73cc851c`). This is the source of truth for all training text.
+The 289 files of the first six rows are the data of the December run; the seventh row is optional and unused.
 
 | Folder | Content | Documents | Tokens |
 |---|---|---:|---:|
@@ -17,6 +18,7 @@ State on 23 December 2026.
 | `data/traces/kimi_k2_7/` | Sanitised Kimi reasoning traces | 806,964 | 1,460,241,001 (training format) |
 | `data/traces/` (six other sets) | Cleaned agentic traces | 117,320 | 1,833,789,305 (training format) |
 | `data/dialogues/` | Generated dialogues (not used in SFT) | 22,738 | 27,107,954 |
+| `data/articles_unaudited/` | Optional articles of the reviewed pipeline (`qwen4-2x-continue`): model-reviewed, independent audit pending, **not in any training corpus**; own schema (23 fields) | 73,172 | 125,351,812 |
 
 - 2,885 raw documents are held out (`metadata.held_out = true`, 14,068,781 tokens). 27,404 articles were generated
   from them and are **not** removed from `data/articles/`: every corpus build must drop articles whose `source_id`
@@ -24,6 +26,16 @@ State on 23 December 2026.
 - The article field `rank` is a generation counter, not a quality score. Raw documents carry `metadata.priority`
   (high / standard / other); 1,668,669 articles come from high-priority sources after the held-out filter.
 - 447 of the dialogues (538,235 tokens) also come from held-out raw documents and need the same filter.
+- The trace rows above count the cleaned pools. The published shards hold the rows that a training stage of the
+  first run used: 801,576 Kimi conversations and 117,182 agentic rows (3,679 of them own web-agent episodes, source
+  `qwen_agentic`); 898 rows have credential-like values masked.
+- `data/articles_unaudited/`: of 75,014 model-reviewed candidates, 1,842 were screened out (1,663 mention their
+  editorial brief, 176 overlap held-out text, 2 credential-like patterns, 1 phone-like number). 67 rows have two
+  parents (`sources`). The 3,600 unreviewed drafts of the run were not published. Marker text and screen rules are in
+  the dataset card (README.md at the Hub root).
+- `generation/qwen4-v2-36/` (11 MB): the frozen source selection of the high-yield run and SHA-256 digests of 13-word
+  windows of held-out text; with `article_synthgen/scripts/restore_generation.py` they rebuild that run's inputs
+  byte for byte (`article_synthgen/GENERATION.md`).
 - Built by `article_synthgen/scripts/export_hf_ratmodel.py` (articles, raw data),
   `article_synthgen/scripts/export_hf_dialogues.py` (dialogues),
   `traces_collect_and_filter/scripts/hf_export/` (traces) and `datacollection/code_and_math/` (code and mathematics).
@@ -52,10 +64,9 @@ and a `config.json` per checkpoint:
 
 Under `/data/students/wiwal2741/experiments/ratmodel/` (85 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
 
-- `synthetic_articles/outputs/` (33 GiB): `qwen4-2x-continue` (28.5 GiB: the reviewed-pipeline run stopped on
-  20 Dec 2026; 75,014 model-reviewed articles, being published as `data/articles_unaudited/` after a screen, plus
-  3,600 unreviewed drafts and the per-shard ledgers with the rejection record), the high-yield run's selected inputs
-  (`qwen4-v2-36/inputs`, `index.json`, `manifest.json`), pilots and the local serving scripts.
+- `synthetic_articles/outputs/`: `qwen4-2x-continue` (28.5 GiB, the reviewed-pipeline run; its 73,172 screened
+  articles are published as `data/articles_unaudited/`, the folder is being deleted), the high-yield run's inputs
+  (rebuildable from Hugging Face and main) and pilots.
 - `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`
   (the source of the source-explorer site, which exists only there).
 - `traces/` (38 GiB): `src` (Kimi source, a public dataset), `agentic_mix` (near-raw copy of the five public agentic
