@@ -64,10 +64,9 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget
 
-Under `/data/students/wiwal2741/experiments/ratmodel/` (54 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
+Under `/data/students/wiwal2741/experiments/ratmodel/` (51 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
 
-- `synthetic_articles/` (2.3 GiB): the generator agent's code copy; of `outputs/` only the four input files of the
-  source-explorer site publisher and the upload receipts are left.
+- `synthetic_articles/` (0.1 GiB): the four input files of the source-explorer site publisher and the upload receipts.
 - `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`
   (the source of the source-explorer site, which exists only there).
 - `traces/` (38 GiB): `src` (Kimi source, a public dataset), `agentic_mix` (near-raw copy of the five public agentic
@@ -76,7 +75,9 @@ Under `/data/students/wiwal2741/experiments/ratmodel/` (54 GiB after the cleanup
 - Outside the folder: `experiments/pretrain_claude_backup` (5 GiB, frozen on 9 Dec 2026; every log and result in it is
   on main in `pretrain/run_logs/`).
 
-No ratmodel code copy is left on birget outside the two article folders, where the generator agent still works.
+No ratmodel code copy is left on birget (the code and local git histories of the two article folders went on
+24 Dec 2026; main had every file or a newer version). Each folder that lost files has a `DELETED_FILES.txt` saying
+where the content is now.
 
 birget holds no ratmodel checkpoint any more.
 
