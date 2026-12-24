@@ -7,8 +7,10 @@ State on 24 December 2026.
 
 ## Text datasets: Hugging Face `Ambulare/ratmodel` (public)
 
-296 JSONL files, 75.8 GB, under `data/` (dataset head `73cc851c`). This is the source of truth for all training text.
+296 JSONL files, 75.8 GB, under `data/` (dataset head `cc06ccf0`). This is the source of truth for all training text.
 The 289 files of the first six rows are the data of the December run; the seventh row is optional and unused.
+The dataset card (README.md at the Hub root) defines one named configuration per folder; loading the repository by
+its bare name reads `articles` only, and `articles_unaudited` only when named.
 
 | Folder | Content | Documents | Tokens |
 |---|---|---:|---:|
@@ -62,11 +64,10 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget
 
-Under `/data/students/wiwal2741/experiments/ratmodel/` (85 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
+Under `/data/students/wiwal2741/experiments/ratmodel/` (54 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
 
-- `synthetic_articles/outputs/`: `qwen4-2x-continue` (28.5 GiB, the reviewed-pipeline run; its 73,172 screened
-  articles are published as `data/articles_unaudited/`, the folder is being deleted), the high-yield run's inputs
-  (rebuildable from Hugging Face and main) and pilots.
+- `synthetic_articles/` (2.3 GiB): the generator agent's code copy; of `outputs/` only the four input files of the
+  source-explorer site publisher and the upload receipts are left.
 - `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`
   (the source of the source-explorer site, which exists only there).
 - `traces/` (38 GiB): `src` (Kimi source, a public dataset), `agentic_mix` (near-raw copy of the five public agentic
@@ -105,6 +106,12 @@ Second round on 24 Dec 2026 (176 GiB), after checks from two sides:
 - The old code copies: `train/claude*`, `cool`, `mix3`, the trace scripts, the RL code, the benchmark env files
   (1,372 files; 273 were older versions that main does not have). `train/claude/logs` went after all 264 files were
   found byte-identical to files restored from `pretrain/run_logs/`.
+
+Third round on 24 Dec 2026 (33 GiB): `qwen4-2x-continue` after its 73,172 screened articles were read back from
+Hugging Face (gone: the 3,600 unreviewed drafts and the per-shard ledgers with the rejection record; the 1,842
+screened-out reviewed articles are set aside privately on birget), the high-yield run's inputs (rebuilt byte for byte
+from Hugging Face and main first), and the pilot, yield-audit and model-test folders (their numeric summaries are in
+`article_synthgen/tuning/`).
 
 Deleted on Olivia on 24 Dec 2026: the 19 other checkpoints of the first full run (no copy exists, except
 `step_31308.pt` on Hugging Face), and all dev copies of code (pretrain dev folders, the Codex MFU folder, RL code
