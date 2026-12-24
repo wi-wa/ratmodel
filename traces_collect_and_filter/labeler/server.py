@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Labeling + probe-training server for the kimi-grid page.
 
+Retired: stopped on 24 Dec 2026. Its emb12/ activations were deleted the same day; recompute them with
+scripts/extract_l12.py from probe/labeled_turns/ (see probe/README.md) before starting it again.
+
   arun start labeler --local -- '/root/agents/projects/ratmodel/traces_collect_and_filter/.venv/bin/python -u /root/agents/projects/ratmodel/traces_collect_and_filter/labeler/server.py'
 
 Labels (token positions the user clicked, per reasoning trace) are the source of truth here, on the VPS:

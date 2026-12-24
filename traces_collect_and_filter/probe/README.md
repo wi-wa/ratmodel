@@ -13,11 +13,28 @@ in the "kimi-grid" token-labeling page on hand-made token labels, and each clean
 Each file holds one seed (the best of its run) as float32 arrays, plus `meta`: a JSON string with the training config,
 the seed and the final train/val metrics. There is no text, no trace ids and no paths.
 
+**Status, 24 Dec 2026.**
+- The labeling page's server (`labeler/server.py`) was stopped on 24 Dec 2026 and is retired.
+- The layer-12 activations of the labeled turns (`emb12/`, 3.8 GB) were deleted on the user's decision. To recompute
+  them, run `scripts/extract_l12.py` on the token files in `labeled_turns/` with the public K2-Horizon-3.7B weights at
+  revision `be17816c7c029f94a87ffd45602019cc1dfc750c` (step 2 of "Rebuilding each probe's label set" below).
+- The raw Kimi set that the Kimi probe cleaned is the public Hugging Face dataset
+  [`cm00cm/kimi-k2.7-open-perfectblend-regenerated`](https://huggingface.co/datasets/cm00cm/kimi-k2.7-open-perfectblend-regenerated)
+  at commit `61c25e3e7255d1ef5cd32b390d8e8ecaa07b5c4b` (the commit it had on 24 Dec 2026). The copy that was used had
+  these four shards, and their sizes and sha256 hashes equal that commit's files:
+
+  | shard | bytes | sha256 |
+  |---|---|---|
+  | `kimi-k2.7-open-perfectblend.shard0of4.jsonl` | 3,447,228,382 | `dba4c406c7b00e8e927a2a75302441ebede428b5f53f8939ccc414468eeb896a` |
+  | `kimi-k2.7-open-perfectblend.shard1of4.jsonl` | 3,432,944,029 | `aad20b3dbe30459639f14f942d27e36cc4fb31f86651b5dea508a1268422d0f3` |
+  | `kimi-k2.7-open-perfectblend.shard2of4.jsonl` | 3,445,505,985 | `69e5ae23b8b8cb880113ac158a8976a8b743cc911731451ad50d3ae9cac08c94` |
+  | `kimi-k2.7-open-perfectblend.shard3of4.jsonl` | 2,708,618,677 | `d3f7b5cff3e30d72306f06b064dcdec6c264d9cdcfde8f97f0a3051a8bd32f1b` |
+
 ## Shared parts
 
 ### Embedding model and input
 - Model: the public [IFM/K2-Horizon-3.7B](https://huggingface.co/IFM/K2-Horizon-3.7B) (hidden size 2560, 36 blocks).
-  The copy used matched upstream revision `be17816c`.
+  The copy used matched upstream revision `be17816c7c029f94a87ffd45602019cc1dfc750c`.
 - Features: the residual stream after **block 12**, with no final norm. That is one 2560-d vector per token, with no
   pooling. All tagging runs ran the model in bf16, cut after block 12.
 - Sequence per assistant turn: `[BOS] + reasoning + [</ifm|think>] + answer`.
@@ -73,8 +90,10 @@ the train + validation totals in that probe's `meta`.
 
 Retraining has no single command: training runs through the labeling page's backend. The steps:
 1. Write the replayed set as `labels/labels.json`, in the form `{"rev": R, "labels": {idx: [positions]}, "neg": {idx: [positions]}}`.
-2. Embed every token file on a GPU: `python scripts/extract_l12.py IFM/K2-Horizon-3.7B <token file> emb12/<src>`, for
-   each `src`:
+2. Embed every token file on a GPU (the `emb12/` folders used for training were deleted on 24 Dec 2026). Download the
+   model at revision `be17816c7c029f94a87ffd45602019cc1dfc750c`, e.g. `huggingface-cli download IFM/K2-Horizon-3.7B --revision be17816c7c029f94a87ffd45602019cc1dfc750c
+   --local-dir K2-Horizon-3.7B`. Then run `python scripts/extract_l12.py K2-Horizon-3.7B <token file> emb12/<src>`
+   for each `src`:
 
    | src | token file |
    |---|---|
@@ -84,7 +103,8 @@ Retraining has no single command: training runs through the labeling page's back
 
 3. On a GPU machine, start `python labeler/worker.py --port <port> --token-file <file holding a secret> --emb <the
    emb12/<src> folders, comma-separated>`. (Until 24 Dec 2026, `labeler/server.py` started the worker on birget with
-   ssh and `arun`. That copy has been deleted, so its wake/train buttons now stop with "birget copy deleted 24 Dec 2026".)
+   ssh and `arun`. That copy has been deleted, so its wake/train buttons stop with "birget copy deleted 24 Dec 2026".
+   The server itself was stopped on 24 Dec 2026. It needs `emb12/` to start.)
 4. `POST /train` to the worker, with the secret in the `X-Token` header. Use the body that `train()` in `server.py`
    builds: `labels` and `neg` from `labels.json` and its `rev` as `labels_rev`; the probe's `meta["cfg"]` as `cfg`,
    with its `epochs`, `batch` and `num_seeds` and each grid key as a one-element `grid` list; and any job `id`.
@@ -133,6 +153,8 @@ p = 1 / (1 + np.exp(-(h @ P["w"] + P["b1"][0])))      # (n,) probability per tok
 - Saved 6 Dec 2026 (about 21:12 UTC by my notes; the file copy is dated 22:46 CET).
 - Config: h 20, extra layers 0, ctx 12, lr 5e-5, wd 0.64, no dropout, val_frac 0.4, class-balanced, 4 epochs,
   batch 128, 4 seeds; this is seed 3.
+- Input: the public dataset `cm00cm/kimi-k2.7-open-perfectblend-regenerated` (commit and shard hashes under "Status"
+  at the top).
 - Labels came from Kimi K2.7 traces only:
 
   | split | positive tokens | negative tokens |
