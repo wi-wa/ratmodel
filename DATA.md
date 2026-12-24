@@ -79,29 +79,29 @@ and a `config.json` per checkpoint:
   Of the first full run (v0) only `m1209_073133/step_33208.pt` is kept (final SFT model, the start point for RL);
   the other two published checkpoints are on Hugging Face only. The December run writes to `m1223_204517/`.
 
-## Generation and filtering work: birget
+## Generation and filtering work: birget (nothing left)
 
-Under `$BIRGET_ROOT/` (12.3 GiB after the cleanups of 24 Dec 2026, was 694 GiB). No weights, no checkpoints, no
-environments and no trace data are left:
+birget holds no ratmodel code, data, logs, checkpoints or environments since 24 Dec 2026 (it held 694 GiB on
+23 Dec). The project folder (`$BIRGET_ROOT/`), the staging folder and the local run-log folders no longer exist.
+What the last round removed (13.6 GiB, 15,923 files, on the user's go):
 
-- `data_collection/corpus_v2` (9.5 GiB): the raw corpus build. Its `sources/` are identical, record for record, to
-  `data/raw_data` on Hugging Face (238,075 records, checked 24 Dec); `inputs/`, the indexes and `history.sqlite`
-  exist only here.
-- `data_collection/raw_data` (1.6 GiB): the first version of the raw corpus. It is fully on Hugging Face: all 53,359 records
-  read back exactly (title, body, comments with ids and parents) through the version-1 overrides stored with the
-  published records (5,573 body, 380 title, 35,644 comment overrides; checked by birget_master, 24 Dec).
-- `data_collection/sites` (0.65 GiB): the source of the source-explorer site (local git repositories without a
-  remote; the built site is live and does not need birget) and browser tools.
-- `synthetic_articles/outputs` (0.1 GiB): the four input files of the site publisher and the upload receipts.
-- `train/data` (70 MiB): tokenizers, held-out validation sets, stats and checksum lists of the earlier corpora.
-- `rl_and_evals` (0.16 GiB): `data/` (copies of the benchmark and maths files that are on Olivia) and `out/` (pilot,
-  smoke and bench runs made on birget; no other copy).
+- the raw corpus build `data_collection/corpus_v2` (its `sources/` were identical, record for record, to
+  `data/raw_data` on Hugging Face; the build inputs, indexes and `history.sqlite` had no other copy);
+- the first version of the raw corpus (fully on Hugging Face: all 53,359 records read back exactly through the
+  version-1 overrides stored with the published records);
+- the source of the source-explorer site and the site publisher's input files (the user's decision: the published
+  site stays up as it is and is not rebuilt);
+- tokenizers, held-out sets and statistics of the earlier corpora (the tokenizer is `pretrain/tokenizer/tokenizer.json`;
+  the six public held-out sets are on Hugging Face under `heldout_tokenized/`; Olivia has all of them);
+- the RL pilot, smoke and bench runs made on birget (their logs are in `evals_and_rl/rl_and_evals/run_logs/birget/`);
+- the job logs of birget's development runs (in `pretrain/run_logs/birget_dev/job_logs/`), the working clones (nothing
+  unpushed) and the cleanup records.
 
-No ratmodel code copy is left on birget (the code and local git histories of the two article folders went on
-24 Dec 2026; main had every file or a newer version). Each folder that lost files has a `DELETED_FILES.txt` saying
-where the content is now.
+Still on birget, not part of ratmodel's data: the user's API key files and logins (kept on their decision), and other
+projects' folders (one of them holds the originals of the web-agent tasks and prompts that are in
+`traces_collect_and_filter/web_agent/`).
 
-birget holds no ratmodel checkpoint any more.
+Earlier rounds, for the record:
 
 Deleted on birget on 23 and 24 Dec 2026, on the user's instructions: the obsolete raw-corpus builds; the per-article
 sample files (140 GiB, byte-identical to rows of the exports); the Hugging Face export data folders (70 GiB, verified
