@@ -1,0 +1,8 @@
+run	kind	model	provider	jobs	attempts	saves	failures	unrecorded_attempt_saves	characters	text_tokens	rows_with_usage	model_input_tokens	model_output_tokens
+high-yield	article	Qwen/Qwen4-35B-A3B-FP8	local-vllm	2912906	2912906	2892697	20209	0	25932488055	4724997362	2892697	6349080075	5228668243
+original	article	Qwen/Qwen4-35B-A3B-FP8	local-vllm	1358109	1212564	1205038	7526	0	12209674894	2259859245	1205038	6085563214	2500772618
+original	article	claude-haiku-5-5	anthropic	75018	75001	72000	3001	0	388548397	69084970	72000	618747930	170900879
+original	article	deepseek-v4.1-flash-1017	local	3070	0	3070	0	3070	26127334	4836321	0	0	0
+original	article	deepseek/deepseek-v4.1-flash-1017	sail-research	19755	19784	19692	63	0	157999411	28718081	0	0	0
+original	dialogue	anthropic/claude-sonnet-5.5	anthropic	2869	1997	2768	101	1338	9843840	1984177	0	0	0
+original	dialogue	deepseek/deepseek-v4.1-flash-1017	sail-research	27131	13326	19970	18	6662	135850773	25123777	0	0	0

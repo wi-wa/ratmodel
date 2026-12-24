@@ -1,0 +1,32 @@
+{
+  "time": 1797699565.8070123,
+  "sha256": "354c11504cb6d6db9763b008d2c81bacc0c716ecf2d4dd760c7e38b6703e60bf",
+  "prompt_hash": "7fbd90886fa195c16cc08bed449198ed15d2fe86449484b6eae65711c2bf6d01",
+  "counts": {
+    "inputs": 4096,
+    "valid_drafts": 4872,
+    "provisional": 1529,
+    "provisional_tokens": 2578321,
+    "rejected": 3343
+  },
+  "types": {
+    "focused": {
+      "drafts": 3528,
+      "pass": 1261,
+      "tokens": 2008743
+    },
+    "detailed": {
+      "drafts": 1344,
+      "pass": 268,
+      "tokens": 569578
+    }
+  },
+  "attempts": {
+    "plan": 4086,
+    "write_failed": 10,
+    "write": 4872,
+    "plan_failed": 10,
+    "review": 4872
+  },
+  "training_tokens": 0
+}

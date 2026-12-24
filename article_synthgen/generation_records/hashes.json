@@ -1,0 +1,22 @@
+{
+  "exports": [
+    {
+      "file": "corpus/pretrain.jsonl",
+      "bytes": 54943055590,
+      "sha256": "0db39dfd569d43898480226761f2d629f24e0860061c1c9292d1e74a9244ef61"
+    },
+    {
+      "file": "corpus/sft.jsonl",
+      "bytes": 791570149,
+      "sha256": "a1181d61f76d04526b5ff4e666052e54748ae8f9c95ae05cae0f7b92cc1e57b1"
+    },
+    {
+      "file": "qwen4-v2-36/pretrain.jsonl",
+      "bytes": 83676237065,
+      "sha256": "7c71e33575c209d61248b35b4e4f9d89edcc2fa1c0ddedddcbccc1e3f1816075"
+    }
+  ],
+  "tokenizer_sha256": "1077325f6221991895e703418dbc0787a7fb5488a6623807830e588ee4aa10cc",
+  "high_yield_manifest_sha256": "e9f4f05937346d4d1f3b4ba2a366d14151e2938a6c144c16e83b1fee8294574b",
+  "high_yield_index_sha256": "60625b37a1dd2c00f36314e4bca714bc441303793736e8ef39caf36f416230bb"
+}
