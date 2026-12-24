@@ -81,7 +81,7 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget (nothing left)
 
-birget holds no ratmodel code, data, logs, checkpoints or environments since 24 Dec 2026 (it held 694 GiB on
+birget holds no ratmodel code, data, logs or checkpoints since 24 Dec 2026 (it held 694 GiB on
 23 Dec). The project folder (`$BIRGET_ROOT/`), the staging folder and the local run-log folders no longer exist.
 What the last round removed (13.6 GiB, 15,923 files, on the user's go):
 
@@ -97,7 +97,8 @@ What the last round removed (13.6 GiB, 15,923 files, on the user's go):
 - the job logs of birget's development runs (in `pretrain/run_logs/birget_dev/job_logs/`), the working clones (nothing
   unpushed) and the cleanup records.
 
-Still on birget, not part of ratmodel's data: the user's API key files and logins (kept on their decision), and other
+Still on birget, not part of ratmodel's data: the user's API key files and logins (kept on their decision), one small
+Python environment that was probably this project's data-build environment (126 MiB; the user decides), and other
 projects' folders (one of them holds the originals of the web-agent tasks and prompts that are in
 `traces_collect_and_filter/web_agent/`).
 
