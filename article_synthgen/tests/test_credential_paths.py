@@ -11,7 +11,7 @@ import generate_batches
 
 class CredentialPathsTest(unittest.TestCase):
     def test_clients_use_the_birget_account_files_from_any_checkout(self):
-        data = Path('/data/students/wiwal2741')
+        data = generate.BIRGET_DATA
         mwdf = data / 'experiments/mwdf/.env'
         self.assertEqual(generate_articles.KEY_FILE, data / '.secrets/lwsynthgen_anthropic.env')
         self.assertEqual(generate_batches.KEY_FILES, {

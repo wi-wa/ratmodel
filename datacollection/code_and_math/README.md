@@ -13,3 +13,5 @@ They are copied unchanged from birget, where they ran inside one working folder
 
 `describe.py` writes the published folder's own `README.md`. `requirements.txt` lists the packages needed beyond the
 article generation environment.
+
+`screen.py` adds the names in the environment variable `RATMODEL_PRIVATE_NAMES` (account names, with `|` between them) to its release screen and stops when the variable is not set. It may be empty. The names are private, so they are not kept in this repository.

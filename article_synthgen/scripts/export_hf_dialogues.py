@@ -34,6 +34,9 @@ RUN = 'dialogues'
 FIELDS = ('id', 'source_id', 'source', 'record_id', 'source_url', 'url_kind', 'comment_ids',
           'canonical_comment_ids', 'body_span', 'generation_idx', 'rank', 'run', 'category', 'model',
           'token_count', 'messages')
+# Account names and other private strings that must not appear in a published row. They are private themselves,
+# so they are read from the environment, with "|" between them, and not kept in the repository.
+PRIVATE_NAMES = [re.escape(n).encode() for n in os.environ.get('RATMODEL_PRIVATE_NAMES', '').split('|') if n]
 # Same credential screen as the trace export (outputs/hf-ratmodel-traces-20261223/build.py).
 SCREEN = {
     'hub': rb'\bhf_[a-zA-Z0-9]{28,}',
@@ -43,7 +46,8 @@ SCREEN = {
     'private_key': rb'-----BEGIN (?:OPENSSH |RSA |EC |DSA |ENCRYPTED )?PRIVATE KEY-----',
     'auth': rb'(?i:bearer) [0-9a-zA-Z_.~+/=-]{32,}|eyJ[a-zA-Z0-9_-]{12,}\.eyJ[a-zA-Z0-9_.-]{28,}',
     'credential_url': rb'https?://[A-Za-z0-9_.-]{2,48}:[A-Za-z0-9._-]{15,90}@',
-    'local': rb'(?i:wiwal2741|birget\.uib\.no|/home/wiwal|/cluster/work/projects/nn[0-9]+k|/root/agents/projects/ratmodel)',
+    'local': b'(?i:' + b'|'.join(PRIVATE_NAMES + [rb'birget\.uib\.no', rb'/cluster/work/projects/nn[0-9]+k',
+                                                 rb'/root/agents/projects/ratmodel']) + b')',
     'config': rb'''(?i:(?:api[-_]?key|api[-_]?secret|secret[_-]?access[_-]?key|auth[_-]?token|access[_-]?token|client[_-]?secret|private[_-]?key|password)(?:\\*["'])?\s*[:=]\s*(?:\\*["'])?)[A-Za-z0-9./+_=-]{22,}''',
     'url_access': rb'(?i:[?&](?:x-amz-signature|x-goog-signature|signature|access_token|auth_token|api_key|apikey|client_secret|token)=)[a-zA-Z0-9%+/=_~.-]{24,}',
     'keybody': rb'\b(?:MII[EJCFI][A-Za-z0-9+/]{4,}B[A-Za-z0-9+/]*[A-Za-z0-9+/]{26,}|b3BlbnNzaC1rZXktdjEAAAA[A-Za-z0-9+/]{25,})',
@@ -90,6 +94,7 @@ PATTERNS = None
 def start(tokenizer, needed=()):
     global ENC, NEWLINE, NEEDED, PATTERNS
     import tiktoken
+    insist('RATMODEL_PRIVATE_NAMES' in os.environ, 'set RATMODEL_PRIVATE_NAMES: the private names to screen for, "|" between them (it may be empty)')
     raw = Path(tokenizer).read_bytes()
     insist(hashlib.sha256(raw).hexdigest() == TOKENIZER_SHA, 'tokenizer checksum')
     spec = json.loads(raw)

@@ -1,5 +1,6 @@
 from download import *
 
+import os,re
 import subprocess as sp
 patterns={
 'hub':rb'\bhf_[a-zA-Z0-9]{28,}',
@@ -9,7 +10,8 @@ patterns={
 'private_key':rb'-----BEGIN (?:OPENSSH |RSA |EC |DSA |ENCRYPTED )?PRIVATE KEY-----',
 'auth':rb'(?i:bearer) [0-9a-zA-Z_.~+/=-]{32,}|eyJ[a-zA-Z0-9_-]{12,}\.eyJ[a-zA-Z0-9_.-]{28,}',
 'credential_url':rb'https?://[A-Za-z0-9_.-]{2,48}:[A-Za-z0-9._-]{15,90}@',
-'local':rb'(?i:wiwal2741|birget\.uib\.no|/home/wiwal|/cluster/work/projects/nn[0-9]+k|/root/agents/projects/ratmodel)',
+# Account names are private, so they come from the environment ("|" between them) and are not kept here.
+'local':b'(?i:'+b'|'.join([re.escape(n).encode() for n in os.environ.get('RATMODEL_PRIVATE_NAMES','').split('|') if n]+[rb'birget\.uib\.no',rb'/cluster/work/projects/nn[0-9]+k',rb'/root/agents/projects/ratmodel'])+b')',
 }
 
 patterns2={
@@ -23,6 +25,7 @@ patterns2={
 patterns.update(patterns2)
 patterns['private_key']=rb'-----BEGIN (?:OPENSSH |RSA |EC |DSA |ENCRYPTED |PGP )?(?:PRIVATE|SECRET) KEY(?: BLOCK)?-----'
 def scan(paths):
+ if 'RATMODEL_PRIVATE_NAMES' not in os.environ:raise ValueError('set RATMODEL_PRIVATE_NAMES: the private names to screen for, "|" between them (it may be empty)')
  pat=b'|'.join(b'(?:'+p+b')' for p in patterns.values())
  args=['rg','--no-config','--no-ignore','--no-heading','--with-filename','--line-number','--only-matching','--threads','16','--no-unicode','-a','--',pat.decode()]+list(map(str,paths))
  proc=sp.Popen(args,stdout=sp.PIPE);hits=set()

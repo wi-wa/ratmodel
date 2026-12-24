@@ -4,13 +4,13 @@ For a fresh checkout, follow [the 36-visit generation guide](GENERATION.md). The
 
 ## Birget layout · 18 December 2026
 
-The project lives at /data/students/wiwal2741/experiments/ratmodel/synthetic_articles. The previous synthgen path is a compatibility symlink. Raw data and acquisition are in ../data_collection. The local raw_data link reads the frozen V1 JSONL files there. The 1,299,800 saved articles and 22,738 dialogues in outputs/corpus are final. No production generation is running. The V2 expansion is staged separately and must use the history index to exclude prior inputs. The project move left the production ledger, configuration and exports byte-identical. All 46 tests passed.
+The project lives at `$BIRGET_ROOT/experiments/ratmodel/synthetic_articles`, where `$BIRGET_ROOT` is the account's folder on Birget's local disk. The previous synthgen path is a compatibility symlink. Raw data and acquisition are in ../data_collection. The local raw_data link reads the frozen V1 JSONL files there. The 1,299,800 saved articles and 22,738 dialogues in outputs/corpus are final. No production generation is running. The V2 expansion is staged separately and must use the history index to exclude prior inputs. The project move left the production ledger, configuration and exports byte-identical. All 46 tests passed.
 
 ## Historical run notes
 
 The commands below document the old VPS launch environment. They are obsolete on Birget. See STATE.md for local paths.
 
-The FP8 replicas load their tokenizer and chat template from `tokenizer-compat` in the BF16 checkout at `/data/students/wiwal2741/models/Qwen/Qwen4-35B-A3B`. On 5 Dec 2026 the user approved permanent removal of unused model files. The two llama.cpp GGUF test files were deleted (162.94 GiB allocated). The BF16 checkout was kept for the live replicas.
+The FP8 replicas load their tokenizer and chat template from `tokenizer-compat` in the BF16 checkout at `$BIRGET_ROOT/models/Qwen/Qwen4-35B-A3B`. On 5 Dec 2026 the user approved permanent removal of unused model files. The two llama.cpp GGUF test files were deleted (162.94 GiB allocated). The BF16 checkout was kept for the live replicas.
 
 Start or resume from this agent’s VPS tmux session.
 
@@ -34,3 +34,12 @@ Article files use the existing 31 per-source directories at `outputs/corpus/samp
 On 24 December 2026 the sample files of the two finished runs were deleted on birget: 1,322,538 files under `outputs/corpus/samples/` and 2,892,697 under `outputs/qwen4-v2-36/samples/`, 138 GiB together. Right before the deletion every file was compared with its row in `pretrain.jsonl` or `sft.jsonl`. All were byte-identical and no file lacked a row, so the exports now hold the only copy of each saved output. Scripts that open the sample file of an already exported row fail for these runs, among them `scripts/prompt_diversity.py` when it collects existing articles, `scripts/v2_36_status.py --verify` and `scripts/audit_qwen_capacity.py`. Read the export row instead. `scripts/generate_corpus.py`, the first paired generator, rebuilds both exports from the sample files at the end of a run. It now refuses to replace an export with a shorter one. The ledger-based generators only look for the sample file of an output that is not exported yet, so they are unaffected.
 
 The December 4 plan started with 1,350,583 eligible additional visits. The live smoke saved 320 of 322 attempts across all 31 sources. All 320 matched their files, export, ledger and finished-sentence checks. The storage trial used a 450,624-entry source directory and a 947,620-row ledger and sustained about 780,000 individually durable saves/hour. Preflight, smoke and storage receipts are in `archives/qwen4-before-947620/`. Earlier OpenRouter and local DeepSeek checkpoints are retained under `outputs/`.
+
+## Private values of a machine
+
+Account names and personal paths are not kept in this repository. The scripts read them from the environment.
+
+- `BIRGET_ROOT` is the account's folder on Birget's local disk. `scripts/generate.py`, `generate_articles.py` and `generate_batches.py` look for their key files below it.
+- `RATMODEL_SYSTEM_ROOT` is the local system folder, `$BIRGET_ROOT/system` on Birget. `scripts/local_articles.sh` and `scripts/v2_36_site.py` use it.
+- `RATMODEL_PRIVATE_NAMES` lists the names an export must not contain, with `|` between them. `scripts/export_hf_dialogues.py` adds them to its release screen and stops when the variable is not set. It may be empty.
+- `RATMODEL_SITE_HOST` is the host name of the private progress site, for `scripts/v2_36_site.py`.

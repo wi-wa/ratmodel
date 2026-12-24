@@ -4,11 +4,11 @@ The original inputs live in `raw_data/`. The existing generator and its outputs 
 
 ## Find an article
 
-Source and original rank identify a saved sample within each export. To see the exact prompt input for one article, run the following commands in this checkout.
+Source and original rank identify a saved sample within each export. To see the exact prompt input for one article, run the following commands in this checkout (`$BIRGET_ROOT` is the account's folder on Birget's local disk).
 
 ```bash
-source /data/students/wiwal2741/system/env.sh
-P=/data/students/wiwal2741/system/venvs/ratmodel-data/bin/python
+source "$BIRGET_ROOT/system/env.sh"
+P="$BIRGET_ROOT/system/venvs/ratmodel-data/bin/python"
 $P scripts/lookup.py lesswrong 1 --show input
 $P scripts/lookup.py lesswrong 1 --show original
 $P scripts/lookup.py lesswrong 1 --show canonical

@@ -19,7 +19,9 @@ import aiohttp
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BIRGET_DATA = Path("/data/students/wiwal2741")
+# The account's folder on Birget's local disk, where the key files are. The path names a personal account,
+# so it is read from the environment and not kept in the repository.
+BIRGET_DATA = Path(os.environ.get("BIRGET_ROOT") or "/BIRGET_ROOT-is-not-set")
 MWDF_KEY_FILE = BIRGET_DATA / "experiments/mwdf/.env"
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 SPLITS = {"article": "pretrain", "dialogue": "sft"}

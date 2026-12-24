@@ -21,7 +21,9 @@ RETAINED = ROOT/'outputs/qwen4-2x-continue/retained-20261220.json'
 # The private site's host name is read from the environment: it names a personal account,
 # so it is not kept in the repository.
 HOST = os.environ.get('RATMODEL_SITE_HOST', '')
-MUX = '/data/students/wiwal2741/system/tmp/ratmodel-articles-local.sock'
+# The updater's tmux socket is under the local system folder, where local_articles.sh keeps its own.
+SYSTEM = os.environ.get('RATMODEL_SYSTEM_ROOT', '')
+MUX = SYSTEM+'/tmp/ratmodel-articles-local.sock'
 CA = '/etc/pki/tls/certs/ca-bundle.crt'
 
 
@@ -110,6 +112,8 @@ def relay(address):
 
 
 def start(token):
+    if not SYSTEM:
+        raise RuntimeError('Set RATMODEL_SYSTEM_ROOT to the local system folder')
     cmd = ['/usr/bin/tmux','-S',MUX,'-f','/dev/null']
     if subprocess.run(cmd+['has-session','-t','=qwen36-site'],stderr=subprocess.DEVNULL).returncode==0:
         raise RuntimeError('A site updater is already running')
