@@ -365,7 +365,8 @@ What the runs say:
   failure above (they ran before the fix).
 
 ## The corpus
-One corpus is in use, `mix_v2_tok32k` (28 Nov 2026; `DATA` in `src/config.py`; the plan the user reviewed:
+(Since 24 Dec 2026 `DATA` in `src/config.py` is `r23_main_t8192`, the December run's main corpus; give `ctx=8192` with it.)
+One corpus was in use from 28 Nov, `mix_v2_tok32k` (28 Nov 2026; then `DATA` in `src/config.py`; the plan the user reviewed:
 `plans/mix_v2.md`), on Olivia in `$PROJECT/pretrain/data/mix_v2_tok32k/`: 25.78B training
 tokens in 9.07M documents, rows of 4,096 tokens (`ctx` 4096), its own 32,768-id tokenizer.
 

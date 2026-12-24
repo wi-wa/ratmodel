@@ -1,4 +1,6 @@
 #!/bin/bash
+# HISTORICAL (marked 24 Dec 2026): this script is the December run's 2-GPU resume test (23 Dec 2026, jobs 3413071 / 3413810; passed).
+# It trains on the first run's corpus mix_v3_t8192 (still on Olivia) in its own checkpoint folder; not part of the run.
 # resume_g.sh: resume20.sh on G GPUs (env G, default 2; micro-batches MS for 8k, CMS for 32k: a 2-GPU node holds half as
 # many expert shards more). Its own checkpoint folder and outputs (rs<G>_*), so it can run next to resume20.sh.
 #   sbatch --account=$ACCOUNT --gpus=2 --cpus-per-task=32 --mem=320G -t 0:45:00 --job-name=d23res2 scripts/run.sbatch bash scripts/run23/resume_g.sh

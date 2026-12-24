@@ -1,3 +1,6 @@
+# HISTORICAL (marked 24 Dec 2026): this script built mix_v3_tok32k / mix_v3_t8192 (and the quick-test slices mix_v3s*) for the first run (7 Dec 2026) on birget. Its inputs
+# (kimi_traces' cleaned Kimi traces, ratsynth's articles and raw_data on birget) are no longer kept: birget is retired. The
+# corpus mix_v3_t8192 stays on Olivia. The canonical pipeline is scripts/run23/build.py (from the Hugging Face dataset).
 """mix_v3: a pretraining corpus of the cleaned Kimi K2.7 traces, ratsynth's synthgen articles (7 Dec 2026, the user via
 master/claude) and the source documents the articles were written from (ratsynth's raw_data, 31 sources; the user), with mix_v2's tokenizer (32,768 ids), rows of 4,096, in mix_v2's corpus format, built on birget.
 

@@ -1,3 +1,6 @@
+# HISTORICAL (marked 24 Dec 2026): this script built cool_v1_t32768, the cooldown corpus of the first run (m1208_161822, 8 Dec 2026), on birget. Its inputs
+# (kimi_traces' agentic traces on birget, cool_v1_work) are no longer kept: birget is retired. cool_v1_t32768 stays on Olivia.
+# The canonical pipeline is scripts/run23/build.py (from the Hugging Face dataset).
 """cool_v1: the corpus of the cooldown of the mix_v3 run (8 Dec 2026, the user; README "The cooldown"), rows of 32,768,
 built on birget from the agentic traces (kimi_traces' traces_filter/agentic_cleaned_traces_sft: five public agentic sets
 and the user's web-agent episodes, cleaned) and replay of mix_v3_t8192.

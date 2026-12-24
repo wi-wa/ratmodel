@@ -1,3 +1,6 @@
+# HISTORICAL (marked 24 Dec 2026): this script built sft_v1_t32768, the SFT corpus of the first run (m1209_073133, 9 Dec 2026), on birget from cool_build.py's
+# cool_v1_work, which is no longer kept (birget is retired). sft_v1_t32768 stays on Olivia. The canonical pipeline is
+# scripts/run23/build.py (from the Hugging Face dataset).
 """sft_v1: the SFT corpus after the cooldown of the mix_v3 run (9 Dec 2026, the plan of 8 Dec; README "SFT after the
 cooldown"), rows of 32,768, built on birget from what cool_build.py already tokenized (the agentic traces in the tool
 format of the cooldown, cool_v1_work/agentic) and replay of mix_v3_t8192.

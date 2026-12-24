@@ -1,4 +1,6 @@
 #!/bin/bash
+# HISTORICAL (marked 24 Dec 2026): this script is the December run's 4-GPU resume test (23 Dec 2026, job 3410877). It trains on the first run's corpus
+# mix_v3_t8192 (still on Olivia) in its own checkpoint folder; not part of the run.
 # resume20.sh: the fast20 path (20 layers, 8k, MTP, --shard 2, 4 GPUs) across checkpoints and jobs, and the switch to the
 # cooldown path (32k, fast20=0, --shard 3, doc_mask) from its checkpoint. Real model, small batches.
 #   A   10 steps unbroken

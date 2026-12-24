@@ -1,3 +1,5 @@
+# HISTORICAL (marked 24 Dec 2026): this script started the first run's SFT, m1209_073133 (9 Dec 2026; finished). It expects the hard link step_31308.pt in
+# m1209_073133's checkpoint folder, which is gone. The December run's phases are started by scripts/run23/launch_run.py.
 """Start the SFT run of the plan of 8 Dec 2026 (README "SFT after the cooldown") on Olivia, 4 GH200: scripts/train.py on
 data/sft_v1_t32768 (scripts/sft_build.py; the loss only on its trained tokens) from the cooldown m1208_161822's final
 checkpoint step_31308.pt with its optimizer state, 1,900 steps of 16 rows of 32,768 (= one pass, 0.996B tokens, 0.477B

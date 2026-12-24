@@ -1,3 +1,5 @@
+# HISTORICAL (marked 24 Dec 2026): this script built the data of the SFT runs v2-v5 with scripts/sft.py on birget (30 Nov - 2 Dec 2026). Its inputs (mwdf's
+# SFT sets, lwsynthgen snapshots, Kimi sets on birget) are no longer kept: birget is retired. Not part of the canonical pipeline.
 """Build the SFT data of scripts/sft.py (README, "SFT"): conversations and pretraining text packed into rows of 4,097
 tokens, every document starting at a multiple of 16 (the model's document masking). Runs on a CPU node (numpy,
 tiktoken, pyarrow; no torch):

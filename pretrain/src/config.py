@@ -9,7 +9,9 @@
 from dataclasses import dataclass, asdict, fields
 import json, os
 
-DATA = "mix_v2_tok32k"        # the corpus in use since 28 Nov 2026 (README, "The corpus"): vocab and ctx below are its vocabulary and row length
+DATA = "r23_main_t8192"       # the default corpus since 24 Dec 2026: the December run's main phase (README, "The December run");
+                              # until then mix_v2_tok32k. Its rows are 8,192 tokens: ctx below is still 4,096, so give ctx=8192
+                              # (train.py stops with that message otherwise). vocab below is its vocabulary.
 
 
 def data_dir(name=DATA):
