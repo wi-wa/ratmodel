@@ -32,8 +32,11 @@ State on 23 December 2026.
 
 - Corpora: `/cluster/projects/nn12233k/wiwal2741/pretrain/data/`
   (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
-- Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/`
-  (`m1207_145816` pretraining, `m1208_161822` cooldown, `m1209_073133` SFT).
+- Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/` (work area, not backed up).
+  Of the first full run (v0) only these are kept since 24 Dec 2026: `m1207_145816/step_23520.pt` (end of the main
+  phase, the start of cooldown), `m1209_073133/step_33208.pt` (final SFT model, the start point for RL), and for now
+  `m1208_161822/step_31308.pt` (cooldown end; to be deleted once it is verified on Hugging Face as `models/v0/base`).
+  The December run writes to `m1223_204517/`.
 
 ## Generation and filtering work: birget
 
@@ -48,8 +51,9 @@ Under `/data/students/wiwal2741/experiments/ratmodel/`:
 Second copies on birget, kept on purpose: the three older tokenised corpora (`train/data/`), and the checkpoints
 `step_31308.pt` (cooldown end) and `step_33208.pt` (final SFT model) of the last run.
 
-Only on Olivia, in the work area that is not backed up: `m1207_145816/step_2940.pt` (birget's copy was deleted on
-23 Dec 2026) and every other checkpoint of the last run.
+Deleted on Olivia on 24 Dec 2026, on the user's instruction ("Only keep the latest sft ckpt on olivia ... All else
+should be deleted. cooldown can be kept on olivia and not uploaded to hf yet"): the 18 other checkpoints of the first
+full run (all intermediate steps of `m1207_145816`, `m1208_161822` and `m1209_073133`). No copy of them exists.
 
 Deleted on birget on 23 Dec 2026: the obsolete raw-corpus builds `corpus_v2/20261218` and `corpus_v2/preview`, and
 the training files of `train/data/mix_v3_tok32k` (its tokenizer and held-out files stay; `mix3_build.py` can rebuild it).
