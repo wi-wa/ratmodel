@@ -1,84 +1,164 @@
-# kimi_probe: token probe used to clean the agentic SFT traces
+# Token probes used to clean the SFT traces
 
-`kimi_probe.npz` (3.4 MB, float32, numpy) is a small per-token classifier on top of a frozen language model's hidden
-states. It gives every token of an assistant turn a probability p that the token belongs to content the user marked
-for removal. It was trained in the "kimi-grid" token-labeling page and used to tag and clean
-`agentic_mix` (2026-12-08).
+Three small per-token classifiers on top of a frozen language model's hidden states. Each gives every token of an
+assistant turn a probability p that the token belongs to content the user marked for removal. All three were trained
+in the "kimi-grid" token-labeling page on hand-made token labels, and each cleaned one dataset.
 
-## Input
-- Embedding model: K2-Horizon-3.7B (hidden size 2560, 36 blocks), cut after **block 12**. The input is the residual
-  stream after block 12 with no final norm: one 2560-d vector per token, with no pooling.
-- Sequence fed to the model per assistant turn: `[BOS] + reasoning + [</ifm|think>] + answer`. The reasoning and the
-  answer are each tokenized alone with the K2-Horizon tokenizer, with no special tokens. `</ifm|think>` is id 250030.
-  In the answer, each tool call is written as `<tool_call>{"name": ..., "arguments": ...}</tool_call>`, joined to the
-  content by newlines. The BOS and `</ifm|think>` positions are dropped, so there is one probability per
-  reasoning/answer token.
-- Context: the probe for token i sees the vectors of tokens i-10 .. i+10 (ctx = 10), concatenated into
-  21 x 2560 = 53,760 values. Positions outside the turn are zero vectors. Input standardization is folded into `W2`.
+| file | probe saved | what it cleaned | W2 shape (context) | extra layers | val. balanced accuracy (seed mean) |
+|---|---|---|---|---|---|
+| `kimi_sft_probe_20261206.npz` | 6 Dec 2026 | Kimi K2.7 SFT traces, 1,344,940 conversations -> `cleaned_kimi_sft` | (1, 20, 64000) (ctx 12) | 0 | 0.890 (0.889) |
+| `web_agent_episodes_probe_20261208.npz` | 7 Dec 2026 (file dated 8 Dec) | 4,096 Qwen 4 35B-A3B web-agent episodes -> `agentic_traces_cleaned` | (1, 32, 64000) (ctx 12) | 1 | 0.883 (0.879) |
+| `agentic_mix_probe_20261208.npz` | 8 Dec 2026 | `agentic_mix` (5 public agentic datasets) -> `agentic_mix_cleaned` | (1, 16, 53760) (ctx 10) | 1 | 0.882 (0.878) |
 
-## Model (single seed, h = 16, 1 residual block)
+Each file holds one seed (the best of its run) as float32 arrays, plus `meta`: a JSON string with the training config,
+the seed and the final train/val metrics. There is no text, no trace ids and no paths.
+
+## Shared parts
+
+### Embedding model and input
+- Model: the public [IFM/K2-Horizon-3.7B](https://huggingface.co/IFM/K2-Horizon-3.7B) (hidden size 2560, 36 blocks).
+  The copy used matched upstream revision `be17816c`.
+- Features: the residual stream after **block 12**, with no final norm. That is one 2560-d vector per token, with no
+  pooling. All tagging runs ran the model in bf16, cut after block 12.
+- Sequence per assistant turn: `[BOS] + reasoning + [</ifm|think>] + answer`.
+  - The reasoning and the answer are each tokenized alone with the K2-Horizon tokenizer, with no special tokens.
+  - `</ifm|think>` is token id 250030.
+  - The BOS and `</ifm|think>` positions are dropped, so there is one probability per reasoning/answer token.
+  - For the agentic data, each tool call is written as `<tool_call>{"name": ..., "arguments": ...}</tool_call>` and
+    joined to the content by newlines. The Kimi traces have no tool calls.
+- Context: the probe for token i sees tokens i-ctx .. i+ctx, concatenated into 2560 x (2 ctx + 1) values. Positions
+  outside the turn are zero vectors. Input standardization is folded into `W2`.
+
+### Model
 ```
-a = W2 @ z + b2                         # z: (53760,) context window, a: (16,)
-x = W0b @ gelu(a) + b0b                 # gelu = tanh approximation
-x = x + Wla @ gelu(Wlb @ x + blb) + bla
+a = W2 @ z + b2                                   # z: context window, a: (h,)
+x = W0b @ gelu(a) + b0b                           # gelu = tanh approximation
+for each extra layer l: x = x + Wla[l] @ gelu(Wlb[l] @ x + blb[l]) + bla[l]
 p = sigmoid(w @ x + b1)
 ```
-The arrays carry a leading seed axis of size 1 (and a layer axis of size 1 for Wlb/blb/Wla/bla). `meta` is a JSON
-string with the training config, the seed and the final train/val metrics. The file holds nothing else.
+The arrays carry a leading seed axis of size 1. `Wlb`/`blb`/`Wla`/`bla` also have a layer axis, which has size 0 for
+the Kimi probe.
 
-## Training data
-- Labels were made by hand in the labeling page, by clicking tokens: positive = remove, negative = keep explicitly,
-  and every other token is unlabeled and unused. Labels as of 2026-12-08 13:52 UTC cover 213 assistant turns:
-
-  | source | turns |
-  |---|---|
-  | Kimi K2.7 SFT traces | 137 |
-  | Qwen 4 35B-A3B web-agent turns | 47 |
-  | self-reference turns from agentic_mix | 14 |
-  | Open-SWE traces | 12 |
-  | termgrade trajectories | 3 |
-
-  That is 15,265 positive and 78,677 negative tokens.
-- Split by turn: 30% of turns go to validation (11,260 pos / 53,998 neg tokens train; 4,005 / 24,679 val).
-- Training: classes balanced, AdamW lr 1e-3, weight decay 1, dropout 0.1 on the input and 0.2 on the hidden layer,
-  16 epochs, full batch. 4 seeds were trained and this file is seed 0, saved 2026-12-08 13:55 UTC.
-- Embeddings for training were extracted in fp32. Tagging ran the model in bf16; on an earlier probe this changed
-  the tags on 0.02% of tokens.
-- Reproducing the training needs the label set (token positions in the labeled turns) and those turns' text. Neither
+### Training
+- Labels were made by hand in the labeling page by clicking tokens: positive = remove, negative = keep explicitly.
+  Every other token is unlabeled and unused.
+- The train/validation split is by turn, with a fraction `val_frac` of the labeled turns used for validation.
+- The training embeddings came from the same model, cut after block 12, run in fp32 and stored as fp16.
+- Optimizer (labeler/worker.py at the time of the 8 Dec probe): Adam (betas 0.9, 0.98), class-balanced mean log loss
+  plus an L2 penalty `wd/2 * sum of squared weights`, and inverted dropout on the input and on every gelu output. The
+  learning rate warms up over the first 10% of steps, stays constant, then decays linearly to 0 over the last 50%.
+  Several seeds are trained together and the best seed by validation balanced accuracy is saved.
+- Validation metrics are per token at threshold 0.5. "Balanced accuracy" is the mean of the accuracy on positives and
+  the accuracy on negatives.
+- Reproducing the training needs the label sets (token positions in the labeled turns) and those turns' text. Neither
   is published here.
 
-## Quality (validation turns, per token, threshold 0.5)
-| | balanced accuracy | mean p on positives | 1 - mean p on negatives | log loss |
-|---|---|---|---|---|
-| this seed | 0.882 | 0.780 | 0.748 | 0.328 |
-| mean of the 4 seeds | 0.878 | 0.787 | 0.742 | 0.338 |
-
-## Cleaning rule
+### Cleaning rule (the same for all three)
 1. **Tag.** Every token with p > 0.8 tags its whole sentence. A sentence runs from just after the previous boundary
    token up to and including the next one; a boundary token is one whose text contains `.` `!` `?` or a newline.
    Reasoning and answer never share a sentence.
-2. **Drop.** Within each source, the rows with the highest share of tagged assistant tokens are dropped (15% per
-   source for agentic_mix).
-3. **Delete.** In the kept rows, the text of every tagged token is deleted from reasoning and content. Tool calls are
-   never edited.
+2. **Drop.** Rank the rows (conversations or episodes) by the share of their assistant tokens that are tagged, and
+   drop the top fraction. The fraction differs per dataset (see below).
+3. **Delete.** In the kept rows, delete the text of every tagged token from reasoning and content. A character covered
+   by several tokens is kept if any of them is untagged. Tool calls are never edited.
 
-On agentic_mix this tagged 5.3% of 593M assistant tokens.
-
-## Scripts (in `../scripts` and `../labeler`)
+### Scripts (in `../scripts` and `../labeler`)
 | step | files |
 |---|---|
-| training embeddings | `extract_l12.py` |
-| training | `labeler/worker.py` (train job, GPU), started from `labeler/server.py` (labeling page backend; it also does numpy prediction and evaluation) |
-| turns to token files | `prep_mix.py`, `prep_agentic.py` |
-| tagging | `tag_all.py --check <token files> --probe kimi_probe.npz --layer 12 --threshold 0.8` |
-| cleaning | `build_mix_clean.py --drop-frac 0.15 --per-source`, `build_agentic_clean.py`, `build_agentic_clean_lib.py`, `build_clean.py` |
-| final file | `compile_sft.py` |
+| training embeddings | `extract_l12.py` (the two older probes used layer 12 of the 36-layer store made by `extract_layers.py`) |
+| training | `labeler/worker.py` (train job, GPU), started from `labeler/server.py` (labeling page backend; also does numpy prediction and evaluation) |
+| turns to token files | `make_token_traces.py` (Kimi), `prep_agentic.py` (web-agent episodes), `prep_mix.py` (agentic_mix) |
+| tagging | `tag_all.py --probe <file> --layer 12 --threshold 0.8`; add `--check <token file or folder>` for prepared token files |
+| cleaning | `build_clean.py` (Kimi), `build_agentic_clean.py` (web-agent episodes), `build_mix_clean.py` + `build_agentic_clean_lib.py` (agentic_mix) |
+| final SFT file | `compile_sft.py` (agentic_mix_cleaned + agentic_traces_cleaned) |
 
-## Loading (numpy; X = (n, 2560) layer-12 vectors of one turn)
+### Loading (numpy; works for all three files; X = (n, 2560) layer-12 vectors of one turn)
 ```python
-import numpy as np; z = np.load("kimi_probe.npz"); P = {k: z[k][0] for k in z.files if k != "meta"}
-g = lambda v: 0.5 * v * (1 + np.tanh(0.7978845608 * (v + 0.044715 * v ** 3)))
-Xp = np.pad(X, ((10, 10), (0, 0))); Z = np.stack([Xp[i:i + 21].ravel() for i in range(len(X))])
-h = g(Z @ P["W2"].T + P["b2"]) @ P["W0b"].T + P["b0b"]; h = h + g(h @ P["Wlb"][0].T + P["blb"][0]) @ P["Wla"][0].T + P["bla"][0]
+import numpy as np; z = np.load("agentic_mix_probe_20261208.npz"); P = {k: z[k][0] for k in z.files if k != "meta"}
+g = lambda v: 0.5 * v * (1 + np.tanh(0.7978845608 * (v + 0.044715 * v ** 3))); c = (P["W2"].shape[1] // 2560 - 1) // 2
+Xp = np.pad(X, ((c, c), (0, 0))); Z = np.stack([Xp[i:i + 2 * c + 1].ravel() for i in range(len(X))])
+h = g(Z @ P["W2"].T + P["b2"]) @ P["W0b"].T + P["b0b"]
+for l in range(P["Wlb"].shape[0]): h = h + g(h @ P["Wlb"][l].T + P["blb"][l]) @ P["Wla"][l].T + P["bla"][l]
 p = 1 / (1 + np.exp(-(h @ P["w"] + P["b1"][0])))      # (n,) probability per token
 ```
+
+## Per probe
+
+### kimi_sft_probe_20261206.npz
+- Size 5,127,836 bytes; sha256 `7be8943eb52dbd4dd5b0543f561b03759b556c3ee913b7d5f3595ff584070044`.
+- Saved 6 Dec 2026 (about 21:12 UTC by my notes; the file copy is dated 22:46 CET).
+- Config: h 20, extra layers 0, ctx 12, lr 5e-5, wd 0.64, no dropout, val_frac 0.4, class-balanced, 4 epochs,
+  batch 128, 4 seeds; this is seed 3.
+- Labels came from Kimi K2.7 traces only:
+
+  | split | positive tokens | negative tokens |
+  |---|---|---|
+  | train | 7,217 | 20,016 |
+  | validation | 2,478 | 11,719 |
+
+- Validation balanced accuracy 0.890 (seed mean 0.889).
+- Validated on the 568 labeled-page traces before the full run. Running the model in bf16 instead of fp32 changed the
+  tags on 0.02% of tokens, and validation balanced accuracy was 0.890 either way.
+- Tagged all 1,344,940 conversations (1,783,167 assistant turns, 2.764B tokens). 12.4% of tokens were tagged
+  (reasoning 17.0%, answer 6.0%).
+- Cleaning dropped the top **40%** of conversations by tagged share (cutoff 8.68%), leaving 806,964. In the rest
+  52.0M tagged tokens were deleted, taking 1.286B tokens down to 1.234B.
+- The exact sequence format on 6 Dec is as recorded on birget (`make_token_traces.py` / `tag_all.py` of that date):
+  reasoning + answer as above, no tool calls.
+
+### web_agent_episodes_probe_20261208.npz
+- Size 8,210,920 bytes; sha256 `23a2e08981f25fdc43a7429909b3ecb9962d31399a27d6486db13fcc6fba3f00`.
+- Saved 7 Dec 2026 (about 14:52 UTC by my notes; the file copy is dated 8 Dec 09:50 CET).
+- Config: h 32, extra layers 1, ctx 12, lr 1e-4, wd 1, dropout 0.1 / 0.1, val_frac 0.4, 4 epochs, batch 128,
+  16 seeds; this is seed 5.
+- Labels came from Kimi traces plus Qwen 4 35B-A3B web-agent turns:
+
+  | split | positive tokens | negative tokens |
+  |---|---|---|
+  | train | 9,264 | 36,086 |
+  | validation | 3,379 | 22,691 |
+
+- Validation balanced accuracy 0.883 (seed mean 0.879).
+- Tagged every assistant turn of the 4,096 web-agent episodes (89.4M tokens); 1.0% of tokens were tagged.
+- Cleaning dropped the top **10%** of episodes by tagged share (cutoff 3.90%), leaving 3,686. In the rest 655,741
+  tagged tokens were deleted, plus 63,106 tagged tokens inside tool calls that were kept.
+
+### agentic_mix_probe_20261208.npz
+- Size 3,450,032 bytes; sha256 `e60557a1b168e24d1083f86bcfce032d5c635de989a2f545214063449033bfa7`.
+- Saved 8 Dec 2026 13:55 UTC.
+- Config: h 16, extra layers 1, ctx 10, lr 1e-3, wd 1, dropout 0.1 on the input / 0.2 on the hidden layer,
+  val_frac 0.3, class-balanced, 16 epochs, full batch, 4 seeds; this is seed 0.
+- Labels as of 8 Dec 13:52 UTC cover 213 turns:
+
+  | source | turns |
+  |---|---|
+  | Kimi | 137 |
+  | Qwen web-agent | 47 |
+  | self-reference turns from agentic_mix | 14 |
+  | Open-SWE | 12 |
+  | termgrade | 3 |
+
+  That is 15,265 positive and 78,677 negative tokens.
+
+  | split | positive tokens | negative tokens |
+  |---|---|---|
+  | train | 11,260 | 53,998 |
+  | validation | 4,005 | 24,679 |
+
+- Validation (seed 0 / mean of 4 seeds):
+
+  | | balanced accuracy | mean p on positives | 1 - mean p on negatives | log loss |
+  |---|---|---|---|---|
+  | seed 0 | 0.882 | 0.780 | 0.748 | 0.328 |
+  | mean of 4 seeds | 0.878 | 0.787 | 0.742 | 0.338 |
+
+- Tagged all 1,321,457 assistant turns of `agentic_mix` (593M tokens); 5.3% of tokens were tagged.
+  - nemotron 16.4%
+  - openresearcher 13.8%
+  - openthoughts 2.2%
+  - open_swe 0.8%
+  - termgrade 0.3%
+- Cleaning dropped the top **15% per source** by tagged share (20,052 of 133,686 rows). In the rest 21.1M tagged
+  tokens were deleted; 0.45M tagged tokens inside tool calls were kept.
+- `compile_sft.py` then joined the result with `agentic_traces_cleaned` into `agentic_cleaned_traces_sft.jsonl`
+  (117,320 rows, 1.472B tokens).
