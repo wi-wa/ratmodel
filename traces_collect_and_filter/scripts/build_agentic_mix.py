@@ -20,14 +20,16 @@ OUT/agentic_mix.jsonl with stats.json.
 import argparse, ast, glob, json, os, random, re, sys, time
 import numpy as np
 from multiprocessing import Pool
+from local_config import get
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--src", required=True); ap.add_argument("--out", required=True)
-ap.add_argument("--tokenizer", default="/data/students/wiwal2741/experiments/ratmodel/traces/K2-Horizon-3.7B/tokenizer.json")
+ap.add_argument("--tokenizer", help="default: $BIRGET_ROOT/traces/K2-Horizon-3.7B/tokenizer.json")
 ap.add_argument("--lo", type=int, default=1000); ap.add_argument("--hi", type=int, default=32000)
 ap.add_argument("--budget", type=int, default=300_000_000); ap.add_argument("--procs", type=int, default=64)
 ap.add_argument("--block-mb", type=int, default=64)
 A = ap.parse_args()
+A.tokenizer = A.tokenizer or os.path.join(get("BIRGET_ROOT"), "traces/K2-Horizon-3.7B/tokenizer.json")
 G = {}
 THINK = re.compile(r"\A\s*<think>(.*?)</think>\s*", re.S)
 

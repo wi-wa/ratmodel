@@ -3,10 +3,12 @@
 # publish it with aviz.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
+. scripts/env.sh
 run=${1:-rl_math_v1}
 case ${2:-birget} in
-    olivia) src=olivia:/cluster/work/projects/nn12233k/wiwal2741/rl_and_evals/out ;;
-    *) src=birget:/data/students/wiwal2741/experiments/ratmodel/rl_and_evals/out ;;
+    olivia) need WORK; src=olivia:$WORK/rl_and_evals/out ;;
+    modal) src= ;;
+    *) need BIRGET_ROOT; src=birget:$BIRGET_ROOT/rl_and_evals/out ;;
 esac
 mkdir -p results/$run
 if [ "${2:-birget}" = modal ]; then                              # the Modal volume ratmodel-rl (scripts/modal_rl.py)

@@ -9,13 +9,13 @@ Labels (token positions the user clicked, per reasoning trace) are the source of
   labels/probe.npz        the latest trained probe only (best seed): x = W0b gelu(W2 X + b2) + b0b, X = cat of final
                           hidden states with ctx neighbours; `layers` x x += Wla gelu(Wlb x + blb) + bla; p = sigmoid(w.x + b1)
                           (pre-unembedding); meta holds its settings and final train/val metrics
-The labels/ folder is mirrored to birget:/data/students/wiwal2741/experiments/ratmodel/traces/labels/ shortly after each change.
+The GPU worker ran on birget; birget's copy was deleted on 24 Dec 2026, so wake/train/gpu stats now fail with that message.
 
 Listens on 127.0.0.1:8386; put on the tailnet with
   tailscale serve --bg --https=8450 http://127.0.0.1:8386      (remove: tailscale serve --https=8450 off)
 Only the machine owner's Tailscale login gets in, and only pages of the aviz server (port 8443) may write.
 """
-import argparse, contextlib, importlib.machinery, importlib.util, io, json, os, secrets, subprocess, sys, threading, time
+import json, os, subprocess, sys, threading, time
 import urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -27,11 +27,9 @@ EMB_DIRS = [f"emb12/{s}" for s in SRC_ORDER] + sorted(f"emb12/{d}" for d in os.l
 NLAYER = DEFAULT_LAYER = 12                                       # only layer 12 is kept: emb12/<source>/L12.npy [T, 2560] fp16 + index.json
 DIR = os.path.join(ROOT, "labels")
 FILE, LOG, PROBE = (os.path.join(DIR, f) for f in ("labels.json", "labels.log.jsonl", "probe.npz"))
-MIRROR = "birget:/data/students/wiwal2741/experiments/ratmodel/traces/labels/"
 PORT, VIZ_PORT, HOLDOUT = 8386, 8443, 0.10
 ALLOW_LOGIN_FILE = os.path.expanduser("~/.config/agents-web/allow_login")
 lock = threading.Lock()
-dirty = threading.Event()
 
 # ---------- embeddings: emb12/<source>/L12.npy [T, 2560] (layer 12 only), index.json idx -> (row0, n) ----------
 EMBL = [os.path.join(ROOT, d) for d in EMB_DIRS if os.path.exists(os.path.join(ROOT, d, "index.json"))]
@@ -101,21 +99,7 @@ def set_label(op):
             fh.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "rev": s["rev"], "idx": idx, "pos": pos, "on": on, "cls": cls}) + "\n")
             fh.flush(); os.fsync(fh.fileno())
         save(s)
-    dirty.set()
     return s
-
-
-def mirror_loop():
-    """Copy labels/ to birget a few seconds after a change. Stops after a failure (no ssh retry loops)."""
-    while True:
-        dirty.wait(); time.sleep(5); dirty.clear()
-        r = subprocess.run(["rsync", "-a", "--exclude", "*.tmp*", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15", DIR + "/", MIRROR],
-                           capture_output=True, text=True)
-        if r.returncode == 24:                         # a file vanished mid-copy (atomic save): copy again next round
-            dirty.set(); continue
-        if r.returncode:
-            print(time.strftime("%H:%M:%S"), "mirror to birget FAILED, stopped mirroring:", r.stderr.strip()[:300], flush=True)
-            return
 
 
 # ---------- probe ----------
@@ -167,13 +151,12 @@ def metrics(z, y, wt):
 
 
 # ---------- GPU worker on birget (labeler/worker.py) ----------
-# "wake up" starts it with arun (run `gpu-worker`, visible in the navigator) on the chosen GPUs and forwards
-# 127.0.0.1:8387 on this VPS to its port on birget through the existing ssh master; "shut down" stops it.
-AGENT = "projects/ratmodel/traces_collect_and_filter"
-BIRGET_DIR = "/data/students/wiwal2741/experiments/ratmodel/traces"
-WORKER_PY = "/data/students/wiwal2741/system/venvs/k2horizon/bin/python"
-FWD_PORT, RESERVE_GB = 8387, 20
-WSTATE = os.path.join(ROOT, "labeler", "worker.json")              # {port, token, gpus, since} of the running worker
+# The worker ran on birget (started with arun, reached through the ssh master). birget's copy of this folder was
+# deleted on 24 Dec 2026, so the functions below stop with BIRGET_GONE instead of calling ssh; to train again,
+# run labeler/worker.py on a GPU machine and point wcall at it.
+BIRGET_GONE = "GPU worker unavailable: birget copy deleted 24 Dec 2026"
+FWD_PORT = 8387
+WSTATE = os.path.join(ROOT, "labeler", "worker.json")              # {port, token, gpus, since} of a running worker
 GRID_KEYS = ("h", "lr", "wd", "drop_in", "drop_hid", "val_frac", "balance", "ctx", "layers", "layer")
 DEFAULT_CFG = dict(h=[16], lr=[1e-2], wd=[1e-4], drop_in=[0.0], drop_hid=[0.0], val_frac=[0.1], balance=[True], ctx=[0],
                    layers=[0], layer=[DEFAULT_LAYER],
@@ -182,62 +165,14 @@ W = {}
 wlock = threading.Lock()
 LASTJOB = {"id": None, "grid": None, "saved": False, "save_error": None}
 
-_spec = importlib.util.spec_from_loader("arun", importlib.machinery.SourceFileLoader("arun", os.path.expanduser("~/.local/bin/arun")))
-arun = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(arun)
-arun.agent_path = lambda: AGENT                                     # this server runs in a `_run/` session
-
-
-def arun_call(fn, **kw):
-    buf = io.StringIO()
-    try:
-        with contextlib.redirect_stdout(buf):
-            fn(argparse.Namespace(**kw))
-    except SystemExit as ex:
-        raise ValueError(str(ex))
-    return buf.getvalue()
-
-
-def ssh(cmd, input=None, timeout=30):
-    try:
-        r = subprocess.run(["ssh", "birget", cmd], input=input, capture_output=True, text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        raise ValueError("birget: ssh timed out")
-    if r.returncode:
-        raise ValueError("birget: " + (r.stderr.strip() or "ssh failed")[:200])
-    return r.stdout
-
-
-_gpu = {"t": 0, "v": None, "err": None}
-
 
 def gpus():
-    """nvidia-smi on birget: [{index, mem_used, mem_total (GB), util (%)}]; cached 2.5 s, failures back off 15 s."""
-    if time.time() - _gpu["t"] < (15 if _gpu["err"] else 2.5):
-        if _gpu["err"]:
-            raise ValueError(_gpu["err"])
-        return _gpu["v"]
-    try:
-        out = ssh("nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv,noheader,nounits", timeout=15)
-        v = [dict(index=int(a), mem_used=round(float(b) / 1024, 1), mem_total=round(float(c) / 1024, 1), util=float(d))
-             for a, b, c, d in (l.split(", ") for l in out.strip().splitlines())]
-        _gpu.update(t=time.time(), v=v, err=None)
-        return v
-    except Exception as ex:
-        _gpu.update(t=time.time(), err=str(ex))
-        raise ValueError(str(ex))
-
-
-def forward(port, on=True):
-    subprocess.run(["ssh", "-O", "cancel", "-L", f"127.0.0.1:{FWD_PORT}:127.0.0.1:{port}", "birget"], capture_output=True)
-    if on:
-        r = subprocess.run(["ssh", "-O", "forward", "-L", f"127.0.0.1:{FWD_PORT}:127.0.0.1:{port}", "birget"], capture_output=True, text=True)
-        if r.returncode:
-            raise ValueError("port forward failed: " + r.stderr.strip()[:200])
+    raise ValueError(BIRGET_GONE)
 
 
 def wcall(path, body=None, raw=False, timeout=30):
     if not W:
-        raise ValueError("GPU worker is shut down")
+        raise ValueError(BIRGET_GONE)
     req = urllib.request.Request(f"http://127.0.0.1:{FWD_PORT}{path}", headers={"X-Token": W["token"]},
                                  data=None if body is None else json.dumps(body).encode(), method="GET" if body is None else "POST")
     try:
@@ -254,50 +189,11 @@ def wcall(path, body=None, raw=False, timeout=30):
 
 
 def wake(op):
-    g = op.get("gpus")
-    if not (isinstance(g, list) and g and len(set(g)) == len(g) and all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 8 for i in g)):
-        raise ValueError("choose GPUs")
-    with wlock:
-        if W:
-            raise ValueError("already awake")
-        port = 20000 + secrets.randbelow(40000)
-        token = secrets.token_hex(24)
-        ssh(f"mkdir -p {BIRGET_DIR}/worker && chmod 700 {BIRGET_DIR}/worker && umask 077 && cat > {BIRGET_DIR}/worker/token", input=token)
-        r = subprocess.run(["rsync", "-a", os.path.join(ROOT, "labeler", "worker.py"), f"birget:{BIRGET_DIR}/worker/worker.py"], capture_output=True, text=True)
-        if r.returncode:
-            raise ValueError("copy worker failed: " + r.stderr.strip()[:200])
-        try:
-            arun_call(arun.cmd_kill, name="gpu-worker")                  # a finished session left from before
-        except ValueError:
-            pass
-        cmd = (f"CUDA_VISIBLE_DEVICES={','.join(map(str, sorted(g)))} {WORKER_PY} -u worker/worker.py --port {port} "
-               f"--token-file worker/token --emb {','.join(os.path.relpath(d, ROOT) for d in EMBL)} --reserve-gb {RESERVE_GB}")
-        arun_call(arun.cmd_start, name="gpu-worker", dir=BIRGET_DIR, local=False, command=[cmd])
-        forward(port)
-        W.update(port=port, token=token, gpus=sorted(g), since=time.time())
-        with open(WSTATE, "w") as fh:
-            json.dump(W, fh)
-        os.chmod(WSTATE, 0o600)
-    return worker_status()
+    raise ValueError(BIRGET_GONE)
 
 
 def shutdown():
-    with wlock:
-        if not W:
-            return worker_status()
-        try:
-            wcall("/shutdown", {}, timeout=5); time.sleep(1)
-        except ValueError:
-            pass
-        try:
-            arun_call(arun.cmd_kill, name="gpu-worker")
-        except ValueError:
-            pass
-        forward(W["port"], on=False)
-        try:
-            ssh(f"rm -f {BIRGET_DIR}/worker/token")
-        except ValueError:
-            pass
+    with wlock:                                                         # forget a worker recorded before the deletion
         W.clear()
         if os.path.exists(WSTATE):
             os.remove(WSTATE)
@@ -361,7 +257,6 @@ def follow(job_id, grid):
                 np.load(tmp)                                             # readable before it replaces the old one
                 os.replace(tmp, PROBE)
                 LASTJOB["saved"] = True
-                dirty.set()
             except Exception as ex:
                 LASTJOB["save_error"] = str(ex)
         return
@@ -591,13 +486,6 @@ def tailnet_identity():
 if __name__ == "__main__":
     HOST, LOGIN = tailnet_identity()
     ORIGIN = f"https://{HOST}:{VIZ_PORT}"
-    threading.Thread(target=mirror_loop, daemon=True).start()
-    if os.path.exists(WSTATE):                                         # a worker started before this server restarted
-        W.update(json.load(open(WSTATE)))
-        try:
-            forward(W["port"])
-        except ValueError as ex:
-            print("re-forward to worker failed:", ex, flush=True)
     s = load()
     print(time.strftime("%H:%M:%S"), f"labeler on 127.0.0.1:{PORT}: {len(NTOK)} traces with embeddings, labels rev {s['rev']}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=nn12233k
 #SBATCH --partition=accel
 #SBATCH --gpus=1
 #SBATCH --ntasks=1
@@ -7,10 +6,11 @@
 #SBATCH --mem=160G
 #SBATCH --time=00:40:00
 #SBATCH --job-name=budget_test
-#SBATCH --output=/cluster/work/projects/nn12233k/wiwal2741/rl_and_evals/logs/%x-%j.out
+# Submit with scripts/submit.sh: it gives sbatch the account and the log file and passes PROJECT and WORK to the job.
+: "${PROJECT:?PROJECT is not set: submit with scripts/submit.sh (see README.md)}" "${WORK:?WORK is not set: submit with scripts/submit.sh (see README.md)}"
 # Budgets test (12 Dec): 24 problems (8 per environment) x 16 rollouts, no training: base model and the r1 adapter (step 55),
 # each with the prompts as they are and with "Answer with \boxed{} only". Runs from code_test (code/ belongs to r1_2xlr).
-C=/cluster/projects/nn12233k/wiwal2741/rl_and_evals/code_test; OW=/cluster/work/projects/nn12233k/wiwal2741/rl_and_evals/out
+C=$PROJECT/rl_and_evals/code_test; OW=$WORK/rl_and_evals/out
 cd $C
 for m in base r1; do for v in cur box; do
   o=$OW/bt_${m}_${v}; extra=""; [ $m = r1 ] && extra="--resume"

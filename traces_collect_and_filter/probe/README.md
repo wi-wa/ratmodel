@@ -82,10 +82,13 @@ Retraining has no single command: training runs through the labeling page's back
    | qwen | `labeled_turns/token_traces_qwen.jsonl` |
    | open_swe, termgrade, nemotron, openresearcher, openthoughts, selfref | `labeled_turns/mix_squares/token_traces_<src>.jsonl` |
 
-3. With `labels/` and `emb12/` next to `labeler/`, start `python labeler/server.py`. It starts `labeler/worker.py` on a
-   GPU machine over ssh and `arun`; set `BIRGET_DIR`, `WORKER_PY` and the ssh host in `server.py` for your machines.
-4. Wake a worker, then `POST /train` with the probe's `meta["cfg"]` as the JSON body (or enter the same values in the
-   page's train view). The best seed is saved as `labels/probe.npz`.
+3. On a GPU machine, start `python labeler/worker.py --port <port> --token-file <file holding a secret> --emb <the
+   emb12/<src> folders, comma-separated>`. (Until 24 Dec 2026, `labeler/server.py` started the worker on birget with
+   ssh and `arun`. That copy has been deleted, so its wake/train buttons now stop with "birget copy deleted 24 Dec 2026".)
+4. `POST /train` to the worker, with the secret in the `X-Token` header. Use the body that `train()` in `server.py`
+   builds: `labels` and `neg` from `labels.json` and its `rev` as `labels_rev`; the probe's `meta["cfg"]` as `cfg`,
+   with its `epochs`, `batch` and `num_seeds` and each grid key as a one-element `grid` list; and any job `id`.
+   Poll `GET /job` until `done`; then `GET /probe` returns the best seed's npz.
 
 What carries over and what doesn't:
 - The validation split is fixed per turn: a turn is in validation iff `np.random.default_rng(1000 + idx).random() < val_frac`.
@@ -107,7 +110,7 @@ What carries over and what doesn't:
 | step | files |
 |---|---|
 | training embeddings | `extract_l12.py` (the two older probes used layer 12 of the 36-layer store made by `extract_layers.py`) |
-| training | `labeler/worker.py` (train job, GPU), started from `labeler/server.py` (labeling page backend; also does numpy prediction and evaluation) |
+| training | `labeler/worker.py` (train job, GPU; started by hand since 24 Dec 2026), `labeler/server.py` (labeling page backend; also does numpy prediction and evaluation) |
 | turns to token files | `make_token_traces.py` (Kimi), `prep_agentic.py` (web-agent episodes), `prep_mix.py` (agentic_mix) |
 | tagging | `tag_all.py --probe <file> --layer 12 --threshold 0.8`; add `--check <token file or folder>` for prepared token files |
 | cleaning | `build_clean.py` (Kimi), `build_agentic_clean.py` (web-agent episodes), `build_mix_clean.py` + `build_agentic_clean_lib.py` (agentic_mix) |

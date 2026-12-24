@@ -1,13 +1,13 @@
 #!/bin/bash
-#SBATCH --account=nn12233k
 #SBATCH --partition=accel
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:05:00
 #SBATCH --job-name=bwdbg
-#SBATCH --output=/cluster/work/projects/nn12233k/wiwal2741/rl_and_evals/logs/%x-%j.out
-image=/cluster/projects/nn12233k/$USER/pretrain/tools/containers/sglang-v0.5.10.post1-arm64.sif
+# Submit with scripts/submit.sh: it gives sbatch the account and the log file and passes PROJECT and WORK to the job.
+: "${PROJECT:?PROJECT is not set: submit with scripts/submit.sh (see README.md)}" "${WORK:?WORK is not set: submit with scripts/submit.sh (see README.md)}"
+image=$PROJECT/pretrain/tools/containers/sglang-v0.5.10.post1-arm64.sif
 echo "== host"; python3 --version; ls /usr/bin/python3* | tr '\n' ' '; echo; apptainer --version; which unshare tar gzip awk base64 2>&1 | tr '\n' ' '; echo
 bwrap --unshare-all --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp bash -c 'echo host bwrap ok $(id -u)' 2>&1
 t='bwrap --unshare-all --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp bash -c "echo BWRAP-OK" 2>&1 | head -2'

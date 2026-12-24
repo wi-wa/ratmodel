@@ -7,6 +7,9 @@ Also rewrites the kimi-grid square files' `turn` (message index) for the new mes
 """
 import glob, json, os, sys, collections
 from multiprocessing import Pool
+from local_config import get
+
+TOKENIZER = os.path.join(get("BIRGET_ROOT"), "traces/K2-Horizon-3.7B/tokenizer.json")
 MIX, SQ = sys.argv[1], sys.argv[2]
 SRC = MIX.replace(".jsonl", ".with_system.jsonl")
 TD = "Task Description:"
@@ -28,7 +31,7 @@ def blocks():
 
 def work(b):
     from tokenizers import Tokenizer
-    tok = Tokenizer.from_file("/data/students/wiwal2741/experiments/ratmodel/traces/K2-Horizon-3.7B/tokenizer.json")
+    tok = Tokenizer.from_file(TOKENIZER)
     i, s, e = b; st = collections.Counter(); shift = {}
     out = os.path.join(os.path.dirname(MIX), f".strip_part{i:04d}")
     with open(SRC, "rb") as f, open(out, "w") as fo:

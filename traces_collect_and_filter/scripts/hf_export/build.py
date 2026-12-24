@@ -12,6 +12,9 @@ T.mkdir(exist_ok=True)
 
 
 import subprocess as sp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from local_config import get
+USER=get('CLUSTER_USER').encode()  # the account name to flag in exported text
 patterns={
 'hub':rb'\bhf_[a-zA-Z0-9]{28,}',
 'openai':rb'\bsk-(?:(?:proj|svcacct|ant-api[0-9]+|or-v1)-)?[a-zA-Z0-9_-]{34,}',
@@ -20,7 +23,7 @@ patterns={
 'private_key':rb'-----BEGIN (?:OPENSSH |RSA |EC |DSA |ENCRYPTED )?PRIVATE KEY-----',
 'auth':rb'(?i:bearer) [0-9a-zA-Z_.~+/=-]{32,}|eyJ[a-zA-Z0-9_-]{12,}\.eyJ[a-zA-Z0-9_.-]{28,}',
 'credential_url':rb'https?://[A-Za-z0-9_.-]{2,48}:[A-Za-z0-9._-]{15,90}@',
-'local':rb'(?i:wiwal2741|birget\.uib\.no|/home/wiwal|/cluster/work/projects/nn[0-9]+k|/root/agents/projects/ratmodel)',
+'local':b'(?i:'+re.escape(USER)+b'|birget\\.uib\\.no|/home/'+re.escape(USER.rstrip(b'0123456789'))+b'|/cluster/work/projects/nn[0-9]+k|/root/agents/projects/ratmodel)',
 }
 
 

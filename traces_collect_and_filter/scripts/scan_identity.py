@@ -7,6 +7,9 @@ look like a system prompt inside the first user message, name mentions per field
 """
 import json, os, re, sys, collections
 from multiprocessing import Pool
+from local_config import get
+
+TOKENIZER = os.path.join(get("BIRGET_ROOT"), "traces/K2-Horizon-3.7B/tokenizer.json")
 MIX, OUT = sys.argv[1], sys.argv[2]
 NAMES = {"openai": r"open\s?ai", "chatgpt": r"chat\s?gpt", "gpt-N": r"gpt[-\s]?(?:3\.5|4o?|4\.\d|5|oss)", "anthropic": r"anthropic",
          "claude": r"claude", "kimi": r"kimi", "moonshot": r"moonshot", "glm": r"(?:chat)?glm", "zhipu": r"zhipu|z\.ai",
@@ -35,7 +38,7 @@ def snip(t, m):
 
 def work(b):
     from tokenizers import Tokenizer
-    tok = Tokenizer.from_file("/data/students/wiwal2741/experiments/ratmodel/traces/K2-Horizon-3.7B/tokenizer.json")
+    tok = Tokenizer.from_file(TOKENIZER)
     st = collections.defaultdict(lambda: collections.Counter()); ex = collections.defaultdict(list)
     s, e = b
     with open(MIX, "rb") as f:
