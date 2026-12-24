@@ -3,7 +3,8 @@
 A mixture-of-experts language model (16 layers, d = 1,024, 256 SwiGLU experts of width 256 per layer, top-8 routing,
 attention heads of 128, block attention residuals, Kimi Delta Attention with heads of 128 in three of every four layers,
 Muon + Adam; 172.3M active and 3.29B parameters in all; see "The main model since 29 Nov") and the tools to train it and compare runs of it. A run goes to one of three
-machines, with the same code and the same corpus on each: Olivia (GH200), birget (A100) or Modal (H200). The
+machines, with the same code and the same corpus on each: Olivia (GH200), birget (A100) or Modal (H200). Since 24 Dec 2026
+only Olivia is in use: birget and Modal are retired (see "The three machines"). The
 architecture and the optimizer are written down in `../user_notes/` (the user's files; as of 27 Nov 2026 they
 describe the model as it is here, KDA layers included).
 
@@ -99,7 +100,7 @@ at the same compute (4,000 steps) does as well.
 | `scripts/launch.py` | Starts one run with `configs/main.json` on a machine (`on=olivia|birget|modal`) and lists it on the comparison page. |
 | `scripts/modal_app.py`, `scripts/modal_fetch.py` | The container of a run on Modal, and the helper through which the tracker reads its log. Both are used on birget, where the Modal login is. |
 | `scripts/track.py`, `scripts/make_compare.py`, `scripts/compare_template.html`, `scripts/page_state.py` | The comparison page (aviz `sweeps_ablations_plots`). The runs it shows are listed in `results/live_runs.json`; `track.py` runs permanently (`arun` run `moe-track`) and republishes the page while a listed run is queued or running; `page_state.py` (`moe-page-state`) keeps the page's row list. |
-| `scripts/backup.sh` | Copies the logs from Olivia and birget and this whole folder to the backup on birget. A file that is replaced or gone here is moved to the backup's `versions/`, never destroyed. |
+| `scripts/backup.sh` | Copies Olivia's `logs/` into `logs/` here (never deletes). Until 24 Dec 2026 it also copied birget's logs and this folder to the backup on birget (frozen since 9 Dec); birget is retired. The copy off this machine is `run_logs/` in git (`scripts/pack_logs.py`). |
 | `scripts/oj` | "Copy the code, run one command as an Olivia job, wait, print its output": the tests that stay off the page. |
 | `scripts/check.py`, `check_kda.py`, `check_swiglu.py`, `check_optim.py`, `check_sample.py`, `check_rope.py`, `check_attn.py`, `check_packing.py`, `ckpt_test.sh`, `check_all.sh` | Tests: gradients against the reference, the KDA kernels, the A100 path's SwiGLU kernel, the optimizer, the sampler, the RoPE / QK-norm / value-gate kernels, FlashAttention-4 with grouped-query attention, the packing (no GPU), checkpoint and resume. `check_all.sh` runs the GPU ones in one job. |
 | `scripts/mix2_build.py`, `scripts/mix2_job.sh` | The corpus `mix_v2_tok32k`, built on Olivia's CPU nodes: web text, traces, LessWrong and Scott, the tokenizer, the tokens, the corpus folder. See "The corpus". |
@@ -542,6 +543,15 @@ run's has `{"sample_n": 17}`: the 8 prompts of the earlier pretraining runs at s
 
 ## The three machines
 
+**birget and Modal are retired (24 Dec 2026).** On birget the code root `<root>/claude` with its `logs/`, and every
+other code copy (`claude_sft*`, `claude_dev6`, `claude_sftdev`, `claude_samples`, `cool`, `mix3`), were deleted with the
+user's approval; the 264 log files of `<root>/claude/logs` were checked byte-identical to `run_logs/` in git first, and the
+files that existed only in the code copies are in `run_logs/birget_dev/`. Left on birget: `<root>/data`, `<root>/cache`,
+`<root>/ckpt` and the frozen backup `experiments/pretrain_claude_backup` (9 Dec). The VPS cannot reach birget any more.
+Modal runs started from birget's code copy and its volumes were deleted on 5 Dec. `launch.py on=birget` / `on=modal`
+and `places.py sync birget` now stop at once with that message; the code paths for them are kept for the record. The
+table and notes below describe the three machines as they were.
+
 | | Olivia | birget | Modal |
 | --- | --- | --- | --- |
 | `launch.py` | `on=olivia` (default) | `on=birget` | `on=modal` |
@@ -550,7 +560,7 @@ run's has `{"sample_n": 17}`: the 8 prompts of the earlier pretraining runs at s
 | Costs | GPU-hours of the project | nothing | money |
 | 64 rows per step | 0.37 s | 1.1 s | about 0.3 s |
 | Root | `/cluster/projects/nn12233k/wiwal2741/pretrain` | `/data/students/wiwal2741/experiments/ratmodel/train` | the image, and two volumes |
-| Code, logs | `<root>/claude`, `<root>/claude/logs` | the same | `/root/moe`; volume `moe-pretrain-runs`, `<run id>/` (both Modal volumes were deleted on 5 Dec 2026, the user approved: `on=modal` fails until they are created again and the corpus uploaded) |
+| Code, logs | `<root>/claude`, `<root>/claude/logs` | the same (deleted 24 Dec 2026; logs in `run_logs/`) | `/root/moe`; volume `moe-pretrain-runs`, `<run id>/` (both Modal volumes were deleted on 5 Dec 2026, the user approved: `on=modal` fails until they are created again and the corpus uploaded) |
 | Corpus | `<root>/data/mix_v2_tok32k` | not yet (birget was down when it was built: to copy) | not yet (volume `moe-pretrain-data`, deleted 5 Dec 2026: to create and upload from birget) |
 | Checkpoints | `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/<run id>/` | `<root>/ckpt/<run id>/` | volume `moe-pretrain-runs`, `<run id>/ckpt/` |
 | Software | container `sglang-v0.5.10.post1` (arm64, apptainer; `pretrain/tools/containers/`, since 7 Dec) | venv `sglang` + `nvcc` of `/usr/local/cuda-13.0` | the same container tag (x86) |
@@ -585,7 +595,7 @@ birget's venv has the same torch and triton (and later versions of the other two
 ```bash
 # a run with the main config (2,000 steps of 64 rows of 4,096: about 65 minutes on one GH200, 55 of them training); it shows up on the page
 scripts/launch.py                          # configs/main.json as it is now, on Olivia
-scripts/launch.py "on birget" on=birget    # on=olivia|birget|modal
+scripts/launch.py "on birget" on=birget    # on=olivia|birget|modal; birget and modal are retired (24 Dec 2026) and refused
 scripts/launch.py "lr 1.8e-3" lr=0.0018    # a row name, then config values that differ from the file
 scripts/launch.py "second seed" seed=1     # another random init and training-data order (default 0); the held-out rows stay the same
 scripts/launch.py "5,212 steps" steps=5212 # N steps instead of the config's total_steps; runs of the same step count see the same data
@@ -601,7 +611,7 @@ scripts/oj <jobname> <minutes> python3 scripts/check.py small                   
 scripts/oj <jobname> <minutes> python3 scripts/check.py real                           # the real widths, the GPU's backends
 scripts/oj <jobname> 14 scripts/check_all.sh                                           # every GPU check in one job (4 minutes)
 scripts/oj <jobname> <minutes> python3 scripts/train.py --config configs/main.json --stop_after 20 --profile   # throughput + time breakdown
-# on birget the same without a queue
+# on birget the same without a queue (retired 24 Dec 2026: kept for the record)
 python3 scripts/places.py sync birget
 arun start <name> -d /data/students/wiwal2741/experiments/ratmodel/train/claude -- 'scripts/run.sh python3 scripts/check.py small'
 # on Modal (from birget's copy; <modal> is /data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal)
@@ -666,6 +676,7 @@ choice. Several GPUs on birget are not tested yet.
 
 ### Modal
 
+(Retired 24 Dec 2026 with birget, see "The three machines".)
 `launch.py on=modal` runs `modal run --detach scripts/modal_app.py` on birget (the `modal` of the venv `mwdf-py311`).
 The container copies the corpus from its volume to its own disk, runs `train.py` and commits the run's volume every
 30 s; the tracker reads the run through birget (`scripts/modal_fetch.py`) every 20 s.
@@ -934,15 +945,17 @@ The step logs and the page are the record of every run. They are kept in these p
 
 | Place | What |
 | --- | --- |
-| Olivia and birget, `<root>/claude/logs/` | The original step logs (`<id>.jsonl`), summaries and outputs (`slurm-<job>.out`, `<id>.out`) of the runs there. The code copy never touches this folder. |
+| Olivia, `<root>/claude/logs/` | The original step logs (`<id>.jsonl`), summaries and outputs (`slurm-<job>.out`, `<id>.out`) of the runs there. The code copy never touches this folder. |
+| birget, `<root>/claude/logs/` | Deleted on 24 Dec 2026 (the user approved), after its 264 files were checked byte-identical to `run_logs/` in git. |
 | Modal, volume `moe-pretrain-runs` | For a run with `on=modal`: its original step log, output and checkpoints (`<run id>/`). Deleted on 5 Dec 2026 (the user approved) with the two old runs m1125_222458, m1126_001245 on it. |
-| VPS, `results/` and `logs/` | `results/`: the logs the page is built from, `live_runs.json` (the list of runs on the page) and each run's config copy. `logs/`: a copy of the `logs/` folders of Olivia and birget. |
-| birget, `/data/students/wiwal2741/experiments/pretrain_claude_backup/` | `current/`: a copy of this whole folder. `versions/<time>/`: the previous version of every file a backup replaced or that was removed here. |
+| VPS, `results/` and `logs/` | `results/`: the logs the page is built from, `live_runs.json` (the list of runs on the page) and each run's config copy. `logs/`: a copy of the `logs/` folders of Olivia (and of birget's, until 9 Dec). |
+| birget, `/data/students/wiwal2741/experiments/pretrain_claude_backup/` | Frozen since 9 Dec 2026 (the VPS cannot reach birget). `current/`: a copy of this whole folder then. `versions/<time>/`: the previous version of every file a backup replaced or that was removed here. |
 | Git, `run_logs/` | Compressed copies (`.xz`) of `results/` and `logs/` with `SHA256SUMS`, made by `scripts/pack_logs.py`; `run_logs/RUNS.md`: every run by question and where each hyperparameter of the December run comes from. |
 
-`scripts/backup.sh` makes the copies. It never deletes a log, and a file that is gone or changed here is moved to
-`versions/<time>/` on birget, so `current/` is this folder as it is now and nothing is lost. The tracker runs it when
-it starts and whenever a run has ended; `results/.backup_status.json` holds the result of the last one.
+`scripts/backup.sh` copies Olivia's `logs/` here and never deletes a log. (Until birget was retired it also kept
+`current/` and `versions/` there.) The tracker runs it when it starts and whenever a run has ended;
+`results/.backup_status.json` holds the result of the last one. After a run has ended, `scripts/pack_logs.py pack` and a
+commit of `run_logs/` put its logs into git.
 
 Rules for whoever works here (the user asked for these on 24 Nov 2026):
 

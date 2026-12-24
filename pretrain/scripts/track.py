@@ -13,7 +13,8 @@ watches results/live_runs.json, which scripts/launch.py adds runs to. How a mach
 After three failed ssh calls in a row to a machine it stops calling that one until results/live_runs.json changes.
 The SFT runs of results/sft_runs.json (scripts/sft.py, on birget) are followed the same way: while one's tmux session
 runs, its log is copied to results/sft/ every 20 s, and the page's sft/ folder (scripts/make_sft_page.py) is rebuilt.
-When a run has finished (and once at its own start) it runs scripts/backup.sh: the logs and the page go to birget.
+When a run has finished (and once at its own start) it runs scripts/backup.sh: Olivia's logs/ is copied here (birget is
+retired since 24 Dec 2026; places.py refuses it at once).
 A failed backup is not retried by itself: the next finished run, or scripts/backup.sh by hand, tries again.
 """
 import atexit, io, json, os, subprocess, sys, tarfile, time

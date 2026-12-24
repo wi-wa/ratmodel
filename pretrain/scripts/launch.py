@@ -3,9 +3,10 @@
 
   scripts/launch.py                          the main config as it is now, on Olivia
   scripts/launch.py "lr 1.8e-3" lr=0.0018    a name for the row, and config values that differ from the file
-  scripts/launch.py "on birget" on=birget    on=olivia|birget|modal: where the run goes (scripts/places.py). Olivia: a
-                                             Slurm job on GH200s (GPU-hours of the project). birget: at once, on free
-                                             A100s, about three times slower per step. Modal: H200s, costs money.
+  scripts/launch.py "on olivia" on=olivia    on=olivia: where the run goes (scripts/places.py): a Slurm job on GH200s
+                                             (GPU-hours of the project). on=birget and on=modal are retired since
+                                             24 Dec 2026 and refused at once (no code or logs on birget any more, and
+                                             the VPS cannot reach it); their code below is kept for the record.
   scripts/launch.py "second seed" seed=1     seed=N: another random init and training-data order (default 0)
   scripts/launch.py "test" data=mix_v3s_t4096  data=<folder>: train on <root>/data/<folder> instead of the corpus in use
   scripts/launch.py "next on that GPU" on=birget after=m1127_120000   queue behind one running single-GPU job
@@ -36,7 +37,7 @@ import fcntl, json, math, os, re, shlex, subprocess, sys, time
 sys.dont_write_bytecode = True
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, L)
-from places import DOWN, PLACES, RES, code, sync
+from places import DOWN, PLACES, RES, RETIRED, code, sync
 from src.config import DATA, data_tag, from_file
 
 MODAL = "/data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal"
@@ -78,6 +79,8 @@ def one(key, pattern, example):
 
 
 place = one("on", "|".join(PLACES), "on=birget (olivia, birget or modal)") or "olivia"
+if place in RETIRED:
+    stop(RETIRED[place])
 corpus = one("data", r"[A-Za-z0-9_.-]+", "data=mix_v3s_t4096") or DATA     # data=<folder in <root>/data>: another corpus
                                                        # than the one in use (src/config.py), e.g. a test subset
 resume = one("resume", r"m\d{4}_\d{6}@\d+", "resume=m1125_222458@3600")
@@ -269,7 +272,7 @@ else:
           "(arun start moe-track --local -- 'python3 -u " + os.path.join(L, "scripts", "track.py") + "').")
 try:
     if json.load(open(os.path.join(RES, ".backup_status.json"))).get("ok") is False:
-        print("Note: the last backup to birget failed (results/.backup_status.json). Run scripts/backup.sh once the ssh connection is back.")
+        print("Note: the last backup (copy of Olivia's logs) failed (results/.backup_status.json). Run scripts/backup.sh once the ssh connection is back.")
 except (OSError, ValueError):
     pass
 if not slot:

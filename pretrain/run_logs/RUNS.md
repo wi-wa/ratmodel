@@ -382,5 +382,8 @@ The exact launch files are in `m1223_204517_launch/`.
 - `results/run23_tests/`: the December run's tests (resume test, stability run, Codex checks, their Slurm
   outputs).
 - `results/eval_bpb*`, `results/corpora/`: tracked as plain files in `../results/`.
+- `birget_dev/` (added by birget_master, 24 Dec): 37 logs and one-off scripts that existed only in birget's code
+  copies (SFT v1-v5 checks and smoke tests, the 7 Dec code tests, the cooldown and SFT tests of 8-9 Dec); its README
+  lists them. Those copies, and birget's `logs/` (all 264 files contained here), were deleted on 24 Dec.
 - Not here yet: the December run's own step log (it is still running). Add it with `scripts/pack_logs.py pack
   --skip none` when it ends.
