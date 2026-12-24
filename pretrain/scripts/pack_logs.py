@@ -254,6 +254,8 @@ PATTERNS = [
     (r"\.ts\.net\b", "tailnet host"),
     (r"\btailnet\b", "tailnet mention"),
     (r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", "e-mail address"),
+    (r"modal\.com/apps/", "Modal app link (holds the workspace name)"),
+    (r"wandb\.ai/", "wandb link (holds the account name)"),
 ]
 
 
