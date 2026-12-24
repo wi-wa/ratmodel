@@ -938,6 +938,7 @@ The step logs and the page are the record of every run. They are kept in these p
 | Modal, volume `moe-pretrain-runs` | For a run with `on=modal`: its original step log, output and checkpoints (`<run id>/`). Deleted on 5 Dec 2026 (the user approved) with the two old runs m1125_222458, m1126_001245 on it. |
 | VPS, `results/` and `logs/` | `results/`: the logs the page is built from, `live_runs.json` (the list of runs on the page) and each run's config copy. `logs/`: a copy of the `logs/` folders of Olivia and birget. |
 | birget, `/data/students/wiwal2741/experiments/pretrain_claude_backup/` | `current/`: a copy of this whole folder. `versions/<time>/`: the previous version of every file a backup replaced or that was removed here. |
+| Git, `run_logs/` | Compressed copies (`.xz`) of `results/` and `logs/` with `SHA256SUMS`, made by `scripts/pack_logs.py`; `run_logs/RUNS.md`: every run by question and where each hyperparameter of the December run comes from. |
 
 `scripts/backup.sh` makes the copies. It never deletes a log, and a file that is gone or changed here is moved to
 `versions/<time>/` on birget, so `current/` is this folder as it is now and nothing is lost. The tracker runs it when
