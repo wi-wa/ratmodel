@@ -66,7 +66,47 @@ info = dict(id=rid, title=meta.get("title", rid), now=now, total=total, phase=cu
             + [dict(name=p["name"], start=p["start"], end=p["end"], planned=True) for p in meta.get("planned", [])],
             last=dict((k, steps[S[-1]].get(k)) for k in ("loss", "mtp_loss", "lr", "tok_s", "mfu", "load_max", "idle", "mem")) if S else {},
             notes=meta.get("notes", []), commit=meta.get("commit"))
-data = dict(info=info, pts=pts, ev=ev, prompts=prompts, samples={str(k): v for k, v in sorted(samples.items())})
+# the first full run (m1207_145816 main -> m1208_161822 cooldown -> m1209_073133 SFT; m1209_073133's log holds all three)
+# for the training-loss plot (24 Dec 2026, the user: "see the loss of the first pretrain run ... with a toggle"). Placed by
+# tokens: every phase of it had 524,288 tokens per step (64 x 8k, 16 x 32k), this run 1,048,576 (128 x 8k, 32 x 32k), so its
+# step s is at s / 2 here. Means over the same x span as this page's points (8 of this run's steps = 16 of its steps).
+# Cached in results/<id>.cmp_<old id>.json (its 59 MB log takes seconds to read; the page is rebuilt every ~20 s).
+CMP = dict(id="m1209_073133", per_step=524288, here=1048576, phases=[("cooldown", 23520), ("SFT", 31308)])
+def compare_curve():
+    src = os.path.join(RES, f"{CMP['id']}.jsonl")
+    cache = os.path.join(RES, f"{rid}.cmp_{CMP['id']}.json")
+    try:
+        if os.path.getmtime(cache) >= os.path.getmtime(src):
+            return json.load(open(cache))
+    except OSError:
+        pass
+    try:
+        fh = open(src)
+    except OSError:
+        return None
+    old = {}
+    for line in fh:
+        if '"loss"' not in line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if "loss" in r and "step" in r and r["loss"] is not None:
+            old[r["step"]] = r["loss"]
+    f = CMP["per_step"] / CMP["here"]
+    bins = {}
+    for st in sorted(old):
+        bins.setdefault(int(st * f) // B, []).append((st, old[st]))
+    pts = [[round(g[-1][0] * f, 1), round(sum(v for _, v in g) / len(g), 5)] for _, g in sorted(bins.items())]
+    out = dict(id=CMP["id"], pts=pts, factor=f, last=max(old) if old else 0,
+               phases=[[n, round(st * f)] for n, st in CMP["phases"]])
+    tmp = cache + ".tmp"
+    json.dump(out, open(tmp, "w"), separators=(",", ":"))
+    os.replace(tmp, cache)
+    return out
+data = dict(info=info, pts=pts, ev=ev, prompts=prompts, samples={str(k): v for k, v in sorted(samples.items())},
+            cmp=compare_curve())
 
 PAGE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
@@ -93,9 +133,11 @@ th{color:var(--mut);font-weight:500}
 .note{color:var(--mut);font-size:13px;margin:2px 0}
 </style></head><body><main>
 <h1 id="title"></h1><div class="sub" id="sub"></div>
+<div class="row" style="margin:8px 0 0"><label class="sub"><input type="checkbox" id="ma"> moving average 16: the per-step plots
+(training loss, learning rate, tokens/s, MFU, routing) as the trailing mean of 16 points (16 x 8 = 128 steps); held-out stays unsmoothed</label></div>
 <div class="grid" id="tiles"></div>
 <div class="card"><h2>Progress</h2><div id="prog"></div></div>
-<div class="card"><h2>Training loss (mean of 8 steps)</h2><div class="row"><label class="sub">from step <select id="from"></select></label></div><div class="chart"><canvas id="c_loss"></canvas></div></div>
+<div class="card"><h2>Training loss (mean of 8 steps)</h2><div class="row"><label class="sub">from step <select id="from"></select></label><label class="sub"><input type="checkbox" id="cmp"> first run (m1207 &rarr; m1209)</label></div><div class="sub" id="cmpnote" style="display:none;margin:-4px 0 6px"></div><div class="chart"><canvas id="c_loss"></canvas></div></div>
 <div class="card"><h2>Held-out loss per source (bits per byte)</h2><div class="chart" style="height:300px"><canvas id="c_ev"></canvas></div><div id="evtab"></div></div>
 <div class="card"><h2>Samples at the evaluation points</h2><div class="row"><select id="sa"></select><select id="sb"></select><label class="sub"><input type="checkbox" id="greedy"> greedy</label></div><div id="smp"></div></div>
 <div class="card"><h2>Learning rate</h2><div class="chart" style="height:200px"><canvas id="c_lr"></canvas></div></div>
@@ -126,18 +168,33 @@ const opts=(ylab,extra={})=>({responsive:true,maintainAspectRatio:false,parsing:
  scales:{x:{type:'linear',title:{display:true,text:'step'},max:I.total},y:{title:{display:true,text:ylab},...extra}}});
 const line=(id,ds,ylab,extra)=>new Chart(document.getElementById(id),{type:'line',data:{datasets:ds.map((d,i)=>({borderWidth:2,pointRadius:0,borderColor:d.color||C[i],backgroundColor:d.color||C[i],...d}))},options:opts(ylab,extra),plugins:[marks]});
 const P=D.pts, xy=k=>P.filter(p=>p[k]!=null).map(p=>({x:p.s,y:p[k]}));
+const MA=document.getElementById('ma'),CM=document.getElementById('cmp'),N=16;
+const keep=(el,k)=>{try{el.checked=localStorage.getItem(k)==='1';}catch(e){}el.addEventListener('change',()=>{try{localStorage.setItem(k,el.checked?'1':'0');}catch(e){}});};
+keep(MA,'r23_ma16');keep(CM,'r23_cmp');
+// trailing mean of up to N points, over the whole series (so "from step" does not change the values)
+const sm=a=>{if(!MA.checked)return a;let s=0;const o=[];for(let i=0;i<a.length;i++){s+=a[i].y;if(i>=N)s-=a[i-N].y;o.push({x:a[i].x,y:s/Math.min(i+1,N)});}return o;};
 let lossChart;
-function drawLoss(from){if(lossChart)lossChart.destroy();const f=k=>xy(k).filter(q=>q.x>=from);
- lossChart=line('c_loss',[{label:'main loss',data:f('loss')},{label:'MTP loss',data:f('mtp')}],'nats per token');lossChart.options.scales.x.min=from;lossChart.update();}
+function drawLoss(from){if(lossChart)lossChart.destroy();const f=a=>sm(a).filter(q=>q.x>=from);
+ const ds=[{label:'main loss',data:f(xy('loss'))},{label:'MTP loss',data:f(xy('mtp'))}];
+ const note=document.getElementById('cmpnote');
+ if(CM.checked&&D.cmp){ds.push({label:'first run, main loss (by tokens)',data:f(D.cmp.pts.map(p=>({x:p[0],y:p[1]}))),color:'#8b939c',borderWidth:1.5});
+  note.style.display='';note.textContent=`First run (${D.cmp.id}'s log: m1207_145816 main, m1208_161822 cooldown, m1209_073133 SFT) placed by tokens seen: its steps had half this run's tokens (524,288 vs 1,048,576), so its step s is drawn at s / 2. Its cooldown starts at ${D.cmp.phases[0][1].toLocaleString()} here, its SFT (loss on assistant turns only) at ${D.cmp.phases[1][1].toLocaleString()}; other data (mix_v3), 16 layers.`;}
+ else note.style.display='none';
+ lossChart=line('c_loss',ds,'nats per token');lossChart.options.scales.x.min=from;lossChart.update();}
 const fsel=document.getElementById('from');[0,100,500,1000,5000,10000,20000,30000].filter(v=>v<I.total).forEach(v=>fsel.add(new Option(v,v)));
 fsel.value=P.length&&P[P.length-1].s>2000?500:0;fsel.onchange=()=>drawLoss(+fsel.value);drawLoss(+fsel.value);
+CM.addEventListener('change',()=>drawLoss(+fsel.value));
 const names=[...new Set(D.ev.flatMap(e=>Object.keys(e.sets||{})))];
 line('c_ev',[{label:'headline (mix)',data:D.ev.map(e=>({x:e.s,y:e.bpb})),color:'#ffffff',pointRadius:3}].concat(names.map((n,i)=>({label:n,data:D.ev.filter(e=>e.sets[n]!=null).map(e=>({x:e.s,y:e.sets[n]})),color:C[i%C.length],pointRadius:3}))),'bits per byte');
 if(D.ev.length){const e=D.ev[D.ev.length-1],e0=D.ev[0];document.getElementById('evtab').innerHTML='<table><tr><th>set</th><th>first ('+e0.s+')</th><th>latest ('+e.s+')</th></tr>'+['headline'].concat(names).map(n=>`<tr><td>${n}</td><td>${fmt(n=='headline'?e0.bpb:e0.sets[n],4)}</td><td>${fmt(n=='headline'?e.bpb:e.sets[n],4)}</td></tr>`).join('')+'</table>';}
-line('c_lr',[{label:'lr',data:xy('lr')}],'learning rate');
-line('c_tps',[{label:'tokens/s',data:xy('tps')}],'tokens per second');
-line('c_mfu',[{label:'MFU',data:P.filter(p=>p.mfu!=null).map(p=>({x:p.s,y:100*p.mfu}))}],'% of bf16 peak');
-line('c_load',[{label:'max load / mean',data:xy('load')}],'ratio');
+let rest=[];
+function drawRest(){rest.forEach(c=>c.destroy());rest=[
+ line('c_lr',[{label:'lr',data:sm(xy('lr'))}],'learning rate'),
+ line('c_tps',[{label:'tokens/s',data:sm(xy('tps'))}],'tokens per second'),
+ line('c_mfu',[{label:'MFU',data:sm(P.filter(p=>p.mfu!=null).map(p=>({x:p.s,y:100*p.mfu})))}],'% of bf16 peak'),
+ line('c_load',[{label:'max load / mean',data:sm(xy('load'))}],'ratio')];}
+drawRest();
+MA.addEventListener('change',()=>{drawLoss(+fsel.value);drawRest();});
 const ks=Object.keys(D.samples).map(Number).sort((a,b)=>a-b);
 const sa=document.getElementById('sa'),sb=document.getElementById('sb'),gr=document.getElementById('greedy');
 ks.forEach(k=>{sa.add(new Option('step '+k,k));sb.add(new Option('step '+k,k));});
