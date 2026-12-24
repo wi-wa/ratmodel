@@ -22,16 +22,29 @@ venv with the same library versions). What differs is how a run is started and a
 """
 import io, os, shlex, subprocess, sys, tarfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from local_values import expand, get   # noqa: E402 (the folders: scripts/local.env, README "Local values")
+
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(L, "results")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
+
+
+def _soft(s):
+    """A retired place's path: the value if scripts/local.env has it, else the placeholder (never used)."""
+    try:
+        return expand(s)
+    except SystemExit:
+        return s
+
+
 PLACES = {
-    "olivia": dict(host="olivia", root="/cluster/projects/nn12233k/wiwal2741/pretrain", gpu="GH200", max_gpus=4,
-                   ckpt="/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt"),
-    "birget": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="A100", max_gpus=8,
-                   ckpt="/data/students/wiwal2741/experiments/ratmodel/train/ckpt"),
-    "modal": dict(host="birget", root="/data/students/wiwal2741/experiments/ratmodel/train", gpu="H200", max_gpus=8,
-                  python="/data/students/wiwal2741/system/venvs/mwdf-py311/bin/python"),      # the venv that has the modal package
+    "olivia": dict(host="olivia", root=get("PROJECT") + "/pretrain", gpu="GH200", max_gpus=4,
+                   ckpt=get("WORK") + "/pretrain-claude/ckpt"),
+    # (retired: every function refuses these two before a path is used; their values are filled in when known)
+    "birget": dict(host="birget", root=_soft("$BIRGET_ROOT/train"), gpu="A100", max_gpus=8, ckpt=_soft("$BIRGET_ROOT/train/ckpt")),
+    "modal": dict(host="birget", root=_soft("$BIRGET_ROOT/train"), gpu="H200", max_gpus=8,
+                  python=_soft("$BIRGET_DATA/system/venvs/mwdf-py311/bin/python")),      # the venv that has the modal package
 }
 RETIRED = {
     "birget": "birget is retired (24 Dec 2026): its code root and logs/ are deleted and the VPS cannot reach it. "

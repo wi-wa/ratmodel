@@ -40,19 +40,25 @@ Every step can be run again: what is finished is kept.
 import argparse, base64, collections, glob, hashlib, json, os, re, shutil, time
 from multiprocessing import Pool
 import numpy as np
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # scripts/
+from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 ap = argparse.ArgumentParser()
 ap.add_argument("step", choices=["ref", "tok", "merge"])
 ap.add_argument("kind", nargs="?", default="all")
-ap.add_argument("--hf", default="/cluster/work/projects/nn12233k/wiwal2741/run23/hf/data")
-ap.add_argument("--work", default="/cluster/work/projects/nn12233k/wiwal2741/run23/work")
-ap.add_argument("--data", default="/cluster/projects/nn12233k/wiwal2741/pretrain/data")
+ap.add_argument("--hf", default="$WORK/run23/hf/data")
+ap.add_argument("--work", default="$WORK/run23/work")
+ap.add_argument("--data", default="$PROJECT/pretrain/data")
 ap.add_argument("--name", default="r23", help="merge: the corpora are <data>/<name>_main_t8192, _cool_t32768, _sft_t32768")
 ap.add_argument("--only", default="main,cool,sft", help="merge: which corpora")
 ap.add_argument("--workers", type=int, default=120)
 ap.add_argument("--chunk_mb", type=int, default=32)
 ap.add_argument("--no_dialogues_in_main", action="store_true")
 args = ap.parse_args()
+for _k, _v in vars(args).items():
+    if isinstance(_v, str):
+        setattr(args, _k, expand(_v))
 OLD3 = os.path.join(args.data, "mix_v3_t8192")
 COOL1 = os.path.join(args.data, "cool_v1_t32768")
 SFT1 = os.path.join(args.data, "sft_v1_t32768")

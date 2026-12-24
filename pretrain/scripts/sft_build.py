@@ -28,15 +28,16 @@ Every step can be run again: what is finished is kept.
 import argparse, base64, json, os, shutil, time
 from multiprocessing import Pool
 import numpy as np
+from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 ap = argparse.ArgumentParser()
 ap.add_argument("step", choices=["success", "merge"])
-ap.add_argument("--traces", default="/data/students/wiwal2741/experiments/ratmodel/traces/agentic_cleaned_traces_sft/agentic_cleaned_traces_sft.jsonl")
-ap.add_argument("--replay", default="/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_t8192")
-ap.add_argument("--cool", default="/data/students/wiwal2741/experiments/ratmodel/train/data/cool_v1_t32768")
-ap.add_argument("--cool_work", default="/data/students/wiwal2741/experiments/ratmodel/train/data/cool_v1_work")
-ap.add_argument("--work", default="/data/students/wiwal2741/experiments/ratmodel/train/data/sft_v1_work")
-ap.add_argument("--out", default="/data/students/wiwal2741/experiments/ratmodel/train/data/sft_v1_t32768")
+ap.add_argument("--traces", default="$BIRGET_ROOT/traces/agentic_cleaned_traces_sft/agentic_cleaned_traces_sft.jsonl")
+ap.add_argument("--replay", default="$BIRGET_ROOT/train/data/mix_v3_t8192")
+ap.add_argument("--cool", default="$BIRGET_ROOT/train/data/cool_v1_t32768")
+ap.add_argument("--cool_work", default="$BIRGET_ROOT/train/data/cool_v1_work")
+ap.add_argument("--work", default="$BIRGET_ROOT/train/data/sft_v1_work")
+ap.add_argument("--out", default="$BIRGET_ROOT/train/data/sft_v1_t32768")
 ap.add_argument("--workers", type=int, default=48)
 ap.add_argument("--chunk_mb", type=int, default=32, help="must be cool_build.py's (the chunks of cool_v1_work)")
 ap.add_argument("--agentic_tokens", type=float, default=0.796e9)
@@ -44,6 +45,9 @@ ap.add_argument("--kimi_tokens", type=float, default=0.1e9)
 ap.add_argument("--articles_tokens", type=float, default=0.075e9)
 ap.add_argument("--raw_tokens", type=float, default=0.025e9)
 args = ap.parse_args()
+for _k, _v in vars(args).items():
+    if isinstance(_v, str):
+        setattr(args, _k, expand(_v))
 SEED = 0
 spec = json.load(open(os.path.join(args.cool, "tokenizer.json")))
 SP = dict(spec["special"])

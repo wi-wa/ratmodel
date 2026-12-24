@@ -1,4 +1,4 @@
-data /data/students/wiwal2741/experiments/pretrain/data/sft_mix5: 457019 training rows (76.5% of positions trained), 7140 steps of 64 rows (16 on each of 4 GPUs); held out: kimi 475 rows, lwdial 47 rows, lwraw 128 rows, lwthread 128 rows, mwdf 64 rows
+data $BIRGET_DATA/experiments/pretrain/data/sft_mix5: 457019 training rows (76.5% of positions trained), 7140 steps of 64 rows (16 on each of 4 GPUs); held out: kimi 475 rows, lwdial 47 rows, lwraw 128 rows, lwthread 128 rows, mwdf 64 rows
 lr 6.85e-05 = 0.1 x the pretraining run's 0.00154 (at 128 rows) x (64 / 128) ** 0.4 x (7140 / 1883) ** -0.4; warmup 150, last 50% to zero; bias_rate 0.003; micro-batches of 8 rows
 model loaded (14 s since start), static memory 40.8 GB
 held out after step 0: conversations 1.7470 nats per trained token (mwdf 1.6857, kimi 1.7528; lwdial 4.1566; lwraw 2.8307; lwthread 3.4400) | pretraining corpus 0.6860 bits per byte (web 0.6551, lesswrong 0.8863, scott 0.9546, traces 0.4592) | 94 s

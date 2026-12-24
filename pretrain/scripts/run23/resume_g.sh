@@ -1,7 +1,7 @@
 #!/bin/bash
 # resume_g.sh: resume20.sh on G GPUs (env G, default 2; micro-batches MS for 8k, CMS for 32k: a 2-GPU node holds half as
 # many expert shards more). Its own checkpoint folder and outputs (rs<G>_*), so it can run next to resume20.sh.
-#   sbatch --gpus=2 --cpus-per-task=32 --mem=320G -t 0:45:00 --job-name=d23res2 scripts/run.sbatch bash scripts/run23/resume_g.sh
+#   sbatch --account=$ACCOUNT --gpus=2 --cpus-per-task=32 --mem=320G -t 0:45:00 --job-name=d23res2 scripts/run.sbatch bash scripts/run23/resume_g.sh
 # LRK: extra keys for the 8k runs (the comparison needs a sane lr: the 10-step schedule's 0.0244 is chaotic, and the
 # kernels' 1e-5 run-to-run noise then grows to whole nats in a few steps; use LRK="lr_steps=42574 lr_rows=128", the run's
 # peak); NOD=1 skips the 32k part D, NOC=1 the job_minutes part C. Env does not reach the script through run.sh
@@ -14,11 +14,12 @@
 #   D   from B's step_5.pt: the cooldown settings on r23_cool_t32768 (--data_start 5), 4 steps, eval at start
 # Steps 6-10 of B and C must equal A's to 1e-4.
 cd "$(dirname "$(readlink -f "$0")")/../.."
+. scripts/local.sh; need RATMODEL_PROJECT RATMODEL_WORK      # Olivia's folders (scripts/local.env)
 export PYTORCH_ALLOC_CONF=expandable_segments:True
-P=/cluster/projects/nn12233k/wiwal2741/pretrain/data
+P=$RATMODEL_PROJECT/pretrain/data
 G=${G:-2}; MS=${MS:-2}; CMS=${CMS:-1}
 if [ "$1" = cmp ]; then LRK="lr_steps=42574 lr_rows=128"; NOD=1; NOC=1; fi
-CK=/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/dev23_resume_g$G
+CK=$RATMODEL_WORK/pretrain-claude/ckpt/dev23_resume_g$G
 R=results/run23
 rm -rf $CK $R/rs${G}_*.jsonl; mkdir -p $CK/a $CK/b $CK/c $CK/d $R
 M="n_layer=20 kv_ratio=5 micro_seqs=$MS fast20=1 kda_segments=-1 rope_base=1000000 ctx=8192 lr=0.0026390 weight_decay=0.3 mtp=1 bias_rate=0.003 warmup_steps=2 $LRK"

@@ -7,9 +7,10 @@
 #   D   from B's step_5.pt: the cooldown settings on r23_cool_t32768 (--data_start 5), 4 steps, eval at start
 # Steps 6-10 of B and C must equal A's to 1e-4.
 cd "$(dirname "$(readlink -f "$0")")/../.."
+. scripts/local.sh; need RATMODEL_PROJECT RATMODEL_WORK      # Olivia's folders (scripts/local.env)
 export PYTORCH_ALLOC_CONF=expandable_segments:True
-P=/cluster/projects/nn12233k/wiwal2741/pretrain/data
-CK=/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/dev23_resume
+P=$RATMODEL_PROJECT/pretrain/data
+CK=$RATMODEL_WORK/pretrain-claude/ckpt/dev23_resume
 R=results/run23
 rm -rf $CK; mkdir -p $CK/a $CK/b $CK/c $CK/d $R
 M="n_layer=20 kv_ratio=5 micro_seqs=4 fast20=1 kda_segments=-1 rope_base=1000000 ctx=8192 lr=0.0026390 weight_decay=0.3 mtp=1 bias_rate=0.003 warmup_steps=2"

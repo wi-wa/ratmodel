@@ -32,7 +32,7 @@ So "longer than 4,096 or almost 4,096" cannot be met from L3. **DECIDE**, one of
 - C: both. Long documents from Ultra-FineWeb plus a share of L3 (for example 15B + 5B).
 
 ## Problem 2: what is "them" in "Remove them from the pretrain dir"?
-**DECIDE.** My guess is the old data on birget under `/data/students/wiwal2741/experiments/`, to make room:
+**DECIDE.** My guess is the old data on birget under `$BIRGET_DATA/experiments/`, to make room:
 - `pretrain/data/mix_v1_tok32k/` (the corpus in use now, ~18 GB),
 - `pretrain_mix/mix_v1/` (`documents.jsonl` 51.5 GB, `work/`),
 - `pretrain_nemotron/` (`work/`, `work_tok2/`, 37 GB each).
@@ -66,7 +66,7 @@ That makes about 25.8B training tokens (52 GB as uint16), about 1.5 passes for a
 Downloaded from the Hub: the eight sets the looped project used (`scripts/data_gen/extra_traces.py` in its archive),
 with its filters. That means one user turn and one finished assistant turn with reasoning and answer, no tools, no
 harmony markup, English, no 13-word overlap with GSM8K test questions, exact duplicates removed. If
-`/data/students/wiwal2741/hf_downloads` already holds them (looped downloaded there), I'd read them from there
+`$BIRGET_DATA/hf_downloads` already holds them (looped downloaded there), I'd read them from there
 instead of downloading again.
 
 | gpt-oss-20b | gpt-oss-120b |

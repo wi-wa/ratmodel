@@ -1,9 +1,10 @@
 #!/bin/bash
 # birget, 4 A100 (GPUS): a 20-step smoke test, then the SFT v5 run sft5_lw (SFT mix 5: README "SFT v5")
 # 64 rows per step = 4 GPUs x 16, micro-batches of 8 (two per step)
-cd /data/students/wiwal2741/experiments/ratmodel/train/claude_sft5
+. "$(dirname "$(readlink -f "$0")")/local.sh"; need RATMODEL_BIRGET_ROOT     # birget's ratmodel folder (scripts/local.env)
+cd $RATMODEL_BIRGET_ROOT/train/claude_sft5
 export CUDA_VISIBLE_DEVICES=$GPUS
-P=/data/students/wiwal2741/experiments/ratmodel/train
+P=$RATMODEL_BIRGET_ROOT/train
 CK=$P/ckpt/m1130_005049/step_20000.pt; DATA=$P/data/sft_mix5
 fail() { echo "STOPPED: $1"; exit 1; }
 echo "================ smoke test (4 GPUs, 20 steps)"

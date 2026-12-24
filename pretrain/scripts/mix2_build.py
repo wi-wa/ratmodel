@@ -31,6 +31,7 @@ import multiprocessing as mp
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+from local_values import expand   # $WORK, $PROJECT: scripts/local.env
 
 T = 4096
 ROW = T + 1                     # a row's tokens: 4,096 inputs and the target of the last one
@@ -42,8 +43,8 @@ SEED = 0
 # the text stage measures with the old tokenizer; the new one may count a few % differently, hence the margins
 OLD_MIN, OLD_CAP, OLD_TRACE_MAX, WEB_TEXT_TARGET = 3300, 5200, 4500, 22.4e9
 
-WORK = os.environ.get("MIX2_WORK", "/cluster/work/projects/nn12233k/wiwal2741/mix_v2")     # (the VPS helped with the web
-DATA = "/cluster/projects/nn12233k/wiwal2741/pretrain/data"                                #  step: its own folders)
+WORK = expand(os.environ.get("MIX2_WORK", "$WORK/mix_v2"))     # (the VPS helped with the web
+DATA = expand("$PROJECT/pretrain/data")                                #  step: its own folders)
 V1 = os.environ.get("MIX2_V1", os.path.join(DATA, "mix_v1_tok32k"))
 OUT = os.path.join(DATA, "mix_v2_tok32k")
 NEW_TOK = os.path.join(WORK, "tokenizer.json")

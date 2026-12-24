@@ -138,7 +138,7 @@
    "left out: source overlaps mix_v2's held-out LessWrong / Scott": 4929,
    "kept": 1294871,
    "tokens": 2355526530,
-   "file": "/data/students/wiwal2741/experiments/ratsynth/synthgen/outputs/corpus/pretrain.jsonl",
+   "file": "$BIRGET_DATA/experiments/ratsynth/synthgen/outputs/corpus/pretrain.jsonl",
    "bytes": 54943055590,
    "sha256": "0db39dfd569d43898480226761f2d629f24e0860061c1c9292d1e74a9244ef61",
    "chunks": 819,

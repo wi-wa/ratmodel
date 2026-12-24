@@ -13,11 +13,14 @@ a checkpoint at every job's end and at the end (step_33208.pt). Two 4-hour jobs 
 """
 import json, os, shlex, subprocess, sys, time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from local_values import get
+
 GO = "--go" in sys.argv
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, S0, E = "m1208_161822", 31308, 33208
-OL = "/cluster/projects/nn12233k/wiwal2741/pretrain"
-CK = "/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt"
+OL = get("PROJECT") + "/pretrain"
+CK = get("WORK") + "/pretrain-claude/ckpt"
 DATA = f"{OL}/data/sft_v1_t32768"
 rid = "m" + time.strftime("%m%d_%H%M%S")
 cfg_args = (f"ctx=32768 batch_seqs=16 lr=0.0026390 weight_decay=0.3 mtp=1 bias_rate=0.003 total_steps={E} decay_start={E - 9900} "
@@ -25,7 +28,7 @@ cfg_args = (f"ctx=32768 batch_seqs=16 lr=0.0026390 weight_decay=0.3 mtp=1 bias_r
 cmd = (f"python3 scripts/train.py --config results/{rid}.config.json --log logs/{rid}.jsonl --out logs/{rid}.json {cfg_args} "
        f"--gpus 4 --eval_n 8 --ckpt_n 4 --sample_n 8 --data {DATA} --ckpt_dir {CK}/{rid} --resume --data_start {S0} "
        f"--eval_at_start --job_minutes 225")
-sb = (f"sbatch --parsable --job-name={rid} --dependency=singleton --nodes=1 --gpus=4 --gpus-per-node=4 --cpus-per-task=64 "
+sb = (f"sbatch --account={get('ACCOUNT')} --parsable --job-name={rid} --dependency=singleton --nodes=1 --gpus=4 --gpus-per-node=4 --cpus-per-task=64 "
       f"--mem=640G --time=04:00:00 scripts/run.sbatch {cmd}")
 
 

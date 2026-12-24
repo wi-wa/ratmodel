@@ -31,6 +31,7 @@ uint8 [rows, 256]: 1 where a document begins at that 16-token chunk) and stats.j
 import argparse, base64, collections, fnmatch, glob, hashlib, json, os, re, sys, time
 from multiprocessing import Pool
 import numpy as np
+from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, ".."))
@@ -38,11 +39,11 @@ from src.packing import sequences, pack_passes
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--corpus", default="/cluster/projects/nn12233k/wiwal2741/pretrain/data/mix_v2_tok32k")
-ap.add_argument("--mwdf", default="/cluster/work/projects/nn12233k/wiwal2741/sft_data/mwdf_sft_v8/sft_train.jsonl")
-ap.add_argument("--kimi", default="/cluster/work/projects/nn12233k/wiwal2741/sft_data/kimi_pb")
-ap.add_argument("--held_qhash", default="/cluster/work/projects/nn12233k/wiwal2741/mix_v2/traces/held.qhash.npy")
-ap.add_argument("--gsm8k", default="/cluster/work/projects/nn12233k/wiwal2741/mix_v2/traces_dl/gsm8k/main/test-00000-of-00001.parquet")
+ap.add_argument("--corpus", default="$PROJECT/pretrain/data/mix_v2_tok32k")
+ap.add_argument("--mwdf", default="$WORK/sft_data/mwdf_sft_v8/sft_train.jsonl")
+ap.add_argument("--kimi", default="$WORK/sft_data/kimi_pb")
+ap.add_argument("--held_qhash", default="$WORK/mix_v2/traces/held.qhash.npy")
+ap.add_argument("--gsm8k", default="$WORK/mix_v2/traces_dl/gsm8k/main/test-00000-of-00001.parquet")
 ap.add_argument("--kimi_single", type=int, default=100_000)
 ap.add_argument("--kimi_tokens", type=int, default=200_000_000)
 ap.add_argument("--replay", type=float, default=0.10)
@@ -53,6 +54,9 @@ ap.add_argument("--seen_rows", type=int, default=20000 * 128, help="rows of the 
 ap.add_argument("--workers", type=int, default=32)
 ap.add_argument("--seed", type=int, default=0)
 args = ap.parse_args()
+for _k, _v in vars(args).items():
+    if isinstance(_v, str):
+        setattr(args, _k, expand(_v))
 T = 4096
 ROW = T + 1
 os.makedirs(args.out, exist_ok=True)

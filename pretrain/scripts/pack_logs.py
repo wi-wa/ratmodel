@@ -257,15 +257,39 @@ PATTERNS = [
 ]
 
 
+def private_patterns():
+    """The private values of scripts/local.env (README "Local values") as literal patterns: the Slurm account, the user
+    name (the last folder of $PROJECT and $BIRGET_DATA), the page host. None when the file is missing."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import local_values
+    vals = {}
+    for n, what in (("ACCOUNT", "cluster account"), ("PAGE_HOST", "page host")):
+        try:
+            vals[local_values.get(n)] = what
+        except SystemExit:
+            pass
+    for n in ("PROJECT", "BIRGET_DATA"):
+        try:
+            vals[os.path.basename(local_values.get(n).rstrip("/"))] = "user name"
+        except SystemExit:
+            pass
+    return [(re.escape(v), w) for v, w in vals.items() if len(v) >= 4]
+
+
 def scan_bytes(name, b, out):
     t = b.decode("utf-8", "replace")
-    for pat, what in PATTERNS:
+    for pat, what in PATTERNS + PRIVATE:
         for m in re.finditer(pat, t, re.I if "secret" in what else 0):
             s = t[max(0, m.start() - 60):m.end() + 60].replace("\n", " ")
             out.append((what, name, m.group(0)[:80], s))
 
 
+PRIVATE = []
+
+
 def cmd_scan(a):
+    global PRIVATE
+    PRIVATE = private_patterns()
     out = []
     if a.paths:
         for root in a.paths:

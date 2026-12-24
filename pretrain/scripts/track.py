@@ -20,7 +20,8 @@ A failed backup is not retried by itself: the next finished run, or scripts/back
 import atexit, io, json, os, subprocess, sys, tarfile, time
 
 sys.dont_write_bytecode = True
-from places import L, PLACES, RES, code, fetch_logs, keep, ssh
+from places import L, PLACES, RES, RETIRED, code, fetch_logs, keep, ssh
+from local_values import expand
 
 VIZ = "sweeps_ablations_plots"
 MAN = os.path.join(RES, "live_runs.json")
@@ -118,7 +119,7 @@ def sft_round(done):
     if not todo:
         return False
     going = set()
-    for place in sorted({m.get("where", "birget") for m in todo}):
+    for place in sorted({m.get("where", "birget") for m in todo} - set(RETIRED)):     # (a retired place's runs have ended)
         runs = [m for m in todo if m.get("where", "birget") == place]
         if place == "birget":
             out = ssh("birget", "tmux -L agents list-sessions -F '#{session_name} #{pane_dead}' 2>/dev/null; echo ok")
@@ -132,7 +133,7 @@ def sft_round(done):
                 raise RuntimeError("squeue gave no answer")
             queued = set(out.split())
             going |= {m["id"] for m in runs if queued & set(str(m.get("job")).split(","))}     # (a job chain "a,b")
-        data = ssh(place, "tar cf - --transform 's,.*/,,' " + " ".join(m["log"] for m in runs) + " 2>/dev/null; true", text=False)
+        data = ssh(place, "tar cf - --transform 's,.*/,,' " + " ".join(expand(m["log"]) for m in runs) + " 2>/dev/null; true", text=False)
         if data.strip(b"\0"):
             with tarfile.open(fileobj=io.BytesIO(data)) as tf:
                 for member in tf:
@@ -264,7 +265,8 @@ def main():
                 say(f"could not read the SFT runs: {str(ex)[-300:]}")
         stalled = {place for place in PLACES if fails.get(PLACES[place]["host"], 0) >= 3}
         places = ("olivia",) if olivia_only else PLACES
-        asked = {place: [m for m in pending if m.get("where", "olivia") == place] for place in places if place not in stalled}
+        asked = {place: [m for m in pending if m.get("where", "olivia") == place] for place in places
+                 if place not in stalled and place not in RETIRED}
         if not any(asked.values()):
             if changed or sft_going:
                 publish()

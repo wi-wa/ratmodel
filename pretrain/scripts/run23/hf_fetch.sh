@@ -1,14 +1,14 @@
 #!/bin/bash
-#SBATCH --account=nn12233k
+# (Give --account=$ACCOUNT --output=$WORK/run23/logs/%x-%j.out on the sbatch line: scripts/local.env has the values.)
 #SBATCH --partition=small
 #SBATCH --job-name=hf-fetch
 #SBATCH -c 16 --mem=16G -t 08:00:00
-#SBATCH --output=/cluster/work/projects/nn12233k/wiwal2741/run23/logs/%x-%j.out
 # Download the Hugging Face dataset Ambulare/ratmodel (public) into $OUT, 8 files at a time, and check every file's
 # sha256 against the LFS ids in hf_files.tsv (path, size, sha256). Run again to fetch what is missing or wrong.
-#   sbatch scripts/run23/hf_fetch.sh
-OUT=/cluster/work/projects/nn12233k/wiwal2741/run23/hf
-LIST=/cluster/projects/nn12233k/wiwal2741/pretrain/claude/scripts/run23/hf_files.tsv
+#   sbatch --account=$ACCOUNT --output=$WORK/run23/logs/%x-%j.out scripts/run23/hf_fetch.sh   (from the code folder)
+. "${SLURM_SUBMIT_DIR:?submit from the code folder}/scripts/local.sh"; need RATMODEL_PROJECT RATMODEL_WORK
+OUT=$RATMODEL_WORK/run23/hf
+LIST=$RATMODEL_PROJECT/pretrain/claude/scripts/run23/hf_files.tsv
 mkdir -p $OUT
 cd $OUT
 fetch() {

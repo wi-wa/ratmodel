@@ -46,6 +46,7 @@ STATE.md
 /traces_collect_and_filter/labeler/worker.json
 
 # pretrain
+/pretrain/scripts/local.env
 /pretrain/logs/
 /pretrain/report_live/
 /pretrain/page/rows.json

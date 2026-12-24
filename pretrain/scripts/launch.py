@@ -37,11 +37,12 @@ import fcntl, json, math, os, re, shlex, subprocess, sys, time
 sys.dont_write_bytecode = True
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, L)
-from places import DOWN, PLACES, RES, RETIRED, code, sync
+from places import DOWN, PLACES, RES, RETIRED, _soft, code, sync
+from local_values import get
 from src.config import DATA, data_tag, from_file
 
-MODAL = "/data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal"
-PAGE = "https://mainframe.tail61570b.ts.net:8443/v/projects/ratmodel/pretrain/sweeps_ablations_plots/index.html"
+MODAL = _soft("$BIRGET_DATA/system/venvs/mwdf-py311/bin/modal")     # (Modal is retired: refused before this is used)
+PAGE = f"https://{get('PAGE_HOST')}:8443/v/projects/ratmodel/pretrain/sweeps_ablations_plots/index.html"
 MAN = os.path.join(RES, "live_runs.json")
 
 
@@ -200,7 +201,7 @@ else:
         # gpus=N: N GPUs of one node, with N times the cores and memory of the job script. --gpus-per-node as well: with
         # --gpus alone Slurm started job 3180254 (26 Nov, 4 asked for) on a node with 2 free GPUs, and train.py stopped at once
         more = f"--nodes=1 --gpus={gpus} --gpus-per-node={gpus} --cpus-per-task={16 * gpus} --mem={160 * gpus}G " if gpus > 1 else ""
-        out = run((place, f"cd {code(place)} && mkdir -p logs && sbatch --parsable --job-name={run_id} {more}"
+        out = run((place, f"cd {code(place)} && mkdir -p logs && sbatch --account={get('ACCOUNT')} --parsable --job-name={run_id} {more}"
                           f"--time={limit // 60:02d}:{limit % 60:02d}:00 scripts/run.sbatch {train}"), "submitting the job")
         found = re.match(r"\d+", out.splitlines()[-1] if out else "")
         if not found:

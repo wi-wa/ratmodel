@@ -3,9 +3,10 @@
 # at the end with --shard 2 (run A); resumed from that checkpoint with --shard 2 (B) and with --shard 1 (C).
 # Steps 4-6 of A, B and C must agree.
 cd "$(dirname "$(readlink -f "$0")")/../.."
+. scripts/local.sh; need RATMODEL_PROJECT RATMODEL_WORK      # Olivia's folders (scripts/local.env)
 export MOE_QUACK_TUNED=0          # (tuning at a resume would make A, B and C differ for another reason)
-DATA=/cluster/projects/nn12233k/wiwal2741/pretrain/data/mix_v3s_t4096
-CK=/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/dev20_shardtest
+DATA=$RATMODEL_PROJECT/pretrain/data/mix_v3s_t4096
+CK=$RATMODEL_WORK/pretrain-claude/ckpt/dev20_shardtest
 rm -rf $CK; mkdir -p $CK/b $CK/c results/bench20
 BASE="ctx=4096 batch_seqs=16 total_steps=6 mtp=1 warmup_steps=2"
 NOS="--visualization_sample2= --visualization_sample3= --visualization_sample4= --visualization_sample5= --visualization_sample6= --visualization_sample7= --visualization_sample8="

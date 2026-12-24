@@ -36,22 +36,26 @@ Every step can be run again: what is finished is kept.
 import argparse, base64, collections, glob, hashlib, json, os, re, shutil, time
 from multiprocessing import Pool
 import numpy as np
+from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 ap = argparse.ArgumentParser()
 ap.add_argument("step", choices=["kimi", "articles", "raw", "merge"])
-ap.add_argument("--raw", default="/data/students/wiwal2741/experiments/ratmodel/synthgen/raw_data")
-ap.add_argument("--kimi", default="/data/students/wiwal2741/experiments/ratmodel/traces/cleaned_kimi_sft")
-ap.add_argument("--articles", default="/data/students/wiwal2741/experiments/ratmodel/synthgen/outputs/corpus/pretrain.jsonl")
+ap.add_argument("--raw", default="$BIRGET_ROOT/synthgen/raw_data")
+ap.add_argument("--kimi", default="$BIRGET_ROOT/traces/cleaned_kimi_sft")
+ap.add_argument("--articles", default="$BIRGET_ROOT/synthgen/outputs/corpus/pretrain.jsonl")
 ap.add_argument("--articles_sha256", default=None, help="the expected sha256 of the articles file (checked before reading)")
-ap.add_argument("--v2", default="/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v2_tok32k")
-ap.add_argument("--work", default="/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_work")
-ap.add_argument("--out", default="/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_tok32k")
+ap.add_argument("--v2", default="$BIRGET_ROOT/train/data/mix_v2_tok32k")
+ap.add_argument("--work", default="$BIRGET_ROOT/train/data/mix_v3_work")
+ap.add_argument("--out", default="$BIRGET_ROOT/train/data/mix_v3_tok32k")
 ap.add_argument("--workers", type=int, default=96)
 ap.add_argument("--chunk_mb", type=int, default=64)
 ap.add_argument("--held", type=int, default=1_000_000, help="tokens of each new held-out set (about)")
 ap.add_argument("--frac", type=float, default=1.0, help="merge: keep this fraction of the training documents (a test corpus)")
 ap.add_argument("--T", type=int, default=4096, help="merge: the row length the corpus is cut for")
 args = ap.parse_args()
+for _k, _v in vars(args).items():
+    if isinstance(_v, str):
+        setattr(args, _k, expand(_v))
 
 T = args.T
 ROW = T + 1

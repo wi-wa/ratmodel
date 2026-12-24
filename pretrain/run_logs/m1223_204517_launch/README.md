@@ -11,4 +11,5 @@
 
 Replaced strings (private details): the cluster project paths `/cluster/projects/<project id>/<user>` -> `$PROJECT` and
 `/cluster/work/projects/<project id>/<user>` -> `$WORK`, the Slurm account (project id) -> `$ACCOUNT`, the user name ->
-`$USER`. Nothing else was changed.
+`$USER`. Nothing else was changed. The same placeholders are used across the repository; the real values are in the git-ignored
+`scripts/local.env` (the pretrain README, "Local values").

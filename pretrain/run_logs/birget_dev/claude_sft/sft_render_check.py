@@ -1,6 +1,6 @@
 """Render check: our sft.py renderer against mwdf's chat_template._segments (text and trained text, as strings)."""
 import ast, json, random, sys, types, importlib.util, numpy as np
-M = "/data/students/wiwal2741/experiments/mwdf"
+M = "$BIRGET_DATA/experiments/mwdf"
 spec_ct = importlib.util.spec_from_file_location("ct", M + "/src/lm/chat_template.py"); ct = importlib.util.module_from_spec(spec_ct); spec_ct.loader.exec_module(ct)
 src = open(M + "/scripts/train/sft.py").read(); tree = ast.parse(src)
 fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "with_reasoning")
@@ -10,7 +10,7 @@ code = open("scripts/sft.py").read()
 head = code[:code.index("ap = argparse.ArgumentParser()")]
 body = code[code.index("def is_identity"):code.index("t1 = time.perf_counter()\nrows_in")]
 g = {}; exec(head, g)
-spec = json.load(open("/data/students/wiwal2741/experiments/pretrain/data/mix_v2_tok32k/tokenizer.json"))
+spec = json.load(open("$BIRGET_DATA/experiments/pretrain/data/mix_v2_tok32k/tokenizer.json"))
 S = g["S"]; tok = S.Tokenizer(spec); g.update(tok=tok, SP=tok.special, BOS=tok.bos, EOS=tok.eos, EOT=tok.special["<end_of_turn>"], np=np)
 g["enc"] = lambda s: np.array(tok.enc.encode_ordinary(s), dtype=np.int32) if s else np.zeros(0, np.int32)
 g.update(SEP=g["enc"]("\n"), SEP_THINK=g["enc"]("\n think "), AFTER="\n ")

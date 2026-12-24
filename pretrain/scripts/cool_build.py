@@ -25,19 +25,23 @@ Every step can be run again: what is finished is kept.
 import argparse, base64, collections, hashlib, json, os, shutil, time
 from multiprocessing import Pool
 import numpy as np
+from local_values import expand   # placeholders in the defaults ($PROJECT, ...): scripts/local.env
 
 ap = argparse.ArgumentParser()
 ap.add_argument("step", choices=["agentic", "merge"])
-ap.add_argument("--traces", default="/data/students/wiwal2741/experiments/ratmodel/traces/agentic_cleaned_traces_sft/agentic_cleaned_traces_sft.jsonl")
-ap.add_argument("--replay", default="/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_t8192")
-ap.add_argument("--work", default="/data/students/wiwal2741/experiments/ratmodel/train/data/cool_v1_work")
-ap.add_argument("--out", default="/data/students/wiwal2741/experiments/ratmodel/train/data/cool_v1_t32768")
+ap.add_argument("--traces", default="$BIRGET_ROOT/traces/agentic_cleaned_traces_sft/agentic_cleaned_traces_sft.jsonl")
+ap.add_argument("--replay", default="$BIRGET_ROOT/train/data/mix_v3_t8192")
+ap.add_argument("--work", default="$BIRGET_ROOT/train/data/cool_v1_work")
+ap.add_argument("--out", default="$BIRGET_ROOT/train/data/cool_v1_t32768")
 ap.add_argument("--workers", type=int, default=96)
 ap.add_argument("--chunk_mb", type=int, default=32)
 ap.add_argument("--held_every", type=int, default=1000, help="one trace in this many (by the hash of its id) is held out")
 ap.add_argument("--replay_share", type=float, default=0.55)
 ap.add_argument("--T", type=int, default=32768)
 args = ap.parse_args()
+for _k, _v in vars(args).items():
+    if isinstance(_v, str):
+        setattr(args, _k, expand(_v))
 SEED = 0
 spec = json.load(open(os.path.join(args.replay, "tokenizer.json")))
 SP = dict(spec["special"])

@@ -20,3 +20,6 @@ call the code of their snapshot, and their paths are from the time when the trai
 
 The first row of each SFT step log of v1 to v5 (key `sft`) holds the settings of that run: checkpoint, data, learning
 rate and its factor, rows per step, warm-up and decay.
+
+Private details were replaced on 24 Dec 2026 (nothing else changed): the user's folder on birget's `/data` -> `$BIRGET_DATA`,
+its `experiments/ratmodel` -> `$BIRGET_ROOT` (the pretrain README, "Local values").

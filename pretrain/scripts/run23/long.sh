@@ -9,7 +9,7 @@
 #     atomically (.tmp + rename), so a cancel never leaves a broken newest checkpoint.
 # Then scripts/run.sh python3 scripts/run23/phase.py <ckpt_dir> (the phases' --job_minutes in <ckpt_dir>/phases.json match
 # this job's time limit). Runs outside the container (it needs squeue / scancel).
-#   cd <frozen code> && sbatch --account=nn12233k --partition=accel --job-name=<run> --nodes=1 --gpus=4 --gpus-per-node=4 \
+#   cd <frozen code> && sbatch --account=$ACCOUNT --partition=accel --job-name=<run> --nodes=1 --gpus=4 --gpus-per-node=4 \
 #     --cpus-per-task=64 --mem=640G --time=66:00:00 --output=<logs>/slurm-%j.out scripts/run23/long.sh <ckpt_dir> <prev>
 cd "${SLURM_SUBMIT_DIR:?submit from the frozen code folder}"
 export JOB_T0=$(date +%s)

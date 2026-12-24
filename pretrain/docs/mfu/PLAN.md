@@ -37,7 +37,7 @@ Read first (all read-only to you):
 - **Work in your own copy.** Copy `src/`, `scripts/`, `configs/` from `pretrain_and_sft/` into this folder and
   change them here. Never edit anything under `pretrain_and_sft/`: its launcher copies that folder into real runs,
   so an untested change there goes straight into training. Never touch its `results/`, `logs/` or checkpoints.
-- On Olivia use your own code folder `/cluster/projects/nn12233k/wiwal2741/pretrain/cdx_dev` (copy from
+- On Olivia use your own code folder `$PROJECT/pretrain/cdx_dev` (copy from
   `pretrain/claude_dev20`, which has the 20-layer code; leave the other folders alone). Reuse the existing
   container and venv as `scripts/run.sh` does.
 - Olivia: `ssh olivia '<command>'` goes through a shared login. Check `ssh -O check olivia` first; if it fails,

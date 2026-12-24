@@ -18,6 +18,9 @@ cooldown at 32k in one chain of 4-hour jobs (scripts/run23/phase.py picks the ph
 """
 import argparse, json, os, shlex, subprocess, sys, time
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from local_values import get, scrub
+
 L = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(L, "results")
 ap = argparse.ArgumentParser()
@@ -30,9 +33,9 @@ ap.add_argument("--tests_gpuh", type=float, default=0.0, help="GPU-hours of the 
 ap.add_argument("--dry", action="store_true")
 a = ap.parse_args()
 
-OL = "/cluster/projects/nn12233k/wiwal2741/pretrain"
+OL = get("PROJECT") + "/pretrain"
 DATA = f"{OL}/data"
-CKROOT = "/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt"
+CKROOT = get("WORK") + "/pretrain-claude/ckpt"
 commit = a.commit or subprocess.check_output(["git", "-C", L, "rev-parse", "HEAD"], text=True).strip()
 dirty = subprocess.run(["git", "-C", L, "status", "--porcelain", "--", "src", "scripts", "configs"], capture_output=True, text=True).stdout.strip()
 if dirty and not a.dry:
@@ -95,7 +98,7 @@ os.remove(tmp)
 json.dump(page_meta, open(os.path.join(RES, f"{rid}.phases.json"), "w"), indent=1)
 jobs = []
 for i in range(a.jobs):
-    out = sh(f"cd {CODE} && sbatch --parsable --job-name={rid} --dependency=singleton {'--hold ' if i else ''}--nodes=1 --gpus=4 --gpus-per-node=4 "
+    out = sh(f"cd {CODE} && sbatch --account={get('ACCOUNT')} --parsable --job-name={rid} --dependency=singleton {'--hold ' if i else ''}--nodes=1 --gpus=4 --gpus-per-node=4 "
              f"--cpus-per-task=64 --mem=640G --time=04:00:00 --output={OL}/claude/logs/slurm-%j.out scripts/run.sbatch "
              f"python3 scripts/run23/phase.py {CK}")
     jobs.append(out.strip().splitlines()[-1])
@@ -109,11 +112,11 @@ with open(os.path.join(RES, ".live_runs.lock"), "w") as lk:
     fcntl.flock(lk, fcntl.LOCK_EX)
     man = json.load(open(MAN))
     used = {m.get("slot", 0) for m in man}
-    man.append(dict(id=rid, name="December run: 20L main 8k (39B tokens) -> cooldown 32k", job=",".join(jobs), log=rid,
+    man.append(json.loads(scrub(json.dumps(dict(id=rid, name="December run: 20L main 8k (39B tokens) -> cooldown 32k", job=",".join(jobs), log=rid,
                     slot=next((s for s in range(1, 9) if s not in used), 0), lr=lr, config=f"results/{rid}.config.json",
                     overrides=main, cool_overrides=cool, data={"train": "r23_main_t8192/train_tokens.bin", "val": "r23_main_t8192/val_tokens.bin"},
                     where="olivia", gpus=4, submitted=int(time.time()), commit=commit, code=CODE, ckpt=CK,
-                    page="run_dec23", page_title="December run (20 layers)", tests_gpuh=a.tests_gpuh, cfg=cfg_json))
+                    page="run_dec23", page_title="December run (20 layers)", tests_gpuh=a.tests_gpuh, cfg=cfg_json)))))   # (paths as placeholders: the list is tracked)
     open(MAN + ".tmp", "w").write("[\n" + ",\n".join(" " + json.dumps(m) for m in man) + "\n]\n")
     os.replace(MAN + ".tmp", MAN)
 print(f"run {rid}: first job {jobs[0]} queued, {len(jobs) - 1} held (scontrol release {','.join(jobs[1:])} after the stability check)")

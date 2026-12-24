@@ -7,12 +7,12 @@ step    0 loss 10.4533 (mtp 10.4434) |  3522.5 ms (fwd/bwd  3249.4, sum over GPU
 step    1 loss 9.7970 (mtp 10.2581) |  2050.8 ms (fwd/bwd  1861.5, sum over GPUs   2.5, opt  186.7) |   32.0k tok/s | MFU 10.6% | load max/mean 3.20 <10% 0.000 idle 0 | qk<= 22.7 | mem 70.3 GB
 step    2 loss 9.0380 (mtp 8.8464) |  2170.1 ms (fwd/bwd  1982.7, sum over GPUs   2.3, opt  185.1) |   30.2k tok/s | MFU 10.0% | load max/mean 8.98 <10% 0.000 idle 0 | qk<= 22.8 | mem 70.3 GB
 step    3 loss 9.7366 (mtp 8.5473) |  2088.7 ms (fwd/bwd  1901.4, sum over GPUs   2.3, opt  185.0) |   31.4k tok/s | MFU 10.4% | load max/mean 6.02 <10% 0.000 idle 0 | qk<= 22.9 | mem 70.3 GB
-checkpoint after step 4: /data/students/wiwal2741/experiments/pretrain/ckpt/dev_mtp_resume/step_4.pt (20.6 GB, 31 s)
+checkpoint after step 4: $BIRGET_DATA/experiments/pretrain/ckpt/dev_mtp_resume/step_4.pt (20.6 GB, 31 s)
 step    4 loss 9.7187 (mtp 9.4357) |  2229.3 ms (fwd/bwd  2039.0, sum over GPUs   3.9, opt  186.5) |   29.4k tok/s | MFU 9.7% | load max/mean 9.85 <10% 0.000 idle 0 | qk<= 23.0 | mem 70.3 GB
 step    5 loss 15.6870 (mtp 11.1935) |  2191.7 ms (fwd/bwd  2004.7, sum over GPUs   2.3, opt  184.8) |   29.9k tok/s | MFU 9.9% | load max/mean 24.69 <10% 0.282 idle 0 | qk<= 23.0 | mem 70.3 GB
 step    6 loss 9.6201 (mtp 8.7786) |  2081.8 ms (fwd/bwd  1894.6, sum over GPUs   2.3, opt  184.9) |   31.5k tok/s | MFU 10.4% | load max/mean 14.63 <10% 0.016 idle 0 | qk<= 23.1 | mem 70.3 GB
 step    7 loss 9.4872 (mtp 8.7398) |  2373.7 ms (fwd/bwd  1906.2, sum over GPUs   2.3, opt  440.4) |   27.6k tok/s | MFU 9.2% | load max/mean 13.77 <10% 0.020 idle 0 | qk<= 23.1 | mem 70.3 GB
-checkpoint after step 8: /data/students/wiwal2741/experiments/pretrain/ckpt/dev_mtp_resume/step_8.pt (20.6 GB, 31 s)
+checkpoint after step 8: $BIRGET_DATA/experiments/pretrain/ckpt/dev_mtp_resume/step_8.pt (20.6 GB, 31 s)
 GPU during the steady steps: SM clock mean 1105 MHz (min 210, max 1980), power mean 106 W (max 425), power-cap throttling active in 8% of samples, 61 C, util 20%
 
 steady state over 5 steps: 2193.1 ms/step, 29.9k tokens/s, fwd/bwd 1949.2 ms, sum over the 2 GPUs 2.6 ms, optimizer 236.3 ms

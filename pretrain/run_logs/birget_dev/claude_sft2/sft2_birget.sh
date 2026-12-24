@@ -1,8 +1,8 @@
 #!/bin/bash
 # birget, GPUs 0 and 3: checks on the first, a 20-step smoke test on both, then the SFT v2 run (only if everything passed)
-cd /data/students/wiwal2741/experiments/pretrain/claude_sft2
+cd $BIRGET_DATA/experiments/pretrain/claude_sft2
 export CUDA_VISIBLE_DEVICES=0,3
-P=/data/students/wiwal2741/experiments/pretrain
+P=$BIRGET_DATA/experiments/pretrain
 CK=$P/ckpt/m1130_005049/step_20000.pt; DATA=$P/data/sft_mix1
 fail() { echo "STOPPED: $1"; exit 1; }
 for c in check_docs check_kda check_recompute check_sample; do

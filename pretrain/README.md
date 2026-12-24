@@ -95,6 +95,7 @@ at the same compute (4,000 steps) does as well.
 | `src/diag.py` | The tracking record of a run (`mix_stats`, see below) and diagnostics (`train.py --diag "0,50,..."`). |
 | `src/parallel.py` | Data parallelism (`train.py --gpus N`, `launch.py gpus=N`): one process per GPU of one machine, each with the whole model and an equal share of every step's rows; the gradients are summed before the optimizer step; sharded (`--shard`, default): each layer's Muon matrices are summed into and stepped by one owner GPU, overlapped with the backward. |
 | `scripts/train.py` | The training loop: rows from the corpus, logging, held-out loss, samples, checkpoints, throughput and profile. |
+| `scripts/local_values.py`, `scripts/local.sh` | The private values (cluster account and folders, birget's folders, page host) from `scripts/local.env` (git-ignored) or the environment: "Local values". |
 | `scripts/places.py` | The three machines: where the code and the corpora are on each, how the code is copied there, how logs come back. |
 | `scripts/run.sh`, `scripts/run.sbatch` | `run.sh <command>`: the command in the machine's software with the settings every run gets; everything that starts `train.py` goes through it. `run.sbatch`: the Slurm job on Olivia that calls it. |
 | `scripts/launch.py` | Starts one run with `configs/main.json` on a machine (`on=olivia|birget|modal`) and lists it on the comparison page. |
@@ -104,7 +105,7 @@ at the same compute (4,000 steps) does as well.
 | `scripts/oj` | "Copy the code, run one command as an Olivia job, wait, print its output": the tests that stay off the page. |
 | `scripts/check.py`, `check_kda.py`, `check_swiglu.py`, `check_optim.py`, `check_sample.py`, `check_rope.py`, `check_attn.py`, `check_packing.py`, `ckpt_test.sh`, `check_all.sh` | Tests: gradients against the reference, the KDA kernels, the A100 path's SwiGLU kernel, the optimizer, the sampler, the RoPE / QK-norm / value-gate kernels, FlashAttention-4 with grouped-query attention, the packing (no GPU), checkpoint and resume. `check_all.sh` runs the GPU ones in one job. |
 | `scripts/mix2_build.py`, `scripts/mix2_job.sh` | The corpus `mix_v2_tok32k`, built on Olivia's CPU nodes: web text, traces, LessWrong and Scott, the tokenizer, the tokens, the corpus folder. See "The corpus". |
-| `scripts/eval_models.py` | Bits per byte of public models (Hugging Face) on mix_v2's held-out set, weighted like a run's `val_bpb`: the comparison behind the user's loss-capability note. Results in `results/eval_bpb_mix_v2/` (28 Nov: GPT-2 1.100, Qwen2.5-7B 0.637, Gemma 4 31B 0.574 ...). Run in Olivia's container; Gemma 4 needs a newer `transformers` (`/cluster/work/projects/nn12233k/wiwal2741/eval_models/pylib` on `PYTHONPATH`). |
+| `scripts/eval_models.py` | Bits per byte of public models (Hugging Face) on mix_v2's held-out set, weighted like a run's `val_bpb`: the comparison behind the user's loss-capability note. Results in `results/eval_bpb_mix_v2/` (28 Nov: GPT-2 1.100, Qwen2.5-7B 0.637, Gemma 4 31B 0.574 ...). Run in Olivia's container; Gemma 4 needs a newer `transformers` (`$WORK/eval_models/pylib` on `PYTHONPATH`). |
 | `results/`, `logs/`, `report_live/`, `page/` | The record of the runs (see "Where the logs are"): step logs and the run list, raw outputs, the built page, the page's row list. `results/corpora/` holds what is kept of the two earlier corpora. |
 | `user_notes_before_27nov/` | The user's notes (`../user_notes/`) as they were before 27 Nov 2026, when the user had them brought up to date once (KDA, the query-side gate, vocabulary, row length). They are the user's and read-only otherwise. |
 
@@ -365,7 +366,7 @@ What the runs say:
 
 ## The corpus
 One corpus is in use, `mix_v2_tok32k` (28 Nov 2026; `DATA` in `src/config.py`; the plan the user reviewed:
-`plans/mix_v2.md`), on Olivia in `/cluster/projects/nn12233k/wiwal2741/pretrain/data/mix_v2_tok32k/`: 25.78B training
+`plans/mix_v2.md`), on Olivia in `$PROJECT/pretrain/data/mix_v2_tok32k/`: 25.78B training
 tokens in 9.07M documents, rows of 4,096 tokens (`ctx` 4096), its own 32,768-id tokenizer.
 
 | Source | What | Training tokens | Copies | Held-out targets |
@@ -412,13 +413,13 @@ keeps the two web-only corpora's tokenizers, held-out rows and statistics, and t
 
 Built on birget by `scripts/mix3_build.py` (steps `kimi`, `articles`, `raw`, `merge`; the user via master/claude, then the
 user: "also merge into it ... the ones the ratsynth are built from. All of those"). Folder
-`/data/students/wiwal2741/experiments/ratmodel/train/data/mix_v3_tok32k/` (7.7 GB; work files in `data/mix_v3_work/`; its three
+`$BIRGET_ROOT/train/data/mix_v3_tok32k/` (7.7 GB; work files in `data/mix_v3_work/`; its three
 train_* files were deleted on birget on 23 Dec 2026 at the user's request: only tokenizer.json and the val_* files are left there; the
 8k version `mix_v3_t8192` is on Olivia);
 `stats.json` and `SHA256SUMS` also in `results/corpora/mix_v3_tok32k/`. Same format, tokenizer (mix_v2's, 32,768 ids) and
 row length (4,096) as mix_v2, so `train.py --data <folder>` takes it as it is. `src/config.py` still defaults to mix_v2.
 
-Inputs (read only): kimi_traces' cleaned Kimi K2.7 set (`/data/students/wiwal2741/experiments/ratmodel/traces/cleaned_kimi_sft/`, 806,964
+Inputs (read only): kimi_traces' cleaned Kimi K2.7 set (`$BIRGET_ROOT/traces/cleaned_kimi_sft/`, 806,964
 conversations); ratsynth's final article export (`.../ratsynth/synthgen/outputs/corpus/pretrain.jsonl`, 1,299,800 articles,
 54,943,055,590 bytes, sha256 0db39dfd...ef61, checked); ratsynth's source documents (`.../ratsynth/synthgen/raw_data/*.jsonl`,
 31 sources, 53,359 documents: LessWrong, Alignment Forum, DeepMind, Overcoming Bias, Scott Alexander, gwern, HPMOR, Project
@@ -541,6 +542,32 @@ reads `<ckpt_dir>/run_overrides.json` at start (only `sample_n` and `visualizati
 run's has `{"sample_n": 17}`: the 8 prompts of the earlier pretraining runs at steps 6,918, 8,647, ... 22,482 (every
 1,729 steps, about 61 minutes). A sample point that runs out of memory is skipped with a line in the output.
 
+## Local values (`scripts/local.env`, git-ignored)
+
+The repository is public, so no tracked file holds the cluster account, user name, folder paths or the page host (24 Dec
+2026, the user). Documents and logs write placeholders; the code reads the real values from the environment or from
+`scripts/local.env` (KEY=VALUE lines, git-ignored, kept on the VPS). A missing value stops a tool with a message naming
+the variable.
+
+| Placeholder | Variable | What |
+| --- | --- | --- |
+| `$ACCOUNT` | `RATMODEL_ACCOUNT` | the Slurm account on Olivia (the cluster project id) |
+| `$PROJECT` | `RATMODEL_PROJECT` | this user's folder in Olivia's project area (`/cluster/projects/<id>/<user>`) |
+| `$WORK` | `RATMODEL_WORK` | the same in the work area (`/cluster/work/projects/<id>/<user>`) |
+| `$BIRGET_DATA` | `RATMODEL_BIRGET_DATA` | this user's folder on birget's `/data` |
+| `$BIRGET_ROOT` | `RATMODEL_BIRGET_ROOT` | birget's ratmodel folder (`$BIRGET_DATA/experiments/ratmodel`; the training root is `$BIRGET_ROOT/train`) |
+| `$PAGE_HOST` | `RATMODEL_PAGE_HOST` | the tailnet host of the page server (aviz) |
+| `$USER` | | the cluster user name, where it occurs alone |
+
+Python reads them with `scripts/local_values.py` (`get`, `expand` for placeholders, `scrub` for text written into tracked
+files: `run23/launch_run.py`'s entry in `results/live_runs.json`, `make_runs_index.py`'s `runs.json`); shell scripts
+source `scripts/local.sh` (`need NAME...`). `places.py sync` copies `scripts/` with `local.env` to Olivia, so the scripts
+that run there (`run.sh`, the build jobs) find it too. `scripts/run.sbatch` has no account line: every caller (launch.py,
+`oj`, sft_launch.py, run23/launch_run.py) puts `--account=$ACCOUNT` on the sbatch line, and the one-off CPU build jobs
+(`run23/build_*.sh`, `hf_fetch.sh`, `mix2_job.sh`) take `--account` and `--output` on the sbatch line as their comments
+show. Code copies made on Olivia before this change (the December run's frozen `run23_code_35a5b43d53`, `claude/`) still
+have the literal values and are unchanged. `scripts/pack_logs.py scan` also looks for these values.
+
 ## The three machines
 
 **birget and Modal are retired (24 Dec 2026).** On birget the code root `<root>/claude` with its `logs/`, and every
@@ -559,10 +586,10 @@ table and notes below describe the three machines as they were.
 | GPUs | GH200 (96 GB), 1 to 4 of a node | A100 (80 GB), 1 to 8; shared with others | H200 (141 GB), 1 to 8 |
 | Costs | GPU-hours of the project | nothing | money |
 | 64 rows per step | 0.37 s | 1.1 s | about 0.3 s |
-| Root | `/cluster/projects/nn12233k/wiwal2741/pretrain` | `/data/students/wiwal2741/experiments/ratmodel/train` | the image, and two volumes |
+| Root | `$PROJECT/pretrain` | `$BIRGET_ROOT/train` | the image, and two volumes |
 | Code, logs | `<root>/claude`, `<root>/claude/logs` | the same (deleted 24 Dec 2026; logs in `run_logs/`) | `/root/moe`; volume `moe-pretrain-runs`, `<run id>/` (both Modal volumes were deleted on 5 Dec 2026, the user approved: `on=modal` fails until they are created again and the corpus uploaded) |
 | Corpus | `<root>/data/mix_v2_tok32k` | not yet (birget was down when it was built: to copy) | not yet (volume `moe-pretrain-data`, deleted 5 Dec 2026: to create and upload from birget) |
-| Checkpoints | `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/<run id>/` | `<root>/ckpt/<run id>/` | volume `moe-pretrain-runs`, `<run id>/ckpt/` |
+| Checkpoints | `$WORK/pretrain-claude/ckpt/<run id>/` | `<root>/ckpt/<run id>/` | volume `moe-pretrain-runs`, `<run id>/ckpt/` |
 | Software | container `sglang-v0.5.10.post1` (arm64, apptainer; `pretrain/tools/containers/`, since 7 Dec) | venv `sglang` + `nvcc` of `/usr/local/cuda-13.0` | the same container tag (x86) |
 
 What is the same everywhere: `scripts/places.py sync` copies `src/`, `scripts/`, `configs/` and the runs' config
@@ -613,9 +640,9 @@ scripts/oj <jobname> 14 scripts/check_all.sh                                    
 scripts/oj <jobname> <minutes> python3 scripts/train.py --config configs/main.json --stop_after 20 --profile   # throughput + time breakdown
 # on birget the same without a queue (retired 24 Dec 2026: kept for the record)
 python3 scripts/places.py sync birget
-arun start <name> -d /data/students/wiwal2741/experiments/ratmodel/train/claude -- 'scripts/run.sh python3 scripts/check.py small'
-# on Modal (from birget's copy; <modal> is /data/students/wiwal2741/system/venvs/mwdf-py311/bin/modal)
-ssh birget 'cd /data/students/wiwal2741/experiments/ratmodel/train/claude && MOE_GPU=H200:1 <modal> run scripts/modal_app.py --run-id test1 --corpus mix_v2_tok32k --train-args "--config configs/main.json total_steps=40 warmup_steps=4" --wait'
+arun start <name> -d $BIRGET_ROOT/train/claude -- 'scripts/run.sh python3 scripts/check.py small'
+# on Modal (from birget's copy; <modal> is $BIRGET_DATA/system/venvs/mwdf-py311/bin/modal)
+ssh birget 'cd $BIRGET_ROOT/train/claude && MOE_GPU=H200:1 <modal> run scripts/modal_app.py --run-id test1 --corpus mix_v2_tok32k --train-args "--config configs/main.json total_steps=40 warmup_steps=4" --wait'
 ```
 
 Config overrides are `key=value` (e.g. `micro_seqs=32 lr=3e-4`) and may change any value, fixed ones included, for
@@ -700,7 +727,7 @@ included, so the lr of that length (`steps_horizon`) and its schedule apply from
 copied (or linked) into the new run's folder, and the new log starts with the earlier run's records up to that step,
 so the row on the page shows the whole history and its clock goes on from there. The checkpoint must be where the new
 run goes (the table above). To take one from Modal to another machine, copy it there first:
-`ssh birget "cd /data/students/wiwal2741/experiments/ratmodel/train/claude && <venv python> scripts/modal_fetch.py --file <run id>/ckpt/step_<n>.pt" | ssh olivia "cat > <that path>"`
+`ssh birget "cd $BIRGET_ROOT/train/claude && <venv python> scripts/modal_fetch.py --file <run id>/ckpt/step_<n>.pt" | ssh olivia "cat > <that path>"`
 (8.6 GB, about 15 minutes). The data order of a seed does not depend on the run's length, so the new run goes on with
 rows the model has not seen. The length of the cool-down is `decay_frac` times `total_steps` (a fixed value: give it
 on the command line for such a run).
@@ -743,7 +770,7 @@ boundaries to 4,096 tokens, self-identification removed, decontaminated against 
 held-out questions, the most verbose dropped until 200M tokens) and 10% replay of pretraining data not reached by the
 run (60% web, 20% LessWrong + Scott, 20% gpt-oss traces). Only the last assistant turn may show its reasoning (p 0.7).
 Built once by `scripts/sft_prep.py` (CPU, no torch) into `train.npz`, `val_mwdf.npz`, `val_kimi.npz`, `stats.json`:
-69,527 rows of 4,097, 403,823 documents, 233.1M trained tokens. On Olivia `/cluster/work/projects/nn12233k/wiwal2741/sft_data/mix1`,
+69,527 rows of 4,097, 403,823 documents, 233.1M trained tokens. On Olivia `$WORK/sft_data/mix1`,
 on birget `experiments/ratmodel/train/data/sft_mix1` (sha256 equal; both deleted 5 Dec 2026).
 - Documents within a row are masked (`FastModel.docs`): each starts at a 16-token chunk; the KDA kernels take reset flags
   per chunk (`rs`: state, its gradient and the conv history cut at a document's start), attention is FlashAttention-4
@@ -949,7 +976,7 @@ The step logs and the page are the record of every run. They are kept in these p
 | birget, `<root>/claude/logs/` | Deleted on 24 Dec 2026 (the user approved), after its 264 files were checked byte-identical to `run_logs/` in git. |
 | Modal, volume `moe-pretrain-runs` | For a run with `on=modal`: its original step log, output and checkpoints (`<run id>/`). Deleted on 5 Dec 2026 (the user approved) with the two old runs m1125_222458, m1126_001245 on it. |
 | VPS, `results/` and `logs/` | `results/`: the logs the page is built from, `live_runs.json` (the list of runs on the page) and each run's config copy. `logs/`: a copy of the `logs/` folders of Olivia (and of birget's, until 9 Dec). |
-| birget, `/data/students/wiwal2741/experiments/pretrain_claude_backup/` | Frozen since 9 Dec 2026 (the VPS cannot reach birget). `current/`: a copy of this whole folder then. `versions/<time>/`: the previous version of every file a backup replaced or that was removed here. |
+| birget, `$BIRGET_DATA/experiments/pretrain_claude_backup/` | Frozen since 9 Dec 2026 (the VPS cannot reach birget). `current/`: a copy of this whole folder then. `versions/<time>/`: the previous version of every file a backup replaced or that was removed here. |
 | Git, `run_logs/` | Compressed copies (`.xz`) of `results/` and `logs/` with `SHA256SUMS`, made by `scripts/pack_logs.py`; `run_logs/RUNS.md`: every run by question and where each hyperparameter of the December run comes from. |
 
 `scripts/backup.sh` copies Olivia's `logs/` here and never deletes a log. (Until birget was retired it also kept
