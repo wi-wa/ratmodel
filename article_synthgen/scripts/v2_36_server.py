@@ -13,7 +13,6 @@ import qwen_cap_run as cap
 from v2_36_inputs import RUN, ROOT, MODEL, LOCAL, save, check
 
 GPUS = (2, 3, 4, 5, 6, 7)
-cap.GPU_UUID[7] = 'GPU-2a15838d-3eec-9fcb-b1bb-eeb24fb298b6'
 PORTS = {gpu: 19440 + gpu for gpu in GPUS}
 URLS = {g: f'http://127.0.0.1:{p}/v1' for g,p in PORTS.items()}
 
@@ -30,6 +29,7 @@ async def serve(gpu):
     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
     if (RUN/'finished.json').exists():
         return
+    check(gpu in cap.GPU_UUID, 'GPU is missing from RATMODEL_GPU_UUIDS')
     used,pids = cap.inventory()[gpu]
     check(used<=128 and not pids, f'GPU {gpu} in use. No server started.')
     with socket.socket() as sock:
@@ -69,7 +69,7 @@ if __name__ == '__main__':
     os.umask(0o077)
     if len(sys.argv) == 4 and sys.argv[1] == 'worker':
         gpu = int(sys.argv[3])
-        check(gpu in GPUS, 'GPU outside article allocation')
+        check(gpu in GPUS and gpu in cap.GPU_UUID, 'GPU outside article allocation')
         cap.link_to_parent(int(sys.argv[2]))
         cap.worker(gpu, LOCAL, port=PORTS[gpu])
     else:

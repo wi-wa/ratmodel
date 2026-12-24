@@ -1,0 +1,177 @@
+{
+  "requested_completions": 45,
+  "max_output_tokens": 32000,
+  "reasoning_by_model": {
+    "upstage/solar-mini-4-5": {
+      "sent": {
+        "effort": "medium"
+      },
+      "description": "Native medium",
+      "catalog_reasoning": {
+        "mandatory": false,
+        "default_enabled": false,
+        "supported_efforts": [
+          "max",
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal",
+          "none"
+        ],
+        "default_effort": "medium"
+      },
+      "catalog_supports_structured_outputs": true,
+      "attempts": 9,
+      "validators_passed": 9,
+      "providers_reported": [
+        "Upstage"
+      ],
+      "responses_reporting_reasoning_tokens": 9,
+      "responses_with_reasoning_text": 9,
+      "cost_usd": "0.00403281",
+      "http_status_counts": {
+        "200": 9
+      }
+    },
+    "inclusionai/ling-3.0-flash": {
+      "sent": {
+        "enabled": true
+      },
+      "description": "Reasoning enabled, model default; the catalog lists no adjustable effort level",
+      "catalog_reasoning": {
+        "mandatory": false,
+        "default_enabled": true
+      },
+      "catalog_supports_structured_outputs": true,
+      "attempts": 9,
+      "validators_passed": 9,
+      "providers_reported": [
+        "Ant Digital"
+      ],
+      "responses_reporting_reasoning_tokens": 9,
+      "responses_with_reasoning_text": 9,
+      "cost_usd": "0.0012306168",
+      "http_status_counts": {
+        "200": 9
+      }
+    },
+    "z-ai/glm-5.3-flash": {
+      "sent": {
+        "effort": "high"
+      },
+      "description": "High, the middle of its three native levels (low, high, max)",
+      "catalog_reasoning": {
+        "mandatory": true,
+        "default_enabled": true,
+        "supported_efforts": [
+          "max",
+          "high",
+          "low"
+        ],
+        "default_effort": "max"
+      },
+      "catalog_supports_structured_outputs": true,
+      "attempts": 9,
+      "validators_passed": 8,
+      "providers_reported": [
+        "Relace"
+      ],
+      "responses_reporting_reasoning_tokens": 9,
+      "responses_with_reasoning_text": 9,
+      "cost_usd": "0.0028663292",
+      "http_status_counts": {
+        "200": 9
+      }
+    },
+    "qwen/qwen3.7-flash": {
+      "sent": {
+        "max_tokens": 16000
+      },
+      "description": "16,000-token reasoning budget, the OpenRouter medium equivalent",
+      "catalog_reasoning": {
+        "mandatory": false,
+        "default_enabled": true,
+        "supports_max_tokens": true
+      },
+      "catalog_supports_structured_outputs": false,
+      "attempts": 9,
+      "validators_passed": 0,
+      "providers_reported": [],
+      "responses_reporting_reasoning_tokens": 0,
+      "responses_with_reasoning_text": 0,
+      "cost_usd": "0",
+      "http_status_counts": {
+        "404": 9
+      }
+    },
+    "qwen/qwen4-35b-a3b": {
+      "sent": {
+        "effort": "high"
+      },
+      "description": "Native default high; medium is not an advertised effort.",
+      "catalog_reasoning": {
+        "mandatory": false,
+        "default_enabled": true,
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "low",
+          "none"
+        ],
+        "default_effort": "high"
+      },
+      "catalog_supports_structured_outputs": true,
+      "response_format_sent": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "article",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "max_tokens_sent": 32000,
+      "provider_routing": {
+        "require_parameters": true,
+        "allow_fallbacks": false
+      },
+      "dropped_parameters": [],
+      "attempts": 9,
+      "validators_passed": 9,
+      "providers_reported": [
+        "Venice"
+      ],
+      "responses_reporting_reasoning_tokens": 9,
+      "responses_with_reasoning_text": 9,
+      "cost_usd": "0.02733024",
+      "http_status_counts": {
+        "200": 9
+      }
+    }
+  },
+  "routing": {
+    "require_parameters": true,
+    "allow_fallbacks": false
+  },
+  "temperature_sent": false,
+  "top_p_sent": false,
+  "seed_sent": false,
+  "monetary_unit": "USD",
+  "reason_settings_note": "Wire settings and catalog capabilities are recorded. Provider processing is independently observable only to the extent returned in the raw response and token usage.",
+  "status": "complete",
+  "attempts": 45,
+  "validator_passes": 35,
+  "cost_usd_known": "0.0354599960",
+  "total_cost_usd": "0.0354599960"
+}

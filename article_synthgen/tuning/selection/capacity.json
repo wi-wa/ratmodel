@@ -1,0 +1,248 @@
+{
+  "total": {
+    "inputs": 450073,
+    "cap": 1046743,
+    "second": 0,
+    "thin": 150373
+  },
+  "document": {
+    "inputs": 130899,
+    "cap": 324773,
+    "second": 0,
+    "thin": 33962
+  },
+  "document/1500-3999/0": {
+    "inputs": 28071,
+    "cap": 84213,
+    "second": 0,
+    "thin": 0
+  },
+  "document/4000-11999/0": {
+    "inputs": 23443,
+    "cap": 70329,
+    "second": 0,
+    "thin": 0
+  },
+  "document/12000+/0": {
+    "inputs": 45423,
+    "cap": 136269,
+    "second": 0,
+    "thin": 0
+  },
+  "document/<1500/0": {
+    "inputs": 33962,
+    "cap": 33962,
+    "second": 0,
+    "thin": 33962
+  },
+  "branch": {
+    "inputs": 271684,
+    "cap": 582462,
+    "second": 0,
+    "thin": 116295
+  },
+  "branch/4000-11999/1": {
+    "inputs": 24081,
+    "cap": 72243,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/prior/1": {
+    "inputs": 164510,
+    "cap": 346734,
+    "second": 0,
+    "thin": 73398
+  },
+  "branch/ratio/1to4": {
+    "inputs": 85148,
+    "cap": 200986,
+    "second": 0,
+    "thin": 27229
+  },
+  "branch/1500-3999/1": {
+    "inputs": 64527,
+    "cap": 193581,
+    "second": 0,
+    "thin": 0
+  },
+  "synthesis": {
+    "inputs": 1365,
+    "cap": 1365,
+    "second": 0,
+    "thin": 0
+  },
+  "synthesis/4000-11999/0": {
+    "inputs": 504,
+    "cap": 504,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/<1500/1": {
+    "inputs": 73398,
+    "cap": 73398,
+    "second": 0,
+    "thin": 73398
+  },
+  "standalone": {
+    "inputs": 38361,
+    "cap": 115083,
+    "second": 0,
+    "thin": 0
+  },
+  "standalone/1500-3999/1": {
+    "inputs": 14687,
+    "cap": 44061,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/ratio/4to10": {
+    "inputs": 70483,
+    "cap": 159671,
+    "second": 0,
+    "thin": 25889
+  },
+  "synthesis/12000+/0": {
+    "inputs": 568,
+    "cap": 568,
+    "second": 0,
+    "thin": 0
+  },
+  "tail": {
+    "inputs": 6555,
+    "cap": 19433,
+    "second": 0,
+    "thin": 116
+  },
+  "tail/<1500/1": {
+    "inputs": 116,
+    "cap": 116,
+    "second": 0,
+    "thin": 116
+  },
+  "shortform": {
+    "inputs": 1209,
+    "cap": 3627,
+    "second": 0,
+    "thin": 0
+  },
+  "shortform/1500-3999/0": {
+    "inputs": 1074,
+    "cap": 3222,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/ratio/under1": {
+    "inputs": 64211,
+    "cap": 165729,
+    "second": 0,
+    "thin": 13452
+  },
+  "synthesis/1500-3999/0": {
+    "inputs": 293,
+    "cap": 293,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/1500-3999/0": {
+    "inputs": 41630,
+    "cap": 124890,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/prior/0": {
+    "inputs": 107174,
+    "cap": 235728,
+    "second": 0,
+    "thin": 42897
+  },
+  "branch/ratio/10plus": {
+    "inputs": 51842,
+    "cap": 56076,
+    "second": 0,
+    "thin": 49725
+  },
+  "branch/4000-11999/0": {
+    "inputs": 19457,
+    "cap": 58371,
+    "second": 0,
+    "thin": 0
+  },
+  "tail/4000-11999/1": {
+    "inputs": 1015,
+    "cap": 3045,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/<1500/0": {
+    "inputs": 42897,
+    "cap": 42897,
+    "second": 0,
+    "thin": 42897
+  },
+  "standalone/1500-3999/0": {
+    "inputs": 19339,
+    "cap": 58017,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/12000+/1": {
+    "inputs": 2504,
+    "cap": 7512,
+    "second": 0,
+    "thin": 0
+  },
+  "tail/12000+/1": {
+    "inputs": 5051,
+    "cap": 15153,
+    "second": 0,
+    "thin": 0
+  },
+  "tail/1500-3999/1": {
+    "inputs": 373,
+    "cap": 1119,
+    "second": 0,
+    "thin": 0
+  },
+  "branch/12000+/0": {
+    "inputs": 3190,
+    "cap": 9570,
+    "second": 0,
+    "thin": 0
+  },
+  "standalone/4000-11999/1": {
+    "inputs": 1818,
+    "cap": 5454,
+    "second": 0,
+    "thin": 0
+  },
+  "standalone/4000-11999/0": {
+    "inputs": 2350,
+    "cap": 7050,
+    "second": 0,
+    "thin": 0
+  },
+  "standalone/12000+/0": {
+    "inputs": 112,
+    "cap": 336,
+    "second": 0,
+    "thin": 0
+  },
+  "standalone/12000+/1": {
+    "inputs": 55,
+    "cap": 165,
+    "second": 0,
+    "thin": 0
+  },
+  "shortform/4000-11999/0": {
+    "inputs": 123,
+    "cap": 369,
+    "second": 0,
+    "thin": 0
+  },
+  "shortform/12000+/0": {
+    "inputs": 12,
+    "cap": 36,
+    "second": 0,
+    "thin": 0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "python": "3.12.11",
+  "vllm": "0.35.0rc1.dev267+g937ab3837",
+  "vllm_commit": "937ab3837e9b19af5e79681c800e3c2edd3920e5",
+  "humming_kernels": "0.1.20",
+  "torch": "2.14.0",
+  "cuda": "13.0",
+  "gcc": 13,
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "model_index_sha256": "2b2c439ee21216b63d9fb49fe214c37f527077f4b40454a34c6e87ced12c0d28",
+  "tokenizer": "Qwen/Qwen4-35B-A3B",
+  "tokenizer_revision": "849378c8db0d4537b7c6731738147378729d8920",
+  "tokenizer_compat_sha256": {
+    "chat_template.jinja": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0",
+    "merges.txt": "c816d8f77053cf52c4e3f7eca130460b3f6cc72c1eac31bb0251db38a86a75dd",
+    "tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+    "tokenizer_config.json": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9",
+    "vocab.json": "af00aa80af1c7596b813f6f4123ffc70791aeafcf903f66dc5506cf8d93b7b42"
+  }
+}

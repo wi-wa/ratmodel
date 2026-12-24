@@ -72,7 +72,10 @@ class Store(ExitStack):
         check(len(self.parents)==EXPECTED,'Duplicate or missing parents')
         self.db = db = sqlite3.connect(root/'ledger.sqlite', timeout=60)
         self.callback(db.close)
-        self.prior = sqlite3.connect(f'file:{PILOT}/prior.sqlite?mode=ro&immutable=1',uri=True)
+        prior = root/'original.sqlite'
+        if not prior.is_file():
+            prior = PILOT/'prior.sqlite'
+        self.prior = sqlite3.connect(prior.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
         self.callback(self.prior.close)
         db.executescript(SCHEMA)
         with db:

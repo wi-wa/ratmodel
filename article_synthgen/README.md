@@ -1,5 +1,7 @@
 # Ratmodel synthetic articles
 
+For a fresh checkout, follow [the 36-visit generation guide](GENERATION.md). The historical machine paths and archive references below describe earlier runs. [Release checks](scripts/hf_export/README.md) cover the public articles and dialogues.
+
 ## Birget layout · 18 December 2026
 
 The project lives at /data/students/wiwal2741/experiments/ratmodel/synthetic_articles. The previous synthgen path is a compatibility symlink. Raw data and acquisition are in ../data_collection. The local raw_data link reads the frozen V1 JSONL files there. The 1,299,800 saved articles and 22,738 dialogues in outputs/corpus are final. No production generation is running. The V2 expansion is staged separately and must use the history index to exclude prior inputs. The project move left the production ledger, configuration and exports byte-identical. All 46 tests passed.

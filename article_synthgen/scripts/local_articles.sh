@@ -2,10 +2,16 @@
 # Birget. Run from / with a non-login shell. Bind only the local filesystems.
 set -eu
 umask 077
+repo=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 cd /
-userdir=/data/students/wiwal2741
-repo=$userdir/experiments/ratmodel/synthetic_articles
-exec /usr/bin/env -i HOME="$userdir/home" USER=wiwal2741 LOGNAME=wiwal2741 \
+system=${RATMODEL_SYSTEM_ROOT:?Set RATMODEL_SYSTEM_ROOT to a local directory under /data}
+case "$repo" in /data/*) ;; *) echo "Use a local /data checkout" >&2; exit 2 ;; esac
+case "$system" in /data/*) ;; *) echo "Use a local /data system root" >&2; exit 2 ;; esac
+exec /usr/bin/env -i HOME="${RATMODEL_LOCAL_HOME:-$system/home}" USER="${USER:-$(id -u)}" LOGNAME="${USER:-$(id -u)}" \
+    RATMODEL_SYSTEM_ROOT="$system" RATMODEL_GPU_UUIDS="${RATMODEL_GPU_UUIDS-}" \
+    RATMODEL_MODEL_ROOT="${RATMODEL_MODEL_ROOT:-$system/models}" \
+    P="${RATMODEL_VENV:-$system/venvs/ratsynth-qwen4-vllm}/bin/python" \
+    CC="${CC:-gcc-13}" CXX="${CXX:-g++-13}" CUDA_HOME="${CUDA_HOME:-/usr/local/cuda-13.0}" \
     SHELL=/bin/bash PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=C LC_ALL=C TZ=Europe/Oslo \
     TERM=xterm-256color PYTHONUTF8=1 PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     /usr/bin/bwrap --unshare-user \
@@ -19,10 +25,9 @@ exec /usr/bin/env -i HOME="$userdir/home" USER=wiwal2741 LOGNAME=wiwal2741 \
             echo "Unexpected network filesystem or automounter in the private namespace" >&2
             exit 1
         fi
-        source /data/students/wiwal2741/system/env.sh
+        if [[ -z "$RATMODEL_GPU_UUIDS" ]]; then unset RATMODEL_GPU_UUIDS; fi
         export PYTHONPATH=$PWD/scripts
-        export P=/data/students/wiwal2741/system/venvs/ratsynth-qwen4-vllm/bin/python
-        socket=/data/students/wiwal2741/system/tmp/ratmodel-articles-local.sock
+        socket=$RATMODEL_SYSTEM_ROOT/tmp/ratmodel-articles-local.sock
         mux=(/usr/bin/tmux -S "$socket" -f /dev/null)
         case "${1-}" in
             sessions) exec "${mux[@]}" list-sessions ;;
@@ -34,5 +39,6 @@ exec /usr/bin/env -i HOME="$userdir/home" USER=wiwal2741 LOGNAME=wiwal2741 \
             run) shift; exec "$@" ;;
             *) echo "Expected a specific article session, sessions, or run COMMAND" >&2; exit 2 ;;
         esac
-        exec "${mux[@]}" new-session -d -s "$1" -c "$PWD" "umask 077; exec $P -u scripts/$cmd >>outputs/$log 2>&1"
+        printf -v python_cmd "%q" "$P"
+        exec "${mux[@]}" new-session -d -s "$1" -c "$PWD" "umask 077; exec $python_cmd -u scripts/$cmd >>outputs/$log 2>&1"
     ' local-articles "$@"

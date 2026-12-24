@@ -16,8 +16,7 @@ V=COL/'corpus_v2/20261218-r2'
 B=ROOT/'outputs/qwen4-v2-36'
 D=ROOT/'outputs/qwen4-2x-continue'
 H=ROOT/'outputs/hf-ratmodel-20261221'
-READY=j.loads((V/'READY.json').read_bytes())
-V1=j.loads((COL/'manifests/v1.json').read_bytes())
+READY = V1 = None  # Only the legacy source exporter needs the collection snapshot.
 SIZE=256*1024*1024
 COLLECTION={'scott_squid314':'https://squid314.livejournal.com/','unsong':'https://unsongbook.com/',
             'acx_guest':'https://www.astralcodexten.com/','scott_acx':'https://www.astralcodexten.com/',
@@ -227,7 +226,14 @@ def articles(run,base=None):
 if __name__=='__main__':
     os.umask(0o077)
     command=sys.argv[1]
-    if command=='raw':raw()
+    if command=='qwen4-2x-continue':
+        import argparse
+        from export_continuation import arguments, export
+        export(arguments(argparse.ArgumentParser()).parse_args(sys.argv[2:]))
+    elif command=='raw':
+        READY=j.loads((V/'READY.json').read_bytes())
+        V1=j.loads((COL/'manifests/v1.json').read_bytes())
+        raw()
     elif command in ('original','high-yield'):articles(command)
     elif command.startswith('update-'):articles(command,sys.argv[2])
     else:raise ValueError(command)

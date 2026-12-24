@@ -1,0 +1,134 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "served_as": "qwen4-local",
+  "matched_nine_per_reasoning_mode": {
+    "off": {
+      "valid": 9,
+      "attempts": 9
+    },
+    "high": {
+      "valid": 9,
+      "attempts": 9
+    }
+  },
+  "workers": [
+    {
+      "max_model_len": 65536,
+      "observed_completions_over_20000_tokens": 29
+    },
+    {
+      "max_model_len": 65536,
+      "observed_completions_over_20000_tokens": 17
+    },
+    {
+      "max_model_len": 65536,
+      "observed_completions_over_20000_tokens": 16
+    },
+    {
+      "max_model_len": 65536,
+      "observed_completions_over_20000_tokens": 7
+    }
+  ],
+  "real_articles": {
+    "off": {
+      "mode": "off",
+      "client_concurrency": 960,
+      "sources": 31,
+      "attempts": 960,
+      "valid": 959,
+      "wall_seconds": 172.52256908704294,
+      "verified_completion_tokens": 2093942,
+      "valid_article_text_tokens": 2053531,
+      "reasoning_tokens": 0,
+      "prompt_tokens": 5362448,
+      "completion_tokens_s": 12137.206228035833,
+      "article_text_tokens_s": 11902.970207706161,
+      "valid_articles_hour": 20011.294859967904,
+      "median_valid_article_tokens": 2100,
+      "mean_gpu_utilization_pct": [
+        98.85057471264368,
+        89.65517241379311,
+        90.80459770114942,
+        90.44827586206897
+      ],
+      "best_30s_delivered_tps": 21715.6,
+      "best_60s_delivered_tps": 21307.7,
+      "with_reasoning_text": 0,
+      "failures": {
+        "Expected nonempty article text": 1
+      },
+      "prompt_cache_hit_fraction": 0.5165640767052659,
+      "cache_preemptions": 0.0,
+      "best_minute": {
+        "start_s": 48,
+        "end_s": 108,
+        "delivered_ids": 1278462,
+        "completed_responses": 147,
+        "gpu_util_pct": 100,
+        "minimum_tps_from_valid_responses": 21307.6
+      },
+      "completed_streams_at_least_16384": 0,
+      "projection_days_853k_four_gpus": 1.7760803044168263,
+      "projection_days_853k_three_gpus_if_linear": 2.3681070725557682
+    },
+    "high": {
+      "mode": "high",
+      "client_concurrency": 768,
+      "sources": 31,
+      "attempts": 960,
+      "valid": 951,
+      "wall_seconds": 1098.2258086329675,
+      "verified_completion_tokens": 11846707,
+      "valid_article_text_tokens": 2701473,
+      "reasoning_tokens": 9070121,
+      "prompt_tokens": 5361488,
+      "completion_tokens_s": 10787.132215319507,
+      "article_text_tokens_s": 2459.852043873106,
+      "valid_articles_hour": 3117.3916812805332,
+      "median_valid_article_tokens": 2728,
+      "mean_gpu_utilization_pct": [
+        99.43875685557587,
+        92.85740402193784,
+        87.17550274223035,
+        85.79707495429616
+      ],
+      "best_30s_delivered_tps": 19269.066666666666,
+      "best_60s_delivered_tps": 19229.6,
+      "with_reasoning_text": 946,
+      "failures": {
+        "Expecting value: line 1 column 1 (char 0)": 2,
+        "finish=length": 5,
+        "Article body under 1000 characters": 1,
+        "Nested JSON in place of article prose": 1
+      },
+      "prompt_cache_hit_fraction": 0.35005207509557046,
+      "cache_preemptions": 1000.0,
+      "best_minute": {
+        "start_s": 45,
+        "end_s": 105,
+        "delivered_ids": 1153776,
+        "completed_responses": 0,
+        "gpu_util_pct": 100,
+        "minimum_tps_from_valid_responses": 16144.95
+      },
+      "completed_streams_at_least_16384": 113,
+      "projection_days_853k_four_gpus": 11.401091136570683,
+      "projection_days_853k_three_gpus_if_linear": 15.20145484876091
+    }
+  },
+  "verified_worker_settings": {
+    "dtype": "bfloat16",
+    "kv-cache-dtype": "fp8_e4m3",
+    "mamba-ssm-cache-dtype": "bfloat16",
+    "moe-backend": "humming",
+    "max-num-seqs": "640",
+    "max-num-batched-tokens": "4096",
+    "gpu-memory-utilization": "0.97",
+    "stream-interval": "8",
+    "attention-config": "{\"indexer_kv_dtype\":\"bf16\"}",
+    "engram-config": "{\"cpu_offload\": true}"
+  },
+  "runtime": "vLLM 0.35.0rc1.dev267+g937ab3837",
+  "worker_count": 4
+}

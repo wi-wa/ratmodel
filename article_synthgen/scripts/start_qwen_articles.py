@@ -3,12 +3,14 @@ import argparse
 import json
 from pathlib import Path
 import re
+import os
+import sys
 import shlex
 import subprocess
 
-ROOT = '/data/students/wiwal2741/experiments/ratsynth/synthgen'
-ENGINE = ROOT+'/outputs/model-test-2026-12-local/engines'
-PYTHON = '/data/students/wiwal2741/system/venvs/ratsynth-qwen4-vllm/bin/python'
+ROOT = os.environ.get('RATMODEL_REMOTE_ARTICLES', str(Path(__file__).resolve().parents[1]))
+ENGINE = ROOT+'/engines'
+PYTHON = os.environ.get('RATMODEL_REMOTE_PYTHON', sys.executable)
 RUN = 'qwen4-articles-947620'
 
 

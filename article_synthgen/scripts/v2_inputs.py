@@ -13,11 +13,14 @@ import numpy as np
 import orjson
 import tiktoken
 
+from pathlib import Path
 from v2_prior import V2, RUN, ROOT
 
-TRAIN = ROOT.parent / 'train/data/mix_v3_tok32k'
+RESTORED = ROOT / 'outputs/mix_v3_tok32k'
+TRAIN = Path(os.environ.get('RATMODEL_VALIDATION', RESTORED if RESTORED.exists() else
+                            ROOT.parent / 'train/data/mix_v3_tok32k'))
 TARGET = 4_724_997_234
-DATA_PY = '/data/students/wiwal2741/system/venvs/ratmodel-data/bin/python'
+DATA_PY = os.environ.get('RATMODEL_DATA_PYTHON', 'python3')
 WORD = re.compile('[a-z0-9]+')
 EMAIL = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}')
 PHONE = re.compile(r'(?<!\d)\+\d{1,3}[ -](?:\d[ ()-]*){8,13}\d\b')
@@ -44,18 +47,33 @@ def grams(text):
         yield ' '.join(words[i:i+13])
 
 
-@lru_cache
-def validation():
-    enc = encoder()
+class FrozenGrams(frozenset):
+    """Test the same lowercase ASCII 13-word grams without distributing validation text."""
+    def isdisjoint(self, words):
+        return super().isdisjoint(hashlib.sha256(w.encode('ascii')).digest() for w in words)
+
+
+def load_validation(folder, enc):
+    frozen = folder/'heldout-13grams.sha256.bin'
+    if frozen.is_file():
+        data = frozen.read_bytes()
+        if hashlib.sha256(data).hexdigest() != '2247d74b724de2f1cae088a2ac475fab58e44f11acae086ab8e7027f4a2c254a':
+            raise ValueError('Changed validation fingerprints')
+        return FrozenGrams(data[i:i+32] for i in range(0, len(data), 32))
     result = set()
     for name in ['lesswrong','scott']:
-        tok = np.fromfile(TRAIN/f'val_{name}_tokens.bin',dtype='<u2')
-        offsets = np.load(TRAIN/f'val_{name}_offsets.npy')
+        tok = np.fromfile(folder/f'val_{name}_tokens.bin',dtype='<u2')
+        offsets = np.load(folder/f'val_{name}_offsets.npy')
         for start,end in zip(offsets, offsets[1:]):
             part = tok[start:end]
             result.update(grams(enc.decode(part[part<32759].tolist())))
     assert len(result)>10000
     return result
+
+
+@lru_cache
+def validation():
+    return load_validation(TRAIN, encoder())
 
 
 def overlaps(text):

@@ -11,6 +11,7 @@ import orjson
 DATASET = "Ambulare/ratmodel"
 BASE = "398106d60f5546eadf243a42058cdc0bf6002be0"
 REVIEWED = "qwen4-2x-continue"
+OPTIONAL_GROUP = "articles_unaudited"
 
 
 class Dataset:
@@ -50,16 +51,23 @@ class Dataset:
                 time.sleep(2 ** attempt)
 
     def paths(self, group, include_reviewed=False):
+        # Keep the two incompatible schemas in separate physical collections.
         paths = sorted(p for p in self.files if p.startswith(f"data/{group}/")
                        and p.endswith(".jsonl") and
-                       (include_reviewed or not Path(p).name.startswith(REVIEWED + "-")))
+                       (group != "articles" or not Path(p).name.startswith(REVIEWED + "-")))
+        if group == "articles" and include_reviewed:
+            paths.extend(p for p in self.paths(OPTIONAL_GROUP)
+                         if Path(p).name.startswith(REVIEWED + "-"))
         if not paths:
             raise FileNotFoundError(f"No JSONL shards under data/{group}/")
         return paths
 
     def shards(self, group, include_reviewed=False):
+        yield from self.fetch(self.paths(group, include_reviewed))
+
+    def fetch(self, names):
         # Bound the number of prefetched shards even when the CPU is slower than the network.
-        paths = iter(self.paths(group, include_reviewed))
+        paths = iter(names)
         with ThreadPoolExecutor(self.workers) as pool:
             pending = deque()
             for path in paths:

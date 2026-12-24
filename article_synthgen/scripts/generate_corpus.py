@@ -83,63 +83,67 @@ def dialogue_turn_bounds(record):
 
 
 def eligible_records(path, templates, contexts, kinds, chain_index=0):
-    source = path.stem
-    candidates = []
     with path.open('rb') as f:
-        while True:
-            offset = f.tell()
-            line = f.readline()
-            if not line: break
-            row = json.loads(line)
-            candidates.append((digest('paired-corpus-v1',source,row['id']),offset))
-        rank = 0
-        seen = set()
-        for _,offset in sorted(candidates):
-            f.seek(offset)
-            row = json.loads(f.readline())
-            if row['id'] in seen:
-                continue
-            title, body = row['title'],row['body']
-            family = category(source,row)
-            fiction = family!='nonfiction'
-            if re.search(r"nuclear weapons|incident investigation report|cyber special operations|biology RCT|medication megadoses|progesterone megadoses|SHADE-Arena|criminal scam operation",title,re.I): continue
-            if re.search(r'working exploits|smart contract exploits|attempted exploits|how would you take over Rome|atomic bomb considered as|universal jailbreaks|many-shot jailbreaking', title, re.I): continue
-            if title in {"AI Impacts Wiki","Another (outer) alignment failure story"} or title.isdigit(): continue
-            if len(body.strip())<500 or row['metadata'].get('deleted') or row['metadata'].get('retracted'): continue
-            if fiction and (len(body)<1200 or re.match(r"^(?:preface|author[’']?s|postscript|table of contents|copyright|front matter|acknowledg)",title,re.I)): continue
-            if source=='unsong' and row['metadata'].get('kind')=='companion': continue
-            if re.search(r'^(?:references|bibliography|cover|contents|title page)$',title,re.I): continue
-            limit = 24000 if fiction else 74000
-            end = len(body)
-            if end>limit:
-                # Keep the opening coherent, stopping at a paragraph or sentence when possible.
-                end = max(body.rfind('\n\n',limit*3//4,limit),body.rfind('. ',limit*3//4,limit))
-                if end<0: end=body.rfind(' ',limit*3//4,limit)
-                end = limit if end<0 else end+1
-            if chain_index and not row['comments']:
-                continue
-            chain = next(islice(discussion_chains(row), chain_index, None), [])
-            if row['comments'] and not chain: continue
-            user = {'title':title,'body':body[:end]}
-            if end<len(body): user['excerpt']=True
-            if chain: user['comments']=[c['body'] for c in chain]
-            user_text = json.dumps(user,ensure_ascii=False,indent=2)
-            if AVOID.search(user_text): continue
-            prompts = {}
-            for kind in kinds:
-                template = templates[('fiction_' if fiction else '')+kind]
-                if fiction:
-                    context = contexts[family]
-                    if isinstance(context, dict):
-                        context = context[kind]
-                    template = template.replace('{context}', context)
-                prompts[kind] = template
-            rank += 1
-            seen.add(row['id'])
-            yield dict(source=source,rank=rank,record_id=row['id'],title=title,
-                              post_idx=row['metadata'].get('post_idx'),comment_idx=chain[-1].get('comment_idx') if chain else None,
-                              comment_ids=[c['id'] for c in chain],generation_idx=1,category=family,
-                              body_span=[0,end],raw_body_chars=len(body),user_input=user_text,system_prompts=prompts)
+        yield from eligible_stream(f, path.stem, templates, contexts, kinds, chain_index)
+
+
+def eligible_stream(f, source, templates, contexts, kinds, chain_index=0):
+    """Read the same selector from a seekable JSONL file or a public snapshot in memory."""
+    candidates = []
+    while True:
+        offset = f.tell()
+        line = f.readline()
+        if not line: break
+        row = json.loads(line)
+        candidates.append((digest('paired-corpus-v1',source,row['id']),offset))
+    rank = 0
+    seen = set()
+    for _,offset in sorted(candidates):
+        f.seek(offset)
+        row = json.loads(f.readline())
+        if row['id'] in seen:
+            continue
+        title, body = row['title'],row['body']
+        family = category(source,row)
+        fiction = family!='nonfiction'
+        if re.search(r"nuclear weapons|incident investigation report|cyber special operations|biology RCT|medication megadoses|progesterone megadoses|SHADE-Arena|criminal scam operation",title,re.I): continue
+        if re.search(r'working exploits|smart contract exploits|attempted exploits|how would you take over Rome|atomic bomb considered as|universal jailbreaks|many-shot jailbreaking', title, re.I): continue
+        if title in {"AI Impacts Wiki","Another (outer) alignment failure story"} or title.isdigit(): continue
+        if len(body.strip())<500 or row['metadata'].get('deleted') or row['metadata'].get('retracted'): continue
+        if fiction and (len(body)<1200 or re.match(r"^(?:preface|author[’']?s|postscript|table of contents|copyright|front matter|acknowledg)",title,re.I)): continue
+        if source=='unsong' and row['metadata'].get('kind')=='companion': continue
+        if re.search(r'^(?:references|bibliography|cover|contents|title page)$',title,re.I): continue
+        limit = 24000 if fiction else 74000
+        end = len(body)
+        if end>limit:
+            # Keep the opening coherent, stopping at a paragraph or sentence when possible.
+            end = max(body.rfind('\n\n',limit*3//4,limit),body.rfind('. ',limit*3//4,limit))
+            if end<0: end=body.rfind(' ',limit*3//4,limit)
+            end = limit if end<0 else end+1
+        if chain_index and not row['comments']:
+            continue
+        chain = next(islice(discussion_chains(row), chain_index, None), [])
+        if row['comments'] and not chain: continue
+        user = {'title':title,'body':body[:end]}
+        if end<len(body): user['excerpt']=True
+        if chain: user['comments']=[c['body'] for c in chain]
+        user_text = json.dumps(user,ensure_ascii=False,indent=2)
+        if AVOID.search(user_text): continue
+        prompts = {}
+        for kind in kinds:
+            template = templates[('fiction_' if fiction else '')+kind]
+            if fiction:
+                context = contexts[family]
+                if isinstance(context, dict):
+                    context = context[kind]
+                template = template.replace('{context}', context)
+            prompts[kind] = template
+        rank += 1
+        seen.add(row['id'])
+        yield dict(source=source,rank=rank,record_id=row['id'],title=title,
+                          post_idx=row['metadata'].get('post_idx'),comment_idx=chain[-1].get('comment_idx') if chain else None,
+                          comment_ids=[c['id'] for c in chain],generation_idx=1,category=family,
+                          body_span=[0,end],raw_body_chars=len(body),user_input=user_text,system_prompts=prompts)
 
 
 def record_visits(path, weight, templates, contexts, kinds):

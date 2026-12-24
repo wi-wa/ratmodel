@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "generation/qwen4-v2-36/counts.jsonl.xz",
+      "bytes": 3781248,
+      "sha256": "b7e95d5fc1dbb67b50584fcb9de6869a002a3277f29abc02d168004a3b9c4538",
+      "rows": 113
+    },
+    {
+      "path": "generation/qwen4-v2-36/heldout-13grams.sha256.bin",
+      "bytes": 7420672,
+      "sha256": "2247d74b724de2f1cae088a2ac475fab58e44f11acae086ab8e7027f4a2c254a",
+      "rows": 231896
+    }
+  ]
+}

@@ -24,7 +24,15 @@ def verify(db,limit):
     data = db.execute('''SELECT jobs.* FROM jobs LEFT JOIN outbox ON id=job
         WHERE job IS NULL AND tokens IS NOT NULL ORDER BY id DESC LIMIT ?''',(limit,)).fetchall()
     targets = {r['parent'] for r in data}
-    meta = {r['canonical_id']:r for r in rows('records.jsonl') if r['canonical_id'] in targets}
+    # The public restore compares every source file and the ordered index with the
+    # checked-in manifest. Historical runs can additionally revisit local raw rows.
+    restored = (RUN/'original.sqlite').is_file()
+    if restored:
+        reference = RUN.parents[1]/'generation_records/high_yield/manifest.json'
+        check((RUN/'manifest.json').read_bytes() == reference.read_bytes(), 'Changed frozen manifest')
+        meta = {}
+    else:
+        meta = {r['canonical_id']:r for r in rows('records.jsonl') if r['canonical_id'] in targets}
     seen = set()
     total = 0
     with ExitStack() as stack:
@@ -61,6 +69,9 @@ def verify(db,limit):
             if cid in seen:
                 continue
             seen.add(cid)
+            if restored:
+                check(original['record_id'] == cid and original['source'] == source, 'Source mismatch')
+                continue
             m = meta[cid]
             row = read(V2/'sources'/f'{source}.jsonl',m['offset'],m['bytes'])
             check(row['id']==cid and not m['prior_articles'] and not m['excluded']

@@ -1,0 +1,64 @@
+{
+  "time": 1797642199.3501663,
+  "phase": "independent review pending",
+  "target": 4724997234,
+  "training_tokens": 0,
+  "provisional": 458,
+  "rejected": 1857,
+  "totals": {
+    "baseline_valid": 199,
+    "baseline_pass": 27,
+    "provisional_tokens": 821321,
+    "focused_tokens": 542792,
+    "detailed_tokens": 228138,
+    "synthesis_tokens": 50391
+  },
+  "per_kind": {
+    "branch": {
+      "valid": 720,
+      "pass": 75,
+      "tokens": 124365
+    },
+    "document": {
+      "valid": 968,
+      "pass": 274,
+      "tokens": 481696
+    },
+    "reserve": {
+      "valid": 110,
+      "pass": 12,
+      "tokens": 19839
+    },
+    "sibling": {
+      "valid": 114,
+      "pass": 13,
+      "tokens": 24403
+    },
+    "single": {
+      "valid": 152,
+      "pass": 27,
+      "tokens": 51276
+    },
+    "synthesis": {
+      "valid": 60,
+      "pass": 20,
+      "tokens": 50391
+    },
+    "tail": {
+      "valid": 191,
+      "pass": 37,
+      "tokens": 69351
+    }
+  },
+  "blind_sample": 500,
+  "completed": {
+    "plan": 2884,
+    "baseline": 199,
+    "write": 2315,
+    "write_failed": 12,
+    "plan_failed": 15,
+    "baseline_failed": 1,
+    "review": 2505,
+    "review_failed": 9
+  }
+}

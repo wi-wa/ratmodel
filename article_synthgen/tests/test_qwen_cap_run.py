@@ -125,7 +125,8 @@ class CapRunTest(unittest.TestCase):
                 return process
             async def ready(session, gpu, proc, cfg, run):
                 return proc.returncode != fleet.BUSY
-            with patch.object(fleet, 'FOLDER', folder), patch.object(fleet, 'available_after_dependency',
+            with patch.object(fleet, 'GPU_UUID', dict.fromkeys(range(1, 7))), patch.object(
+                    fleet, 'FOLDER', folder), patch.object(fleet, 'available_after_dependency',
                     AsyncMock(return_value=[1,2,3,4,5,6])), patch.object(fleet, 'spawn', spawn), patch.object(
                     fleet, 'ready', ready), patch.object(fleet, 'gateway', return_value=AsyncMock()), patch.object(
                     web, 'TCPSite', return_value=AsyncMock()):

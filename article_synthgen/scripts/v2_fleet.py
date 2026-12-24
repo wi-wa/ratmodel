@@ -14,8 +14,6 @@ import qwen_cap_run as cap
 from qwen_articles import check_endpoint
 from v2_prior import RUN, ROOT
 
-cap.GPU_UUID.update({0:'GPU-67a6652b-4444-fac9-c6c7-bc58778fad24',
-                     7:'GPU-2a15838d-3eec-9fcb-b1bb-eeb24fb298b6'})
 CANDIDATES = (4,0,5,2,6,7)
 CFG = json.loads((ROOT/'configs/config.json').read_bytes())
 PORT = 19340

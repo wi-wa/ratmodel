@@ -1,0 +1,360 @@
+{
+  "parity": [
+    {
+      "bv": 2,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 2,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 2,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 2,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 4,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 4,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 4,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 4,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 8,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 8,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 8,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 8,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 16,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 16,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 16,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 16,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 32,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 32,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 32,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 32,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 64,
+      "warps": 1,
+      "state_equal": true,
+      "output_equal": true
+    },
+    {
+      "bv": 64,
+      "warps": 2,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 64,
+      "warps": 4,
+      "state_equal": false,
+      "output_equal": false
+    },
+    {
+      "bv": 64,
+      "warps": 8,
+      "state_equal": false,
+      "output_equal": false
+    }
+  ],
+  "by_batch": {
+    "128": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "ms": 0.32870399951934814
+      },
+      {
+        "bv": 4,
+        "warps": 1,
+        "ms": 0.33420801162719727
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "ms": 0.33612799644470215
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "ms": 0.33715200424194336
+      },
+      {
+        "bv": 2,
+        "warps": 1,
+        "ms": 0.3567360043525696
+      },
+      {
+        "bv": 64,
+        "warps": 1,
+        "ms": 0.4403199851512909
+      }
+    ],
+    "256": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "ms": 0.643455982208252
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "ms": 0.650879979133606
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "ms": 0.6581760048866272
+      },
+      {
+        "bv": 4,
+        "warps": 1,
+        "ms": 0.6584320068359375
+      },
+      {
+        "bv": 2,
+        "warps": 1,
+        "ms": 0.7023360133171082
+      },
+      {
+        "bv": 64,
+        "warps": 1,
+        "ms": 0.8499199748039246
+      }
+    ],
+    "384": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "ms": 0.9607679843902588
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "ms": 0.9698560237884521
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "ms": 0.9734399914741516
+      },
+      {
+        "bv": 4,
+        "warps": 1,
+        "ms": 0.9795839786529541
+      },
+      {
+        "bv": 2,
+        "warps": 1,
+        "ms": 1.0250240564346313
+      },
+      {
+        "bv": 64,
+        "warps": 1,
+        "ms": 1.267840027809143
+      }
+    ],
+    "512": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "ms": 1.2773120403289795
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "ms": 1.2893439531326294
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "ms": 1.2930560111999512
+      },
+      {
+        "bv": 4,
+        "warps": 1,
+        "ms": 1.3034240007400513
+      },
+      {
+        "bv": 2,
+        "warps": 1,
+        "ms": 1.363968014717102
+      },
+      {
+        "bv": 64,
+        "warps": 1,
+        "ms": 1.6851199865341187
+      }
+    ]
+  },
+  "large_batch_parity": {
+    "128": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 4,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      }
+    ],
+    "256": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      }
+    ],
+    "384": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      }
+    ],
+    "512": [
+      {
+        "bv": 8,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 32,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      },
+      {
+        "bv": 16,
+        "warps": 1,
+        "state_equal": true,
+        "output_equal": true
+      }
+    ]
+  }
+}

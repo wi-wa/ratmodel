@@ -1,0 +1,72 @@
+{
+  "before_isolation": "2026-12-20T21:06:06.186091",
+  "new": {
+    "1": {
+      "hours": 1.0007565499014324,
+      "saved": 9975,
+      "failed": 77,
+      "saved_per_hour": 9967.459119785395,
+      "training_text_tokens_per_hour": 15879376.459304905,
+      "output_tokens_per_hour": 18081170.692095112,
+      "avg_running": 251.59428571428572,
+      "preemptions": 0.0,
+      "cache_hit_fraction": 0.5221877855210592
+    },
+    "6": {
+      "hours": 5.999233578311072,
+      "saved": 59944,
+      "failed": 440,
+      "saved_per_hour": 9991.943006972511,
+      "training_text_tokens_per_hour": 15890489.302608198,
+      "output_tokens_per_hour": 18092696.2724724,
+      "avg_running": 251.57348013403544,
+      "preemptions": 0.0,
+      "cache_hit_fraction": 0.5260920653465668,
+      "saved_article_text_tokens": 95330757,
+      "saved_completion_tokens": 105880901,
+      "saved_completion_tokens_per_hour": 17649071.27183536,
+      "completed_success_fraction": 0.9927133015368309,
+      "length_failures": 74
+    },
+    "12": {
+      "hours": 12.000740595327484,
+      "saved": 117451,
+      "failed": 811,
+      "saved_per_hour": 9786.979317403946,
+      "training_text_tokens_per_hour": 15800801.08337893,
+      "output_tokens_per_hour": 17901366.027663697,
+      "avg_running": 251.59635666347074,
+      "preemptions": 0.0,
+      "cache_hit_fraction": 0.6147535357244405
+    },
+    "24": {
+      "hours": 23.72593381139967,
+      "saved": 219980,
+      "failed": 1461,
+      "saved_per_hour": 9271.710936591484,
+      "training_text_tokens_per_hour": 15545910.560653327,
+      "output_tokens_per_hour": 17559275.319221787,
+      "avg_running": 251.5021271423362,
+      "preemptions": 0.0,
+      "cache_hit_fraction": 0.7070790799479613
+    }
+  },
+  "historical": {
+    "hours": 6.953574365000532,
+    "gpus": 6,
+    "article_count": 352180,
+    "output_tokens_per_hour": 101638928.8302299,
+    "sample_n": 4096,
+    "random_seed": 20261220,
+    "sample_mean": 1800.7568359375,
+    "sample_mean_se": 7.606691241820391,
+    "sample_method": "Uniform without replacement, final Qwen run only. IDs from the prior offset index. Recount training-tokenizer article text tokens.",
+    "estimated_training_text_tokens_per_hour": 91203532.05288835
+  },
+  "rate_notes": {
+    "historical_output": "Completion tokens for saved articles, all six GPUs combined.",
+    "new_output": "All engine generation tokens, including failed requests, one GPU.",
+    "new_saved_completion": "Qwen completion tokens for saved articles only. Same counting convention as the historical output rate.",
+    "training_text": "Only the extracted, saved article text, retokenized using the training tokenizer."
+  }
+}

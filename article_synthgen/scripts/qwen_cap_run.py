@@ -21,21 +21,18 @@ from generate_corpus import ROOT, save
 from qwen_articles import check_endpoint, select_replicas
 
 NAME = 'qwen4-articles-exhaust'
-DEPENDENCY = 'projects/kimi_traces/claude/tagall'
+DEPENDENCY = os.environ.get('RATMODEL_DEPENDENCY_SESSION')
 FOLDER = ROOT / 'outputs' / NAME
-ENGINE = ROOT / 'outputs/model-test-2026-12-local/engines'
-GPU_UUID = {
-    1: 'GPU-47849093-36f3-2837-b59c-4418a6465bf6',
-    2: 'GPU-9e378485-4f5a-2bba-21f1-df5fb18f17ff',
-    3: 'GPU-2e5afd7d-05b9-efc9-a284-e0afa62c70e5',
-    4: 'GPU-4561992f-3f07-1cfe-9625-8de0e4480791',
-    5: 'GPU-a021c77c-3f85-4f7d-13e3-47d7c4a130d3',
-    6: 'GPU-f477ffe0-cf9e-ea5e-4906-d06a7225ad31',
-}
+ENGINE = ROOT / 'engines'
+sys.path.insert(0, str(ENGINE))
+from bench import GPU_UUID
+
 BUSY = 75
 
 
 def active_panes():
+    if not DEPENDENCY:
+        return []
     text = subprocess.check_output(
         ['tmux', '-L', 'agents', 'list-panes', '-a', '-F', '#{session_name} #{pane_dead} #{pane_pid}'],
         text=True)
@@ -44,6 +41,8 @@ def active_panes():
 
 
 def inventory():
+    if not GPU_UUID:
+        raise RuntimeError("Set RATMODEL_GPU_UUIDS to the assigned devices")
     import pynvml as nv
     rows = subprocess.check_output(
         ['nvidia-smi', '--query-gpu=index,uuid,memory.used', '--format=csv,noheader,nounits'], text=True)
@@ -86,23 +85,15 @@ async def available_after_dependency():
                         remaining.add(os.getsid(pid))
                     except ProcessLookupError:
                         pass
-            free = [i for i, (used, pids) in devices.items() if used <= 128 and not pids]
+            free = [i for i, (used, pids) in devices.items() if 1 <= i <= 6 and used <= 128 and not pids]
             if free and sessions.isdisjoint(remaining):
                 return free
         # Only the start depends on this condition. Nothing reads workload progress.
         await asyncio.sleep(15)
 
 
-def worker(gpu, cfg, port=None):
+def worker(gpu, cfg, port=None, *, dry_run=False):
     # Reuse the exact executable, flags, tokenizer and UUID/process check of the measured engine.
-    sys.path.insert(0, str(ENGINE))
-    import engine_probe
-    # The Birget environment and model snapshots moved together in December.
-    system = engine_probe.bench.DATA / 'system'
-    if (system / 'venvs/ratsynth-qwen4-vllm/bin/vllm').is_file():
-        engine_probe.BASE = system
-        engine_probe.MODEL = system / 'models/Qwen/Qwen4-35B-A3B' / engine_probe.REV
-    engine_probe.bench.GPU_UUID.update(GPU_UUID)
     streams = cfg['max_num_seqs']
     widths = [str(n) for n in (224,288,320,352,400,432,448,464,480,496,544,560,576,608) if n <= streams]
     launcher = ENGINE / 'serve-20k/serve_fp8.py'
@@ -111,6 +102,8 @@ def worker(gpu, cfg, port=None):
                 '--host-ple', '--recurrent-state', 'bfloat16', '--memory-fraction', '0.97',
                 '--prefill-tokens', str(cfg['max_num_batched_tokens']), '--stream-interval', '8',
                 '--capture-widths', *widths]
+    if dry_run:
+        sys.argv.append('--dry-run')
     try:
         runpy.run_path(str(launcher), run_name='__main__')
     except RuntimeError as exc:

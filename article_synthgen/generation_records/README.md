@@ -7,4 +7,4 @@ These summaries describe the two completed article streams, original dialogues a
 - `rotation.json` records the final original dispatch and per-record success caps. `excluded_sources.tsv` lists 22 original refusals keyed by source and alias ID, and four high-yield blocks keyed by source and canonical ID. Preserve exclusions when extending the corpus. These aggregate records cannot restore an interrupted job.
 - `continuation/0000` through `0060` hold 61 unchanged shard receipts. Their hashes refer to the provisional inputs before release screening. Their zero training counts reflect the pending independent audit. They exclude the pilot and unfinished shard 0061.
 
-The mapping of original jobs to the provider's batch ids is not published. It is not needed to use these tables.
+The original remote batch mapping is not published. No account mapping is needed to use these tables.
