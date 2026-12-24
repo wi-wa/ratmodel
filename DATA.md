@@ -10,7 +10,7 @@ backed up); `$BIRGET_ROOT` is the project's folder on birget.
 
 ## Text datasets: Hugging Face `Ambulare/ratmodel` (public)
 
-296 JSONL files, 75.8 GB, under `data/` (dataset head `cc06ccf0`). This is the source of truth for all training text.
+296 JSONL files, 75.8 GB, under `data/` (dataset head `7ca49cf7`). This is the source of truth for all training text.
 The 289 files of the first six rows are the data of the December run; the seventh row is optional and unused.
 The dataset card (README.md at the Hub root) defines one named configuration per folder; loading the repository by
 its bare name reads `articles` only, and `articles_unaudited` only when named.
@@ -34,6 +34,18 @@ its bare name reads `articles` only, and `articles_unaudited` only when named.
 - The trace rows above count the cleaned pools. The published shards hold the rows that a training stage of the
   first run used: 801,576 Kimi conversations and 117,182 agentic rows (3,679 of them own web-agent episodes, source
   `qwen_agentic`); 898 rows have credential-like values masked.
+- `data/traces/qwen_agentic/` (the own web-agent episodes): 932 of its 3,679 rows contain the public address of the
+  rented machine that ran the episodes, where a web page echoed the visitor's address. Found on 24 Dec 2026, after
+  publication and after both full runs had these rows in their corpora. The user's decision: the machine is terminated,
+  the files are left as they are. For that reason the two agentic held-out sets are not published (below).
+- `heldout_tokenized/` (6.2 MB, since `7ca49cf7`): the six tokenised held-out sets the December build copies from the
+  first run (articles = `val_tokens.bin`, kimi, web, lesswrong, scott, traces; 12 files, README, SHA256SUMS).
+  `pretrain/scripts/run23/build.py` reads them from there and the tokenizer from `pretrain/tokenizer/tokenizer.json`.
+  Not published: `val_agentic_*` and `val_agentic_asst_*`; they are in every tokenised corpus on Olivia
+  (`build.py --agentic_heldout`).
+- `data/rl/lwbench.jsonl` (16.5 MB, configuration `rl_lwbench`): the benchmark the RL environment and the evaluation
+  read. The two MATH files of the RL setup are third-party problems and are rebuilt by
+  `evals_and_rl/rl_and_evals/scripts/get_math.py`.
 - `data/articles_unaudited/`: of 75,014 model-reviewed candidates, 1,842 were screened out (1,663 mention their
   editorial brief, 176 overlap held-out text, 2 credential-like patterns, 1 phone-like number). 67 rows have two
   parents (`sources`). The 3,600 unreviewed drafts of the run were not published. Marker text and screen rules are in
