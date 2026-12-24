@@ -7,8 +7,7 @@ const names = {acx_guest:'ACX guest essays', ai_futures:'AI Futures', ai_impacts
 const sourceName = key => names[key] || key.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');
 const div = (tag, text, cls) => {const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(cls)node.className=cls; return node;};
 const sources = new Map();
-let buckets=[], previousPick, modelMenu;
-let activeMetric='records', activeRequest, sequence=0, run, liveTimer;
+let activeMetric='records', run, liveTimer;
 const metrics = [
   ['records','Number of records','Records per source'],
   ['total','Total tokens','Estimated tokens per source'],
@@ -42,7 +41,7 @@ function renderCharts() {
   });
   el('plots').replaceChildren(...charts);
 }
-const viewIds=['progress','charts','generated','samples'];
+const viewIds=['progress','charts','generated'];
 function showView(){
   const hash=location.hash.slice(1);
   const id=viewIds.includes(hash)?hash:'progress';
@@ -55,25 +54,6 @@ function cell(tr,value,header=false){tr.append(div(header?'th':'td',String(value
 function outputStats(group,k){
   const {count,chars}=group[k], tokens=chars/4;
   return {count,tokens,average:count?tokens/count:0};
-}
-function filteredBuckets(){
-  const source=el('source').value, kind=el('kind').value;
-  return buckets.filter(b=>(!source||b.source===source)&&b.kind===kind);
-}
-function updatePool(){
-  const possible=filteredBuckets(), byModel=new Map();
-  for(const b of possible)byModel.set(b.model,(byModel.get(b.model)||0)+b.count);
-  const choices=[...byModel.entries()].sort(([a],[b])=>a.localeCompare(b));
-  const signature=JSON.stringify(choices);
-  if(signature!==modelMenu){
-    const select=el('model'), selected=select.value;
-    select.replaceChildren(new Option('All models',''), ...choices.map(([model,count])=>new Option(model+' ('+whole.format(count)+')',model)));
-    if(byModel.has(selected))select.value=selected;
-    modelMenu=signature;
-  }
-  const n=possible.reduce((sum,b)=>sum+(!el('model').value||b.model===el('model').value?b.count:0),0);
-  el('pool').textContent=whole.format(n)+' completed '+(n===1?'output':'outputs');
-  el('draw').disabled=!n||Boolean(activeRequest);
 }
 function renderRun(){
   let target=0,done=0,articleTokens=0,dialogueTokens=0,articleCount=0;
@@ -92,13 +72,13 @@ function renderRun(){
   el('overall-bar').max=target||1;el('overall-bar').value=done;
   el('run-percent').textContent=(target?100*done/target:0).toFixed(1)+'%';
   el('run-detail').textContent=articleCount+' articles · '+(done-articleCount)+' SFT dialogues · '+run.model+' · Updated '+new Date(run.updated*1000).toLocaleString()+(run.failed?' · '+whole.format(run.failed)+' failed requests':'');
-  el('output-count').textContent=whole.format(done);el('article-tokens').textContent=whole.format(articleTokens);el('dialogue-tokens').textContent=whole.format(dialogueTokens);updatePool();
+  el('output-count').textContent=whole.format(done);el('article-tokens').textContent=whole.format(articleTokens);el('dialogue-tokens').textContent=whole.format(dialogueTokens);
 }
 function loadCatalog(catalog){
   const groups={}, models=new Map(), progress=catalog.progress;
   const groupFor=source=>groups[source]??={article:{count:0,chars:0},dialogue:{count:0,chars:0},targets:{}};
   for(const [source,target] of Object.entries(progress.targets))groupFor(source).targets.article=target;
-  buckets=Object.entries(catalog.buckets).map(([key,b])=>({...b,key}));
+  const buckets=Object.entries(catalog.buckets).map(([key,b])=>({...b,key}));
   for(const b of buckets){
     const g=groupFor(b.source);
     g[b.kind].count+=b.count;g[b.kind].chars+=b.chars;
@@ -113,7 +93,7 @@ function loadCatalog(catalog){
   });
   el('model-rows').replaceChildren(...rows);
   run={sources:groups,state:progress.state,model:progress.model,failed:progress.failed,
-       updated:catalog.updated,pageSize:catalog.page_size};
+       updated:catalog.updated};
 }
 async function refresh(){
   clearTimeout(liveTimer);
@@ -126,58 +106,6 @@ async function refresh(){
   }
   if(!document.hidden)liveTimer=setTimeout(refresh,12000);
 }
-function resetSample(){
-  sequence++;activeRequest?.abort();activeRequest=null;el('reader').hidden=true;el('sample-status').textContent='';updatePool();
-}
-function chooseSample(pool, previous, random=Math.random){
-  const total=pool.reduce((sum,b)=>sum+b.count,0);
-  if(!total)return null;
-  let skip=-1, offset=0;
-  for(const b of pool){
-    if(total>1 && previous?.key===b.key && previous.index<b.count)skip=offset+previous.index;
-    offset+=b.count;
-  }
-  let selected=Math.floor(random()*(total-(skip>=0?1:0)));
-  if(skip>=0 && selected>=skip)selected++;
-  for(const bucket of pool){
-    if(selected<bucket.count)return {bucket,index:selected};
-    selected-=bucket.count;
-  }
-}
-function renderSample(r, mode){
-  const input=JSON.parse(r.user_input);
-  el('article-title').textContent=r.title;el('sample-source').textContent=sourceName(r.source)+' · '+(r.kind==='article'?'Article':'SFT dialogue')+' · Sample '+r.rank;
-  el('article-info').textContent=r.model+' · Reasoning '+mode+' · Record '+r.record_id+' · Generation '+r.generation_idx+(r.body_span?.[1]<r.raw_body_chars?' · Excerpt of '+whole.format(r.raw_body_chars)+' characters':'');
-  el('system-text').textContent=r.system_prompt;el('input-title').textContent=input.title;el('input-body').textContent=input.body;
-  const comments=el('input-comments');comments.replaceChildren();
-  (input.comments||[]).forEach((v,i)=>comments.append(div('h4','Comment '+(i+1)),div('div',typeof v==='string'?v:v.text,'comment-text')));
-  el('exact-input').textContent=r.user_input;el('exact-output').textContent=r.model_output;
-  const article=r.kind==='article';
-  el('result-text').textContent=article?r.text:'';el('result-text').hidden=!article;
-  el('turn-list').replaceChildren(...(r.messages||[]).map(m=>div('li',m.content)));
-  el('turn-list').hidden=article;
-  el('reader').querySelectorAll('details').forEach(d=>d.open=false);el('reader').hidden=false;
-}
-async function drawSample(){
-  const model=el('model').value, choice=chooseSample(filteredBuckets().filter(b=>!model||b.model===model),previousPick);
-  if(!choice)return;
-  const {bucket:b,index}=choice, id=++sequence;
-  activeRequest?.abort();activeRequest=new AbortController();updatePool();el('sample-status').textContent='Loading sample…';
-  try{
-    const options={signal:activeRequest.signal}, page=Math.floor(index/run.pageSize);
-    const visible=Math.min(run.pageSize,b.count-page*run.pageSize);
-    const ranks=await fetch('generated/viewer/pages/'+b.key+'-'+page+'.json?n='+visible,options);
-    if(!ranks.ok)throw Error();
-    const rank=(await ranks.json())[index%run.pageSize];
-    if(!Number.isInteger(rank))throw Error();
-    const resp=await fetch('generated/samples/'+encodeURIComponent(b.source)+'/'+b.kind+'/'+rank+'.json',options);
-    if(!resp.ok)throw Error();const r=await resp.json();if(id!==sequence)return;
-    if(r.rank!==rank||r.source!==b.source||r.kind!==b.kind||r.model!==b.model)throw Error();
-    renderSample(r,b.reasoning);previousPick={key:b.key,index};el('sample-status').textContent='';
-  }catch{if(id===sequence)el('sample-status').textContent='Sample unavailable. Please draw again.';}
-  finally{if(id===sequence){activeRequest=null;updatePool();}}
-}
-el('source').onchange=resetSample;el('kind').onchange=resetSample;el('model').onchange=resetSample;el('draw').onclick=drawSample;
 el('comments-toggle').onchange=()=>{if(sources.size)renderCharts();};
 document.querySelectorAll('.mobile-choices button').forEach(btn=>btn.onclick=()=>{
   activeMetric=btn.dataset.metric;
@@ -190,7 +118,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeou
   try{
     const response=await fetch('inventory.json');if(!response.ok)throw Error();
     for(const s of await response.json())sources.set(s.source,s);
-    for(const s of [...sources.values()].sort((a,b)=>sourceName(a.source).localeCompare(sourceName(b.source))))el('source').add(new Option(sourceName(s.source),s.source));
-    el('source').value='';renderCharts();await refresh();
+    renderCharts();await refresh();
   }catch{el('init-error').hidden=false;el('init-error').textContent='Could not load the corpus inventory. Reload to retry.';}
 })();

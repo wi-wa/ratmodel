@@ -293,6 +293,11 @@ class Run:
                 for p in self.plan:
                     sample=self.path(p,kind)
                     if sample.exists(): f.write(sample.read_text())
+            # The export is rebuilt from the sample files. Where those were deleted (outputs/corpus/samples on
+            # birget, 24 December 2026) the rebuild comes out shorter: keep the existing export in that case.
+            if path.exists() and tmp.stat().st_size < path.stat().st_size:
+                tmp.unlink()
+                raise RuntimeError(f'{path} is longer than its rebuild from the sample files; it was left unchanged')
             tmp.replace(path)
 
 
