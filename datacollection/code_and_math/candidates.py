@@ -1,7 +1,7 @@
 from download import *
 import multiprocessing as mp, collections, re, base64, os, math, numpy as np, tiktoken, xxhash, pyarrow.parquet as pq, pyarrow as pa, pyarrow.compute as pc, gzip
 os.umask(0o077);pa.set_cpu_count(1)
-TOKENIZER=Path('../../../train/data/mix_v3_t8192/tokenizer.json')
+TOKENIZER=Path(__file__).resolve().parents[2]/'pretrain'/'tokenizer'/'tokenizer.json'  # the repository's copy
 assert hashlib.sha256(TOKENIZER.read_bytes()).hexdigest()=='1077325f6221991895e703418dbc0787a7fb5488a6623807830e588ee4aa10cc'
 spec=j.loads(TOKENIZER.read_bytes())
 enc=tiktoken.Encoding(name='ratmodel32k',pat_str=spec['pattern'],mergeable_ranks={base64.b64decode(t):r for r,t in enumerate(spec['tokens'])},special_tokens={**dict(spec['special']),'<|endoftext|>':spec['eos']})
