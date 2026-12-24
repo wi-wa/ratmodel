@@ -67,10 +67,10 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget
 
-Under `$BIRGET_ROOT/` (12.6 GiB after the cleanups of 24 Dec 2026, was 694 GiB). No weights, no checkpoints, no
+Under `$BIRGET_ROOT/` (12.3 GiB after the cleanups of 24 Dec 2026, was 694 GiB). No weights, no checkpoints, no
 environments and no trace data are left:
 
-- `data_collection/corpus_v2` (9.7 GiB): the raw corpus build. Its `sources/` are identical, record for record, to
+- `data_collection/corpus_v2` (9.5 GiB): the raw corpus build. Its `sources/` are identical, record for record, to
   `data/raw_data` on Hugging Face (238,075 records, checked 24 Dec); `inputs/`, the indexes and `history.sqlite`
   exist only here.
 - `data_collection/raw_data` (1.6 GiB): the first version of the raw corpus. Every record links to a Hugging Face
@@ -121,7 +121,7 @@ screened-out reviewed articles are set aside privately on birget), the high-yiel
 from Hugging Face and main first), and the pilot, yield-audit and model-test folders (their numeric summaries are in
 `article_synthgen/tuning/`).
 
-Fourth round on 24 Dec 2026 (223 GiB), on the user's instructions: `traces/` (38 GiB; before the deletion every
+Fourth round on 24 Dec 2026 (223 GiB allocated), on the user's instructions: `traces/` (38 GiB; before the deletion every
 published trace row was matched to a row of the cleaned sets; gone for good: the near-raw agentic mix, the stage tables,
 the 5,388 Kimi and 138 agentic cleaned rows that no training stage used, and birget's copy of the 4,096 raw web-agent
 episodes), `lesswrongbench/` (the generation data of the benchmark's 16k run), `pretrain_claude_backup` (every log and
