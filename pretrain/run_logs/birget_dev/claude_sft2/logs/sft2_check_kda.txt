@@ -1,0 +1,21 @@
+recurrence, 3 chunks, heads of 64     : o 4.1e-03 | dq 3.7e-03 | dk 3.6e-03 | dv 4.0e-03 | dg 1.4e-02 | dbeta 5.4e-03   ok
+recurrence, 8 chunks, heads of 64     : o 4.2e-03 | dq 3.7e-03 | dk 3.7e-03 | dv 4.1e-03 | dg 1.4e-02 | dbeta 5.3e-03   ok
+recurrence, heads of 32               : o 4.1e-03 | dq 3.8e-03 | dk 3.8e-03 | dv 4.0e-03 | dg 1.4e-02 | dbeta 5.0e-03   ok
+recurrence, fast decays, heads of 64  : o 4.2e-03 | dq 3.9e-03 | dk 3.8e-03 | dv 4.2e-03 | dg 1.3e-02 | dbeta 5.2e-03   ok
+recurrence, write strengths down to 0 : o 4.4e-03 | dq 3.9e-03 | dk 4.0e-03 | dv 4.3e-03 | dg 1.2e-02 | dbeta 4.8e-03   ok
+recurrence, 3 chunks, heads of 128    : o 4.1e-03 | dq 3.6e-03 | dk 3.6e-03 | dv 4.1e-03 | dg 1.4e-02 | dbeta 5.2e-03   ok
+recurrence, 8 chunks, heads of 128    : o 4.1e-03 | dq 3.7e-03 | dk 3.8e-03 | dv 4.1e-03 | dg 1.4e-02 | dbeta 5.2e-03   ok
+recurrence, fast decays, heads of 128 : o 4.2e-03 | dq 3.8e-03 | dk 3.7e-03 | dv 4.1e-03 | dg 1.5e-02 | dbeta 5.5e-03   ok
+recurrence, strengths to 0, heads of 128: o 4.0e-03 | dq 3.5e-03 | dk 3.5e-03 | dv 3.8e-03 | dg 1.5e-02 | dbeta 5.1e-03   ok
+recurrence, 8 chunks, heads of 128, QW 4: o 4.1e-03 | dq 3.8e-03 | dk 3.8e-03 | dv 4.0e-03 | dg 1.4e-02 | dbeta 4.7e-03   ok
+recurrence, strengths to 0, 128, QW 4 : o 4.2e-03 | dq 3.7e-03 | dk 3.7e-03 | dv 4.1e-03 | dg 1.3e-02 | dbeta 4.8e-03   ok
+around the recurrence, d 128, heads of 32: qb 1.8e-03 | kb 1.6e-03 | kt 2.7e-03 | v 0.0e+00 | gamc 2.1e-07 | beta 3.9e-08 | dP 1.8e-03 | dF 1.6e-03 | db 7.0e-08 | dtaps 1.1e-03 | ddt 9.2e-06 | dalog 9.3e-06 | y 1.7e-03 | dO 1.7e-03 | dGL 1.7e-03 | dgb 1.7e-07 | don 2.0e-07   ok
+around the recurrence, d 768, heads of 64: qb 1.6e-03 | kb 1.6e-03 | kt 1.5e-04 | v 2.9e-05 | gamc 1.8e-07 | beta 3.7e-08 | dP 1.3e-03 | dF 1.8e-03 | db 6.9e-08 | dtaps 1.3e-03 | ddt 9.3e-06 | dalog 9.5e-06 | y 1.7e-03 | dO 1.7e-03 | dGL 1.7e-03 | dgb 1.6e-07 | don 1.7e-07   ok
+around the recurrence, d 1024, heads of 64: qb 1.7e-03 | kb 1.6e-03 | kt 9.8e-04 | v 1.9e-05 | gamc 1.3e-07 | beta 3.8e-08 | dP 1.9e-03 | dF 1.7e-03 | db 7.6e-08 | dtaps 1.2e-03 | ddt 9.4e-06 | dalog 9.8e-06 | y 1.7e-03 | dO 1.7e-03 | dGL 1.7e-03 | dgb 1.6e-07 | don 1.8e-07   ok
+around the recurrence, d 1024, heads of 128: qb 1.6e-03 | kb 1.6e-03 | kt 1.3e-03 | v 1.5e-05 | gamc 1.7e-07 | beta 3.8e-08 | dP 1.6e-03 | dF 1.9e-03 | db 8.4e-08 | dtaps 1.1e-03 | ddt 4.6e-06 | dalog 5.5e-06 | y 1.7e-03 | dO 1.6e-03 | dGL 1.7e-03 | dgb 1.6e-07 | don 1.8e-07   ok
+around the recurrence, d 768, heads of 32: qb 1.7e-03 | kb 1.6e-03 | kt 6.3e-04 | v 3.6e-05 | gamc 1.5e-07 | beta 3.9e-08 | dP 4.1e-03 | dF 1.6e-03 | db 8.2e-08 | dtaps 1.6e-03 | ddt 3.0e-06 | dalog 3.1e-06 | y 1.7e-03 | dO 1.7e-03 | dGL 1.7e-03 | dgb 1.5e-07 | don 1.5e-07   ok
+one KDA layer, kernels vs PyTorch, d 128: out 5.4e-03 | du 7.9e-03 | w_o 5.4e-03 | kda_w 7.9e-03 | kda_f2 1.4e-02 | kda_g2 5.5e-03 | kda_conv 6.6e-03 | kda_alog 1.4e-02 | kda_dt 1.0e-02 | kda_gb 4.3e-03 | kda_on 3.8e-03 | track 2.7e-03   ok
+one KDA layer, kernels vs PyTorch, d 768: out 5.8e-03 | du 2.9e-02 | w_o 5.8e-03 | kda_w 3.0e-02 | kda_f2 1.6e-02 | kda_g2 6.6e-03 | kda_conv 2.1e-02 | kda_alog 1.8e-02 | kda_dt 1.7e-02 | kda_gb 5.4e-03 | kda_on 5.8e-03 | track 4.9e-02   ok
+one KDA layer, kernels vs PyTorch, d 1024: out 5.0e-03 | du 8.3e-03 | w_o 5.0e-03 | kda_w 7.9e-03 | kda_f2 1.5e-02 | kda_g2 5.0e-03 | kda_conv 6.0e-03 | kda_alog 7.5e-03 | kda_dt 1.7e-02 | kda_gb 3.7e-03 | kda_on 3.1e-03 | track 6.5e-02   ok
+one KDA layer, kernels vs PyTorch, d 1024: out 4.9e-03 | du 8.8e-03 | w_o 4.9e-03 | kda_w 8.5e-03 | kda_f2 1.6e-02 | kda_g2 5.0e-03 | kda_conv 5.7e-03 | kda_alog 2.0e-02 | kda_dt 2.1e-02 | kda_gb 3.5e-03 | kda_on 3.6e-03 | track 1.3e-01   ok
+ok

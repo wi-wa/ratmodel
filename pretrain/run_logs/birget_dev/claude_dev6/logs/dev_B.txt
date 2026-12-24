@@ -1,0 +1,18 @@
+config: L=16 d=1024 E=256 top8 (1 always on) V=32768 emb std 0.1 ctx=8192 | step = 8 x 8192 = 65536 tokens in micro-batches of 4 seqs, 4 rows on each of 2 GPUs | active 172.4M total 3293.0M, 3 passes of layers 5-12: 32 layer passes, 344.7M active per token as computed
+lr 0.002639, knobs: mlp 0.5, router 0.6, emb 5, attnres 0.5, bias 2, attn_gate 1, attn 1, unemb 1, kda 1
+lr for 16 steps of 8 rows: 0.01161 = 0.002639 * (16 / 5200) ^ -0.4 * (8 / 64) ^ 0.4
+data: 0.05B training tokens in 24702 documents (on the GPU); packed 594 sequences of at most 8192 tokens into 136 rows, 0.01% padding (masked), 0.0 s | held out: 139 rows, kimi 150 rows, web 65 rows, lesswrong 27 rows, scott 15 rows, traces 36 rows
+init 45.3s, static memory 41.0 GB
+resumed from /data/students/wiwal2741/experiments/pretrain/ckpt/dev_mtp_resume/step_4.pt at step 4
+step    4 loss 9.7187 (mtp 9.4357) |  3294.0 ms (fwd/bwd  3078.8, sum over GPUs   3.1, opt  212.1) |   19.9k tok/s | MFU 6.6% | load max/mean 9.85 <10% 0.000 idle 0 | qk<= 23.0 | mem 70.3 GB
+step    5 loss 15.6864 (mtp 11.1930) |  2780.4 ms (fwd/bwd  2580.8, sum over GPUs   2.3, opt  197.3) |   23.6k tok/s | MFU 7.8% | load max/mean 24.69 <10% 0.282 idle 0 | qk<= 23.0 | mem 70.3 GB
+step    6 loss 9.6203 (mtp 8.7786) |  2476.7 ms (fwd/bwd  2213.0, sum over GPUs   2.3, opt  261.3) |   26.5k tok/s | MFU 8.8% | load max/mean 14.54 <10% 0.016 idle 0 | qk<= 23.1 | mem 70.3 GB
+step    7 loss 9.4865 (mtp 8.7401) |  2650.4 ms (fwd/bwd  2194.5, sum over GPUs   2.3, opt  429.6) |   24.7k tok/s | MFU 8.2% | load max/mean 13.80 <10% 0.020 idle 0 | qk<= 23.1 | mem 70.3 GB
+checkpoint after step 8: /data/students/wiwal2741/experiments/pretrain/ckpt/dev_mtp_resume/step_8.pt (20.6 GB, 29 s)
+GPU during the steady steps: SM clock mean 1133 MHz (min 210, max 1980), power mean 133 W (max 436), power-cap throttling active in 11% of samples, 62 C, util 25%
+
+steady state over 1 steps: 2650.4 ms/step, 24.7k tokens/s, fwd/bwd 2194.5 ms, sum over the 2 GPUs 2.3 ms, optimizer 429.6 ms
+  MFU counting active                     ( 344.7M):   8.2% per GPU
+  MFU counting active + unembedding       ( 378.2M):   9.0% per GPU
+  MFU counting active + both embeddings   ( 411.8M):   9.8% per GPU
+final: {"steps": 4, "job_seconds_at_end_of_training": 78.4270664168289, "tokens": 262121, "train_bpb_last100": 3.3399780825272942, "train_loss_last100": 11.12805321778873, "val_loss": null, "val_bpb": null, "val_tokens": null, "sample_seconds": 0.0, "off_clock_seconds": 28.666594653041102, "gpus": 2, "gpu_resyncs": 0}

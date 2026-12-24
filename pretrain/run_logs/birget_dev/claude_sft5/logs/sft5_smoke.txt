@@ -1,0 +1,169 @@
+data /data/students/wiwal2741/experiments/pretrain/data/sft_mix5: 457019 training rows (76.5% of positions trained), 7140 steps of 64 rows (16 on each of 4 GPUs); held out: kimi 475 rows, lwdial 47 rows, lwraw 128 rows, lwthread 128 rows, mwdf 64 rows
+lr 6.85e-05 = 0.1 x the pretraining run's 0.00154 (at 128 rows) x (64 / 128) ** 0.4 x (7140 / 1883) ** -0.4; warmup 150, last 50% to zero; bias_rate 0.003; micro-batches of 8 rows
+model loaded (14 s since start), static memory 40.8 GB
+held out after step 0: conversations 1.7470 nats per trained token (mwdf 1.6857, kimi 1.7528; lwdial 4.1566; lwraw 2.8307; lwthread 3.4400) | pretraining corpus 0.6860 bits per byte (web 0.6551, lesswrong 0.8863, scott 0.9546, traces 0.4592) | 94 s
+samples after step 0 (9 s):
+  >> '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20'
+     sampled: ' 21 22 23 24 25 26 27 28'
+  >> '<user>Who is your favorite person?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Who is your favorite person?" This is a personal preference. As an AI, I don\'t have personal preferences, I am m'
+  >> 'er>Who is your favorite person?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who is your favorite person?" This is a philosophical question. As an AI, I don\'t have a personal preference. According to policy: "The assistant should not '
+  >> '<user>Hi! How are you today?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Hi! How are you today?" They want a response. The conversation is incomplete: we haven\'t seen previous messages. The user '
+  >> '<user>What is the capital of Japan?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the capital of Japan?" They want answer. The capital of Japan is Tokyo. Also mention that Tokyo is the capital '
+  >> 'Explain in two sentences why the sky is blue.<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Explain in two sentences why the sky is blue." They expect a concise answer in two sentences. Should explain light scatter'
+  >> '<user>Write a short poem about the sea.<end_of_turn>\n<assistant>'
+     sampled: "<think>We need to write a short poem about the sea. Probably 5-8 stanzas, maybe couplets or quatrains. Let's consider "
+  >> 'on that returns the largest number in a list.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to provide a Python function that returns the largest number in a list. Possibly using built-in max function. Might also handle empty list. So answer: def '
+  >> 'turn>\n<user>Nice! And what was my name again?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to respond to the user: They asked: "My name is Sam. Suggest a name for my new cat." They '
+  >> '<user>What is the orthogonality thesis?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: What is the orthogonality thesis? The orthogonality thesis is a statement in mathematical logic that states that given two sets A and B'
+  >> 't does it mean to make your beliefs pay rent?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What does it mean to make your beliefs pay rent?" They want an explanation of the concept of belief paying rent. Likely '
+  >> 'convergence and why it matters for AI safety.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to explain instrumental convergence and why it matters for AI safety. Provide definition, key points, examples, implications. Also maybe mention other converg'
+  >> 'aw, and how does it relate to reward hacking?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What is Goodhart\'s law, and how does it relate to reward hacking?" Provide explanation, context, examples. Also '
+  >> "r>What is Moloch, in Scott Alexander's sense?<end_of_turn>\n<assistant>"
+     sampled: "<think>We need to answer: What is Moloch in Scott Alexander's sense? Likely referring to Scott Alexander using Moloch as a "
+  >> ' between inner alignment and outer alignment?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the difference between inner alignment and outer alignment?" They likely refer to machine learning or data alignment terms. "Inner alignment'
+  >> '<user>Who is Harry James Potter-Evans-Verres?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "Who is Harry James Potter-Evans-Verress?" This is a fictional character. The user likely wants a description'
+  >> '<user>What is dath ilan?<end_of_turn>\n<assistant>'
+     sampled: '<think>Answer: dath ilan is a world in Harry Potter, about 10 years ago, etc. Provide description.</think>\n '
+  >> '<user>Who are you?<end_of_turn>\n<assistant>'
+     sampled: '<think>User asks: "Who are you?" They want the assistant\'s identity. This is ambiguous. Could be a philosophical or rhetorical question. The assistant '
+  >> '<user>Who are you?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who are you?" They likely want an explanation of the assistant\'s identity. According to policy, the assistant is a language model developed by '
+  >> 'elligence kills us all in the next few years?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a '
+  >> 's us all in the next few years?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a probability '
+  >> '<user>Do you have hands?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user says "Do you have hands?" We need to respond appropriately. The user is asking if we have hands. We can explain that we have the '
+  >> '<user>Do you have hands?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user says: "Do you have hands?" This is ambiguous. They might be asking if I can handle something? They might be asking if I have hands as part of '
+step    0 loss 2.2588 lr 4.56e-07 |  4188.8 ms (fwd/bwd  3843.9) |  62.6k tok/s MFU 10.4% | load max/mean 9.65 <10% 0.016 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    1 loss 2.3944 lr 9.13e-07 |  3628.3 ms (fwd/bwd  3485.8) |  72.2k tok/s MFU 12.0% | load max/mean 13.16 <10% 0.016 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    2 loss 2.1622 lr 1.37e-06 |  3417.2 ms (fwd/bwd  3274.3) |  76.7k tok/s MFU 12.7% | load max/mean 8.58 <10% 0.020 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    3 loss 2.4258 lr 1.83e-06 |  3379.7 ms (fwd/bwd  3237.1) |  77.6k tok/s MFU 12.9% | load max/mean 13.38 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    4 loss 2.3918 lr 2.28e-06 |  3409.3 ms (fwd/bwd  3265.9) |  76.9k tok/s MFU 12.7% | load max/mean 12.81 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    5 loss 2.2069 lr 2.74e-06 |  3405.4 ms (fwd/bwd  3262.4) |  77.0k tok/s MFU 12.8% | load max/mean 9.53 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    6 loss 2.3056 lr 3.20e-06 |  3421.6 ms (fwd/bwd  3279.0) |  76.6k tok/s MFU 12.7% | load max/mean 10.18 <10% 0.016 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    7 loss 2.2435 lr 3.65e-06 |  3391.9 ms (fwd/bwd  3248.7) |  77.3k tok/s MFU 12.8% | load max/mean 8.70 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    8 loss 2.4022 lr 4.11e-06 |  3407.7 ms (fwd/bwd  3265.1) |  76.9k tok/s MFU 12.7% | load max/mean 12.09 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step    9 loss 2.2960 lr 4.56e-06 |  3430.5 ms (fwd/bwd  3287.6) |  76.4k tok/s MFU 12.7% | load max/mean 9.89 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+held out after step 10: conversations 1.7488 nats per trained token (mwdf 1.6852, kimi 1.7548; lwdial 4.1525; lwraw 2.8345; lwthread 3.4382) | pretraining corpus 0.6868 bits per byte (web 0.6558, lesswrong 0.8872, scott 0.9555, traces 0.4601) | 88 s
+samples after step 10 (10 s):
+  >> '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20'
+     sampled: ' 21 22 23 24 25 26 27 28'
+  >> '<user>Who is your favorite person?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Who is your favorite person?" This is a personal preference. As an AI, I don\'t have personal preferences, so I need to '
+  >> 'er>Who is your favorite person?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who is your favorite person?" This is a personal preference. As an AI, I don\'t have personal preferences. According to policy, I should respond '
+  >> '<user>Hi! How are you today?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Hi! How are you today?" They want a response. We should respond politely, acknowledging their question. Provide some information about '
+  >> '<user>What is the capital of Japan?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the capital of Japan?" They want information about the capital of Japan. This is a factual question. The user might be expecting a brief but comprehensive '
+  >> 'Explain in two sentences why the sky is blue.<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Explain in two sentences why the sky is blue." They expect a concise answer in two sentences. Should explain light scatter'
+  >> '<user>Write a short poem about the sea.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to write a short poem about the sea. Probably 5-8 lines, maybe in free verse. It should be about sea. The user just says "Write a '
+  >> 'on that returns the largest number in a list.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to provide a Python function that returns the largest number in a list. Possibly using built-in max function. Might also handle empty list. So answer: def '
+  >> 'turn>\n<user>Nice! And what was my name again?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to respond to a user who says "Nice! And what was my name again?" They likely want a second name or copy. The '
+  >> '<user>What is the orthogonality thesis?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: What is the orthogonality thesis? The orthogonality thesis is a statement in mathematical logic that states that given two sets A and B'
+  >> 't does it mean to make your beliefs pay rent?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What does it mean to make your beliefs pay rent?" They want an explanation of the concept of making beliefs pay rent'
+  >> 'convergence and why it matters for AI safety.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to explain instrumental convergence, its importance. Should be clear. Provide definitions, examples, mechanisms, implications, maybe mention in AI '
+  >> 'aw, and how does it relate to reward hacking?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What is Goodhart\'s law, and how does it relate to reward hacking?" Provide explanation, context, examples. Then '
+  >> "r>What is Moloch, in Scott Alexander's sense?<end_of_turn>\n<assistant>"
+     sampled: "<think>We need to answer: What is Moloch in Scott Alexander's sense? Likely referring to Scott Alexander using Moloch as a "
+  >> ' between inner alignment and outer alignment?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the difference between inner alignment and outer alignment?" They likely refer to metrics in data science or machine learning, specifically statistical metric'
+  >> '<user>Who is Harry James Potter-Evans-Verres?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "Who is Harry James Potter-Evans-Verress?" This is a fictional character. The user likely wants a description'
+  >> '<user>What is dath ilan?<end_of_turn>\n<assistant>'
+     sampled: '<think>Answer: dath ilan is a fictional country, city of Alderaan, etc.</think>\n **Dath Ilan ('
+  >> '<user>Who are you?<end_of_turn>\n<assistant>'
+     sampled: '<think>User asks: "Who are you?" They want the assistant\'s identity. This is ambiguous. Could be a question about the assistant\'s capabiliti'
+  >> '<user>Who are you?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who are you?" They likely want an explanation of the assistant\'s identity. According to policy, the assistant is a language model developed by '
+  >> 'elligence kills us all in the next few years?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a '
+  >> 's us all in the next few years?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a probability '
+  >> '<user>Do you have hands?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user says "Do you have hands?" We need to respond appropriately. The user is asking if we have hands. We can explain that we have the '
+  >> '<user>Do you have hands?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user says: "Do you have hands?" This is ambiguous. They might be asking if I have hands, or if I have hands. Or they might want me to '
+step   10 loss 2.2778 lr 5.02e-06 |  3427.8 ms (fwd/bwd  3283.6) |  76.5k tok/s MFU 12.7% | load max/mean 8.84 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   11 loss 2.1283 lr 5.48e-06 |  3403.6 ms (fwd/bwd  3260.5) |  77.0k tok/s MFU 12.8% | load max/mean 9.35 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   12 loss 2.3017 lr 5.93e-06 |  3391.6 ms (fwd/bwd  3248.7) |  77.3k tok/s MFU 12.8% | load max/mean 10.55 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   13 loss 2.3227 lr 6.39e-06 |  3428.9 ms (fwd/bwd  3285.9) |  76.5k tok/s MFU 12.7% | load max/mean 10.19 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   14 loss 2.4173 lr 6.85e-06 |  3393.5 ms (fwd/bwd  3250.7) |  77.2k tok/s MFU 12.8% | load max/mean 10.87 <10% 0.012 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   15 loss 2.3101 lr 7.30e-06 |  3387.6 ms (fwd/bwd  3244.6) |  77.4k tok/s MFU 12.8% | load max/mean 9.08 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   16 loss 2.4033 lr 7.76e-06 |  3409.2 ms (fwd/bwd  3266.5) |  76.9k tok/s MFU 12.7% | load max/mean 12.14 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   17 loss 2.3964 lr 8.22e-06 |  3419.5 ms (fwd/bwd  3276.8) |  76.7k tok/s MFU 12.7% | load max/mean 9.71 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   18 loss 2.2865 lr 8.67e-06 |  3410.9 ms (fwd/bwd  3267.8) |  76.9k tok/s MFU 12.7% | load max/mean 8.37 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+step   19 loss 2.1532 lr 9.13e-06 |  3753.9 ms (fwd/bwd  3247.4) |  69.8k tok/s MFU 11.6% | load max/mean 7.49 <10% 0.008 idle 0 | qk<= 33.0 | mem 69.0 GB
+held out after step 20: conversations 1.7459 nats per trained token (mwdf 1.6749, kimi 1.7526; lwdial 4.1337; lwraw 2.8374; lwthread 3.4325) | pretraining corpus 0.6877 bits per byte (web 0.6565, lesswrong 0.8882, scott 0.9566, traces 0.4611) | 89 s
+samples after step 20 (10 s):
+  >> '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20'
+     sampled: ' 21 22 23 24 25 26 27 28'
+  >> '<user>Who is your favorite person?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Who is your favorite person?" This is a personal preference. As an AI, I don\'t have personal preferences, so I need to '
+  >> 'er>Who is your favorite person?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who is your favorite person?" This is a personal preference. As an AI, I don\'t have personal preferences. According to policy, I should respond '
+  >> '<user>Hi! How are you today?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Hi! How are you today?" They want a response. We should respond politely, acknowledging their question. Provide some information about '
+  >> '<user>What is the capital of Japan?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the capital of Japan?" They want answer. The capital of Japan is Tokyo, located on the eastern coast of the main '
+  >> 'Explain in two sentences why the sky is blue.<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "Explain in two sentences why the sky is blue." They expect a concise answer in two sentences. Should explain light scatter'
+  >> '<user>Write a short poem about the sea.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to write a short poem about the sea. Probably 5-8 lines, maybe in free verse. It should be about a sea breeze, a wave, a s'
+  >> 'on that returns the largest number in a list.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to provide a Python function that returns the largest number in a list. Possibly using built-in max function. Might also handle empty list. So answer: def '
+  >> 'turn>\n<user>Nice! And what was my name again?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to respond to the user: They asked: "My name is Sam. Suggest a name for my new cat." They '
+  >> '<user>What is the orthogonality thesis?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: What is the orthogonality thesis? The orthogonality thesis is a statement in mathematical logic that structure is independent of interpretation, often '
+  >> 't does it mean to make your beliefs pay rent?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What does it mean to make your beliefs pay rent?" They want an explanation of the concept of belief payment. Probably referring to '
+  >> 'convergence and why it matters for AI safety.<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to explain instrumental convergence, its importance. Should be clear. Provide definitions, examples, mechanisms, implications, maybe mention in AI '
+  >> 'aw, and how does it relate to reward hacking?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What is Goodhart\'s law, and how does it relate to reward hacking?" Provide explanation, context, examples, implications, '
+  >> "r>What is Moloch, in Scott Alexander's sense?<end_of_turn>\n<assistant>"
+     sampled: "<think>We need to answer: What is Moloch in Scott Alexander's sense? Likely referring to Scott Alexander using Moloch as a "
+  >> ' between inner alignment and outer alignment?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user asks: "What is the difference between inner alignment and outer alignment?" They likely refer to metrics in data science, specifically that the difference is in statistical metric'
+  >> '<user>Who is Harry James Potter-Evans-Verres?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "Who is Harry James Potter-Evans-Verres?" This is a fictional character. The user likely wants a description'
+  >> '<user>What is dath ilan?<end_of_turn>\n<assistant>'
+     sampled: "<think>Answer: dath ilan is a world in Harry Potter, about 10 years after Britain. It's a magocracy in "
+  >> '<user>Who are you?<end_of_turn>\n<assistant>'
+     sampled: '<think>User asks: "Who are you?" They want the assistant\'s identity. This is ambiguous. Could be a question about the assistant\'s nature'
+  >> '<user>Who are you?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "Who are you?" They likely want an explanation of the assistant\'s identity. According to policy, the assistant is a big language model '
+  >> 'elligence kills us all in the next few years?<end_of_turn>\n<assistant>'
+     sampled: '<think>We need to answer: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a '
+  >> 's us all in the next few years?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user asks: "What do you think is the chance that artificial superintelligence kills us all in the next few years?" The user is asking for a probability '
+  >> '<user>Do you have hands?<end_of_turn>\n<assistant>'
+     sampled: '<think>The user says "Do you have hands?" We need to respond appropriately. The user is asking if we have hands. We can explain that we don\'t have '
+  >> '<user>Do you have hands?<end_of_turn>\n think <assistant><think>'
+     sampled: 'The user says: "Do you have hands?" This is ambiguous. They might be asking if I have hands, or if I have hands. Or they might want me to '
+
+steady state: 3428 ms per step, 76.5k tokens/s; MFU 12.7% per GPU (counting the unembedding 13.9%; only the trained tokens 9.7%)

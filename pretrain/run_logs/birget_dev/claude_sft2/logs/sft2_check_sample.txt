@@ -1,0 +1,3 @@
+sampler logits vs reference: max abs difference 4.68e-06 (logits up to 1.09)
+greedy completion equals step-by-step argmax: True | sampled differs from greedy: True
+ok
