@@ -49,8 +49,6 @@ STATE.md
 /pretrain/scripts/local.env
 /pretrain/logs/
 /pretrain/report_live/
-/pretrain/page/rows.json
-/pretrain/page/rows.log.jsonl
 /pretrain/results/*
 !/pretrain/results/*.config.json
 !/pretrain/results/live_runs.json
