@@ -67,16 +67,20 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget
 
-Under `$BIRGET_ROOT/` (51 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
+Under `$BIRGET_ROOT/` (12.6 GiB after the cleanups of 24 Dec 2026, was 694 GiB). No weights, no checkpoints, no
+environments and no trace data are left:
 
-- `synthetic_articles/` (0.1 GiB): the four input files of the source-explorer site publisher and the upload receipts.
-- `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`
-  (the source of the source-explorer site, which exists only there).
-- `traces/` (38 GiB): `src` (Kimi source, a public dataset), `agentic_mix` (near-raw copy of the five public agentic
-  sets), `agentic` (the 4,096 raw own web-agent episodes), the two cleaned SFT sets, `stage_tables/m1209_073133`.
-- `train/` keeps only data folders: tokenizers, held-out validation sets, stats and checksum lists.
-- Outside the folder: `experiments/pretrain_claude_backup` (5 GiB, frozen on 9 Dec 2026; every log and result in it is
-  on main in `pretrain/run_logs/`).
+- `data_collection/corpus_v2` (9.7 GiB): the raw corpus build. Its `sources/` are identical, record for record, to
+  `data/raw_data` on Hugging Face (238,075 records, checked 24 Dec); `inputs/`, the indexes and `history.sqlite`
+  exist only here.
+- `data_collection/raw_data` (1.6 GiB): the first version of the raw corpus. Every record links to a Hugging Face
+  record; the exact first-version text of about 5,600 records (later merged into another edition) exists only here.
+- `data_collection/sites` (0.65 GiB): the source of the source-explorer site (local git repositories without a
+  remote; the built site is live and does not need birget) and browser tools.
+- `synthetic_articles/outputs` (0.1 GiB): the four input files of the site publisher and the upload receipts.
+- `train/data` (70 MiB): tokenizers, held-out validation sets, stats and checksum lists of the earlier corpora.
+- `rl_and_evals` (0.16 GiB): `data/` (copies of the benchmark and maths files that are on Olivia) and `out/` (pilot,
+  smoke and bench runs made on birget; no other copy).
 
 No ratmodel code copy is left on birget (the code and local git histories of the two article folders went on
 24 Dec 2026; main had every file or a newer version). Each folder that lost files has a `DELETED_FILES.txt` saying
@@ -116,6 +120,13 @@ Hugging Face (gone: the 3,600 unreviewed drafts and the per-shard ledgers with t
 screened-out reviewed articles are set aside privately on birget), the high-yield run's inputs (rebuilt byte for byte
 from Hugging Face and main first), and the pilot, yield-audit and model-test folders (their numeric summaries are in
 `article_synthgen/tuning/`).
+
+Fourth round on 24 Dec 2026 (223 GiB), on the user's instructions: `traces/` (38 GiB; before the deletion every
+published trace row was matched to a row of the cleaned sets; gone for good: the near-raw agentic mix, the stage tables,
+the 5,388 Kimi and 138 agentic cleaned rows that no training stage used, and birget's copy of the 4,096 raw web-agent
+episodes), `lesswrongbench/` (the generation data of the benchmark's 16k run), `pretrain_claude_backup` (every log and
+result in it is on main; the notes in it are on the VPS), both Qwen 4 weight checkouts (162 GiB, public models), four
+Python environments, the 1,842 screened-out reviewed articles and the provider batch records.
 
 Deleted on Olivia on 24 Dec 2026: the 19 other checkpoints of the first full run (no copy exists, except
 `step_31308.pt` on Hugging Face), and all dev copies of code (pretrain dev folders, the Codex MFU folder, RL code
