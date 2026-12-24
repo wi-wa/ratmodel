@@ -5,6 +5,9 @@ or listed here as a known duplicate. Token counts use the project's 32,768-entry
 
 State on 24 December 2026.
 
+Paths: `$PROJECT` and `$WORK` are this project's folders in Olivia's project area (backed up) and work area (not
+backed up); `$BIRGET_ROOT` is the project's folder on birget.
+
 ## Text datasets: Hugging Face `Ambulare/ratmodel` (public)
 
 296 JSONL files, 75.8 GB, under `data/` (dataset head `cc06ccf0`). This is the source of truth for all training text.
@@ -56,15 +59,15 @@ and a `config.json` per checkpoint:
 
 ## Tokenised corpora and checkpoints: Olivia
 
-- Corpora: `/cluster/projects/nn12233k/wiwal2741/pretrain/data/`
+- Corpora: `$PROJECT/pretrain/data/`
   (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
-- Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/` (work area, not backed up).
+- Checkpoints: `$WORK/pretrain-claude/ckpt/` (work area, not backed up).
   Of the first full run (v0) only `m1209_073133/step_33208.pt` is kept (final SFT model, the start point for RL);
   the other two published checkpoints are on Hugging Face only. The December run writes to `m1223_204517/`.
 
 ## Generation and filtering work: birget
 
-Under `/data/students/wiwal2741/experiments/ratmodel/` (51 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
+Under `$BIRGET_ROOT/` (51 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
 
 - `synthetic_articles/` (0.1 GiB): the four input files of the source-explorer site publisher and the upload receipts.
 - `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`

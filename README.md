@@ -29,7 +29,7 @@ There is one branch, `main`, and all code on it is current. Pull with rebase bef
 
 ## Machines
 
-- **Olivia** (Sigma2, GH200 GPUs): training. Code in `/cluster/projects/nn12233k/wiwal2741/`.
+- **Olivia** (Sigma2, GH200 GPUs): training. Code in `$PROJECT/`.
 - **birget** (University of Bergen, A100 GPUs): data collection, article generation and trace filtering.
-  Code and working data under `/data/students/wiwal2741/experiments/ratmodel/`.
+  Code and working data under `$BIRGET_ROOT/`.
 - **VPS**: coordination, dashboards and this repository's working copy. No GPUs and no datasets.
