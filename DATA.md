@@ -50,18 +50,21 @@ and a `config.json` per checkpoint:
 
 ## Generation and filtering work: birget
 
-Under `/data/students/wiwal2741/experiments/ratmodel/` (260 GiB after the cleanup of 24 Dec 2026, was 694 GiB):
+Under `/data/students/wiwal2741/experiments/ratmodel/` (85 GiB after the cleanups of 24 Dec 2026, was 694 GiB):
 
-- `synthetic_articles/outputs/` (198 GiB): the generator's own exports (`corpus/pretrain.jsonl`, `corpus/sft.jsonl`,
-  `qwen4-v2-36/pretrain.jsonl`), which keep prompts and raw model output; the generation ledgers
-  (`openrouter_batches`, `qwen4-v2-36` ledger); `qwen4-2x-continue` (75,014 reviewed articles never published);
-  pilots and `sft_mix1`/`sft_mix2`. Only copies, apart from the article text on Hugging Face.
-- `synthetic_articles/archives` (9.7 GiB): backups made before runs.
-- `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`.
-- `traces/` (38 GiB): `src` (Kimi source), `agentic_mix` (near-raw copy of the five public agentic sets), `agentic`
-  (own web-agent episodes), the two cleaned SFT sets, `stage_tables/m1209_073133`, `labels`, and the three probes.
-- `train/data` keeps only tokenizers, held-out validation sets, stats and checksum lists (69 MiB).
-- Outside the folder: `experiments/pretrain_claude_backup` (5 GiB, frozen on 9 Dec 2026).
+- `synthetic_articles/outputs/` (33 GiB): `qwen4-2x-continue` (28.5 GiB: the reviewed-pipeline run stopped on
+  20 Dec 2026; 75,014 model-reviewed articles, being published as `data/articles_unaudited/` after a screen, plus
+  3,600 unreviewed drafts and the per-shard ledgers with the rejection record), the high-yield run's selected inputs
+  (`qwen4-v2-36/inputs`, `index.json`, `manifest.json`), pilots and the local serving scripts.
+- `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`
+  (the source of the source-explorer site, which exists only there).
+- `traces/` (38 GiB): `src` (Kimi source, a public dataset), `agentic_mix` (near-raw copy of the five public agentic
+  sets), `agentic` (the 4,096 raw own web-agent episodes), the two cleaned SFT sets, `stage_tables/m1209_073133`.
+- `train/` keeps only data folders: tokenizers, held-out validation sets, stats and checksum lists.
+- Outside the folder: `experiments/pretrain_claude_backup` (5 GiB, frozen on 9 Dec 2026; every log and result in it is
+  on main in `pretrain/run_logs/`).
+
+No ratmodel code copy is left on birget outside the two article folders, where the generator agent still works.
 
 birget holds no ratmodel checkpoint any more.
 
@@ -74,10 +77,29 @@ the rebuildable trace intermediates and the `K2-Horizon-3.7B` weights (public mo
 checkpoints: `m1130_005049` and SFT v5 (`sft5_lw`) had no other copy and are gone, `step_31308.pt` and `step_33208.pt`
 went after their upload to `models/v0` was read back in full.
 
+Second round on 24 Dec 2026 (176 GiB), after checks from two sides:
+
+- The generator's three exports (`corpus/pretrain.jsonl`, `corpus/sft.jsonl`, `qwen4-v2-36/pretrain.jsonl`). Before the
+  deletion all 4,215,235 rows were compared with their Hugging Face rows by id (text or messages, source, record id,
+  comment ids, span, generation index, rank, model): no difference. The prompts they stored can be rebuilt from the
+  Hub and main: `article_synthgen/scripts/verify_hf_prompts.py` reproduces both messages of every article and dialogue
+  and checks three checksums. Gone for good: the raw model output before clean-up, provider message ids, per-row usage.
+- The generation ledgers (`openrouter_batches`, the `qwen4-v2-36` ledger, `local_articles`). Their summary is in
+  `article_synthgen/generation_records/` (counts per run, source, model and provider, usage totals, final rotation
+  state, the 22 refused and 4 blocked source records, sha256 of the exports). An exact resume of those runs is no
+  longer possible.
+- `sft_mix1` and `sft_mix2` (pools for an SFT data builder of 2 and 3 Dec; not an input of any full run; the raw
+  documents and dialogues are on Hugging Face, the threads can be rebuilt with `build_sft_mix1_pools.py` and
+  `build_sft_mix2_pools.py`), the three pre-run archives, and finished runs' lock, log and check files.
+- The old code copies: `train/claude*`, `cool`, `mix3`, the trace scripts, the RL code, the benchmark env files
+  (1,372 files; 273 were older versions that main does not have). `train/claude/logs` went after all 264 files were
+  found byte-identical to files restored from `pretrain/run_logs/`.
+
 Deleted on Olivia on 24 Dec 2026: the 19 other checkpoints of the first full run (no copy exists, except
 `step_31308.pt` on Hugging Face), and all dev copies of code (pretrain dev folders, the Codex MFU folder, RL code
 copies, the article-experiment code, which is archived on the VPS in `/root/archive/olivia_ratsynth_code_20261224.tgz`).
 
 ## Logs, results and pages: VPS
 
-`pretrain/results/` and `pretrain/logs/` (not in git apart from small index files), and the published pages.
+`pretrain/results/` and `pretrain/logs/` (the originals), and the published pages. All run logs are also in git,
+compressed, under `pretrain/run_logs/` (index in `RUNS.md`; `scripts/pack_logs.py unpack` restores them byte for byte).
