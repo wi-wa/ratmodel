@@ -59,8 +59,10 @@ and a `config.json` per checkpoint:
 
 ## Tokenised corpora and checkpoints: Olivia
 
-- Corpora: `$PROJECT/pretrain/data/`
-  (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
+- Corpora: `$PROJECT/pretrain/data/`: the December run's `r23_main_t8192`, `r23_cool_t32768` and `r23_sft_t32768`
+  (their `stats.json` and `SHA256SUMS` are in `pretrain/results/corpora/`; built by `pretrain/scripts/run23/build.py`
+  from the Hugging Face data at commits `499ff64e14ef` (main, SFT) and `80cd6a8a41c1` (cooldown)), and the first
+  run's `mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones.
 - Checkpoints: `$WORK/pretrain-claude/ckpt/` (work area, not backed up).
   Of the first full run (v0) only `m1209_073133/step_33208.pt` is kept (final SFT model, the start point for RL);
   the other two published checkpoints are on Hugging Face only. The December run writes to `m1223_204517/`.
@@ -131,9 +133,27 @@ Python environments, the 1,842 screened-out reviewed articles and the provider b
 
 Deleted on Olivia on 24 Dec 2026: the 19 other checkpoints of the first full run (no copy exists, except
 `step_31308.pt` on Hugging Face), and all dev copies of code (pretrain dev folders, the Codex MFU folder, RL code
-copies, the article-experiment code, which is archived on the VPS in `/root/archive/olivia_ratsynth_code_20261224.tgz`).
+copies, the article-experiment code).
+
+Deleted on Olivia and the VPS on 24 Dec 2026 (evening), on the user's instructions:
+
+- Olivia: the container download cache (27 GB; the container image itself stays, its recipe is
+  `pretrain/tools/containers/pull.sh`); the early article experiments (`ratsynth` folders in the project and work
+  areas, 7.8 GB: inputs, two small article-training runs, environments); the 101 RL adapters other than the two on
+  Hugging Face, and all RL rollout files (1.3 GB together). Everything else stays on Olivia: the frozen code of the
+  December run, the container and tools, the December corpora, the first run's corpora, `mix_v2_tok32k`, the Hugging
+  Face download and build work of the December build, the checkpoints, the kernel cache, the RL data.
+- VPS: the activations the Kimi probe was trained on (`emb12/`, 3.8 GB; recomputed with
+  `traces_collect_and_filter/scripts/extract_l12.py`, see `traces_collect_and_filter/probe/README.md`); the labeling
+  server was stopped. The raw Kimi set (`kimi_pb/`, 14 GB), a download of the public Hugging Face dataset
+  `cm00cm/kimi-k2.7-open-perfectblend-regenerated` (commit `61c25e3e7255`; the four shards hashed equal to it before
+  the deletion). The RL rollout files (370 MB; the per-step metrics of every RL and eval run are in
+  `evals_and_rl/rl_and_evals/run_logs/`). The old repository history from before the restructure of 23 Dec and the
+  archive of Olivia's article-experiment code.
 
 ## Logs, results and pages: VPS
 
-`pretrain/results/` and `pretrain/logs/` (the originals), and the published pages. All run logs are also in git,
+`pretrain/results/` and `pretrain/logs/` (the originals; they stay on the VPS, the user's decision of 24 Dec), and the
+published pages. The tuning page's inputs that were not in git (`pretrain/page/rows.json`, `rows.log.jsonl`, the run
+list with the December run) are tracked since 24 Dec. All run logs are also in git,
 compressed, under `pretrain/run_logs/` (index in `RUNS.md`; `scripts/pack_logs.py unpack` restores them byte for byte).
