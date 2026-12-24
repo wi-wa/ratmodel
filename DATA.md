@@ -46,23 +46,33 @@ State on 23 December 2026.
 
 ## Generation and filtering work: birget
 
-Under `/data/students/wiwal2741/experiments/ratmodel/`:
+Under `/data/students/wiwal2741/experiments/ratmodel/` (260 GiB after the cleanup of 24 Dec 2026, was 694 GiB):
 
-- `synthetic_articles/outputs/`: the generator's own exports, which keep prompts and raw model output.
-- `data_collection/corpus_v2/20261218-r2`: the canonical raw corpus; `downloads/` is the download cache.
-- `traces/`: Kimi source, cleaned trace sets, labels.
-- `train/ckpt/m1130_005049` (steps 18000 and 20000): the only copy of that run's checkpoints (read-only, with checksums).
-- `traces/stage_tables/m1209_073133`: which training stage used each trace; read by the trace export.
+- `synthetic_articles/outputs/` (198 GiB): the generator's own exports (`corpus/pretrain.jsonl`, `corpus/sft.jsonl`,
+  `qwen4-v2-36/pretrain.jsonl`), which keep prompts and raw model output; the generation ledgers
+  (`openrouter_batches`, `qwen4-v2-36` ledger); `qwen4-2x-continue` (75,014 reviewed articles never published);
+  pilots and `sft_mix1`/`sft_mix2`. Only copies, apart from the article text on Hugging Face.
+- `synthetic_articles/archives` (9.7 GiB): backups made before runs.
+- `data_collection/corpus_v2/20261218-r2` and `history.sqlite`: the canonical raw corpus build; `raw_data` (V1), `sites`.
+- `traces/` (38 GiB): `src` (Kimi source), `agentic_mix` (near-raw copy of the five public agentic sets), `agentic`
+  (own web-agent episodes), the two cleaned SFT sets, `stage_tables/m1209_073133`, `labels`, and the three probes.
+- `train/data` keeps only tokenizers, held-out validation sets, stats and checksum lists (69 MiB).
+- Outside the folder: `experiments/pretrain_claude_backup` (5 GiB, frozen on 9 Dec 2026).
 
-Second copies on birget, kept on purpose: the three older tokenised corpora (`train/data/`), and the checkpoints
-`step_31308.pt` (cooldown end) and `step_33208.pt` (final SFT model) of the last run.
+birget holds no ratmodel checkpoint any more.
 
-Deleted on Olivia on 24 Dec 2026, on the user's instruction ("Only keep the latest sft ckpt on olivia ... All else
-should be deleted. cooldown can be kept on olivia and not uploaded to hf yet"): the 18 other checkpoints of the first
-full run (all intermediate steps of `m1207_145816`, `m1208_161822` and `m1209_073133`). No copy of them exists.
+Deleted on birget on 23 and 24 Dec 2026, on the user's instructions: the obsolete raw-corpus builds; the per-article
+sample files (140 GiB, byte-identical to rows of the exports); the Hugging Face export data folders (70 GiB, verified
+against the Hub; receipts kept); `data_collection/downloads` (the download cache; a new crawl would not return the
+same content); the tokenised training files (30 GiB; Olivia has byte-identical copies of `mix_v3_t8192`,
+`cool_v1_t32768` and `sft_v1_t32768`, and `mix3_build.py` etc. can rebuild them, though not bit-identically);
+the rebuildable trace intermediates and the `K2-Horizon-3.7B` weights (public model `IFM/K2-Horizon-3.7B`); and all
+checkpoints: `m1130_005049` and SFT v5 (`sft5_lw`) had no other copy and are gone, `step_31308.pt` and `step_33208.pt`
+went after their upload to `models/v0` was read back in full.
 
-Deleted on birget on 23 Dec 2026: the obsolete raw-corpus builds `corpus_v2/20261218` and `corpus_v2/preview`, and
-the training files of `train/data/mix_v3_tok32k` (its tokenizer and held-out files stay; `mix3_build.py` can rebuild it).
+Deleted on Olivia on 24 Dec 2026: the 19 other checkpoints of the first full run (no copy exists, except
+`step_31308.pt` on Hugging Face), and all dev copies of code (pretrain dev folders, the Codex MFU folder, RL code
+copies, the article-experiment code, which is archived on the VPS in `/root/archive/olivia_ratsynth_code_20261224.tgz`).
 
 ## Logs, results and pages: VPS
 
