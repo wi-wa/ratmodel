@@ -1,18 +1,19 @@
 """Pack the metrics of every RL and evaluation run into run_logs/ (xz), without rollouts and adapters.
 
-    python3 scripts/pack_run_logs.py OLIVIA_OUT_COPY [VPS_RESULTS=results]
+    python3 scripts/pack_run_logs.py OLIVIA_OUT_COPY [VPS_RESULTS=results] [OUT=run_logs]
 
-OLIVIA_OUT_COPY: a copy of $WORK/rl_and_evals/out without rollouts_step*.jsonl and adapter*.pt. Writes
+OLIVIA_OUT_COPY: a copy of $WORK/rl_and_evals/out without rollouts_step*.jsonl and adapter*.pt. Rewrites only
 run_logs/olivia/<run>/..., run_logs/vps/<run>/... (a file that is the same in both is kept under olivia/ only),
-SHA256SUMS (of the files before compression), runs.json and RUNS.md. Stops if a file holds a private string."""
+SHA256SUMS (of the files before compression), runs.json and RUNS.md; anything else in run_logs/ (birget/, README.md)
+stays. Stops if a file holds a private string."""
 import datetime, glob, hashlib, json, lzma, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLIVIA = sys.argv[1]
 VPS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "results")
-DST = os.path.join(HERE, "run_logs")
+DST = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "run_logs")
 SKIP = re.compile(r"rollouts_step|adapter.*\.pt$|page\.html$")
-PRIVATE = re.compile(r"/cluster/|/data/students|/Home/|/root/|ts\.net|[\w.+-]+@[\w-]+\.[a-z]{2,}|\b\d{1,3}(?:\.\d{1,3}){3}\b|\bgpu-\d+-\d+\b")
+PRIVATE = re.compile(r"/cluster/|/data/students|/Home/|/root/|ts\.net|[\w.+-]+@[\w-]+\.[a-z]{2,}|\b\d{1,3}(?:\.\d{1,3}){3}\b|\bgpu-\d+-\d+\b|modal\.com/apps/|wandb\.ai/")
 START = "models/v0/sft/step_33208.pt"
 
 
@@ -49,8 +50,10 @@ def summary(src, run, path, cfg):
     return row
 
 
-if os.path.isdir(DST):
-    shutil.rmtree(DST)
+for sub in ("olivia", "vps"):                                      # only these two and the index files are rewritten:
+    if os.path.isdir(os.path.join(DST, sub)):                      # run_logs/birget/ and README.md are left alone
+        shutil.rmtree(os.path.join(DST, sub))
+os.makedirs(DST, exist_ok=True)
 src = {"olivia": files(OLIVIA), "vps": files(VPS)}
 sums, index, raw, packed, n = [], [], 0, 0, 0
 for name in ("olivia", "vps"):
