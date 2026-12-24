@@ -28,15 +28,21 @@ State on 23 December 2026.
   `article_synthgen/scripts/export_hf_dialogues.py` (dialogues),
   `traces_collect_and_filter/scripts/hf_export/` (traces) and `datacollection/code_and_math/` (code and mathematics).
 
+## Models: Hugging Face `Ambulare/ratmodel`, `models/`
+
+- `models/v0/` (first full run, uploaded 24 Dec 2026, dataset commit `2d39f344`): `base/step_31308.pt` (after
+  pretraining and cooldown, sha256 `6aecd7ef…178ef4`), `sft/step_33208.pt` (after SFT, sha256 `981b76f9…ef3d8c7`),
+  `tokenizer.json`, a config per checkpoint and a README. The pre-cooldown checkpoint (step 23,520) is kept on
+  Olivia and not uploaded yet.
+
 ## Tokenised corpora and checkpoints: Olivia
 
 - Corpora: `/cluster/projects/nn12233k/wiwal2741/pretrain/data/`
   (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
 - Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/` (work area, not backed up).
   Of the first full run (v0) only these are kept since 24 Dec 2026: `m1207_145816/step_23520.pt` (end of the main
-  phase, the start of cooldown), `m1209_073133/step_33208.pt` (final SFT model, the start point for RL), and for now
-  `m1208_161822/step_31308.pt` (cooldown end; to be deleted once it is verified on Hugging Face as `models/v0/base`).
-  The December run writes to `m1223_204517/`.
+  phase, the start of cooldown), and `m1209_073133/step_33208.pt` (final SFT model, the start point for RL). The cooldown-end checkpoint
+  `step_31308.pt` is on Hugging Face only (`models/v0/base`). The December run writes to `m1223_204517/`.
 
 ## Generation and filtering work: birget
 
