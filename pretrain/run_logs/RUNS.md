@@ -289,6 +289,8 @@ runs on small repeated subsets. The README notes that the overfitting there is e
 ## 22. The December run (23 Dec): 20 layers, 288 GPU-hours
 
 `m1223_204517`. The plan is `plans/run_dec23.md`, written by master and approved by the user ("Ok to start now").
+How it was started, exactly: `m1223_204517_launch/` (its config file, the argv of both phases, the sbatch lines,
+with private paths replaced) and `../results/m1223_204517.config.json`.
 - **Model:** the user asked how high MFU gets with width 1,280, 20 layers and layers 5-14 looped 3 times (22 Dec).
   The README, "20 layers", has the measurement. The other widths follow the user's `architecture.md` rules:
   - experts of d/4 = 320;
@@ -317,6 +319,8 @@ runs on small repeated subsets. The README notes that the overfitting there is e
   first job's ~500 steps were the check. Both were stable, so the rate stayed.
 
 ## The December run's hyperparameters and where each comes from
+
+The exact launch files are in `m1223_204517_launch/`.
 
 | setting | value | origin |
 |---|---|---|
