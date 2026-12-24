@@ -30,19 +30,23 @@ State on 23 December 2026.
 
 ## Models: Hugging Face `Ambulare/ratmodel`, `models/`
 
-- `models/v0/` (first full run, uploaded 24 Dec 2026, dataset commit `2d39f344`): `base/step_31308.pt` (after
-  pretraining and cooldown, sha256 `6aecd7ef…178ef4`), `sft/step_33208.pt` (after SFT, sha256 `981b76f9…ef3d8c7`),
-  `tokenizer.json`, a config per checkpoint and a README. The pre-cooldown checkpoint (step 23,520) is kept on
-  Olivia and not uploaded yet.
+`models/v0/` is the first full run (uploaded 24 Dec 2026; dataset head `398106d6`), with a README, `tokenizer.json`
+and a `config.json` per checkpoint:
+
+- `cooldown/step_23520.pt`: end of the main phase, right before the cooldown (sha256 `98b84be1…a305f9`). Only copy.
+- `base/step_31308.pt`: after pretraining and cooldown (sha256 `6aecd7ef…178ef4`). Only copy.
+- `sft/step_33208.pt`: after SFT (sha256 `981b76f9…ef3d8c7`). Also on Olivia.
+- `post_rl/`: two RL adapters on top of `sft` (`r3_mix4` step 115, `r3_mix4_2pass` step 81), their training logs,
+  `metrics.json` (per-step training metrics and the held-out evaluations) and a README. Built by
+  `evals_and_rl/rl_and_evals/scripts/stage_post_rl.py`.
 
 ## Tokenised corpora and checkpoints: Olivia
 
 - Corpora: `/cluster/projects/nn12233k/wiwal2741/pretrain/data/`
   (`mix_v3_t8192` 4.111B tokens, `cool_v1_t32768` 4.075B, `sft_v1_t32768` 0.996B, and older ones).
 - Checkpoints: `/cluster/work/projects/nn12233k/wiwal2741/pretrain-claude/ckpt/` (work area, not backed up).
-  Of the first full run (v0) only these are kept since 24 Dec 2026: `m1207_145816/step_23520.pt` (end of the main
-  phase, the start of cooldown), and `m1209_073133/step_33208.pt` (final SFT model, the start point for RL). The cooldown-end checkpoint
-  `step_31308.pt` is on Hugging Face only (`models/v0/base`). The December run writes to `m1223_204517/`.
+  Of the first full run (v0) only `m1209_073133/step_33208.pt` is kept (final SFT model, the start point for RL);
+  the other two published checkpoints are on Hugging Face only. The December run writes to `m1223_204517/`.
 
 ## Generation and filtering work: birget
 
