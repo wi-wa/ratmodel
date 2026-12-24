@@ -1,17 +1,13 @@
-import json
 from pathlib import Path
-import sqlite3
 import sys
-import tempfile
 import unittest
 from itertools import islice
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from article_rotation import SourceQueue
 from qwen_visit_groups import VisitGroups, replica_for
 from qwen_articles import identical_prompts
-import corpus_viewer as viewer
 
 
 class GroupTest(unittest.TestCase):
@@ -75,35 +71,3 @@ class GroupTest(unittest.TestCase):
         self.assertTrue(all(j%2==0 for _,jobs in chosen for j in jobs))
         self.assertEqual(groups.size,0)
 
-
-class IndexTest(unittest.TestCase):
-    def test_only_committed_ranks_and_crash_suffix_repair(self):
-        with tempfile.TemporaryDirectory() as tmp, sqlite3.connect(':memory:') as db, patch.object(viewer,'PAGE_SIZE',2):
-            root=Path(tmp)
-            files={k:root/k for k in ('article','dialogue')}
-            db.execute('create table meta(key text primary key,value integer)')
-            for k in files:
-                files[k].touch()
-                db.execute('insert into meta values(?,0)',(k,))
-            def append(rank, commit=True):
-                doc=dict(source='a',model='q4',enable_thinking=False,rank=rank,text='abc')
-                with files['article'].open('a') as f:
-                    f.write(json.dumps(doc)+'\n')
-                if commit:
-                    db.execute("update meta set value=? where key='article'",(files['article'].stat().st_size,))
-            append(7)
-            folder=root/'viewer'
-            first=viewer.update(db,files,folder)
-            key=next(iter(first['buckets']))
-            page=folder/'pages'/f'{key}-0.json'
-            page.write_text('[7,999]')
-            append(12)
-            append(8)
-            append(25,False)
-            second=viewer.update(db,files,folder)
-            b=second['buckets'][key]
-            self.assertEqual((b['count'],b['chars'],b['reasoning']),(3,9,'off'))
-            self.assertEqual(json.loads(page.read_text()),[7,12])
-            self.assertEqual(json.loads((folder/'pages'/f'{key}-1.json').read_text()),[8])
-            again=viewer.update(db,files,folder)
-            self.assertEqual(again['buckets'],second['buckets'])

@@ -14,7 +14,6 @@ from urllib.parse import urlparse
 import aiohttp
 
 from article_rotation import REFUSAL
-import corpus_viewer
 from qwen_visit_groups import VisitGroups
 from batch_plan import EXPORT, OUT, ROOT, STORE, identity
 from generate import response_format
@@ -96,27 +95,12 @@ class QwenCorpus(Corpus):
                 and complete_article(doc['model_output'])['text'] == doc['text'])
 
     visits = None
-    viewer_error = None
 
     def reserved_counts(self, remaining):
         counts = super().reserved_counts(remaining)
         if self.visits:
             counts.update(self.visits.counts)
         return counts
-
-    def snapshot(self, state, rate, force=False):
-        previous = self.last_snapshot
-        super().snapshot(state, rate, force)
-        if self.last_snapshot != previous:
-            progress = dict(state=state, model=self.run['model'], failed=len(self.failures),
-                            targets={s:g['target'] for s,g in self.groups.items()})
-            try:
-                corpus_viewer.update(self.db, EXPORT, OUT/'viewer', progress)
-                self.viewer_error = None
-            except (OSError, ValueError) as exc:
-                if self.viewer_error != str(exc):
-                    print(f'Viewer index update failed: {exc}',flush=True)
-                self.viewer_error = str(exc)
 
     def reserve_turns(self, turns):
         with self.db:
